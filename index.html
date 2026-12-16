@@ -100,7 +100,7 @@ const TOPPS_SET_META={
  'disney-vault-2026':{officialUrl:'https://www.topps.com/pages/checklists',checklistUrl:'https://www.topps.com/pages/checklists'},
  'toy-story-2025':{checklistUrl:'https://www.topps.com/pages/checklists'}
 };
-TOPPS_COLLECTIONS.forEach(x=>Object.assign(x,TOPPS_SET_META[x.id]||{}));
+TOPPS_COLLECTIONS.forEach(x=>{Object.assign(x,TOPPS_SET_META[x.id]||{});if(!x.checklistUrl)x.checklistUrl=x.category==='football'?'https://checklists.cards/checklists/sport/soccer/':x.category==='nba'?'https://basketball.cards/checklists/':'https://www.topps.com/pages/checklists';});
 const money=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(Number(n)||0);
 let usdEurRate=0,fxRateDate='';
 async function loadFxRate(){
