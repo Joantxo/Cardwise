@@ -76,6 +76,74 @@ aside{background:#0b111b;border-right:1px solid #263449;padding:25px 16px}.brand
 .album-pager button{border:1px solid #35465c;border-radius:9px;background:#172333;color:#e8d5aa;padding:9px 13px;font-size:10px}.album-pager button:disabled{opacity:.35;cursor:not-allowed}
 @media(max-width:760px){.pack-opening-box{padding:13px}.pack-tear-stage{min-height:390px}.tear-pack{width:178px;height:252px}.single-reveal-stage{min-height:420px}.single-card-wrap{width:min(62vw,215px)}.rarity-aura{width:310px;height:310px}.single-reveal-actions{gap:6px}.single-reveal-actions .btn{padding:9px 10px;font-size:10px}.album-overview{gap:12px;padding:13px}.album-overview>div:first-child{min-width:112px}.album-page-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.album-pager{gap:10px}.album-pager button{padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){.rarity-aura,.tear-pack,.single-card{animation:none!important;transition:none!important}}
+
+/* CARDWISE mobile album layout correction: the album root is a flow container, only card collections use CSS grid. */
+.digital-album-content{display:block!important;width:100%;min-width:0;max-width:100%;overflow:hidden}
+.digital-album-content>*{min-width:0;max-width:100%}
+.digital-album-content .digital-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%}
+.digital-album-content .album-overview{display:flex;width:100%;min-height:88px;box-sizing:border-box}
+.digital-album-content .album-expansion{display:block;width:100%;box-sizing:border-box;margin:20px 0 30px;padding:0}
+.digital-album-content .album-expansion-head{width:100%}
+.digital-album-content .album-page-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.digital-album-content .digital-card{min-width:0}
+.digital-album-content .digital-card img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+.digital-album-content .album-set-tabs,.digital-album-content .album-filter-row{max-width:100%}
+/* Pack opening becomes a dedicated full-screen game scene, not a centered popup. */
+.pack-reveal{padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:radial-gradient(ellipse at 50% 35%,#263c5c 0%,#101b2c 42%,#050912 100%)!important;backdrop-filter:none!important;overscroll-behavior:contain}
+.pack-reveal.open{display:flex;animation:sceneEnter .45s ease both}
+@keyframes sceneEnter{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+.pack-opening-box{position:relative;width:100%!important;height:100%!important;max-height:none!important;min-height:100vh;min-height:100dvh;overflow-y:auto!important;box-sizing:border-box;border:0!important;border-radius:0!important;padding:clamp(16px,4vw,36px)!important;background:transparent!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pack-opening-box .reveal-top{width:min(720px,100%);margin:0 auto 12px}
+.pack-opening-box .reveal-top h3{font-size:clamp(22px,4vw,32px)}
+.pack-opening-box .reveal-top .eyebrow{letter-spacing:3px}
+.reveal-close{width:42px;height:42px;border-radius:50%;font-size:18px;background:#ffffff12}
+.pack-tear-stage{width:100%;min-height:min(70vh,680px);flex:1}
+.tear-pack{width:clamp(210px,32vw,300px);height:clamp(310px,47vw,430px);border-radius:20px;background:linear-gradient(145deg,#e7bd65 0%,#9b4e37 30%,#243f70 68%,#111b36 100%);box-shadow:0 30px 90px #000b,0 0 65px #e6bd6340,inset 0 0 0 7px #ffffff12,inset 0 0 35px #fff3;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s}
+.tear-pack:before{top:22px;height:12px;border-color:#fff9}
+.tear-pack:after{bottom:22px;height:12px;border-color:#fff9}
+.tear-pack strong{font-size:clamp(68px,10vw,94px);color:#fff2cf;text-shadow:0 5px 25px #0008}
+.tear-pack-brand{color:#fff4d8;font-weight:900}
+.tear-pack.torn{transform:translateY(-55px) rotate(-13deg) scale(1.12);filter:brightness(1.8) saturate(1.4);opacity:0;clip-path:polygon(0 0,100% 0,100% 42%,88% 49%,100% 56%,100% 100%,0 100%,0 58%,12% 51%,0 44%)}
+.tear-hint{font-size:12px;letter-spacing:2px;color:#e8d5ad}
+.tear-open-btn{padding:14px 30px!important;border-radius:28px!important;font-size:13px!important;box-shadow:0 8px 30px #d4ae5b35}
+.single-reveal-stage{width:100%;min-height:0;flex:1;justify-content:center;gap:5px}
+.single-card-wrap{width:min( min(66vw,340px), 39vh);width:min(340px,66vw,39vh);aspect-ratio:3/4;filter:drop-shadow(0 28px 42px #0009);animation:cardRise .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes cardRise{from{opacity:0;transform:translateY(80px) scale(.8) rotate(-5deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+.single-card-face{border-width:3px;border-radius:18px}
+.single-card-front{background:#101a28}
+.single-card-front img{width:100%;height:100%;object-fit:contain;background:#101a28}
+.single-card-name{font-size:clamp(17px,3vw,23px);margin:16px 0 2px}
+.single-card-rarity{font-size:12px}
+.single-reveal-actions{gap:12px}
+.single-reveal-actions .btn{min-width:118px;padding:12px 18px;font-size:12px;border-radius:24px}
+.single-reveal-actions>span{font-size:13px}
+.flip-hint{font-size:11px}
+.rarity-aura{width:min(90vw,540px);height:min(90vw,540px)}
+.rarity-aura.aura-ultra{background:radial-gradient(circle,#fff0b8a8 0%,#d89cff66 27%,#51d9ff55 48%,transparent 72%)}
+.rarity-aura.aura-rare{background:radial-gradient(circle,#77baff77 0%,#357ac344 44%,transparent 72%)}
+.reveal-summary{width:min(760px,100%);margin:auto;gap:24px}
+.summary-strip img{height:clamp(100px,19vh,160px);box-shadow:0 8px 24px #0007}
+.reveal-foot{width:min(760px,100%);margin:14px auto 0;border-top:1px solid #ffffff20;padding-top:12px}
+.reveal-foot p{font-size:10px}
+@media(max-width:760px){
+ .digital-album-content .digital-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .digital-album-content .album-page-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .digital-album-content .album-overview{align-items:center;gap:12px;padding:13px}
+ .digital-album-content .album-overview>div:first-child{min-width:112px}
+ .digital-album-content .album-expansion-head h3{font-size:20px}
+ .digital-album-content .digital-card{padding:8px}
+ .digital-album-content .digital-card b{font-size:12px}
+ .digital-album-content .digital-card small{font-size:10px}
+ .pack-opening-box{padding:calc(16px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))!important}
+ .pack-opening-box .reveal-top{margin-bottom:0}
+ .pack-tear-stage{min-height:0}
+ .tear-pack{width: min(64vw,270px);height:min(48vh,390px)}
+ .single-reveal-stage{min-height:0}
+ .single-card-wrap{width:min(68vw,36vh,300px)}
+ .single-reveal-actions .btn{min-width:0;padding:11px 15px}
+ .reveal-foot{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){.pack-reveal.open,.single-card-wrap{animation:none!important}}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark">CW</div><div class="loader-spinner"></div><b>CARDWISE</b><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Tienda de sobres</h1></div><div class="top-actions"><button class="daily-bonus" id="dailyBonus">🎁 <span>Regalo diario</span> · +150 ◈</button><div class="wallet-chip"><span>◈</span><strong id="walletDisplay">500</strong><small> monedas</small></div></div></header>
@@ -88,7 +156,7 @@ aside{background:#0b111b;border-right:1px solid #263449;padding:25px 16px}.brand
 <section class="view" id="digitalAlbum">
  <div class="digital-head"><div><span class="eyebrow">TU COLECCIÓN DIGITAL</span><h2>Álbum digital</h2><p>Completa cada expansión carta a carta.</p></div><div class="digital-count"><strong id="digitalCount">0</strong><small>cartas</small></div></div>
  <div class="digital-tools"><span id="digitalUnique">0 cartas diferentes</span><span id="digitalDuplicate">0 duplicados</span></div>
- <div id="digitalGrid" class="digital-grid"><div class="empty">Todavía no has abierto ningún sobre. ¡Tu primera carta te está esperando!</div></div>
+ <div id="digitalGrid" class="digital-album-content"><div class="empty">Todavía no has abierto ningún sobre. ¡Tu primera carta te está esperando!</div></div>
 </section>
 <section class="view" id="discover">
  <div class="catalog-intro"><div><span class="eyebrow">CATÁLOGO OFICIAL</span><h2>Explora Pokémon TCG</h2><p>Busca una carta o entra en una expansión.</p></div></div>
