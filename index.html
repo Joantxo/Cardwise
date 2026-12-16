@@ -29,7 +29,7 @@
 <div class="sectionhead hidden" id="cardsHeading"><h3 id="cardsTitle">Cartas de la colección</h3><small id="cardsMeta"></small></div><div id="cardsGrid" class="results hidden"></div>
 <div class="toolbar hidden" id="loadMoreWrap"><button class="btn" id="loadMore">Cargar más cartas</button></div>
 </div>
-<div id="otherCatalog" class="hidden"><div class="panel"><div class="eyebrow">CARDWISE / TOPPS UNIVERSE</div><h3>Colecciones oficiales Topps</h3><p>Deportes y entretenimiento, con checklists separadas por producto.</p><div class="toolbar"><div class="search"><span class="glass">⌕</span><input id="toppsSearch" placeholder="Buscar fútbol, F1, Star Wars, Disney…"></div><a class="btn" href="https://www.topps.com/pages/checklists" target="_blank" rel="noopener">Checklists oficiales ↗</a></div><div class="filters"><button class="chip active" data-topps-filter="all">Todas</button><button class="chip" data-topps-filter="football">Fútbol</button><button class="chip" data-topps-filter="f1">F1 / Motor</button><button class="chip" data-topps-filter="baseball">Béisbol</button><button class="chip" data-topps-filter="basketball">Baloncesto</button><button class="chip" data-topps-filter="entertainment">Entretenimiento</button><button class="chip" data-topps-filter="other">Otros deportes</button></div><div id="toppsCollections" class="seriesgrid"></div></div><div id="toppsChecklistView" class="panel hidden"><div class="sectionhead"><div><h3 id="toppsChecklistTitle">Checklist</h3><small id="toppsChecklistMeta"></small></div><button class="btn" id="toppsBack">← Colecciones</button></div><p>Importa el CSV de checklist del producto cuando esté disponible. CARDWISE conservará números, nombres, equipos, subsets, paralelas e imágenes.</p><div class="toolbar"><label class="btn gold" for="toppsChecklistFile">＋ Importar checklist CSV</label><input id="toppsChecklistFile" type="file" accept=".csv,text/csv" hidden><button class="btn" id="toppsExportTemplate">Plantilla CSV</button></div><div id="toppsCardsGrid" class="results"></div><div class="notice">Si Topps no ofrece un fichero descargable, consulta la checklist desde su índice oficial. No se simularán datos ausentes.</div></div></div>
+<div id="otherCatalog" class="hidden"><div class="panel"><div class="eyebrow">CARDWISE / TOPPS UNIVERSE</div><h3>Colecciones oficiales Topps</h3><p>Deportes y entretenimiento, con checklists separadas por producto.</p><div class="toolbar"><div class="search"><span class="glass">⌕</span><input id="toppsSearch" placeholder="Buscar fútbol, F1, Star Wars, Disney…"></div><a class="btn" href="https://www.topps.com/pages/checklists" target="_blank" rel="noopener">Checklists oficiales ↗</a></div><div class="filters"><button class="chip active" data-topps-filter="all">Todas</button><button class="chip" data-topps-filter="football">Fútbol</button><button class="chip" data-topps-filter="nba">NBA</button><button class="chip" data-topps-filter="disney">Disney</button></div><div id="toppsCollections" class="seriesgrid"></div></div><div id="toppsChecklistView" class="panel hidden"><div class="sectionhead"><div><h3 id="toppsChecklistTitle">Checklist</h3><small id="toppsChecklistMeta"></small></div><button class="btn" id="toppsBack">← Colecciones</button></div><p>Importa el CSV de checklist del producto cuando esté disponible. CARDWISE conservará números, nombres, equipos, subsets, paralelas e imágenes.</p><div class="toolbar"><label class="btn gold" for="toppsChecklistFile">＋ Importar checklist CSV</label><input id="toppsChecklistFile" type="file" accept=".csv,text/csv" hidden><button class="btn" id="toppsExportTemplate">Plantilla CSV</button></div><div id="toppsCardsGrid" class="results"></div><div class="notice">Si Topps no ofrece un fichero descargable, consulta la checklist desde su índice oficial. No se simularán datos ausentes.</div></div></div>
 </section>
 <section class="view" id="scanner">
 <div class="panel scan-panel"><div class="eyebrow">CARDWISE / AI LAB</div><h3>Analiza tu carta</h3><p>Sube una foto frontal nítida para identificar la carta y consultar una estimación orientativa de estado. Sin prometer una nota oficial.</p>
@@ -53,38 +53,50 @@ let transactions=read('cw_transactions',[]);if(!Array.isArray(transactions))tran
 let seriesData=[],allSets=[],currentSet=null,currentCards=[],page=1,searchTimer=null,requestToken=0,stream=null,activeFilter='all',activeGame='pokemon',selectedToppsSet=null,toppsFilter='all';
 const toppsChecklists=read('cw_topps_checklists',{});
 const TOPPS_COLLECTIONS=[
-['uefa-chrome-2526','Topps Chrome UEFA Club Competitions 2025-26','football','2025-26'],['merlin-uefa-2526','Topps Merlin UEFA Club Competitions 2025/26','football','2025/26'],['museum-uefa-2526','Topps Museum UEFA Club Competitions 2025/26','football','2025/26'],['finest-pl-2026','Topps Finest Premier League 2026','football','2026'],['manutd-2526','Topps Manchester United 2025/26 Team Set','football','2025/26'],['f1-chrome-2026','2026 Topps Chrome Formula 1','f1','2026'],['f1-chrome-2025','2025 Topps Chrome Formula 1','f1','2025'],['f1-sapphire-2025','2025 Topps Chrome Formula 1 Sapphire Edition','f1','2025'],['baseball-chrome-2026','2026 Topps Chrome Baseball','baseball','2026'],['baseball-series1-2026','2026 Topps Series 1 Baseball','baseball','2026'],['bowman-baseball-2026','2026 Bowman Baseball','baseball','2026'],['basketball-chrome-2526','2025-26 Topps Chrome Basketball','basketball','2025-26'],['hoops-basketball-2627','2026-27 Topps Hoops Basketball','basketball','2026-27'],['starwars-chrome-2026','2026 Topps Chrome Star Wars','entertainment','2026'],['starwars-masterwork-2025','2025 Star Wars Masterwork','entertainment','2025'],['disney-chrome-2026','2026 Topps Chrome Disney','entertainment','2026'],['marvel-chrome-2026','2026 Topps Chrome Marvel Comics','entertainment','2026'],['toy-story-2025','2025 Topps 30 Years of Toy Story','entertainment','2025'],['ufc-chrome-2026','2026 Topps Chrome UFC','other','2026'],['wwe-chrome-2026','2026 Topps Chrome WWE','other','2026'],['tennis-chrome-2026','2026 Topps Chrome Tennis','other','2026'],
+['football-chrome-ucc-2526','Topps Chrome UEFA Club Competitions 2025/26','football','2025/26'],
+['merlin-uefa-2526','Topps Merlin UEFA Club Competitions 2025/26','football','2025/26'],
+['inception-uefa-2526','Topps Inception UEFA Club Competitions 2025/26','football','2025/26'],
+['museum-uefa-2526','Topps Museum Collection UEFA Club Competitions 2025/26','football','2025/26'],
+['finest-uefa-2526','Topps Finest UEFA Club Competitions 2025/26','football','2025/26'],
+['merlin-pl-2526','Topps Merlin Premier League 2025/26','football','2025/26'],
+['premier-league-2526','Topps Premier League 2025/26','football','2025/26'],
+['pristine-pl-2526','Topps Pristine Premier League 2025/26','football','2025/26'],
+['royalty-pl-2526','Topps Royalty Premier League 2025/26','football','2025/26'],
+['chrome-bundesliga-2526','Topps Chrome Bundesliga 2025/26','football','2025/26'],
 ['true-bundesliga-2526','Topps True Football Bundesliga 2025/26','football','2025/26'],
-['stadium-uefa-2526','Topps Stadium Club Chrome UEFA Champions League 2025/26','football','2025/26'],
+['flagship-pl-2627','Topps Flagship Premier League 2026/27','football','2026/27'],
 ['flagship-bundesliga-2627','Topps Flagship Bundesliga 2026/27','football','2026/27'],
-['mls-chrome-2026','Topps Chrome Major League Soccer 2026','football','2026'],
-['mls-sapphire-2026','Topps Chrome Sapphire Major League Soccer 2026','football','2026'],
-['nba-stadium-2526','2025-26 Topps Stadium Club Basketball','basketball','2025-26'],
-['nba-five-star-2526','2025-26 Topps Five Star Basketball','basketball','2025-26'],
-['nba-bob-ross-2526','2025-26 Topps x Bob Ross: The Joy of Basketball','basketball','2025-26'],
-['nba-flagship-2627','2026-27 Topps Flagship Basketball','basketball','2026-27'],
-['nba-definitive-2526','2025-26 Topps Definitive Basketball','basketball','2025-26'],
-['nba-pristine-2526','2025-26 Topps Pristine Basketball','basketball','2025-26']
+['chrome-mls-2026','Topps Chrome MLS 2026','football','2026'],
+['sapphire-mls-2026','Topps Chrome Sapphire MLS 2026','football','2026'],
+['nba-chrome-2526','Topps Chrome Basketball 2025/26','nba','2025/26'],
+['nba-sapphire-2526','Topps Chrome Sapphire Basketball 2025/26','nba','2025/26'],
+['nba-chrome-black-2026','Topps Chrome Black Basketball 2026','nba','2026'],
+['nba-cactus-jack-2526','Topps Cactus Jack Basketball 2025/26','nba','2025/26'],
+['nba-finest-2526','Topps Finest Basketball 2025/26','nba','2025/26'],
+['nba-flagship-2627','Topps Flagship Basketball 2026/27','nba','2026/27'],
+['nba-hoops-2526','Topps Hoops Basketball 2025/26','nba','2025/26'],
+['nba-hoops-2627','Topps Hoops Basketball 2026/27','nba','2026/27'],
+['nba-inception-2526','Topps Inception Basketball 2025/26','nba','2025/26'],
+['nba-pristine-2526','Topps Pristine Basketball 2025/26','nba','2025/26'],
+['nba-stadium-2526','Topps Stadium Club Basketball 2025/26','nba','2025/26'],
+['nba-three-2526','Topps Three Basketball 2025/26','nba','2025/26'],
+['disney-chrome-2026','Topps Chrome Disney 2026','disney','2026'],
+['disney-mint-2026','Topps Mint Disney 2026','disney','2026'],
+['disney-vault-2026','Topps Vault Disney 2026','disney','2026'],
+['toy-story-2025','Topps 30 Years of Toy Story 2025','disney','2025']
 ].map(([id,name,category,year])=>({id,name,category,year}));
 const TOPPS_SET_META={
- 'uefa-chrome-2526':{checklistUrl:'https://mycardchecklist.com/checklist/topps-chrome-uefa-club-competitions-2025-26',image:'https://www.popcultcha.com.au/media/catalog/product/cache/207e23213cf636ccdef205098cf3c8a3/t/o/top15858-01.png'},
- 'merlin-uefa-2526':{checklistUrl:'https://mycardchecklist.com/checklist/topps-merlin-uefa-club-competitions-202526'},
- 'museum-uefa-2526':{checklistUrl:'https://mycardchecklist.com/checklist/topps-museum-uefa-club-competitions-202526'},
- 'finest-pl-2026':{checklistUrl:'https://mycardchecklist.com/checklist/topps-finest-premier-league-2026'},
- 'manutd-2526':{checklistUrl:'https://mycardchecklist.com/checklist/topps-manchester-united-202526-team-set'},
- 'true-bundesliga-2526':{checklistUrl:'https://mycardchecklist.com/checklist/topps-true-football-bundesliga-202526'},
- 'stadium-uefa-2526':{checklistUrl:'https://mycardchecklist.com/checklist/topps-stadium-club-chrome-uefa-champions-league-202526'},
- 'flagship-bundesliga-2627':{checklistUrl:'https://mycardchecklist.com/checklist/topps-flagship-bundesliga-202627'},
- 'mls-chrome-2026':{checklistUrl:'https://mycardchecklist.com/checklist/topps-chrome-major-league-soccer-2026'},
- 'mls-sapphire-2026':{checklistUrl:'https://mycardchecklist.com/checklist/topps-chrome-sapphire-major-league-soccer-2026'},
- 'nba-stadium-2526':{checklistUrl:'https://mycardchecklist.com/checklist/2025-26-topps-stadium-club-basketball'},
- 'nba-five-star-2526':{checklistUrl:'https://mycardchecklist.com/checklist/2025-26-topps-five-star-basketball'},
- 'nba-bob-ross-2526':{checklistUrl:'https://mycardchecklist.com/checklist/2025-26-topps-x-bob-ross-the-joy-of-basketball'},
- 'nba-flagship-2627':{checklistUrl:'https://mycardchecklist.com/checklist/2026-27-topps-flagship-basketball'},
- 'nba-definitive-2526':{checklistUrl:'https://mycardchecklist.com/checklist/2025-26-topps-definitive-basketball'},
- 'nba-pristine-2526':{checklistUrl:'https://mycardchecklist.com/checklist/2025-26-topps-pristine-basketball'},
- 'basketball-chrome-2526':{checklistUrl:'https://mycardchecklist.com/checklist/2025-26-topps-chrome-basketball',image:'https://images.contentstack.io/v3/assets/bltc7206971cb4b2bfc/bltdc0efef3049bd303/6ae365f35fe296607ffe4ae5/NBA_Hoops_Grey_%281%29.png?auto=webp&quality=75&width=320'},
- 'hoops-basketball-2627':{checklistUrl:'https://mycardchecklist.com/checklist/2026-27-topps-hoops-basketball',image:'https://images.contentstack.io/v3/assets/bltc7206971cb4b2bfc/bltdc0efef3049bd303/6ae365f35fe296607ffe4ae5/NBA_Hoops_Grey_%281%29.png?auto=webp&quality=75&width=320'}
+ 'football-chrome-ucc-2526':{image:'https://cdn.starwebserver.se/shops/coolcard/files/cache/fgc007042-20_dup0boo61_grande.jpg?_=1778096605',checklistUrl:'https://www.topps.com/pages/checklists',galleryUrl:'https://checklists.cards/checklists/sport/soccer/'},
+ 'merlin-uefa-2526':{checklistUrl:'https://checklists.cards/checklists/2025-26-topps-merlin-uefa-club-competitions/',galleryUrl:'https://csb.t0dd.net/full-checklist/2025-26-topps-merlin-uefa-club-competitions-soccer-hobby-box/',officialUrl:'https://es-next.topps.com/products/topps-merlin-uefa-club-competitions-2025-26-hobby-box'},
+ 'inception-uefa-2526':{image:'https://cdn.shopify.com/s/files/1/0749/3710/6672/files/544c5eb8d0cb9341bb14fcd35e4398b0e2fb1ee6_26UCCI_FGC7056H_BOX.png?v=1782746934',checklistUrl:'https://checklists.cards/checklists/2025-26-topps-inception-uefa/',galleryUrl:'https://checklists.cards/checklists/2025-26-topps-inception-uefa/',officialUrl:'https://www.topps.com/pages/topps-inception-ucc'},
+ 'museum-uefa-2526':{image:'https://iconsofsport.com.au/cdn/shop/files/Screenshot2026-06-18154538_975x700_68de665a-f398-459d-b95c-9d0131d06d32.webp?v=1782093280',checklistUrl:'https://checklists.cards/checklists/2025-26-topps-museum-collection-uefa/',galleryUrl:'https://checklists.cards/checklists/2025-26-topps-museum-collection-uefa/'},
+ 'finest-uefa-2526':{checklistUrl:'https://checklists.cards/checklists/2025-26-topps-finest-uefa-club-competitions/'},
+ 'merlin-pl-2526':{checklistUrl:'https://checklists.cards/checklists/2025-26-topps-merlin-premier-league-soccer/'},
+ 'nba-chrome-2526':{image:'https://cdn11.bigcommerce.com/s-a0ebd/images/stencil/1280x1280/products/8794/22887/2025-26-topps-chrome-basketball-hobby-box__54507.1765230777.jpg?c=2',officialUrl:'https://www.topps.com/pages/checklists',checklistUrl:'https://www.topps.com/pages/checklists'},
+ 'disney-chrome-2026':{image:'https://slabstat-production.s3.amazonaws.com/Listings/2026-topps-chrome-disney-hobby-box.jpg',checklistUrl:'https://collectordispatch.com/checklists/2026-topps-chrome-disney?view=list',officialUrl:'https://www.topps.com/pages/checklists'},
+ 'disney-mint-2026':{image:'https://i.ebayimg.com/images/g/F2wAAeSwMRJpE2dM/s-l1600.png',officialUrl:'https://www.topps.com/pages/topps-mint-disney',checklistUrl:'https://www.topps.com/pages/topps-mint-disney'},
+ 'disney-vault-2026':{officialUrl:'https://www.topps.com/pages/checklists',checklistUrl:'https://www.topps.com/pages/checklists'},
+ 'toy-story-2025':{checklistUrl:'https://www.topps.com/pages/checklists'}
 };
 TOPPS_COLLECTIONS.forEach(x=>Object.assign(x,TOPPS_SET_META[x.id]||{}));
 const money=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(Number(n)||0);
