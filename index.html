@@ -222,7 +222,7 @@ const $=id=>document.getElementById(id);
 const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||'null');return v??fallback}catch(e){console.warn('CARDWISE local storage',e);return fallback}};
 let wishlist=read('cw_wishlist',[]);if(!Array.isArray(wishlist))wishlist=[];
 let digitalAlbum=read('cw_digital_album',[]);if(!Array.isArray(digitalAlbum))digitalAlbum=[];
-let walletCoins=0;try{localStorage.setItem('cw_digital_wallet','0')}catch(_){}let walletTickets=Number(read('cw_digital_tickets',NaN));if(!Number.isFinite(walletTickets)||walletTickets<0){walletTickets=Math.max(0,Number(read('cw_digital_wallet',500))||500);localStorage.setItem('cw_digital_tickets',String(walletTickets))}
+const legacyWallet=Math.max(0,Number(read('cw_digital_wallet',500))||0);let walletCoins=0;let walletTickets=Number(read('cw_digital_tickets',NaN));if(!Number.isFinite(walletTickets)||walletTickets<0){walletTickets=legacyWallet||500;localStorage.setItem('cw_digital_tickets',String(walletTickets))}try{localStorage.setItem('cw_digital_wallet','0')}catch(_){}
 const localDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let lastPackPulls=[];let openingPack=false;let freePackClaim=read('cw_free_pack_day','');let wheelClaim=read('cw_wheel_day','');let wheelSpinning=false;
 let collection=read('cw_album',[]);if(!Array.isArray(collection))collection=[];
@@ -274,28 +274,25 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>view(b.dataset.g
 let seriesBySet=Object.create(null);
 function getSeriesId(x){return x?.serie?.id||x?.serieId||x?.series?.id||x?.seriesId||(typeof x?.serie==='string'?x.serie:null)||(typeof x?.series==='string'?x.series:null)||(x?.id?seriesBySet[x.id]||null:null)}
 async function initCatalog(){
- $('seriesGrid').innerHTML='<div class="loading">Cargando series y expansiones oficiales…</div>';
+ $('seriesGrid').innerHTML='<div class="loading">Cargando expansiones Pokémon…</div>';
+ const get=async(url)=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);try{const r=await fetch(url,{signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer)}};
  try{
-  const get=async(url)=>{const r=await fetch(url);if(!r.ok)throw Error(url+' HTTP '+r.status);return r.json()};
-  const settled=await Promise.allSettled([get(API+'/sets'),get('https://api.tcgdex.net/v2/en/sets'),get(API+'/series'),get('https://api.tcgdex.net/v2/en/series')]);
-  const esSets=settled[0].status==='fulfilled'?settled[0].value:[],enSets=settled[1].status==='fulfilled'?settled[1].value:[];
-  const esBrief=settled[2].status==='fulfilled'?settled[2].value:[],enBrief=settled[3].status==='fulfilled'?settled[3].value:[];
-  const merge=(preferred,fallback)=>{const m=new Map();(fallback||[]).forEach(x=>m.set(x.id,x));(preferred||[]).forEach(x=>m.set(x.id,{...m.get(x.id),...x}));return [...m.values()]};
-  const all=merge(esSets,enSets);if(!all.length)throw Error('TCGdex no ha respondido con expansiones ni en español ni en inglés');
-  const briefs=merge(esBrief,enBrief),detailPairs=await Promise.all(briefs.map(async x=>{const [es,en]=await Promise.all([get(API+'/series/'+encodeURIComponent(x.id)).catch(()=>null),get('https://api.tcgdex.net/v2/en/series/'+encodeURIComponent(x.id)).catch(()=>null)]);return {es,en,id:x.id}}));
-  seriesBySet=Object.create(null);const detailed=[];
-  detailPairs.forEach(({es,en,id})=>{const primary=es||en;if(!primary)return;const merged={...(en||{}),...(es||{}),id:primary.id||id,name:es?.name||en?.name||primary.id||id,sets:merge(es?.sets,en?.sets)};detailed.push(merged);(merged.sets||[]).forEach(set=>{if(set?.id)seriesBySet[set.id]=merged.id})});
-  allSets=all.map(set=>{const sid=seriesBySet[set.id]||set.serie?.id||set.series?.id||null,serie=detailed.find(x=>x.id===sid);return {...set,serie:serie?{id:serie.id,name:serie.name}:set.serie||null}});
-  if(!detailed.length){
-   const grouped=new Map();allSets.forEach(set=>{const relation=set.serie||set.series||null,sid=relation?.id||(typeof relation==='string'?relation:null)||set.id;const name=relation?.name||set.serieName||set.name||sid;if(!grouped.has(sid))grouped.set(sid,{id:sid,name,releaseDate:set.releaseDate||'',sets:[]});grouped.get(sid).sets.push(set);seriesBySet[set.id]=sid});
-   seriesData=[...grouped.values()];
-  }else{
-   seriesData=detailed.filter(serie=>(serie.sets||[]).some(set=>allSets.some(x=>x.id===set.id)));
-   if(!seriesData.length){const grouped=new Map();allSets.forEach(set=>{const sid=seriesBySet[set.id]||set.serie?.id||set.id,name=set.serie?.name||set.name||sid;if(!grouped.has(sid))grouped.set(sid,{id:sid,name,releaseDate:set.releaseDate||'',sets:[]});grouped.get(sid).sets.push(set);seriesBySet[set.id]=sid});seriesData=[...grouped.values()]}
-  }
-  seriesData.sort((a,b)=>String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
-  renderSeries();renderPacks();console.info('CARDWISE catalog loaded',seriesData.length,'series',allSets.length,'sets');
- }catch(e){$('seriesGrid').innerHTML='<div class="empty">No se ha podido cargar el catálogo oficial. Reintenta en unos segundos.</div>';console.error('CARDWISE catalog',e)}
+  const settled=await Promise.allSettled([get(API+'/sets'),get('https://api.tcgdex.net/v2/en/sets')]);
+  const es=settled[0].status==='fulfilled'?settled[0].value:[],en=settled[1].status==='fulfilled'?settled[1].value:[];
+  const merged=new Map();en.forEach(x=>merged.set(x.id,x));es.forEach(x=>merged.set(x.id,{...merged.get(x.id),...x}));
+  allSets=[...merged.values()];
+  if(!allSets.length)throw Error('TCGdex no ha respondido con expansiones');
+  seriesBySet=Object.create(null);const grouped=new Map();
+  allSets.forEach(set=>{
+   const relation=set.serie||set.series||null;
+   const sid=relation?.id||(typeof relation==='string'?relation:null)||set.id;
+   const name=relation?.name||set.serieName||set.name||sid;
+   if(!grouped.has(sid))grouped.set(sid,{id:sid,name,releaseDate:set.releaseDate||'',sets:[]});
+   grouped.get(sid).sets.push(set);seriesBySet[set.id]=sid;
+  });
+  seriesData=[...grouped.values()].sort((a,b)=>String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
+  renderSeries();renderPacks();console.info('CARDWISE catalogue loaded',seriesData.length,'groups',allSets.length,'sets');
+ }catch(e){$('seriesGrid').innerHTML='<div class="empty">No se ha podido cargar el catálogo oficial. Comprueba tu conexión y recarga.</div>';const box=$('packShop');if(box)box.innerHTML='<div class="empty">No se han podido cargar los sobres. Inténtalo de nuevo en unos segundos.</div>';console.error('CARDWISE catalog',e)}
 }
 function saveDigitalGame(){localStorage.setItem('cw_digital_album',JSON.stringify(digitalAlbum));localStorage.setItem('cw_digital_wallet','0');localStorage.setItem('cw_digital_tickets',String(walletTickets));updateWallet()}
 function updateWallet(){if($('walletDisplay'))$('walletDisplay').textContent='0';if($('ticketDisplay'))$('ticketDisplay').textContent=walletTickets.toLocaleString('es-ES');if($('packTicketsLarge'))$('packTicketsLarge').textContent=walletTickets.toLocaleString('es-ES')}
@@ -407,7 +404,7 @@ function renderDigitalAlbum(){
 }
 function albumPager(page,pages){if(pages<=1)return '';return '<div class="album-pager"><button data-album-page="'+Math.max(1,page-1)+'" '+(page<=1?'disabled':'')+'>← Anterior</button><span>Página '+page+' de '+pages+'</span><button data-album-page="'+Math.min(pages,page+1)+'" '+(page>=pages?'disabled':'')+'>Siguiente →</button></div>'}
 function digitalSellPrice(c){const r=String(c.rarity||'').toLowerCase();let n=/illustration|hyper|special|secret|ultra|double rare/.test(r)?45:/rare|holo/.test(r)?25:12;if(c.grade)n*=3;return n}
-function sellDigitalDuplicate(copyId){const c=digitalAlbum.find(x=>x.copyId===copyId);if(!c)return;const copies=digitalAlbum.filter(x=>x.cardId===c.cardId);if(copies.length<2){toast('Conserva al menos una copia de cada carta.');return}digitalAlbum=digitalAlbum.filter(x=>x.copyId!==copyId);const earned=digitalSellPrice(c);walletCoins+=earned;saveDigitalGame();renderDigitalAlbum();renderPacks();toast('Repetida descartada: +'+earned+' monedas.')}
+function sellDigitalDuplicate(copyId){const c=digitalAlbum.find(x=>x.copyId===copyId);if(!c)return;const copies=digitalAlbum.filter(x=>x.cardId===c.cardId);if(copies.length<2){toast('Conserva al menos una copia de cada carta.');return}digitalAlbum=digitalAlbum.filter(x=>x.copyId!==copyId);const earned=digitalSellPrice(c);walletTickets+=earned;saveDigitalGame();renderDigitalAlbum();renderPacks();toast('Repetida descartada: +'+earned+' tickets.')}
 $('revealClose').onclick=()=>{$('packReveal').classList.remove('open');$('packReveal').setAttribute('aria-hidden','true')};$('revealDone').onclick=()=>{$('packReveal').classList.remove('open');$('packReveal').setAttribute('aria-hidden','true')};
 function renderSeries(){
  $('seriesGrid').classList.remove('hidden');$('setGrid').classList.add('hidden');$('cardsGrid').classList.add('hidden');$('cardsHeading').classList.add('hidden');$('loadMoreWrap').classList.add('hidden');$('breadcrumb').classList.add('hidden');
