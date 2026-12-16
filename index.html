@@ -390,15 +390,15 @@ function renderPacks(){
 function openWheel(){if(wheelClaim===localDay()){toast('Ya has girado hoy. Vuelve mañana a las 00:00.');return}$('wheelOverlay').classList.add('open');$('wheelOverlay').setAttribute('aria-hidden','false')}
 function closeWheel(){$('wheelOverlay').classList.remove('open');$('wheelOverlay').setAttribute('aria-hidden','true')}
 $('dailyWheelBtn').onclick=openWheel;$('wheelClose').onclick=closeWheel;
-let renderedDay=localDay();setInterval(()=>{const today=localDay();if(today!==renderedDay){renderedDay=today;renderPacks();}},30000);
+let wheelSoundTimer=null;let renderedDay=localDay();setInterval(()=>{const today=localDay();if(today!==renderedDay){renderedDay=today;renderPacks();}},30000);
 $('wheelSpinBtn').onclick=()=>{
  if(wheelSpinning||wheelClaim===localDay())return;
- wheelSpinning=true;$('wheelSpinBtn').disabled=true;
+ wheelSpinning=true;$('wheelSpinBtn').disabled=true;playCardwiseSound('open');if(wheelSoundTimer)clearInterval(wheelSoundTimer);wheelSoundTimer=setInterval(()=>playCardwiseSound('wheel-tick'),145);
  const prizes=[1,2,3,5,8,10],weights=[30,25,20,15,7,3];let roll=Math.random()*100,prize=1;
  for(let i=0;i<weights.length;i++){roll-=weights[i];if(roll<=0){prize=prizes[i];break}}
  const segments=prizes.length,index=prizes.indexOf(prize),target=360*6+(360/segments)*index+(360/segments/2);
  const disc=$('wheelDisc');disc.style.transition='transform 4.5s cubic-bezier(.12,.75,.12,1)';disc.style.transform='rotate('+target+'deg)';
- setTimeout(()=>{walletTickets+=prize;wheelClaim=localDay();localStorage.setItem('cw_wheel_day',wheelClaim);saveDigitalGame();renderPacks();$('wheelResult').textContent='¡Has ganado '+prize+' tickets!';$('wheelSpinBtn').textContent='Premio conseguido';wheelSpinning=false;},4600);
+ setTimeout(()=>{if(wheelSoundTimer){clearInterval(wheelSoundTimer);wheelSoundTimer=null}playCardwiseSound('wheel-win');walletTickets+=prize;wheelClaim=localDay();localStorage.setItem('cw_wheel_day',wheelClaim);saveDigitalGame();renderPacks();$('wheelResult').textContent='¡Has ganado '+prize+' tickets!';$('wheelSpinBtn').textContent='Premio conseguido';wheelSpinning=false;},4600);
 };
 function openDigitalPack(setId){if(openingPack)return;openDigitalPackContents(setId,true)}
 async function openDigitalPackContents(setId,isFree){if(openingPack)return;const random=setId==='__cardwise_random__',set=random?{id:setId,name:'Sobre CARDWISE'}:allSets.find(x=>x.id===setId);if(!set)return;openingPack=true;renderPacks();try{let refs=[],loaded=[];if(random){const groups=await Promise.all([...allSets].sort(()=>Math.random()-.5).slice(0,7).map(async st=>{try{const d=await api('/sets/'+encodeURIComponent(st.id));return (d.cards||[]).map(c=>({...c,__set:st}))}catch(e){return []}}));refs=groups.flat().sort(()=>Math.random()-.5).slice(0,18);loaded=await Promise.all(refs.map(async c=>{try{return {...await apiCard(c.id||c.__set.id+'-'+c.localId),__set:c.__set}}catch(e){return c}}))}else{const d=await api('/sets/'+encodeURIComponent(setId));refs=d.cards||[];if(!refs.length)throw Error('Esta expansión no tiene cartas disponibles.');loaded=await Promise.all([...refs].sort(()=>Math.random()-.5).slice(0,8).map(async c=>{try{return await apiCard(c.id||setId+'-'+c.localId)}catch(e){return c}}))}const valid=loaded.filter(c=>c&&(c.id||c.localId));if(!valid.length)throw Error('No se han podido cargar cartas.');const seen=new Set(digitalAlbum.map(c=>c.cardId));const pulls=[...valid].sort(()=>Math.random()-.5).slice(0,5).map(c=>{const st=c.__set||c.set||set,id=c.id||st.id+'-'+c.localId,isNew=!seen.has(id);seen.add(id);const hit=Math.random()<.0005;return {copyId:'digital_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),cardId:id,isNew,setTotal:refs.length,name:localName(c.name)||'Carta Pokémon',number:c.localId||'',setName:localName(st.name||set.name),setId:st.id||set.id,image:c.image?imgUrl(c):'',rarity:localName(c.rarity)||'Rareza no indicada',grade:hit?'CARDWISE '+(Math.random()<.65?'9.5':'10'):'',obtained:new Date().toISOString()}});digitalAlbum.unshift(...pulls);lastPackPulls=pulls;saveDigitalGame();showPackReveal(set.name,pulls,{random,logo:set.logo});renderDigitalAlbum()}catch(e){toast(e.message||'No se ha podido abrir el sobre.')}finally{openingPack=false;renderPacks()}}
@@ -412,7 +412,7 @@ function showPackReveal(setName,pulls,options={}){
 }
 function tearDigitalPack(){
  const stage=$('packTearStage');if(!stage||stage.classList.contains('hidden'))return;
- $('tearPack').classList.add('torn');
+ playCardwiseSound('open');$('tearPack').classList.add('torn');
  setTimeout(()=>{stage.classList.add('hidden');$('singleRevealStage').classList.remove('hidden');showRevealCard(0)},420);
 }
 function showRevealCard(index){
@@ -433,6 +433,8 @@ function playCardwiseSound(kind){
  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;cardwiseAudio=cardwiseAudio||new AC();if(cardwiseAudio.state==='suspended')cardwiseAudio.resume();const ctx=cardwiseAudio,now=ctx.currentTime;
  const tone=(freq,start,duration,type='sine',gain=.045,endFreq=freq)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,start);o.frequency.exponentialRampToValueAtTime(Math.max(30,endFreq),start+duration);g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(gain,start+.012);g.gain.exponentialRampToValueAtTime(.0001,start+duration);o.connect(g);g.connect(ctx.destination);o.start(start);o.stop(start+duration+.02)};
  if(kind==='open'){tone(260,now,.16,'triangle',.05,520);tone(520,now+.11,.24,'sine',.04,780)}
+ else if(kind==='wheel-tick'){tone(1050,now,.035,'square',.018,720)}
+ else if(kind==='wheel-win'){tone(523,now,.18,'sine',.05,784);tone(659,now+.12,.2,'sine',.05,988);tone(784,now+.25,.38,'sine',.06,1175)}
  else if(kind==='flip'){tone(680,now,.075,'sine',.025,920)}
  else if(kind==='hit'){tone(440,now,.34,'triangle',.06,880);tone(660,now+.09,.42,'sine',.055,1320);tone(990,now+.2,.55,'sine',.04,1480)}
  else {tone(320,now,.11,'triangle',.035,470);tone(470,now+.07,.12,'sine',.025,620)}
@@ -440,13 +442,13 @@ function playCardwiseSound(kind){
 }
 function flipRevealCard(){revealFlipped=!revealFlipped;$('singleCard').classList.toggle('flipped',revealFlipped);$('singleCard').classList.toggle('logo-hidden',revealFlipped);playCardwiseSound('flip')}
 function nextRevealCard(){
- if(revealIndex<revealPulls.length-1){showRevealCard(revealIndex+1);return}
+ if(revealIndex<revealPulls.length-1){playCardwiseSound('card');showRevealCard(revealIndex+1);return}
  const fresh=revealPulls.filter(c=>c.isNew).length,repeated=revealPulls.length-fresh;
  $('singleRevealStage').classList.add('hidden');$('revealSummary').classList.remove('hidden');
  $('revealTitle').textContent='¡Sobre completado!';$('revealSubtitle').textContent='';$('revealDone').textContent='Continuar';$('revealDone').classList.remove('hidden');
  $('revealSummary').innerHTML='<div class="summary-stats"><div class="summary-stat new"><span>✦</span><strong>'+fresh+'</strong><small>CARTAS NUEVAS</small></div><div class="summary-stat repeat"><span>↻</span><strong>'+repeated+'</strong><small>REPETIDAS</small></div></div><div class="summary-strip">'+revealPulls.map(c=>'<div class="summary-card"><img src="'+esc(c.image||'')+'" alt="'+esc(c.name)+'"><span class="'+(c.isNew?'summary-new':'summary-repeat')+'">'+(c.isNew?'NUEVA':'REPETIDA')+'</span><b>'+esc(c.name)+'</b></div>').join('')+'</div><p class="summary-saved">✓ Todas las cartas se han guardado en tu álbum digital.</p>';
 }
-$('tearOpenBtn').onclick=tearDigitalPack;
+$('tearOpenBtn').onclick=()=>{playCardwiseSound('hit');revealIndex=Math.max(0,revealPulls.length-1);nextRevealCard()};
 $('tearPack').addEventListener('pointerdown',e=>{revealPointerX=e.clientX;$('tearPack').setPointerCapture?.(e.pointerId)});
 $('tearPack').addEventListener('pointerup',e=>{if(revealPointerX!==null&&Math.abs(e.clientX-revealPointerX)>45)tearDigitalPack();revealPointerX=null});
 $('tearPack').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tearDigitalPack()}});
@@ -745,3 +747,14 @@ finally{progress.classList.add('hidden');btn.disabled=false}
 };
 renderPacks();renderDigitalAlbum();updateWallet();renderAlbum();const hideStartup=()=>{$('appLoader')?.classList.add('done')};setTimeout(hideStartup,6500);initCatalog().finally(hideStartup);loadFxRate().catch(e=>console.warn('FX init',e));
 </script></body></html>
+/* Full-screen booster experience: cover the bottom navigation and device safe area */
+.pack-reveal{padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:#05080e!important;backdrop-filter:none!important}
+.pack-opening-box{width:100%!important;height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;border:0!important;border-radius:0!important;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;overflow:auto!important}
+.pack-opening-box .reveal-top{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:14px;z-index:5}
+.pack-opening-box .reveal-top .reveal-close{display:none!important}
+.pack-opening-box .pack-tear-stage{flex:1;min-height:0!important;width:100%;justify-content:center!important;gap:14px}
+.pack-opening-box .tear-open-btn{margin-top:12px}
+.pack-opening-box .single-reveal-stage{flex:1;min-height:0!important;width:100%;justify-content:center!important}
+.pack-opening-box .reveal-summary{width:100%;max-height:100%;overflow:auto}
+.pack-opening-box .reveal-foot{justify-content:center!important;align-items:center!important;width:100%;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+@media(max-width:600px){.pack-opening-box{padding-left:12px!important;padding-right:12px!important}.pack-opening-box .tear-pack{width:min(58vw,230px)!important;height:min(70dvh,350px)!important}}
