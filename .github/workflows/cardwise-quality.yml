@@ -28,7 +28,7 @@ jobs:
           Path("/tmp/cardwise.js").write_text(match.group(1), encoding="utf-8")
           markup = html[:match.start()]
           ids = set(re.findall(r'id="([^"]+)"', markup))
-          refs = set(re.findall(r"\\$('([^']+)'\\)", match.group(1)))
+          refs = set(re.findall(r"[$][(]'([^']+)'[)]", match.group(1)))
           dynamic_ids = {"addDetail", "backSeries", "backSet", "buyOwned", "editOwnedDetail", "fCondition", "fCost", "fDate", "fLang", "fLocation", "fNotes", "fQty", "fValue", "fVariant", "removeOwned", "removeOwnedDetail", "saveOwned", "sellOwned"}
           missing = sorted(refs - ids - dynamic_ids)
           if missing:
