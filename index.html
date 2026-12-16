@@ -399,7 +399,7 @@ let revealSetName='',revealPulls=[],revealIndex=0,revealFlipped=false,revealPoin
 function showPackReveal(setName,pulls,options={}){
  revealSetName=localName(setName);revealPulls=pulls;revealIndex=0;revealFlipped=false;
  const pack=$('tearPack');pack.classList.toggle('random-pack',!!options.random);pack.classList.toggle('collection-pack',!options.random);pack.innerHTML=options.random?'<img class="tear-pack-logo" src="logo.png" alt="CARDWISE"><span class="pack-seal">CARDWISE · SOBRE ESPECIAL</span>':'<span class="pack-set-brand">POKÉMON TCG</span>'+(options.logo?'<img class="tear-pack-set-logo" src="'+esc(options.logo+'.png')+'" alt="'+esc(revealSetName)+'">':'<strong>'+esc(revealSetName)+'</strong>')+'<span class="pack-set-footer">COLLECTION · CARDWISE</span>';
- $('revealTitle').textContent='Sobre '+revealSetName;$('revealSubtitle').textContent='Desliza para abrir y descubrir tus cartas';$('tearOpenBtn').textContent='Revelar todo';
+ $('revealTitle').textContent='Sobre '+revealSetName;$('revealSubtitle').textContent='Desliza para abrir y descubrir tus cartas';$('revealDone').classList.add('hidden');$('tearOpenBtn').textContent='Revelar todo';
  $('packTearStage').classList.remove('hidden');$('singleRevealStage').classList.add('hidden');$('revealSummary').classList.add('hidden');
  $('tearPack').classList.remove('torn');$('packReveal').classList.add('open');$('packReveal').setAttribute('aria-hidden','false');
 }
