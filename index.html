@@ -63,7 +63,7 @@ function view(name){document.querySelectorAll('.view').forEach(x=>x.classList.to
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
 document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{if(b.dataset.game!=='pokemon'){toast('El catálogo '+b.dataset.game.toUpperCase()+' está en preparación.');return}document.querySelectorAll('[data-game]').forEach(x=>x.classList.toggle('selected',x===b));$('catalogPokemon').classList.remove('hidden');$('otherCatalog').classList.add('hidden')});
 function getSeriesId(x){return x?.serie?.id||x?.serieId||x?.series?.id||x?.seriesId||(typeof x?.serie==='string'?x.serie:null)||(typeof x?.series==='string'?x.series:null)||null}
-async async function initCatalog(){
+async function initCatalog(){
  try{
   const [esSets,enSets,esSeries,enSeries]=await Promise.all([
    api('/sets'),fetch('https://api.tcgdex.net/v2/en/sets').then(r=>{if(!r.ok)throw Error('English sets '+r.status);return r.json()}),
