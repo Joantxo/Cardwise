@@ -1,0 +1,36 @@
+name: CARDWISE quality gate
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate embedded JavaScript and DOM references
+        shell: bash
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          match = re.search(r"<script\\b[^>]*>([\\s\\S]*?)</script>", html, re.I)
+          if not match:
+              raise SystemExit("No inline JavaScript found")
+          Path("/tmp/cardwise.js").write_text(match.group(1), encoding="utf-8")
+          markup = html[:match.start()]
+          ids = set(re.findall(r'\\bid="([^"]+)"', markup))
+          refs = set(re.findall(r"\\$\\('([^']+)'\\)", match.group(1)))
+          missing = sorted(refs - ids)
+          if missing:
+              raise SystemExit("Missing DOM ids: " + ", ".join(missing))
+          print(f"Checked {len(ids)} DOM ids and {len(refs)} JS references")
+          PY
+          node --check /tmp/cardwise.js
