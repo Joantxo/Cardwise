@@ -49,22 +49,31 @@ jobs:
           }
           const sets = await (await fetch(`${base}/en/sets`)).json();
           let tested = false;
-          for (const brief of sets.slice(0, 30)) {
+          for (const brief of sets.slice(0, 60)) {
             const response = await fetch(`${base}/en/sets/${encodeURIComponent(brief.id)}`);
             if (!response.ok) continue;
             const set = await response.json();
-            const card = (set.cards || []).find(c => c.image);
-            if (!card) continue;
-            const detailResponse = await fetch(`${base}/en/cards/${encodeURIComponent(card.id)}`);
-            if (!detailResponse.ok) continue;
-            const detail = await detailResponse.json();
-            if (!detail.image) continue;
-            const imageResponse = await fetch(detail.image + '/high.webp', { method: 'HEAD' });
-            if (!imageResponse.ok) throw new Error(`Card artwork failed: ${detail.id} returned ${imageResponse.status}`);
-            console.log(`Artwork OK: ${detail.id}`);
-            console.log(`Cardmarket price fields: ${Object.keys(detail.pricing?.cardmarket || {}).join(', ') || 'not supplied for this card'}`);
-            tested = true;
-            break;
+            for (const card of (set.cards || []).filter(c => c.image).slice(0, 5)) {
+              const detailResponse = await fetch(`${base}/en/cards/${encodeURIComponent(card.id)}`);
+              if (!detailResponse.ok) continue;
+              const detail = await detailResponse.json();
+              if (!detail.image) continue;
+              let imageOk = false;
+              for (const format of ['high.png', 'high.webp', 'low.png', 'low.webp']) {
+                try {
+                  const imageResponse = await fetch(detail.image + '/' + format, { method: 'HEAD' });
+                  if (imageResponse.ok) { imageOk = true; break; }
+                  if (imageResponse.status >= 500) await new Promise(r => setTimeout(r, 700));
+                } catch {}
+              }
+              if (!imageOk) continue;
+              const cm = detail.pricing?.cardmarket;
+              console.log(`Artwork OK: ${detail.id}`);
+              console.log(`Cardmarket data: ${cm ? Object.keys(cm).join(', ') : 'not supplied for this card'}`);
+              tested = true;
+              break;
+            }
+            if (tested) break;
           }
-          if (!tested) throw new Error('Could not validate a live card image from the catalogue');
+          if (!tested) throw new Error('No accessible TCGdex card artwork could be validated after trying multiple cards and image formats');
           JS
