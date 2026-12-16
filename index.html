@@ -117,10 +117,16 @@ function openSeries(id){
 async function openSet(id){currentSet=allSets.find(x=>x.id===id)||{id,name:id};page=1;$('seriesGrid').classList.add('hidden');$('setGrid').classList.add('hidden');$('cardsGrid').classList.remove('hidden');$('cardsHeading').classList.remove('hidden');$('loadMoreWrap').classList.remove('hidden');$('catalogHeading').textContent='';$('catalogMeta').textContent='';$('cardsTitle').textContent=localName(currentSet.name);$('cardsMeta').textContent='Cargando cartas…';$('breadcrumb').classList.remove('hidden');$('breadcrumb').innerHTML='<button id="backSeries">Todas las series</button> / <button id="backSet">Expansiones</button> / '+esc(localName(currentSet.name));$('backSeries').onclick=renderSeries;$('backSet').onclick=()=>{const sid=getSeriesId(currentSet);if(sid)openSeries(sid);else renderSeries()};$('cardsGrid').innerHTML='<div class="loading">Cargando cartas de '+esc(localName(currentSet.name))+'…</div>';currentCards=[];await loadSetPage(true)}
 async function loadSetPage(reset=false){if(!currentSet)return;if(reset){page=1;currentCards=[]}$('loadMore').disabled=true;$('loadMore').textContent='Cargando…';try{const data=await api('/sets/'+encodeURIComponent(currentSet.id));const list=data.cards||[];const start=(page-1)*36;const chunk=list.slice(start,start+36);const details=await Promise.all(chunk.map(async c=>{try{return await apiCard(c.id||currentSet.id+'-'+c.localId)}catch(e){return c}}));currentCards=reset?details:currentCards.concat(details);$('cardsMeta').textContent=list.length+' cartas en la expansión';renderCards(currentCards);$('loadMoreWrap').classList.toggle('hidden',start+36>=list.length);$('loadMore').disabled=false;$('loadMore').textContent='Cargar más cartas';}catch(e){$('cardsGrid').innerHTML='<div class="empty">No se ha podido cargar esta expansión. Vuelve a intentarlo.</div>';$('loadMore').disabled=false;$('loadMore').textContent='Reintentar';console.error(e)}}
 function renderCards(list){
- const order={Pokemon:0,Trainer:1,Energy:2};
- const sorted=[...list].sort((a,b)=>(order[a.category]??3)-(order[b.category]??3)||String(a.name).localeCompare(String(b.name)));
- const groups=[['Pokemon','Pokémon'],['Trainer','Entrenadores'],['Energy','Energías']];
- $('cardsGrid').innerHTML=sorted.length?groups.map(([key,label])=>{const cards=sorted.filter(c=>c.category===key);return cards.length?'<div class="type-heading">'+label+' <small>'+cards.length+'</small></div>'+cards.map(c=>{const i=sorted.indexOf(c);return '<article class="card" data-card-index="'+i+'"><div class="art">'+imgTag(c)+'<span class="noart hidden">▧</span></div><b>'+esc(localName(c.name))+'</b><small>'+esc(localName(c.set?.name||currentSet?.name)||'Pokémon TCG')+' · #'+esc(c.localId||'—')+'</small><div class="cardfoot"><span>'+esc(priceLabel(c))+'</span><button data-add-index="'+i+'">＋ Añadir</button></div></article>'}).join(''):''}).join('')+sorted.filter(c=>!['Pokemon','Trainer','Energy'].includes(c.category)).map(c=>{const i=sorted.indexOf(c);return '<article class="card" data-card-index="'+i+'"><div class="art">'+imgTag(c)+'<span class="noart hidden">▧</span></div><b>'+esc(localName(c.name))+'</b><small>'+esc(localName(c.set?.name||currentSet?.name)||'Pokémon TCG')+'</small><div class="cardfoot"><span>'+esc(priceLabel(c))+'</span><button data-add-index="'+i+'">＋ Añadir</button></div></article>'}).join(''):'<div class="empty">Esta expansión no contiene cartas disponibles.</div>';
+ const sorted=[...list].sort((a,b)=>{const group=c=>c.category==='Pokemon'?0:c.category==='Trainer'?2:c.category==='Energy'?3:1;const ga=group(a),gb=group(b);if(ga!==gb)return ga-gb;const ta=(a.types||[])[0]||'';const tb=(b.types||[])[0]||'';return ta.localeCompare(tb)||String(a.name).localeCompare(String(b.name))});
+ const typeOrder=['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Dragon','Colorless'];
+ const labels={Grass:'Planta',Fire:'Fuego',Water:'Agua',Lightning:'Rayo',Psychic:'Psíquico',Fighting:'Lucha',Darkness:'Oscuridad',Metal:'Metal',Dragon:'Dragón',Colorless:'Incoloro'};
+ const sections=[];
+ typeOrder.forEach(type=>{const cards=sorted.filter(c=>c.category==='Pokemon'&&(c.types||[]).includes(type));if(cards.length)sections.push({label:labels[type],cards})});
+ const typed=sorted.filter(c=>c.category==='Pokemon'&&!(c.types||[]).length);if(typed.length)sections.push({label:'Otros Pokémon',cards:typed});
+ const trainers=sorted.filter(c=>c.category==='Trainer');if(trainers.length)sections.push({label:'Entrenadores',cards:trainers});
+ const energy=sorted.filter(c=>c.category==='Energy');if(energy.length)sections.push({label:'Energías',cards:energy});
+ const other=sorted.filter(c=>!['Pokemon','Trainer','Energy'].includes(c.category));if(other.length)sections.push({label:'Otras cartas',cards:other});
+ $('cardsGrid').innerHTML=sorted.length?sections.map(section=>'<div class="type-heading">'+section.label+' <small>'+section.cards.length+'</small></div>'+section.cards.map(c=>{const i=sorted.indexOf(c);return '<article class="card" data-card-index="'+i+'"><div class="art">'+imgTag(c)+'<span class="noart hidden">▧</span></div><b>'+esc(localName(c.name))+'</b><small>'+esc(localName(c.set?.name||currentSet?.name)||'Pokémon TCG')+' · #'+esc(c.localId||'—')+'</small><div class="cardfoot"><span>'+esc(priceLabel(c))+'</span><button data-add-index="'+i+'">＋ Añadir</button></div></article>'}).join('')).join(''):'<div class="empty">Esta expansión no contiene cartas disponibles.</div>';
  document.querySelectorAll('[data-card-index]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-add-index]'))return;openCard(sorted[Number(el.dataset.cardIndex)])});
  document.querySelectorAll('[data-add-index]').forEach(b=>b.onclick=e=>{e.stopPropagation();addToCollection(sorted[Number(b.dataset.addIndex)])})
 }
@@ -132,14 +138,17 @@ function priceRows(c){
  const pc=c?.pricing?.pricecharting||c?.pricing?.priceCharting||c?.pricecharting||null;
  const pcValue=pc?.loose??pc?.ungraded??pc?.price??null;
  if(pcValue!=null&&Number.isFinite(Number(pcValue)))return [{source:'PriceCharting',value:Number(pcValue),currency:pc.currency||'USD',date:pc.updated||null,kind:'Sin graduar'}];
- const entries=[...(Array.isArray(c?.variants_detailed)?c.variants_detailed:[])];
+ const entries=Array.isArray(c?.variants_detailed)?c.variants_detailed:[];
  const holo=!!(c?.variants?.holo||entries.some(v=>/holo|foil/i.test((v?.type||'')+' '+(v?.foil||''))));
  const candidates=[];
  if(c?.pricing?.cardmarket)candidates.push(c.pricing.cardmarket);
  entries.forEach(v=>{const p=v?.pricing?.cardmarket||v?.thirdParty?.cardmarket;if(p)candidates.push(p)});
  const unique=[...new Map(candidates.map(p=>[JSON.stringify(p),p])).values()];
- const pick=(p)=>holo?(p['trend-holo']??p['avg-holo']??p['low-holo']??p.trend??p.avg??p.low):(p.trend??p.avg??p.low??p['trend-holo']??p['avg-holo']);
- for(const market of unique){const value=pick(market);if(value!=null&&Number.isFinite(Number(value)))return [{source:'Cardmarket',value:Number(value),currency:market.unit||'EUR',date:market.updated||null,kind:holo?'Referencia holo':'Tendencia de mercado'}]}
+ for(const raw of unique){
+  const p=raw?.prices||raw;
+  const value=holo?(p.reverseHoloTrend??p.reverseHoloSell??p.reverseHoloLow??p.trendHolo??p['trend-holo']??p.average??p.avg??p.trend??p.low):(p.trend??p.average??p.avg??p.low??p.suggestedPrice);
+  if(value!=null&&Number.isFinite(Number(value)))return [{source:'Cardmarket',value:Number(value),currency:raw.unit||'EUR',date:raw.updated||null,kind:holo?'Referencia holo':'Tendencia de mercado'}];
+ }
  return [];
 }
 function priceLabel(c){const p=priceRows(c)[0];return p?new Intl.NumberFormat('es-ES',{style:'currency',currency:p.currency||'EUR'}).format(Number(p.value)):'Precio no disponible'}
