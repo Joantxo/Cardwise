@@ -420,5 +420,5 @@ try{
 }catch(e){const msg=e instanceof TypeError?'No se ha podido conectar con el servicio de identificación. Puede ser un bloqueo de red o CORS del proveedor; la foto sí se ha cargado y preparado.':(e.message||'Servicio temporalmente no disponible.');results.innerHTML='<div class="scan-result"><h4>No se ha podido analizar la foto</h4><p class="muted">'+esc(msg)+'</p><p class="muted">No vamos a inventar la identidad ni una nota PSA. Si PokeInvest exige una clave o bloquea las peticiones desde CARDWISE, necesitaremos un pequeño backend seguro para conectarlo sin exponer claves en la web.</p></div>'}
 finally{progress.classList.add('hidden');btn.disabled=false}
 };
-loadFxRate().finally(()=>{initCatalog();renderAlbum();renderToppsCollections()});
+loadFxRate().finally(()=>{initCatalog();renderAlbum();renderToppsCollections();renderStudio()});
 </script></body></html>
