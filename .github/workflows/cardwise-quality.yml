@@ -34,7 +34,7 @@ jobs:
           if missing:
               raise SystemExit("Missing DOM ids: " + ", ".join(missing))
           checks = {
-              "detail add opens language selector without closing modal": "$('addDetail').onclick=()=>addToCollection(c);" in html,
+              "manual collection adding is removed from pack-first flow": "Añadir a mi colección" not in html,
               "language quote panel is rendered": 'id="languageQuotePanel"' in html,
               "saved prices are scoped to card language": "priceLang!==lang" in match.group(1),
               "owned detail edit receives language": "editOwned(c.id,c.language)" in html,
