@@ -36,3 +36,35 @@ jobs:
           print(f"Checked {len(ids)} DOM ids and {len(refs)} JS references")
           PY
           node --check /tmp/cardwise.js
+      - name: Smoke-test live TCGdex catalogue and card artwork
+        run: |
+          node --input-type=module <<'JS'
+          const base = 'https://api.tcgdex.net/v2';
+          for (const lang of ['en', 'es']) {
+            const response = await fetch(`${base}/${lang}/sets`);
+            if (!response.ok) throw new Error(`${lang} sets endpoint returned ${response.status}`);
+            const sets = await response.json();
+            if (!Array.isArray(sets) || sets.length < 100) throw new Error(`${lang} catalogue unexpectedly small`);
+            console.log(`${lang}: ${sets.length} sets`);
+          }
+          const sets = await (await fetch(`${base}/en/sets`)).json();
+          let tested = false;
+          for (const brief of sets.slice(0, 30)) {
+            const response = await fetch(`${base}/en/sets/${encodeURIComponent(brief.id)}`);
+            if (!response.ok) continue;
+            const set = await response.json();
+            const card = (set.cards || []).find(c => c.image);
+            if (!card) continue;
+            const detailResponse = await fetch(`${base}/en/cards/${encodeURIComponent(card.id)}`);
+            if (!detailResponse.ok) continue;
+            const detail = await detailResponse.json();
+            if (!detail.image) continue;
+            const imageResponse = await fetch(detail.image + '/high.webp', { method: 'HEAD' });
+            if (!imageResponse.ok) throw new Error(`Card artwork failed: ${detail.id} returned ${imageResponse.status}`);
+            console.log(`Artwork OK: ${detail.id}`);
+            console.log(`Cardmarket price fields: ${Object.keys(detail.pricing?.cardmarket || {}).join(', ') || 'not supplied for this card'}`);
+            tested = true;
+            break;
+          }
+          if (!tested) throw new Error('Could not validate a live card image from the catalogue');
+          JS
