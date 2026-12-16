@@ -29,7 +29,7 @@ jobs:
           markup = html[:match.start()]
           ids = set(re.findall(r'id="([^"]+)"', markup))
           refs = set(re.findall(r"[$][(]'([^']+)'[)]", match.group(1)))
-          dynamic_ids = {"addDetail", "backSeries", "backSet", "buyOwned", "editOwnedDetail", "fCondition", "fCost", "fDate", "fLang", "fLocation", "fNotes", "fQty", "fValue", "fVariant", "removeOwned", "removeOwnedDetail", "saveOwned", "sellOwned"}
+          dynamic_ids = {"addDetail", "addScannedCard", "backSeries", "backSet", "buyOwned", "editOwnedDetail", "fCondition", "fCost", "fDate", "fLang", "fLocation", "fNotes", "fQty", "fValue", "fVariant", "removeOwned", "removeOwnedDetail", "saveOwned", "sellOwned"}
           missing = sorted(refs - ids - dynamic_ids)
           if missing:
               raise SystemExit("Missing DOM ids: " + ", ".join(missing))
