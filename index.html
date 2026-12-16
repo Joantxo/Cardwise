@@ -53,7 +53,17 @@ let transactions=read('cw_transactions',[]);if(!Array.isArray(transactions))tran
 let seriesData=[],allSets=[],currentSet=null,currentCards=[],page=1,searchTimer=null,requestToken=0,stream=null,activeFilter='all';
 const money=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(Number(n)||0);
 let usdEurRate=0,fxRateDate='';
-async function loadFxRate(){try{const cached=JSON.parse(localStorage.getItem('cw_fx_usd_eur')||'null');if(cached?.rate>0&&cached?.date&&Date.now()-cached.savedAt<12*60*60*1000){usdEurRate=cached.rate;fxRateDate=cached.date;return}const res=await fetch('https://api.frankfurter.dev/v2/rate/usd/eur');if(!res.ok)throw Error('Cambio USD/EUR HTTP '+res.status);const data=await res.json();if(!(Number(data.rate)>0))throw Error('Tipo de cambio no válido');usdEurRate=Number(data.rate);fxRateDate=data.date||'';localStorage.setItem('cw_fx_usd_eur',JSON.stringify({rate:usdEurRate,date:fxRateDate,savedAt:Date.now()}))}catch(e){console.warn('CARDWISE: no se pudo actualizar el cambio USD/EUR',e);try{const cached=JSON.parse(localStorage.getItem('cw_fx_usd_eur')||'null');if(cached?.rate>0){usdEurRate=cached.rate;fxRateDate=cached.date||''}}catch(_){}}}
+async function loadFxRate(){
+ const cached=(()=>{try{return JSON.parse(localStorage.getItem('cw_fx_usd_eur')||'null')}catch(_){return null}})();
+ if(cached?.rate>0&&cached?.date&&Date.now()-cached.savedAt<12*60*60*1000){usdEurRate=Number(cached.rate);fxRateDate=cached.date}
+ try{
+  let rate=0,date='';
+  try{const r=await fetch('https://api.frankfurter.dev/v2/rate/usd/eur');if(r.ok){const d=await r.json();rate=Number(d.rate)||0;date=d.date||''}}catch(_){}
+  if(!(rate>0)){const r=await fetch('https://open.er-api.com/v6/latest/USD');if(r.ok){const d=await r.json();rate=Number(d?.rates?.EUR)||0;date=d?.time_last_update_utc||''}}
+  if(rate>0){usdEurRate=rate;fxRateDate=date;localStorage.setItem('cw_fx_usd_eur',JSON.stringify({rate,date,savedAt:Date.now()}))}
+ }catch(e){console.warn('CARDWISE: cambio USD/EUR no actualizado',e)}
+ if(!(usdEurRate>0))console.warn('CARDWISE: sin tipo de cambio USD/EUR; se mantienen ocultos los precios USD hasta obtenerlo');
+}
 function eurValue(value,currency='EUR'){const n=Number(value);if(!Number.isFinite(n)||n<=0)return null;const code=String(currency||'EUR').toUpperCase();if(code==='EUR')return n;if(code==='USD'&&usdEurRate>0)return n*usdEurRate;return null}
 function ownedPriceEUR(c){for(const [v,cur] of [[c.referencePrice,c.referenceCurrency],[c.marketPrice,c.marketCurrency],[c.priceCharting,c.priceCurrency]]){const n=eurValue(v,cur||'EUR');if(n!==null)return n}return null}
 
@@ -73,38 +83,26 @@ function getSeriesId(x){return x?.serie?.id||x?.serieId||x?.series?.id||x?.serie
 async function initCatalog(){
  $('seriesGrid').innerHTML='<div class="loading">Cargando series y expansiones oficiales…</div>';
  try{
-  const get=(url)=>fetch(url).then(r=>{if(!r.ok)throw Error(url+' HTTP '+r.status);return r.json()});
-  const [esSets,enSets,esBrief,enBrief]=await Promise.all([
-   get(API+'/sets'),get('https://api.tcgdex.net/v2/en/sets'),
-   get(API+'/series').catch(()=>[]),get('https://api.tcgdex.net/v2/en/series')
-  ]);
+  const get=async(url)=>{const r=await fetch(url);if(!r.ok)throw Error(url+' HTTP '+r.status);return r.json()};
+  const settled=await Promise.allSettled([get(API+'/sets'),get('https://api.tcgdex.net/v2/en/sets'),get(API+'/series'),get('https://api.tcgdex.net/v2/en/series')]);
+  const esSets=settled[0].status==='fulfilled'?settled[0].value:[],enSets=settled[1].status==='fulfilled'?settled[1].value:[];
+  const esBrief=settled[2].status==='fulfilled'?settled[2].value:[],enBrief=settled[3].status==='fulfilled'?settled[3].value:[];
   const merge=(preferred,fallback)=>{const m=new Map();(fallback||[]).forEach(x=>m.set(x.id,x));(preferred||[]).forEach(x=>m.set(x.id,{...m.get(x.id),...x}));return [...m.values()]};
-  const briefs=merge(esBrief,enBrief);
-  const detailPairs=await Promise.all(briefs.map(async x=>{
-   const [es,en]=await Promise.all([
-    get(API+'/series/'+encodeURIComponent(x.id)).catch(()=>null),
-    get('https://api.tcgdex.net/v2/en/series/'+encodeURIComponent(x.id)).catch(()=>null)
-   ]);
-   return {es,en};
-  }));
-  seriesBySet=Object.create(null);
-  const detailed=[];
-  detailPairs.forEach(({es,en})=>{
-   const primary=es||en;if(!primary)return;
-   const merged={...(en||{}),...(es||{}),name:es?.name||en?.name||primary.id,sets:merge(es?.sets,en?.sets)};
-   detailed.push(merged);
-   (merged.sets||[]).forEach(set=>{if(set?.id)seriesBySet[set.id]=merged.id});
-  });
-  const all=merge(esSets,enSets);
-  allSets=all.map(set=>{const sid=seriesBySet[set.id];const serie=detailed.find(x=>x.id===sid);return {...set,serie:serie?{id:serie.id,name:serie.name}:null}});
-  seriesData=detailed.filter(serie=>(serie.sets||[]).some(set=>allSets.some(x=>x.id===set.id))).sort((a,b)=>String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
-  if(!allSets.length||!seriesData.length)throw Error('El catálogo no ha devuelto expansiones/series válidas');
-  renderSeries();
-  console.info('CARDWISE catalog loaded',seriesData.length,'series',allSets.length,'sets');
- }catch(e){
-  $('seriesGrid').innerHTML='<div class="empty">No se ha podido cargar el catálogo oficial. Reintenta en unos segundos.</div>';
-  console.error('CARDWISE catalog',e);
- }
+  const all=merge(esSets,enSets);if(!all.length)throw Error('TCGdex no ha respondido con expansiones ni en español ni en inglés');
+  const briefs=merge(esBrief,enBrief),detailPairs=await Promise.all(briefs.map(async x=>{const [es,en]=await Promise.all([get(API+'/series/'+encodeURIComponent(x.id)).catch(()=>null),get('https://api.tcgdex.net/v2/en/series/'+encodeURIComponent(x.id)).catch(()=>null)]);return {es,en,id:x.id}}));
+  seriesBySet=Object.create(null);const detailed=[];
+  detailPairs.forEach(({es,en,id})=>{const primary=es||en;if(!primary)return;const merged={...(en||{}),...(es||{}),id:primary.id||id,name:es?.name||en?.name||primary.id||id,sets:merge(es?.sets,en?.sets)};detailed.push(merged);(merged.sets||[]).forEach(set=>{if(set?.id)seriesBySet[set.id]=merged.id})});
+  allSets=all.map(set=>{const sid=seriesBySet[set.id]||set.serie?.id||set.series?.id||null,serie=detailed.find(x=>x.id===sid);return {...set,serie:serie?{id:serie.id,name:serie.name}:set.serie||null}});
+  if(!detailed.length){
+   const grouped=new Map();allSets.forEach(set=>{const relation=set.serie||set.series||null,sid=relation?.id||(typeof relation==='string'?relation:null)||set.id;const name=relation?.name||set.serieName||set.name||sid;if(!grouped.has(sid))grouped.set(sid,{id:sid,name,releaseDate:set.releaseDate||'',sets:[]});grouped.get(sid).sets.push(set);seriesBySet[set.id]=sid});
+   seriesData=[...grouped.values()];
+  }else{
+   seriesData=detailed.filter(serie=>(serie.sets||[]).some(set=>allSets.some(x=>x.id===set.id)));
+   if(!seriesData.length){const grouped=new Map();allSets.forEach(set=>{const sid=seriesBySet[set.id]||set.serie?.id||set.id,name=set.serie?.name||set.name||sid;if(!grouped.has(sid))grouped.set(sid,{id:sid,name,releaseDate:set.releaseDate||'',sets:[]});grouped.get(sid).sets.push(set)});seriesData=[...grouped.values()]}
+  }
+  seriesData.sort((a,b)=>String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
+  renderSeries();console.info('CARDWISE catalog loaded',seriesData.length,'series',allSets.length,'sets');
+ }catch(e){$('seriesGrid').innerHTML='<div class="empty">No se ha podido cargar el catálogo oficial. Reintenta en unos segundos.</div>';console.error('CARDWISE catalog',e)}
 }
 function renderSeries(){
  $('seriesGrid').classList.remove('hidden');$('setGrid').classList.add('hidden');$('cardsGrid').classList.add('hidden');$('cardsHeading').classList.add('hidden');$('loadMoreWrap').classList.add('hidden');$('breadcrumb').classList.add('hidden');
@@ -142,11 +140,15 @@ $('query').oninput=e=>{$('clearSearch').classList.toggle('hidden',!e.target.valu
 async function openCardById(id){try{openCard(await apiCard(id))}catch(e){}}
 function priceRows(c){
  const valid=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))&&Number(v)>0?Number(v):null;
+ const out=[];
  const cm=[c?.pricing?.cardmarket,...(Array.isArray(c?.variants_detailed)?c.variants_detailed.map(v=>v?.pricing?.cardmarket):[])].filter(Boolean);
  const holo=!!(c?.variants?.holo||c?.variants?.reverse||c?.variants_detailed?.some(v=>/holo|foil|reverse/i.test([v?.type,v?.foil,v?.subtype].filter(Boolean).join(' '))));
- for(const raw of cm){const p=raw?.prices||raw;const keys=holo?['trend-holo','avg-holo','low-holo','avg30-holo','avg7-holo','avg1-holo','trendHolo','reverseHoloTrend','reverseHoloSell','reverseHoloLow']:['trend','avg','low','avg30','avg7','avg1','average','suggestedPrice'];for(const k of keys){const value=valid(p?.[k]);if(value!==null){const currency=String(raw.unit||'EUR').toUpperCase(),eur=eurValue(value,currency);if(eur!==null)return [{source:'Cardmarket',value:eur,currency:'EUR',date:raw.updated||null,kind:(holo?'Referencia foil':'Tendencia de mercado')+(currency==='USD'?' · convertido a EUR':'')}]}}}
- const tp=c?.pricing?.tcgplayer;if(tp){for(const k of(holo?['holofoil','reverse-holofoil','reverse','1st-edition-holofoil','unlimited-holofoil']:['normal','unlimited','1st-edition'])){const v=tp[k],value=valid(v?.marketPrice??v?.midPrice??v?.lowPrice);if(value!==null){const currency=String(tp.unit||'USD').toUpperCase(),eur=eurValue(value,currency);if(eur!==null)return [{source:'TCGplayer',value:eur,currency:'EUR',date:tp.updated||null,kind:'Precio de mercado · convertido a EUR'}]}}}
- return [];
+ for(const raw of cm){const p=raw?.prices||raw;const keys=holo?['trend-holo','avg-holo','low-holo','avg30-holo','avg7-holo','avg1-holo','trendHolo','reverseHoloTrend','reverseHoloSell','reverseHoloLow']:['trend','avg','low','avg30','avg7','avg1','average','suggestedPrice'];for(const k of keys){const value=valid(p?.[k]);if(value!==null){const currency=String(raw.unit||'EUR').toUpperCase(),eur=eurValue(value,currency);if(eur!==null)return [{source:'Cardmarket',value:eur,currency:'EUR',date:raw.updated||null,kind:holo?'Referencia foil':'Tendencia de mercado'}]}}}
+ const tp=c?.pricing?.tcgplayer;
+ if(tp){const keys=holo?['holofoil','reverse-holofoil','reverse','1st-edition-holofoil','unlimited-holofoil']:['normal','unlimited','1st-edition'];for(const k of keys){const v=tp[k],value=valid(v?.marketPrice??v?.midPrice??v?.lowPrice);if(value!==null){const eur=eurValue(value,'USD');if(eur!==null)return [{source:'TCGplayer',value:eur,currency:'EUR',date:tp.updated||null,kind:'Precio de mercado'}]}}}
+ const pc=c?.pricing?.pricecharting||c?.pricing?.priceCharting;
+ if(pc){for(const k of ['ungraded','loose','price']){const value=valid(pc[k]);if(value!==null){const eur=eurValue(value,'USD');if(eur!==null)return [{source:'PriceCharting',value:eur,currency:'EUR',date:pc.updated||null,kind:'Precio sin graduar'}]}}}
+ return out;
 }
 function priceLabel(c){const p=priceRows(c)[0];return p?new Intl.NumberFormat('es-ES',{style:'currency',currency:p.currency||'EUR'}).format(Number(p.value)):'Precio no disponible'}
 function openCard(c){
