@@ -29,10 +29,20 @@ jobs:
           markup = html[:match.start()]
           ids = set(re.findall(r'id="([^"]+)"', markup))
           refs = set(re.findall(r"[$][(]'([^']+)'[)]", match.group(1)))
-          dynamic_ids = {"addDetail", "addScannedCard", "backSeries", "backSet", "buyOwned", "cancelAddCard", "confirmAddCard", "editOwnedDetail", "fCondition", "fCost", "fDate", "fLang", "fLocation", "fNotes", "fQty", "fValue", "fVariant", "newCardLanguage", "removeOwned", "removeOwnedDetail", "saveOwned", "sellOwned"}
+          dynamic_ids = {"addDetail", "addScannedCard", "backSeries", "backSet", "buyOwned", "cancelAddCard", "confirmAddCard", "editOwnedDetail", "fCondition", "fCost", "fDate", "fLang", "fLocation", "fNotes", "fQty", "fValue", "fVariant", "languageQuotePanel", "newCardLanguage", "removeOwned", "removeOwnedDetail", "saveOwned", "sellOwned"}
           missing = sorted(refs - ids - dynamic_ids)
           if missing:
               raise SystemExit("Missing DOM ids: " + ", ".join(missing))
+          checks = {
+              "detail add opens language selector without closing modal": "$('addDetail').onclick=()=>addToCollection(c);" in html,
+              "language quote panel is rendered": 'id="languageQuotePanel"' in html,
+              "saved prices are scoped to card language": "priceLang!==lang" in match.group(1),
+              "owned detail edit receives language": "editOwned(c.id,c.language)" in html,
+          }
+          failed = [name for name, ok in checks.items() if not ok]
+          if failed:
+              raise SystemExit("Regression checks failed: " + "; ".join(failed))
+          print("Functional regression checks passed: " + ", ".join(checks))
           print(f"Checked {len(ids)} DOM ids and {len(refs)} JS references")
           PY
           node --check /tmp/cardwise.js
