@@ -279,6 +279,54 @@ aside{background:#0b111b;border-right:1px solid #263449;padding:25px 16px}.brand
  .pack-opening-box .flip-hint{display:none}
 }
 
+
+/* CARDWISE reveal polish - corrected 3D faces and mobile layout */
+.single-card{position:relative;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .68s cubic-bezier(.2,.78,.18,1);will-change:transform}
+.single-card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.single-card-back{transform:rotateY(0deg)!important}
+.single-card-front{transform:rotateY(180deg)!important;background:#101a28!important}
+.single-card.flipped{transform:rotateY(180deg)!important}
+.single-card:not(.flipped) .single-card-back{visibility:visible}
+.single-card:not(.flipped) .single-card-front{visibility:visible}
+.single-card-front img{display:block;width:100%;height:100%;object-fit:contain;background:#101a28}
+.single-card-front .digital-new,.single-card-front .digital-repeat,.single-card-front .reveal-grade{z-index:3}
+.single-card-wrap{perspective:1200px;-webkit-perspective:1200px;touch-action:pan-y;will-change:transform,opacity}
+.single-card-wrap.card-arrive{animation:cardDealIn .55s cubic-bezier(.18,.85,.25,1) both}
+@keyframes cardDealIn{0%{opacity:0;transform:translate3d(0,52px,0) scale(.86) rotate(-4deg);filter:blur(4px) brightness(1.4)}70%{opacity:1;transform:translate3d(0,-6px,0) scale(1.025) rotate(1deg);filter:blur(0) brightness(1.08)}100%{opacity:1;transform:translate3d(0,0,0) scale(1) rotate(0);filter:none}}
+.single-card-wrap.card-swipe-left{animation:cardSwipeLeft .26s cubic-bezier(.5,0,.8,.4) both}
+.single-card-wrap.card-swipe-right{animation:cardSwipeRight .26s cubic-bezier(.5,0,.8,.4) both}
+@keyframes cardSwipeLeft{to{opacity:0;transform:translate3d(-115%,0,0) rotate(-12deg) scale(.88);filter:blur(3px)}}
+@keyframes cardSwipeRight{to{opacity:0;transform:translate3d(115%,0,0) rotate(12deg) scale(.88);filter:blur(3px)}}
+.single-reveal-stage{gap:4px;padding:8px 12px max(16px,env(safe-area-inset-bottom))}
+.single-reveal-actions{width:min(100%,460px);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;margin:10px auto 4px;padding:10px 12px;border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(145deg,#17263aee,#0c1421ee);box-shadow:0 12px 34px #0007}
+.single-reveal-actions>span{font-size:13px;font-weight:850;min-width:52px;color:#e8d09d;text-align:center}
+.single-reveal-actions .btn{min-width:0;min-height:48px;padding:12px 17px;border-radius:15px;font-size:13px;font-weight:850;white-space:nowrap;box-shadow:0 5px 16px #0005}
+.single-reveal-actions #nextRevealBtn{flex:1;background:linear-gradient(135deg,#f3d99e,#c89a51);color:#171a20;border:0}
+.single-reveal-actions #flipCardBtn{flex:0 0 auto;background:#ffffff0d;border:1px solid #ffffff30;color:#e8edf5}
+.single-reveal-actions #tearOpenBtn{flex:0 0 auto;background:linear-gradient(135deg,#243d5b,#15263c);border:1px solid #7594b8;color:#edf5ff}
+.flip-hint{margin:5px 0 0;font-size:11px;color:#9eafc5}
+.pack-opening-box{height:100dvh!important;min-height:100svh!important;max-height:100dvh!important;overflow:hidden!important;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 14px)!important}
+.pack-opening-box .single-reveal-stage{flex:1;min-height:0;justify-content:center;overflow:visible}
+.pack-opening-box .reveal-foot{flex:0 0 auto;min-height:66px;padding:8px 0 max(12px,env(safe-area-inset-bottom));display:flex!important;align-items:center;justify-content:center}
+.pack-opening-box .reveal-foot button{width:min(88%,360px);min-height:54px;border-radius:18px;font-size:15px;font-weight:900;letter-spacing:.3px}
+.pack-opening-box .reveal-foot:empty{display:none!important}
+.pack-opening-box .reveal-summary{width:100%;max-height:calc(100dvh - 100px);overflow-y:auto;padding:16px 8px 24px}
+@media(max-width:600px){
+ .pack-opening-box{padding-left:12px!important;padding-right:12px!important}
+ .single-card-wrap{width:min(76vw,38dvh,300px);max-height:48dvh}
+ .single-reveal-actions{gap:7px;padding:8px;margin-top:8px;border-radius:18px}
+ .single-reveal-actions .btn{min-height:50px;padding:11px 12px;font-size:12px;border-radius:13px}
+ .single-reveal-actions>span{min-width:42px;font-size:12px}
+ .flip-hint{font-size:10px}
+ .pack-opening-box .reveal-foot{min-height:70px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+}
+@media(max-height:700px){
+ .single-card-wrap{width:min(60vw,31dvh,245px)}
+ .single-reveal-stage{gap:0}
+ .single-reveal-actions{margin-top:5px;margin-bottom:0}
+ .single-reveal-actions .btn{min-height:44px}
+}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><button class="daily-bonus" id="dailyWheelBtn">🎡 <span>Ruleta diaria</span></button><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -484,7 +532,7 @@ $('tearPack').addEventListener('pointerup',e=>{if(revealPointerX!==null&&Math.ab
 $('tearPack').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tearDigitalPack()}});
 let cardTouchStart=null,ignoreCardClick=false;
 $('singleCardWrap').addEventListener('pointerdown',e=>{cardTouchStart={x:e.clientX,y:e.clientY};ignoreCardClick=false});
-$('singleCardWrap').addEventListener('pointerup',e=>{if(!cardTouchStart)return;const dx=e.clientX-cardTouchStart.x,dy=e.clientY-cardTouchStart.y;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)){ignoreCardClick=true;if(dx<0)nextRevealCard();else showRevealCard(Math.max(0,revealIndex-1))}cardTouchStart=null});
+$('singleCardWrap').addEventListener('pointerup',e=>{if(!cardTouchStart)return;const dx=e.clientX-cardTouchStart.x,dy=e.clientY-cardTouchStart.y;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)){ignoreCardClick=true;const direction=dx<0?'left':'right';const target=dx<0?revealIndex+1:Math.max(0,revealIndex-1);if(target!==revealIndex){const wrap=$('singleCardWrap');wrap.classList.remove('card-swipe-left','card-swipe-right');wrap.classList.add(direction==='left'?'card-swipe-left':'card-swipe-right');setTimeout(()=>{showRevealCard(target)},210)}else{showRevealCard(0)}}cardTouchStart=null});
 $('singleCardWrap').onclick=()=>{if(ignoreCardClick){ignoreCardClick=false;return}flipRevealCard()};
 $('flipCardBtn').onclick=flipRevealCard;$('nextRevealBtn').onclick=nextRevealCard;
 function renderDigitalAlbum(){
@@ -779,50 +827,3 @@ finally{progress.classList.add('hidden');btn.disabled=false}
 };
 renderPacks();renderDigitalAlbum();updateWallet();renderAlbum();const hideStartup=()=>{$('appLoader')?.classList.add('done')};setTimeout(hideStartup,6500);initCatalog().finally(hideStartup);loadFxRate().catch(e=>console.warn('FX init',e));
 </script></body></html>
-/* Full-screen booster experience: cover the bottom navigation and device safe area */
-.pack-reveal{padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:#05080e!important;backdrop-filter:none!important}
-.pack-opening-box{width:100%!important;height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;border:0!important;border-radius:0!important;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;overflow:auto!important}
-.pack-opening-box .reveal-top{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:14px;z-index:5}
-.pack-opening-box .reveal-top .reveal-close{display:none!important}
-.pack-opening-box .pack-tear-stage{flex:1;min-height:0!important;width:100%;justify-content:center!important;gap:14px}
-.pack-opening-box .tear-open-btn{margin-top:12px}
-.pack-opening-box .single-reveal-stage{flex:1;min-height:0!important;width:100%;justify-content:center!important}
-.pack-opening-box .reveal-summary{width:100%;max-height:100%;overflow:auto}
-.pack-opening-box .reveal-foot{justify-content:center!important;align-items:center!important;width:100%;padding-bottom:max(8px,env(safe-area-inset-bottom))}
-@media(max-width:600px){.pack-opening-box{padding-left:12px!important;padding-right:12px!important}.pack-opening-box .tear-pack{width:min(58vw,230px)!important;height:min(70dvh,350px)!important}}
-
-
-/* CARDWISE reveal v2: correct card face, safer mobile controls and richer motion */
-.single-card-front{transform:none!important;z-index:2}
-.single-card-back{transform:rotateY(180deg);z-index:1}
-.single-card.flipped{transform:rotateY(180deg)}
-.single-card-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.single-card-front img{object-fit:contain}
-.single-card-wrap.card-arrive{animation:cardDealIn .62s cubic-bezier(.16,1,.3,1) both}
-@keyframes cardDealIn{0%{opacity:0;transform:translateY(54px) scale(.82) rotate(-6deg);filter:brightness(1.7) blur(3px)}65%{opacity:1;transform:translateY(-7px) scale(1.035) rotate(1deg);filter:brightness(1.15) blur(0)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0);filter:brightness(1)}}
-.single-card{transition:transform .82s cubic-bezier(.2,.85,.18,1)}
-.single-reveal-stage{padding-bottom:max(18px,env(safe-area-inset-bottom))}
-.single-reveal-actions{position:relative;margin-top:8px;margin-bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));gap:13px}
-.single-reveal-actions .btn{min-height:48px;min-width:132px;padding:13px 20px;font-size:13px;font-weight:800;border-radius:28px;box-shadow:0 7px 24px #0005}
-#flipCardBtn{display:none!important}
-.single-reveal-actions>span{font-size:14px;font-weight:800;min-width:58px}
-.flip-hint{margin:5px 0 0;font-size:11px;color:#c1cee0}
-.pack-opening-box{height:100dvh!important;min-height:100svh!important;overflow:hidden!important;padding-bottom:calc(env(safe-area-inset-bottom) + 28px)!important}
-.pack-opening-box .single-reveal-stage{overflow:visible}
-.pack-opening-box .reveal-foot{margin-top:0;padding-bottom:env(safe-area-inset-bottom)}
-.pack-opening-box .reveal-foot button{min-height:50px;min-width:190px;padding:13px 25px;font-size:14px;border-radius:28px}
-.pack-opening-box .reveal-summary{max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
-.tear-pack{touch-action:pan-y}
-@media(max-width:600px){
- .pack-opening-box{padding-top:calc(env(safe-area-inset-top) + 14px)!important;padding-left:13px!important;padding-right:13px!important;padding-bottom:calc(env(safe-area-inset-bottom) + 24px)!important}
- .pack-opening-box .reveal-top{padding-bottom:9px}
- .pack-opening-box .reveal-top h3{font-size:22px}
- .single-card-wrap{width:min(72vw,34dvh,290px);max-height:48dvh}
- .single-reveal-stage{justify-content:center;gap:3px}
- .single-reveal-actions{width:100%;margin-top:8px;margin-bottom:max(14px,calc(env(safe-area-inset-bottom) + 14px));gap:10px}
- .single-reveal-actions .btn{flex:1;max-width:190px;min-height:52px;padding:14px 12px;font-size:13px}
- .single-reveal-actions>span{font-size:13px;min-width:46px}
- .flip-hint{font-size:10px;margin-top:2px}
- .pack-opening-box .reveal-foot button{min-height:52px;width:min(88%,340px)}
-}
-@media(max-height:700px){.single-card-wrap{width:min(58vw,31dvh,245px)}.single-reveal-actions{margin-bottom:12px}.single-reveal-actions .btn{min-height:46px}}
