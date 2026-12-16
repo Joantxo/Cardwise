@@ -53,7 +53,18 @@ let transactions=read('cw_transactions',[]);if(!Array.isArray(transactions))tran
 let seriesData=[],allSets=[],currentSet=null,currentCards=[],page=1,searchTimer=null,requestToken=0,stream=null,activeFilter='all',activeGame='pokemon',selectedToppsSet=null,toppsFilter='all';
 const toppsChecklists=read('cw_topps_checklists',{});
 const TOPPS_COLLECTIONS=[
-['uefa-chrome-2526','Topps Chrome UEFA Club Competitions 2025-26','football','2025-26'],['merlin-uefa-2526','Topps Merlin UEFA Club Competitions 2025/26','football','2025/26'],['museum-uefa-2526','Topps Museum UEFA Club Competitions 2025/26','football','2025/26'],['finest-pl-2026','Topps Finest Premier League 2026','football','2026'],['manutd-2526','Topps Manchester United 2025/26 Team Set','football','2025/26'],['f1-chrome-2026','2026 Topps Chrome Formula 1','f1','2026'],['f1-chrome-2025','2025 Topps Chrome Formula 1','f1','2025'],['f1-sapphire-2025','2025 Topps Chrome Formula 1 Sapphire Edition','f1','2025'],['baseball-chrome-2026','2026 Topps Chrome Baseball','baseball','2026'],['baseball-series1-2026','2026 Topps Series 1 Baseball','baseball','2026'],['bowman-baseball-2026','2026 Bowman Baseball','baseball','2026'],['basketball-chrome-2526','2025-26 Topps Chrome Basketball','basketball','2025-26'],['hoops-basketball-2627','2026-27 Topps Hoops Basketball','basketball','2026-27'],['starwars-chrome-2026','2026 Topps Chrome Star Wars','entertainment','2026'],['starwars-masterwork-2025','2025 Star Wars Masterwork','entertainment','2025'],['disney-chrome-2026','2026 Topps Chrome Disney','entertainment','2026'],['marvel-chrome-2026','2026 Topps Chrome Marvel Comics','entertainment','2026'],['toy-story-2025','2025 Topps 30 Years of Toy Story','entertainment','2025'],['ufc-chrome-2026','2026 Topps Chrome UFC','other','2026'],['wwe-chrome-2026','2026 Topps Chrome WWE','other','2026'],['tennis-chrome-2026','2026 Topps Chrome Tennis','other','2026']
+['uefa-chrome-2526','Topps Chrome UEFA Club Competitions 2025-26','football','2025-26'],['merlin-uefa-2526','Topps Merlin UEFA Club Competitions 2025/26','football','2025/26'],['museum-uefa-2526','Topps Museum UEFA Club Competitions 2025/26','football','2025/26'],['finest-pl-2026','Topps Finest Premier League 2026','football','2026'],['manutd-2526','Topps Manchester United 2025/26 Team Set','football','2025/26'],['f1-chrome-2026','2026 Topps Chrome Formula 1','f1','2026'],['f1-chrome-2025','2025 Topps Chrome Formula 1','f1','2025'],['f1-sapphire-2025','2025 Topps Chrome Formula 1 Sapphire Edition','f1','2025'],['baseball-chrome-2026','2026 Topps Chrome Baseball','baseball','2026'],['baseball-series1-2026','2026 Topps Series 1 Baseball','baseball','2026'],['bowman-baseball-2026','2026 Bowman Baseball','baseball','2026'],['basketball-chrome-2526','2025-26 Topps Chrome Basketball','basketball','2025-26'],['hoops-basketball-2627','2026-27 Topps Hoops Basketball','basketball','2026-27'],['starwars-chrome-2026','2026 Topps Chrome Star Wars','entertainment','2026'],['starwars-masterwork-2025','2025 Star Wars Masterwork','entertainment','2025'],['disney-chrome-2026','2026 Topps Chrome Disney','entertainment','2026'],['marvel-chrome-2026','2026 Topps Chrome Marvel Comics','entertainment','2026'],['toy-story-2025','2025 Topps 30 Years of Toy Story','entertainment','2025'],['ufc-chrome-2026','2026 Topps Chrome UFC','other','2026'],['wwe-chrome-2026','2026 Topps Chrome WWE','other','2026'],['tennis-chrome-2026','2026 Topps Chrome Tennis','other','2026'],
+['true-bundesliga-2526','Topps True Football Bundesliga 2025/26','football','2025/26'],
+['stadium-uefa-2526','Topps Stadium Club Chrome UEFA Champions League 2025/26','football','2025/26'],
+['flagship-bundesliga-2627','Topps Flagship Bundesliga 2026/27','football','2026/27'],
+['mls-chrome-2026','Topps Chrome Major League Soccer 2026','football','2026'],
+['mls-sapphire-2026','Topps Chrome Sapphire Major League Soccer 2026','football','2026'],
+['nba-stadium-2526','2025-26 Topps Stadium Club Basketball','basketball','2025-26'],
+['nba-five-star-2526','2025-26 Topps Five Star Basketball','basketball','2025-26'],
+['nba-bob-ross-2526','2025-26 Topps x Bob Ross: The Joy of Basketball','basketball','2025-26'],
+['nba-flagship-2627','2026-27 Topps Flagship Basketball','basketball','2026-27'],
+['nba-definitive-2526','2025-26 Topps Definitive Basketball','basketball','2025-26'],
+['nba-pristine-2526','2025-26 Topps Pristine Basketball','basketball','2025-26']
 ].map(([id,name,category,year])=>({id,name,category,year}));
 const TOPPS_SET_META={
  'uefa-chrome-2526':{checklistUrl:'https://mycardchecklist.com/checklist/topps-chrome-uefa-club-competitions-2025-26',image:'https://www.popcultcha.com.au/media/catalog/product/cache/207e23213cf636ccdef205098cf3c8a3/t/o/top15858-01.png'},
@@ -61,6 +72,17 @@ const TOPPS_SET_META={
  'museum-uefa-2526':{checklistUrl:'https://mycardchecklist.com/checklist/topps-museum-uefa-club-competitions-202526'},
  'finest-pl-2026':{checklistUrl:'https://mycardchecklist.com/checklist/topps-finest-premier-league-2026'},
  'manutd-2526':{checklistUrl:'https://mycardchecklist.com/checklist/topps-manchester-united-202526-team-set'},
+ 'true-bundesliga-2526':{checklistUrl:'https://mycardchecklist.com/checklist/topps-true-football-bundesliga-202526'},
+ 'stadium-uefa-2526':{checklistUrl:'https://mycardchecklist.com/checklist/topps-stadium-club-chrome-uefa-champions-league-202526'},
+ 'flagship-bundesliga-2627':{checklistUrl:'https://mycardchecklist.com/checklist/topps-flagship-bundesliga-202627'},
+ 'mls-chrome-2026':{checklistUrl:'https://mycardchecklist.com/checklist/topps-chrome-major-league-soccer-2026'},
+ 'mls-sapphire-2026':{checklistUrl:'https://mycardchecklist.com/checklist/topps-chrome-sapphire-major-league-soccer-2026'},
+ 'nba-stadium-2526':{checklistUrl:'https://mycardchecklist.com/checklist/2025-26-topps-stadium-club-basketball'},
+ 'nba-five-star-2526':{checklistUrl:'https://mycardchecklist.com/checklist/2025-26-topps-five-star-basketball'},
+ 'nba-bob-ross-2526':{checklistUrl:'https://mycardchecklist.com/checklist/2025-26-topps-x-bob-ross-the-joy-of-basketball'},
+ 'nba-flagship-2627':{checklistUrl:'https://mycardchecklist.com/checklist/2026-27-topps-flagship-basketball'},
+ 'nba-definitive-2526':{checklistUrl:'https://mycardchecklist.com/checklist/2025-26-topps-definitive-basketball'},
+ 'nba-pristine-2526':{checklistUrl:'https://mycardchecklist.com/checklist/2025-26-topps-pristine-basketball'},
  'basketball-chrome-2526':{checklistUrl:'https://mycardchecklist.com/checklist/2025-26-topps-chrome-basketball',image:'https://images.contentstack.io/v3/assets/bltc7206971cb4b2bfc/bltdc0efef3049bd303/6ae365f35fe296607ffe4ae5/NBA_Hoops_Grey_%281%29.png?auto=webp&quality=75&width=320'},
  'hoops-basketball-2627':{checklistUrl:'https://mycardchecklist.com/checklist/2026-27-topps-hoops-basketball',image:'https://images.contentstack.io/v3/assets/bltc7206971cb4b2bfc/bltdc0efef3049bd303/6ae365f35fe296607ffe4ae5/NBA_Hoops_Grey_%281%29.png?auto=webp&quality=75&width=320'}
 };
