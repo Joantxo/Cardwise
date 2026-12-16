@@ -57,7 +57,7 @@ const save=()=>{localStorage.setItem('cw_album',JSON.stringify(collection));loca
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2500)}
 async function api(path){let first;try{const res=await fetch(API+path);if(res.ok)return await res.json();first=Error('TCGdex ES HTTP '+res.status)}catch(e){first=e}const fallback=await fetch('https://api.tcgdex.net/v2/en'+path);if(!fallback.ok)throw first||Error('TCGdex HTTP '+fallback.status);return fallback.json()}
 async function apiCard(id){const [es,en]=await Promise.all([fetch(API+'/cards/'+encodeURIComponent(id)).then(r=>r.ok?r.json():null).catch(()=>null),fetch('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(id)).then(r=>r.ok?r.json():null).catch(()=>null)]);if(!es&&!en)throw Error('Carta no encontrada en TCGdex');const merged={...(en||{}),...(es||{})};merged.image=es?.image||en?.image||null;merged.name=es?.name||en?.name||'';merged.set={...(en?.set||{}),...(es?.set||{})};merged.pricing=es?.pricing||en?.pricing||{};merged.variants_detailed=es?.variants_detailed||en?.variants_detailed||[];return merged}
-function imgUrl(c,size='high.webp'){if(!c?.image)return '';let x=c.image;return /\.(png|jpe?g|webp)$/i.test(x)?x:x+'/'+size}
+function imgUrl(c,size='high.png'){if(!c?.image)return '';let x=c.image;return /\.(png|jpe?g|webp)$/i.test(x)?x:x+'/'+size}
 function imgTag(c,cls=''){const url=imgUrl(c);return url?'<img class="'+cls+'" loading="lazy" src="'+esc(url)+'" alt="'+esc(localName(c.name)||'Carta')+'" onerror="this.style.display=\'none\';this.parentElement.querySelector(\'.noart\').classList.remove(\'hidden\')">':''}
 function view(name){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===name));const t={discover:['Explora Pokémon TCG','Busca cartas, descubre expansiones y consulta sus precios.'],scanner:['Analiza una carta','Identificación y estimación orientativa a partir de una foto frontal.'],album:['Mi colección','Tu inventario, tus compras y tus valoraciones.']};$('pageTitle').textContent=t[name][0];$('pageSubtitle').textContent=t[name][1];if(name==='album')renderAlbum()}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
@@ -115,9 +115,9 @@ function priceRows(c){
  const cmVariant=variants.map(v=>v?.pricing?.cardmarket||v?.thirdParty?.cardmarket||null).find(Boolean);
  const market=cm||cmVariant;
  if(!market)return [];
- const value=market.trend??market.avg??market.low??market['trend-holo']??market['avg-holo']??null;
+ const holo=!!(c?.variants?.holo||variants.some(v=>/holo|foil/i.test((v?.type||'')+' '+(v?.foil||''))));const value=(holo?(market['trend-holo']??market['avg-holo']??market['low-holo']):null)??market.trend??market.avg??market.low??market['trend-holo']??market['avg-holo']??null;
  if(value==null||!Number.isFinite(Number(value)))return [];
- return [{source:'Cardmarket',value:Number(value),currency:'EUR',date:market.updated?new Date(Number(market.updated)*1000).toISOString():null,kind:'Precio medio de mercado'}];
+ return [{source:'Cardmarket',value:Number(value),currency:market.unit==='EUR'?'EUR':'EUR',date:market.updated?(Number.isFinite(Number(market.updated))?new Date(Number(market.updated)*1000).toISOString():String(market.updated)):null,kind:'Precio medio de mercado'}];
 }
 function priceLabel(c){const p=priceRows(c)[0];return p?new Intl.NumberFormat('es-ES',{style:'currency',currency:p.currency||'EUR'}).format(Number(p.value)):'Precio no disponible'}
 function openCard(c){
