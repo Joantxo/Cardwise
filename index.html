@@ -503,7 +503,7 @@ function showRevealCard(index){
  $('singleCardName').textContent=c.name;$('singleCardRarity').textContent=(c.rarity||'Rareza no indicada')+' · #'+(c.number||'—');
  $('revealProgress').textContent=(index+1)+' / '+revealPulls.length;
  $('nextRevealBtn').textContent=index===revealPulls.length-1?'Ver resumen':'Siguiente';$('tearOpenBtn').classList.toggle('hidden',index===revealPulls.length-1||revealAllUsed);
- const cardWrap=$('singleCardWrap');cardWrap.classList.remove('card-arrive');void cardWrap.offsetWidth;cardWrap.classList.add('card-arrive');
+ const cardWrap=$('singleCardWrap');cardWrap.classList.remove('card-arrive','card-swipe-left','card-swipe-right');void cardWrap.offsetWidth;cardWrap.classList.add('card-arrive');
  $('revealSubtitle').textContent=revealSetName+' · '+(c.isNew?'¡Carta nueva!':'Carta repetida');
 }
 let cardwiseAudio=null;
