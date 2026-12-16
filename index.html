@@ -237,7 +237,7 @@ aside{background:#0b111b;border-right:1px solid #263449;padding:25px 16px}.brand
 .free-pack-info{flex:1;min-width:0}.free-pack-info b{display:block;font-size:14px}.free-pack-info small{display:block;color:#aab8ca;font-size:10px;line-height:1.5;margin:6px 0 12px}
 .free-pack-info button{border:1px solid #9c8052;border-radius:10px;background:linear-gradient(100deg,#d9b36f,#f2d69b);color:#1d2027;font-size:11px;font-weight:850;padding:10px 15px}
 .pack-heading:not(.free-pack-heading){margin-top:28px}
-.pack-opening-box .reveal-top{display:none!important}.pack-opening-box .reveal-foot{display:none!important}
+.pack-opening-box .reveal-top{display:none!important}.pack-opening-box .reveal-foot{display:flex!important;align-items:center;justify-content:center!important;gap:10px;width:100%;text-align:center}.pack-opening-box .reveal-foot button{margin-inline:auto}
 .pack-tear-stage{gap:14px}
 .tear-pack{width:min(54vw,220px)!important;height:min(91vw,360px)!important;max-height:62vh;border-radius:17px}
 .tear-pack .tear-pack-logo{width:65px;height:65px}.tear-pack .tear-pack-set-logo{max-width:82%;max-height:58%}
@@ -419,8 +419,8 @@ function showRevealCard(index){
  revealIndex=index;revealFlipped=false;
  const c=revealPulls[index];if(!c)return;
  const rarity=String(c.rarity||'').toLowerCase();
- if(tier==='ultra'||c.grade)playCardwiseSound('hit');
  const tier=/secret|hyper|special illustration|ultra rare|illustration rare|gold/.test(rarity)?'ultra':/double rare|rare|holo|illustration/.test(rarity)?'rare':'common';
+ if(tier==='ultra'||c.grade)playCardwiseSound('hit');
  $('rarityAura').className='rarity-aura '+(tier==='ultra'?'aura-ultra':tier==='rare'?'aura-rare':'');
  $('singleCard').classList.remove('flipped','logo-hidden');$('singleCardFront').innerHTML=(c.image?'<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+(c.isNew?'<span class="digital-new">NUEVO</span>':'<span class="digital-repeat">REPETIDA</span>')+(c.grade?'<span class="reveal-grade">'+esc(c.grade)+'</span>':'');
  $('singleCardName').textContent=c.name;$('singleCardRarity').textContent=(c.rarity||'Rareza no indicada')+' · #'+(c.number||'—');
