@@ -98,7 +98,7 @@ async function initCatalog(){
    seriesData=[...grouped.values()];
   }else{
    seriesData=detailed.filter(serie=>(serie.sets||[]).some(set=>allSets.some(x=>x.id===set.id)));
-   if(!seriesData.length){const grouped=new Map();allSets.forEach(set=>{const sid=seriesBySet[set.id]||set.serie?.id||set.id,name=set.serie?.name||set.name||sid;if(!grouped.has(sid))grouped.set(sid,{id:sid,name,releaseDate:set.releaseDate||'',sets:[]});grouped.get(sid).sets.push(set)});seriesData=[...grouped.values()]}
+   if(!seriesData.length){const grouped=new Map();allSets.forEach(set=>{const sid=seriesBySet[set.id]||set.serie?.id||set.id,name=set.serie?.name||set.name||sid;if(!grouped.has(sid))grouped.set(sid,{id:sid,name,releaseDate:set.releaseDate||'',sets:[]});grouped.get(sid).sets.push(set);seriesBySet[set.id]=sid});seriesData=[...grouped.values()]}
   }
   seriesData.sort((a,b)=>String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
   renderSeries();console.info('CARDWISE catalog loaded',seriesData.length,'series',allSets.length,'sets');
