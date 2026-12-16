@@ -453,7 +453,7 @@ function showRevealCard(index){
  $('singleCard').classList.remove('flipped','logo-hidden');$('singleCardFront').innerHTML=(c.image?'<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+(c.isNew?'<span class="digital-new">NUEVO</span>':'<span class="digital-repeat">REPETIDA</span>')+(c.grade?'<span class="reveal-grade">'+esc(c.grade)+'</span>':'');
  $('singleCardName').textContent=c.name;$('singleCardRarity').textContent=(c.rarity||'Rareza no indicada')+' · #'+(c.number||'—');
  $('revealProgress').textContent=(index+1)+' / '+revealPulls.length;
- $('nextRevealBtn').textContent=index===revealPulls.length-1?'Continuar':'Siguiente';
+ $('nextRevealBtn').textContent=index===revealPulls.length-1?'Continuar':'Siguiente';$('tearOpenBtn').classList.toggle('hidden',index===revealPulls.length-1);
  $('revealSubtitle').textContent=revealSetName+' · '+(c.isNew?'¡Carta nueva!':'Carta repetida');
 }
 let cardwiseAudio=null;
