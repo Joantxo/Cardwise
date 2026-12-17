@@ -510,7 +510,7 @@ function renderPacks(){
  free.querySelector('[data-open-pack]').onclick=()=>openDigitalPack('__cardwise_random__');
  free.querySelector('[data-open-wheel-pack]')?.addEventListener('click',()=>{if(wheelPackCredits<1)return;wheelPackCredits--;saveDigitalGame();renderPacks();openDigitalPack('__cardwise_random__')});
  if(!allSets.length){box.innerHTML='<div class="loading">Cargando expansiones Pokémon…</div>';return}
- const normalize=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+ const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const popularOrder=[/base set/i,/151/i,/evolving skies/i,/crown zenith/i,/evolutions/i,/celebrations/i,/hidden fates/i,/shining fates/i,/paldean fates/i,/prismatic evolutions/i,/destined rivals/i,/mega evolution/i,/fuegos fantasmales|phantasmal flames/i,/team rocket/i,/fossil/i,/jungle/i];
  const rankSet=set=>{const name=localName(set.name||'');const i=popularOrder.findIndex(rx=>rx.test(name));return i<0?999:i};
  const allSorted=[...allSets].sort((a,b)=>rankSet(a)-rankSet(b)||String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
@@ -531,7 +531,7 @@ function closeWheel(){$('wheelOverlay').classList.remove('open');$('wheelOverlay
 $('dailyWheelBtn').onclick=openWheel;$('wheelClose').onclick=closeWheel;
 const wheelPrizes=[{label:'1',tickets:1,weight:30},{label:'2',tickets:2,weight:23},{label:'3',tickets:3,weight:18},{label:'5',tickets:5,weight:12},{label:'8',tickets:8,weight:8},{label:'15',tickets:15,weight:5},{label:'25',tickets:25,weight:2.5},{label:'50',tickets:50,weight:1.2},{label:'100',tickets:100,weight:.25},{label:'SOBRE',packs:1,weight:.05}];
 function renderWheelSegments(){const disc=$('wheelDisc');if(!disc)return;disc.innerHTML=wheelPrizes.map((p,i)=>'<span class="wheel-label" style="transform:rotate('+(i*36+18)+'deg) translate(0,-'+(disc.clientWidth*.34)+'px)">'+(p.packs?'🎁':p.label+' 🎟')+'</span>').join('')}
-function openWheel(){if(wheelClaim===localDay()){toast('Ya has girado hoy. Vuelve mañana a las 00:00.');return}renderWheelSegments();$('wheelOverlay').classList.add('open');$('wheelOverlay').setAttribute('aria-hidden','false')}
+function openWheel(){if(wheelClaim===localDay()){toast('Ya has girado hoy. Vuelve mañana a las 00:00.');return}$('wheelOverlay').classList.add('open');$('wheelOverlay').setAttribute('aria-hidden','false');renderWheelSegments()}
 function closeWheel(){$('wheelOverlay').classList.remove('open');$('wheelOverlay').setAttribute('aria-hidden','true')}
 let wheelSoundTimer=null;let renderedDay=localDay();setInterval(()=>{const today=localDay();if(today!==renderedDay){renderedDay=today;renderPacks();}},30000);
 $('wheelSpinBtn').onclick=()=>{
