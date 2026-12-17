@@ -381,6 +381,78 @@ aside{background:#0b111b;border-right:1px solid #263449;padding:25px 16px}.brand
 @media(max-width:680px){.pack-search-row{display:block}.pack-search-row>small{display:block;margin:7px 3px 0}.pack-shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pack-product{padding:9px}.pack-product-art{height:145px}.free-pack-card{padding:11px;gap:11px}.free-pack-art{flex-basis:86px;height:118px}.free-pack-info b{font-size:13px}.free-pack-info small{font-size:10px}.pack-opening-box{padding-left:12px!important;padding-right:12px!important}.pack-opening-box .single-card-wrap{width:min(82vw,320px,50dvh)!important}.pack-opening-box .single-reveal-actions{grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:7px;padding:8px}.pack-opening-box .single-reveal-actions .btn{min-height:48px;padding:9px 5px;font-size:11px}.pack-opening-box .summary-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.digital-album-content .album-overview{grid-template-columns:1fr;gap:12px}.digital-album-content .album-expansion{padding:12px}.wheel-panel{min-height:86dvh;padding:28px 14px}.wheel-disc{width:min(82vw,340px)}}
 @media(max-height:700px){.pack-opening-box .single-card-wrap{width:min(64vw,250px,42dvh)!important}.pack-opening-box .single-reveal-actions{margin-top:5px}.pack-opening-box .single-card-name{font-size:15px;margin-top:4px}.pack-opening-box .flip-hint{display:none}}
 
+
+/* CARDWISE DESIGN SYSTEM · premium booster collection */
+:root{--cw-gold:#e4c27e;--cw-gold-soft:#f5e4bd;--cw-line:rgba(175,198,226,.14);--cw-surface:linear-gradient(145deg,#1a2a3e,#111c2b)}
+.app{background:radial-gradient(ellipse at 70% -10%,#253c58 0,transparent 38%),#0b1420}
+.top{border-bottom:1px solid var(--cw-line);background:#101b2bcf;backdrop-filter:blur(18px)}
+.brandmark,.loader-mark{filter:drop-shadow(0 8px 18px #d9b36f25)}
+.nav button{border:1px solid transparent;border-radius:13px;transition:background .2s,border-color .2s,transform .2s}
+.nav button:hover{background:#ffffff0b;border-color:#ffffff12;transform:translateX(2px)}
+.nav button.active{background:linear-gradient(100deg,#d9b36f20,#ffffff06);border-color:#d9b36f50;color:#f5dfb1}
+.btn,button{transition:filter .18s,transform .18s,box-shadow .18s}
+button:active{transform:scale(.975)}
+.pack-heading{align-items:end;gap:12px}
+.pack-heading h3{letter-spacing:-.6px}
+.pack-cost{border:1px solid #d5b16c55;border-radius:999px;background:#d5b16c12;color:#efd59f;padding:8px 12px}
+.pack-product{position:relative;overflow:hidden;border:1px solid var(--cw-line);border-radius:21px;background:linear-gradient(155deg,#1a2a3e,#101a28);transition:transform .24s,border-color .24s,box-shadow .24s}
+.pack-product:hover{transform:translateY(-5px);border-color:#d9b36f88;box-shadow:0 18px 38px #0005}
+.pack-product-art{position:relative;isolation:isolate;height:190px;overflow:hidden;border:1px solid hsl(var(--pack-hue,210) 42% 65% / .48);background:radial-gradient(ellipse at 50% 28%,hsl(var(--pack-hue,210) 55% 48% / .68),transparent 58%),linear-gradient(145deg,hsl(var(--pack-hue,210) 38% 27%),#101a2a 64%,#080e18);box-shadow:inset 0 0 32px #0005}
+.pack-product-art:before{content:"";position:absolute;inset:8px;border:1px solid hsl(var(--pack-hue,210) 65% 82% / .25);border-radius:10px;pointer-events:none}
+.pack-art-shine{position:absolute;inset:-40% -80%;z-index:-1;background:linear-gradient(110deg,transparent 35%,#ffffff18 48%,transparent 60%);transform:rotate(12deg);animation:packShine 6s ease-in-out infinite}
+@keyframes packShine{0%,55%,100%{translate:-35% 0}75%{translate:35% 0}}
+.pack-art-brand,.pack-art-edition,.pack-art-bottom{position:absolute;z-index:2;left:9px;right:9px;text-align:center;color:#fff4d9;text-shadow:0 2px 8px #000b}
+.pack-art-brand{top:12px;font-size:8px;letter-spacing:2.4px;font-weight:900;opacity:.85}
+.pack-art-edition{bottom:27px;font-size:10px;line-height:1.3;font-weight:900;letter-spacing:.5px}
+.pack-art-bottom{bottom:11px;font-size:7px;letter-spacing:1.5px;opacity:.75}
+.pack-product-art img{position:absolute;z-index:1;left:50%;top:49%;transform:translate(-50%,-50%);width:84%;height:68%;padding:5px;object-fit:contain;filter:drop-shadow(0 12px 18px #000a)}
+.pack-art-placeholder{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:64px;color:#fff5d5;text-shadow:0 5px 25px #0008}
+.pack-product b{margin-top:4px;font-size:13px;line-height:1.35;min-height:36px}
+.pack-product small{font-size:10px;color:#9eafc5}
+.pack-product button{width:100%;margin-top:9px;border-radius:13px;background:linear-gradient(110deg,#e9cb8d,#c49651);box-shadow:0 5px 16px #c4965126}
+.pack-product button span{margin-left:5px}
+.free-pack-card{position:relative;overflow:hidden;min-height:154px;border:1px solid #d5b16c80;border-radius:21px;background:radial-gradient(ellipse at 0 0,#3b5270,#19283a 55%,#111a28);box-shadow:0 15px 40px #0004}
+.free-pack-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#ffffff0b,transparent 45%,#eacb8d0b)}
+.free-pack-art{flex-basis:108px;height:135px;background:linear-gradient(145deg,#42658a,#17283d 65%,#59452d);border-color:#f0d7a080}
+.free-pack-info{position:relative;z-index:1;overflow:hidden}
+.free-pack-info b{font-size:15px;line-height:1.3}
+.free-pack-info small{max-width:100%;overflow-wrap:anywhere;word-break:normal;font-size:10px;line-height:1.45}
+.free-pack-info button{max-width:100%;white-space:normal;line-height:1.2;padding:11px 13px;border-radius:12px;box-shadow:0 5px 15px #0002}
+.pack-opening-box{background:radial-gradient(ellipse at 50% 35%,#2c4665 0,#15243a 45%,#070d16 100%)!important}
+.pack-opening-box .tear-pack{position:relative;isolation:isolate;width:min(78vw,320px)!important;height:min(108vw,440px)!important;max-height:60dvh;border:2px solid hsl(var(--pack-hue,210) 62% 74% / .9);background:radial-gradient(ellipse at 50% 25%,hsl(var(--pack-hue,210) 70% 50% / .75),transparent 53%),linear-gradient(145deg,hsl(var(--pack-hue,210) 45% 32%),#111d30 60%,#080f1c);box-shadow:0 30px 80px #000b,0 0 50px hsl(var(--pack-hue,210) 65% 60% / .22),inset 0 0 0 5px #ffffff0b,inset 0 0 35px #0007}
+.pack-opening-box .tear-pack:before,.pack-opening-box .tear-pack:after{height:17px;border-color:#f4dfb877}
+.pack-opening-box .tear-pack .tear-pack-set-logo{width:78%;max-width:78%;max-height:48%;object-fit:contain;filter:drop-shadow(0 12px 24px #000b)}
+.pack-opening-box .tear-pack .pack-set-brand{font-size:12px;letter-spacing:4px}
+.pack-opening-box .tear-pack .pack-set-footer{position:absolute;bottom:40px;font-size:8px;letter-spacing:2px;color:#fff9}
+.pack-opening-box .tear-pack strong{max-width:84%;font-size:clamp(28px,8vw,48px);text-align:center;line-height:1.1;overflow-wrap:anywhere}
+.pack-opening-box .single-card-wrap{width:min(84vw,360px,55dvh)!important;aspect-ratio:3/4;max-height:none!important}
+.pack-opening-box .single-card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.pack-opening-box .single-card-front{transform:rotateY(180deg)!important;display:grid;place-items:center;visibility:visible}
+.pack-opening-box .single-card.flipped .single-card-front{z-index:2}
+.pack-opening-box .single-card-back{transform:rotateY(0deg)!important}
+.pack-opening-box .single-card-front img.reveal-card-art{display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:1;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center;background:#101a28}
+.pack-opening-box .single-card-front .digital-new,.pack-opening-box .single-card-front .digital-repeat,.pack-opening-box .single-card-front .reveal-grade{z-index:3}
+.pack-opening-box .single-card.flipped .single-card-front{backface-visibility:visible;-webkit-backface-visibility:visible}
+.pack-opening-box .single-card:not(.flipped) .single-card-front{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.wheel-disc{position:relative;isolation:isolate;overflow:hidden;border:9px solid #e4c27e;background:conic-gradient(#294968 0 36deg,#b98d50 36deg 72deg,#294968 72deg 108deg,#b98d50 108deg 144deg,#294968 144deg 180deg,#b98d50 180deg 216deg,#294968 216deg 252deg,#b98d50 252deg 288deg,#294968 288deg 324deg,#b98d50 324deg 360deg);box-shadow:0 0 0 5px #f4e0b355,0 24px 55px #000b,inset 0 0 0 3px #ffffff22}
+.wheel-disc:before{z-index:5;inset:41%;pointer-events:none}
+.wheel-label{position:absolute;z-index:4;width:60px;margin:0!important;left:50%;top:50%;display:grid;place-items:center;padding:5px 3px;border:1px solid #fff5;border-radius:9px;background:#0d192bd9;color:#fff1d2;font-size:11px;font-weight:950;line-height:1.15;letter-spacing:.1px;text-align:center;text-shadow:0 1px 3px #000;white-space:nowrap;box-shadow:0 3px 9px #0005}
+.wheel-pointer{z-index:8;filter:drop-shadow(0 3px 8px #000)}
+.wheel-panel{border:1px solid #d7b77755;box-shadow:0 28px 90px #000b}
+.wheel-result{min-height:22px;font-weight:750;color:#f3d9a1}
+.digital-album-content .digital-card{border:1px solid #ffffff12;box-shadow:0 8px 24px #0003}
+.digital-album-content .digital-card img{width:100%;height:auto;object-fit:contain}
+@media(max-width:680px){
+ .pack-product-art{height:160px}
+ .pack-product{padding:9px}
+ .free-pack-card{align-items:center;gap:10px;padding:10px}
+ .free-pack-art{flex-basis:88px;height:118px}
+ .free-pack-info small{font-size:9px;margin:5px 0 9px}
+ .free-pack-info button{font-size:10px;padding:9px 10px}
+ .pack-opening-box .single-card-wrap{width:min(84vw,340px,51dvh)!important}
+ .wheel-label{width:54px;font-size:10px;padding:4px 2px}
+}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><button class="daily-bonus" id="dailyWheelBtn">🎡 <span>Ruleta diaria</span></button><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -518,7 +590,7 @@ function renderPacks(){
  const pages=Math.max(1,Math.ceil(sets.length/PACKS_PER_PAGE));packPage=Math.min(packPage,pages);
  const visible=sets.slice((packPage-1)*PACKS_PER_PAGE,packPage*PACKS_PER_PAGE);
  const meta=$('packSearchMeta');if(meta)meta.textContent=packSearchQuery?(sets.length+' expansiones coinciden con «'+packSearchQuery+'»'):(allSets.length+' expansiones disponibles');
- box.innerHTML=visible.map(set=>'<article class="pack-product"><div class="pack-product-art set-pack-art">'+(set.logo?'<img loading="lazy" src="'+esc(set.logo+'.png')+'" alt="" onerror="if(!this.dataset.webp){this.dataset.webp=1;this.src=this.src.replace(/\\.png(?=\\?|$)/i,\'.webp\')}else{this.style.display=\'none\'}">':'<span>TCG</span>')+'<i>CARDWISE PACK</i></div><b>'+esc(localName(set.name))+'</b><small>'+esc(set.releaseDate||'Expansión Pokémon')+' · 5 cartas</small><button data-open-pack="'+esc(set.id)+'">Abrir sobre gratis ✦</button></article>').join('')+(sets.length?'<nav class="pack-pagination"><button class="pack-prev" '+(packPage===1?'disabled':'')+'>‹ Anterior</button><span>Página '+packPage+' de '+pages+' · '+sets.length+' resultados</span><button class="pack-next" '+(packPage===pages?'disabled':'')+'>Siguiente ›</button></nav>':'<div class="empty pack-no-results">'+(packSearchQuery?'No hay expansiones cuyo nombre contenga «'+esc(packSearchQuery)+'». Prueba otra palabra.':'No hay expansiones disponibles.')+'</div>');
+ box.innerHTML=visible.map(set=>{const title=localName(set.name||'Expansión'),hue=[...String(set.id||title)].reduce((n,ch)=>(n*31+ch.charCodeAt(0))%360,0),logo=set.logo?( /\\.(png|webp|jpe?g)(?:[?#]|$)/i.test(set.logo)?set.logo:set.logo+'.png'):'';return '<article class="pack-product" style="--pack-hue:'+hue+'"><div class="pack-product-art set-pack-art"><div class="pack-art-shine"></div><span class="pack-art-brand">CARDWISE · TCG</span>'+(logo?'<img loading="lazy" decoding="async" src="'+esc(logo)+'" alt="'+esc(title)+'" onerror="if(!this.dataset.webp){this.dataset.webp=1;this.src=this.src.replace(/\\.png(?=\\?|$)/i,\'.webp\')}else if(!this.dataset.jpg){this.dataset.jpg=1;this.src=this.src.replace(/\\.webp(?=\\?|$)/i,\'.jpg\')}else{this.style.display=\'none\'}">':'<strong class="pack-art-placeholder">✦</strong>')+'<span class="pack-art-edition">'+esc(title)+'</span><span class="pack-art-bottom">5 CARTAS · SOBRE DIGITAL</span></div><b>'+esc(title)+'</b><small>'+esc(set.releaseDate||'Expansión Pokémon')+' · 5 cartas</small><button data-open-pack="'+esc(set.id)+'">Abrir sobre gratis <span>✦</span></button></article>'}).join('')+(sets.length?'<nav class="pack-pagination"><button class="pack-prev" '+(packPage===1?'disabled':'')+'>‹ Anterior</button><span>Página '+packPage+' de '+pages+' · '+sets.length+' resultados</span><button class="pack-next" '+(packPage===pages?'disabled':'')+'>Siguiente ›</button></nav>':'<div class="empty pack-no-results">'+(packSearchQuery?'No hay expansiones cuyo nombre contenga «'+esc(packSearchQuery)+'». Prueba otra palabra.':'No hay expansiones disponibles.')+'</div>');
  box.querySelectorAll('[data-open-pack]').forEach(btn=>btn.onclick=()=>openDigitalPack(btn.dataset.openPack));
  box.querySelector('.pack-prev')?.addEventListener('click',()=>{packPage=Math.max(1,packPage-1);renderPacks()});
  box.querySelector('.pack-next')?.addEventListener('click',()=>{packPage=Math.min(pages,packPage+1);renderPacks()});
@@ -530,7 +602,7 @@ function openWheel(){if(wheelClaim===localDay()){toast('Ya has girado hoy. Vuelv
 function closeWheel(){$('wheelOverlay').classList.remove('open');$('wheelOverlay').setAttribute('aria-hidden','true')}
 $('dailyWheelBtn').onclick=openWheel;$('wheelClose').onclick=closeWheel;
 const wheelPrizes=[{label:'1',tickets:1,weight:30},{label:'2',tickets:2,weight:23},{label:'3',tickets:3,weight:18},{label:'5',tickets:5,weight:12},{label:'8',tickets:8,weight:8},{label:'15',tickets:15,weight:5},{label:'25',tickets:25,weight:2.5},{label:'50',tickets:50,weight:1.2},{label:'100',tickets:100,weight:.25},{label:'SOBRE',packs:1,weight:.05}];
-function renderWheelSegments(){const disc=$('wheelDisc');if(!disc)return;disc.innerHTML=wheelPrizes.map((p,i)=>'<span class="wheel-label" style="transform:rotate('+(i*36+18)+'deg) translate(0,-'+(disc.clientWidth*.34)+'px)">'+(p.packs?'🎁':p.label+' 🎟')+'</span>').join('')}
+function renderWheelSegments(){const disc=$('wheelDisc');if(!disc)return;const size=disc.clientWidth||330,radius=size*.34;disc.style.background='conic-gradient('+wheelPrizes.map((p,i)=>{const a=i*36,b=a+36,color=i%2?'#b98d50':'#294968';return color+' '+a+'deg '+b+'deg'}).join(',')+')';disc.innerHTML=wheelPrizes.map((p,i)=>{const angle=i*36+18;return '<span class="wheel-label" style="left:50%;top:50%;transform:translate(-50%,-50%) rotate('+angle+'deg) translateY(-'+radius+'px) rotate(-'+angle+'deg)">'+(p.packs?'🎁 SOBRE':p.label+' 🎟')+'</span>'}).join('')}
 function openWheel(){if(wheelClaim===localDay()){toast('Ya has girado hoy. Vuelve mañana a las 00:00.');return}$('wheelOverlay').classList.add('open');$('wheelOverlay').setAttribute('aria-hidden','false');renderWheelSegments()}
 function closeWheel(){$('wheelOverlay').classList.remove('open');$('wheelOverlay').setAttribute('aria-hidden','true')}
 let wheelSoundTimer=null;let renderedDay=localDay();setInterval(()=>{const today=localDay();if(today!==renderedDay){renderedDay=today;renderPacks();}},30000);
@@ -539,7 +611,7 @@ $('wheelSpinBtn').onclick=()=>{
  wheelSpinning=true;$('wheelSpinBtn').disabled=true;playCardwiseSound('open');if(wheelSoundTimer)clearInterval(wheelSoundTimer);wheelSoundTimer=setInterval(()=>playCardwiseSound('wheel-tick'),145);
  let roll=Math.random()*100,prizeIndex=wheelPrizes.length-1;
  for(let i=0;i<wheelPrizes.length;i++){roll-=wheelPrizes[i].weight;if(roll<=0){prizeIndex=i;break}}
- const prize=wheelPrizes[prizeIndex],target=360*7+(360/wheelPrizes.length)*prizeIndex+(360/wheelPrizes.length/2);
+ const prize=wheelPrizes[prizeIndex],target=360*7-(360/wheelPrizes.length)*prizeIndex-(360/wheelPrizes.length/2);
  const disc=$('wheelDisc');disc.style.transition='transform 5.2s cubic-bezier(.12,.75,.12,1)';disc.style.transform='rotate('+target+'deg)';
  setTimeout(()=>{if(wheelSoundTimer){clearInterval(wheelSoundTimer);wheelSoundTimer=null}playCardwiseSound('wheel-win');if(prize.packs){wheelPackCredits+=prize.packs;$('wheelResult').textContent='¡PREMIO ULTRA RARO! Has conseguido un sobre especial.'}else{walletTickets+=prize.tickets;$('wheelResult').textContent='¡Has ganado '+prize.tickets+' tickets!'}wheelClaim=localDay();localStorage.setItem('cw_wheel_day',wheelClaim);saveDigitalGame();renderPacks();$('wheelSpinBtn').textContent='Premio conseguido';wheelSpinning=false;},5300);
 };
@@ -549,7 +621,7 @@ async function openDigitalPackContents(setId,isFree){if(openingPack)return;const
 let revealSetName='',revealPulls=[],revealIndex=0,revealFlipped=false,revealPointerX=null,revealAllUsed=false,digitalSetFilter='all',digitalPage=1,digitalAlbumMode='sets';
 function showPackReveal(setName,pulls,options={}){
  revealSetName=localName(setName);revealPulls=pulls;revealIndex=0;revealFlipped=false;revealAllUsed=false;
- const pack=$('tearPack');pack.classList.toggle('random-pack',!!options.random);pack.classList.toggle('collection-pack',!options.random);pack.innerHTML=options.random?'<img class="tear-pack-logo" src="logo.png" alt="CARDWISE"><span class="pack-seal">CARDWISE · SOBRE ESPECIAL</span>':'<span class="pack-set-brand">POKÉMON TCG</span>'+(options.logo?'<img class="tear-pack-set-logo" src="'+esc(options.logo+'.png')+'" alt="'+esc(revealSetName)+'">':'<strong>'+esc(revealSetName)+'</strong>')+'<span class="pack-set-footer">COLLECTION · CARDWISE</span>';
+ const pack=$('tearPack');pack.classList.toggle('random-pack',!!options.random);pack.classList.toggle('collection-pack',!options.random);const packHue=[...String(setName||'CARDWISE')].reduce((n,ch)=>(n*31+ch.charCodeAt(0))%360,0);pack.style.setProperty('--pack-hue',packHue);const packLogo=options.logo?(/\\.(png|webp|jpe?g)(?:[?#]|$)/i.test(options.logo)?options.logo:options.logo+'.png'):'';pack.innerHTML=options.random?'<img class="tear-pack-logo" src="logo.png" alt="CARDWISE"><span class="pack-seal">CARDWISE · SOBRE ESPECIAL</span>':'<span class="pack-set-brand">POKÉMON TCG</span>'+(packLogo?'<img class="tear-pack-set-logo" src="'+esc(packLogo)+'" alt="'+esc(revealSetName)+'" onerror="if(!this.dataset.webp){this.dataset.webp=1;this.src=this.src.replace(/\\.png(?=\\?|$)/i,\' .webp\'.trim())}else{this.style.display=\'none\'}">':'<strong>'+esc(revealSetName)+'</strong>')+'<span class="pack-set-footer">COLLECTION · CARDWISE</span>';
  $('revealTitle').textContent='Sobre '+revealSetName;$('revealSubtitle').textContent='Desliza para abrir y descubrir tus cartas';$('revealDone').classList.add('hidden');$('tearOpenBtn').classList.add('hidden');$('tearOpenBtn').textContent='Saltar al resumen';
  $('packTearStage').classList.remove('hidden');$('singleRevealStage').classList.add('hidden');$('revealSummary').classList.add('hidden');
  $('tearPack').classList.remove('torn');$('packReveal').classList.add('open');$('packReveal').setAttribute('aria-hidden','false');
@@ -567,7 +639,7 @@ function showRevealCard(index){
  if(tier==='ultra'||c.grade)playCardwiseSound('hit');
  $('rarityAura').className='rarity-aura '+(tier==='ultra'?'aura-ultra':tier==='rare'?'aura-rare':'');
  $('singleCard').classList.remove('flipped','logo-hidden');
- $('singleCardFront').innerHTML=(c.image?'<img decoding="async" fetchpriority="high" src="'+esc(c.image)+'" alt="'+esc(c.name)+'" onerror="if(!this.dataset.webp){this.dataset.webp=1;this.src=this.src.replace(/high\\.png$/i,\'high.webp\')}else{this.style.display=\'none\';this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class=\\\'noart\\\'>Imagen no disponible</span>\')}">':'<div class="noart">▧</div>')+(c.isNew?'<span class="digital-new">NUEVO</span>':'<span class="digital-repeat">REPETIDA</span>')+(c.grade?'<span class="reveal-grade">'+esc(c.grade)+'</span>':'');
+ const revealImage=imgUrl(c);$('singleCardFront').innerHTML=(revealImage?'<img class="reveal-card-art" decoding="async" loading="eager" fetchpriority="high" src="'+esc(revealImage)+'" alt="'+esc(c.name)+'" onerror="if(!this.dataset.fallback){this.dataset.fallback=1;this.src=this.src.replace(/high\\.png(?:[?#].*)?$/i,\'low.png\')}else if(this.dataset.fallback===\'1\'){this.dataset.fallback=\'2\';this.src=this.src.replace(/low\\.png(?:[?#].*)?$/i,\'high.webp\')}else if(this.dataset.fallback===\'2\'){this.dataset.fallback=\'3\';this.src=this.src.replace(/high\\.webp(?:[?#].*)?$/i,\'low.webp\')}else{this.style.display=\'none\';this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class=\\\'noart\\\'>Imagen no disponible</span>\')}">':'<div class="noart">Imagen no disponible</div>')+(c.isNew?'<span class="digital-new">NUEVO</span>':'<span class="digital-repeat">REPETIDA</span>')+(c.grade?'<span class="reveal-grade">'+esc(c.grade)+'</span>':'');
  $('singleCardName').textContent=c.name;$('singleCardRarity').textContent=(c.rarity||'Rareza no indicada')+' · #'+(c.number||'—');
  $('revealProgress').textContent=(index+1)+' / '+revealPulls.length;
  $('nextRevealBtn').textContent=index===revealPulls.length-1?'Ver resumen':'Siguiente';
@@ -593,7 +665,7 @@ function nextRevealCard(){
  const fresh=revealPulls.filter(c=>c.isNew).length,repeated=revealPulls.length-fresh;
  $('tearOpenBtn').classList.add('hidden');$('singleRevealStage').classList.add('hidden');$('revealSummary').classList.remove('hidden');
  $('revealTitle').textContent='¡Sobre completado!';$('revealSubtitle').textContent='';$('revealDone').textContent='Continuar';$('revealDone').classList.remove('hidden');
- $('revealSummary').innerHTML='<div class="summary-stats"><div class="summary-stat new"><span>✦</span><strong>'+fresh+'</strong><small>CARTAS NUEVAS</small></div><div class="summary-stat repeat"><span>↻</span><strong>'+repeated+'</strong><small>REPETIDAS</small></div></div><div class="summary-strip">'+revealPulls.map(c=>'<div class="summary-card"><img src="'+esc(c.image||'')+'" alt="'+esc(c.name)+'"><span class="'+(c.isNew?'summary-new':'summary-repeat')+'">'+(c.isNew?'NUEVA':'REPETIDA')+'</span><b>'+esc(c.name)+'</b></div>').join('')+'</div><p class="summary-saved">✓ Todas las cartas se han guardado en tu álbum digital.</p>';
+ $('revealSummary').innerHTML='<div class="summary-stats"><div class="summary-stat new"><span>✦</span><strong>'+fresh+'</strong><small>CARTAS NUEVAS</small></div><div class="summary-stat repeat"><span>↻</span><strong>'+repeated+'</strong><small>REPETIDAS</small></div></div><div class="summary-strip">'+revealPulls.map(c=>'<div class="summary-card">'+imgTag(c,'summary-card-art')+'<span class="'+(c.isNew?'summary-new':'summary-repeat')+'">'+(c.isNew?'NUEVA':'REPETIDA')+'</span><b>'+esc(c.name)+'</b></div>').join('')+'</div><p class="summary-saved">✓ Todas las cartas se han guardado en tu álbum digital.</p>';
 }
 $('tearOpenBtn').onclick=()=>{if($('singleRevealStage').classList.contains('hidden')||revealAllUsed||revealIndex>=revealPulls.length-1)return;revealAllUsed=true;$('tearOpenBtn').classList.add('hidden');playCardwiseSound('hit');revealIndex=revealPulls.length-1;nextRevealCard()};
 $('tearPack').addEventListener('pointerdown',e=>{revealPointerX=e.clientX;$('tearPack').setPointerCapture?.(e.pointerId)});
