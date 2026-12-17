@@ -1110,6 +1110,37 @@ html,body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}body{overs
 @keyframes hintPulse{50%{opacity:.55;transform:translateY(3px)}}
 @media(max-width:600px){.pack-product-art.set-pack-art{height:145px}.tear-pack{height:min(350px,49vh);width:min(230px,66vw)}.pack-product{padding:9px}}
 @media(prefers-reduced-motion:reduce){.pack-product-art.set-pack-art img,.pack-product-art .pack-art-shine,.tear-pack,.tear-hint{animation:none!important}}
+
+/* CARDWISE: booster packs redesigned as collectible foil wrappers */
+.pack-product{border:1px solid #b89a6266!important;border-radius:22px!important;padding:11px!important;background:linear-gradient(150deg,#1d2b40,#0e1725 58%,#252116)!important;box-shadow:0 15px 34px #0006,inset 0 1px #ffffff18!important}
+.pack-product-art.set-pack-art{height:220px!important;position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;isolation:isolate;overflow:hidden;border:1px solid #e8cd91!important;border-radius:15px!important;background:radial-gradient(ellipse at 50% 42%,hsl(var(--pack-hue,38) 78% 48% / .72),hsl(var(--pack-hue,38) 56% 21% / .9) 50%,#081321 100%)!important;box-shadow:inset 0 0 35px #fff2,0 8px 18px #0008!important}
+.pack-product-art.set-pack-art:before{content:"";position:absolute;inset:7px;border:1px solid #f9e6b899;border-radius:10px;background:repeating-linear-gradient(135deg,#ffffff06 0 2px,transparent 2px 7px);z-index:-1}
+.booster-top-seal,.booster-bottom-seal{position:relative;z-index:3;width:100%;padding:7px 4px;text-align:center;color:#fff0c8;font-size:8px;font-weight:950;letter-spacing:2px;background:linear-gradient(90deg,transparent,#0006 18%,#0006 82%,transparent);text-shadow:0 2px 5px #000}
+.booster-top-seal{position:absolute;top:0;border-bottom:1px dashed #f8e6bd88}
+.booster-bottom-seal{position:absolute;bottom:0;border-top:1px dashed #f8e6bd88;font-size:7px;letter-spacing:1.5px}
+.booster-art-orbit{position:absolute;width:135px;height:135px;border:1px solid #f9e5a855;border-radius:50%;box-shadow:0 0 0 12px #fff1,0 0 0 24px #fff1,0 0 36px #fff1;transform:rotateX(65deg);animation:boosterOrbit 8s linear infinite;pointer-events:none}
+.booster-art-logo{position:relative;z-index:2;width:88%;height:115px;display:grid;place-items:center}
+.booster-art-logo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px #000b)!important;animation:boosterLogoFloat 3s ease-in-out infinite}
+.booster-art-logo .set-art-placeholder{font-size:36px;color:#ffe7aa;text-shadow:0 0 20px #fff8}
+.booster-edition{position:relative;z-index:3;max-width:90%;padding:5px 10px;border:1px solid #ffe4a866;border-radius:99px;background:#07101dcc;color:#fff0c8;font-size:9px;font-weight:900;letter-spacing:.7px;text-align:center;text-shadow:0 1px 5px #000}
+.pack-product-art .pack-art-shine{position:absolute;inset:-70% -30%;z-index:4;background:linear-gradient(105deg,transparent 42%,#ffffff10 48%,#ffffff88 50%,#ffffff16 53%,transparent 60%);transform:translateX(-85%) rotate(14deg);animation:boosterFoilSweep 5s ease-in-out infinite;pointer-events:none}
+.pack-product>b{margin-top:3px;color:#f8edda;font-size:12px!important}
+.pack-product>small{color:#aebdd0!important}
+.pack-product>button{margin-top:4px;min-height:44px;border:1px solid #ffedc4!important;border-radius:13px!important;background:linear-gradient(115deg,#f6e1aa,#bd8844 48%,#f6e1aa)!important;background-size:220% 100%!important;color:#171c25!important;font-size:11px!important;font-weight:950!important;box-shadow:0 6px 16px #0007,inset 0 1px #fff!important}
+.pack-product>button:hover{background-position:100% 0!important;transform:translateY(-1px)}
+.pack-loading-state{min-height:45vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;color:#f4ead5}
+.pack-loading-state h2{margin:18px 0 5px;font-size:22px}.pack-loading-state p{max-width:280px;color:#aab8ca;font-size:13px;line-height:1.5}.pack-loading-state small{color:#73849b;font-size:10px}
+.pack-loading-orbit{width:86px;height:86px;display:grid;place-items:center;border:1px solid #e5c27b;border-radius:25px;background:radial-gradient(circle,#f0d99c44,#15243a);box-shadow:0 0 35px #dcb76c44;animation:packLoadPulse 1.2s ease-in-out infinite}
+.pack-loading-orbit span{font-size:40px;color:#f5d894;text-shadow:0 0 18px #f4d28c;animation:packLoadSpin 2s linear infinite}
+.pack-error-icon{width:52px;height:52px;display:grid;place-items:center;border:1px solid #d88a7b;border-radius:50%;color:#ffc4b7;font-size:27px;font-weight:900;background:#a53d3022}
+.pack-error-state button{width:min(100%,290px);margin-top:10px}
+@keyframes boosterLogoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.035)}}
+@keyframes boosterFoilSweep{0%,60%{transform:translateX(-85%) rotate(14deg)}100%{transform:translateX(85%) rotate(14deg)}}
+@keyframes boosterOrbit{to{transform:rotateX(65deg) rotateZ(360deg)}}
+@keyframes packLoadPulse{50%{transform:scale(1.07);box-shadow:0 0 48px #dcb76c77}}
+@keyframes packLoadSpin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.pack-product-art.set-pack-art{height:192px!important}.pack-product{padding:9px!important}}
+@media(prefers-reduced-motion:reduce){.booster-art-orbit,.booster-art-logo img,.pack-art-shine,.pack-loading-orbit,.pack-loading-orbit span{animation:none!important}}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -1211,7 +1242,14 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const save=()=>{safeStorageSet('cw_album',JSON.stringify(collection));safeStorageSet('cw_transactions',JSON.stringify(transactions));};
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2500)}
 async function fetchJsonWithTimeout(url,timeout=12000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);try{const response=await fetch(url,{signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);return await response.json()}finally{clearTimeout(timer)}}
-async function api(path){let first;try{return await fetchJsonWithTimeout(API+path)}catch(error){first=error}try{return await fetchJsonWithTimeout('https://api.tcgdex.net/v2/en'+path)}catch(error){throw Error('No se pudo conectar con TCGdex ('+(first?.message||'ES')+'; '+(error?.message||'EN')+').')}}
+async function api(path){
+ const urls=[API+path,'https://api.tcgdex.net/v2/en'+path];
+ const results=await Promise.allSettled(urls.map(url=>fetchJsonWithTimeout(url,8500)));
+ const success=results.find(result=>result.status==='fulfilled');
+ if(success)return success.value;
+ const reasons=results.map(result=>result.status==='rejected'?(result.reason?.message||'error'):'').filter(Boolean);
+ throw Error('No se pudo conectar con el catálogo Pokémon. '+reasons.join(' / '));
+}
 async function apiCard(id){const [es,en]=await Promise.all([fetchJsonWithTimeout(API+'/cards/'+encodeURIComponent(id),10000).catch(()=>null),fetchJsonWithTimeout('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(id),10000).catch(()=>null)]);if(!es&&!en)throw Error('Carta no encontrada en TCGdex');const merged={...(en||{}),...(es||{})};merged.nameEn=en?.name||es?.name||'';merged.image=es?.image||en?.image||null;merged.name=es?.name||en?.name||'';merged.types=Array.isArray(es?.types)&&es.types.length?es.types:(Array.isArray(en?.types)?en.types:[]);merged.category=es?.category||en?.category||'';merged.set={...(en?.set||{}),...(es?.set||{})};merged.pricing={...(en?.pricing||{}),...(es?.pricing||{}),cardmarket:es?.pricing?.cardmarket||en?.pricing?.cardmarket||null,tcgplayer:es?.pricing?.tcgplayer||en?.pricing?.tcgplayer||null};const ev=es?.variants_detailed||[],nv=en?.variants_detailed||[];const vm=new Map(nv.map(v=>[v.variantId||v.type,v]));ev.forEach(v=>vm.set(v.variantId||v.type,{...(vm.get(v.variantId||v.type)||{}),...v,pricing:{...(vm.get(v.variantId||v.type)?.pricing||{}),...(v.pricing||{}),cardmarket:v.pricing?.cardmarket||vm.get(v.variantId||v.type)?.pricing?.cardmarket||null}}));merged.variants_detailed=[...vm.values()];return merged}
 async function resolvePokemonTypes(card){
  if(!card)return [];
@@ -1470,7 +1508,7 @@ function renderPacks(){
  const pages=Math.max(1,Math.ceil(sets.length/PACKS_PER_PAGE));packPage=Math.min(packPage,pages);
  const visible=sets.slice((packPage-1)*PACKS_PER_PAGE,packPage*PACKS_PER_PAGE);
  const meta=$('packSearchMeta');if(meta)meta.textContent=packSearchQuery?(sets.length+' expansiones coinciden con «'+packSearchQuery+'»'):(allSets.length+' expansiones disponibles');
- box.innerHTML=visible.map(set=>{const title=localName(set.name||'Expansión'),hue=[...String(set.id||title)].reduce((n,ch)=>(n*31+ch.charCodeAt(0))%360,0);return '<article class="pack-product" style="--pack-hue:'+hue+'"><div class="pack-product-art set-pack-art"><div class="pack-art-shine"></div>'+setArtMarkup(set,'set-pack-logo')+'<strong class="pack-art-placeholder" hidden>✦</strong></div><b>'+esc(title)+'</b><small>'+esc(set.releaseDate||'Expansión Pokémon')+' · 5 cartas</small><button data-open-pack="'+esc(set.id)+'">Abrir sobre gratis <span>✦</span></button></article>'}).join('')+(sets.length?'<nav class="pack-pagination"><button class="pack-prev" '+(packPage===1?'disabled':'')+'>‹ Anterior</button><span>Página '+packPage+' de '+pages+' · '+sets.length+' resultados</span><button class="pack-next" '+(packPage===pages?'disabled':'')+'>Siguiente ›</button></nav>':'<div class="empty pack-no-results">'+(packSearchQuery?'No hay expansiones cuyo nombre contenga «'+esc(packSearchQuery)+'». Prueba otra palabra.':'No hay expansiones disponibles.')+'</div>');
+ box.innerHTML=visible.map(set=>{const title=localName(set.name||'Expansión'),hue=[...String(set.id||title)].reduce((n,ch)=>(n*31+ch.charCodeAt(0))%360,0);return '<article class="pack-product" style="--pack-hue:'+hue+'"><div class="pack-product-art set-pack-art"><div class="booster-top-seal">CARDWISE · TCG</div><div class="pack-art-shine"></div><div class="booster-art-orbit"></div><div class="booster-art-logo">'+setArtMarkup(set,'set-pack-logo')+'</div><strong class="pack-art-placeholder" hidden>✦</strong><span class="booster-edition">'+esc(title)+'</span><span class="booster-bottom-seal">5 CARTAS · RANDOM PULLS</span></div><b>'+esc(title)+'</b><small>'+esc(set.releaseDate||'Expansión Pokémon')+' · 5 cartas</small><button data-open-pack="'+esc(set.id)+'">Abrir sobre gratis <span>✦</span></button></article>'}).join('')+(sets.length?'<nav class="pack-pagination"><button class="pack-prev" '+(packPage===1?'disabled':'')+'>‹ Anterior</button><span>Página '+packPage+' de '+pages+' · '+sets.length+' resultados</span><button class="pack-next" '+(packPage===pages?'disabled':'')+'>Siguiente ›</button></nav>':'<div class="empty pack-no-results">'+(packSearchQuery?'No hay expansiones cuyo nombre contenga «'+esc(packSearchQuery)+'». Prueba otra palabra.':'No hay expansiones disponibles.')+'</div>');
  box.querySelectorAll('[data-open-pack]').forEach(btn=>btn.onclick=()=>openDigitalPack(btn.dataset.openPack));
  box.querySelector('.pack-prev')?.addEventListener('click',()=>{packPage=Math.max(1,packPage-1);renderPacks()});
  box.querySelector('.pack-next')?.addEventListener('click',()=>{packPage=Math.min(pages,packPage+1);renderPacks()});
@@ -1547,24 +1585,32 @@ function cardRevealTier(card){
  if(holo||/rare holo|holographic|holo rare|rara holo|rara holografica|holografica|rare|rara|uncommon|infrecuente|poco comun/.test(rarity))return 'rare';
  return 'common';
 }
+function showPackLoading(setName){
+ $('revealTitle').textContent='Preparando '+localName(setName||'tu sobre');
+ $('revealSubtitle').textContent='Conectando con el catálogo y seleccionando tus cinco cartas…';
+ $('packTearStage').classList.add('hidden');$('singleRevealStage').classList.add('hidden');
+ $('revealDone').classList.add('hidden');
+ $('revealSummary').classList.remove('hidden');
+ $('revealSummary').innerHTML='<div class="pack-loading-state"><div class="pack-loading-orbit"><span>✦</span></div><h2>Preparando tu sobre</h2><p>Estamos buscando tus cinco cartas.</p><small>No cierres esta pantalla.</small></div>';
+ $('packReveal').classList.add('open');$('packReveal').setAttribute('aria-hidden','false');setPackNavigationLocked(true);
+}
 async function openDigitalPackContents(setId,isFree){
  if(openingPack)return;
  const random=setId==='__cardwise_random__';
  const set=random?{id:setId,name:'Sobre CARDWISE'}:allSets.find(x=>x.id===setId);
- if(!set)return;
- openingPack=true;renderPacks();
+ if(!set){toast('No encuentro esta expansión. Actualiza el catálogo e inténtalo de nuevo.');if(!allSets.length)initCatalog();return}
+ openingPack=true;renderPacks();showPackLoading(set.name);
  const shuffled=items=>{const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out};
  const loadSetCards=async st=>{
   const data=await api('/sets/'+encodeURIComponent(st.id));
   const refs=Array.isArray(data?.cards)?data.cards:[];
-  return {st,refs};
+  if(!refs.length)throw Error('La expansión '+localName(st.name)+' no contiene cartas disponibles.');
+  return refs;
  };
  const buildCard=async(brief,st)=>{
   if(!brief)return null;
   let card={...brief};
   const id=brief.id||(brief.localId?st.id+'-'+brief.localId:'');
-  // Las listas de cartas de TCGdex ya incluyen nombre e imagen: no descargar
-  // cinco fichas completas si no hacen falta. Solo completar datos incompletos.
   if(id&&(!card.image||!card.name)){
    try{card={...card,...await apiCard(id)}}catch(error){console.warn('CARDWISE: ficha opcional no disponible',id,error)}
   }
@@ -1577,29 +1623,22 @@ async function openDigitalPackContents(setId,isFree){
  try{
   let loaded=[];
   if(random){
-   if(!allSets.length)throw Error('El catálogo aún se está cargando. Espera unos segundos y vuelve a intentarlo.');
+   if(!allSets.length)throw Error('El catálogo todavía se está cargando. Pulsa Reintentar en unos segundos.');
    const candidates=shuffled(allSets);
-   // Dos expansiones a la vez como máximo; el sobre sigue mezclando sets distintos.
    for(let i=0;i<candidates.length&&loaded.length<5;i+=2){
     const batch=candidates.slice(i,i+2);
     const results=await Promise.all(batch.map(async st=>{
-     try{
-      const {refs}=await loadSetCards(st);
-      if(!refs.length)return null;
-      return await buildCard(shuffled(refs)[0],st);
-     }catch(error){console.warn('CARDWISE: expansión omitida al generar sobre',st.id,error);return null}
+     try{return await buildCard(shuffled(await loadSetCards(st))[0],st)}
+     catch(error){console.warn('CARDWISE: expansión omitida',st.id,error);return null}
     }));
     loaded.push(...results.filter(Boolean));
    }
   }else{
-   const {refs}=await loadSetCards(set);
-   if(!refs.length)throw Error('Esta expansión no tiene cartas disponibles en TCGdex.');
-   const chosen=shuffled(refs).slice(0,5);
-   // Las referencias del set suelen traer ya los datos necesarios; solo completar si falta algo.
-   loaded=await Promise.all(chosen.map(brief=>buildCard(brief,set)));
+   const refs=await loadSetCards(set);
+   loaded=await Promise.all(shuffled(refs).slice(0,5).map(brief=>buildCard(brief,set)));
   }
-  const valid=loaded.filter(card=>card&&(card.id||card.localId)&& (card.name||card.image)).slice(0,5);
-  if(!valid.length)throw Error('TCGdex no ha devuelto cartas utilizables para este sobre. Prueba otra expansión o inténtalo de nuevo.');
+  const valid=loaded.filter(card=>card&&(card.id||card.localId)&&(card.name||card.image)).slice(0,5);
+  if(!valid.length)throw Error('El catálogo no ha devuelto cartas válidas. Comprueba tu conexión e inténtalo de nuevo.');
   const seen=new Set(digitalAlbum.map(card=>card.cardId));
   const pulls=valid.map(card=>{
    const st=card.__set||card.set||set,id=card.id||st.id+'-'+card.localId,isNew=!seen.has(id);seen.add(id);
@@ -1609,7 +1648,13 @@ async function openDigitalPackContents(setId,isFree){
   showPackReveal(set.name,pulls,{random,logo:set.logo,symbol:set.symbol});renderDigitalAlbum();
  }catch(error){
   console.error('CARDWISE pack opening failed',error);
-  toast(error.message||'No se ha podido abrir el sobre. Comprueba tu conexión e inténtalo de nuevo.');
+  $('revealTitle').textContent='No se ha podido abrir el sobre';
+  $('revealSubtitle').textContent='Ha ocurrido un problema al cargar las cartas.';
+  $('packTearStage').classList.add('hidden');$('singleRevealStage').classList.add('hidden');
+  $('revealSummary').classList.remove('hidden');
+  $('revealSummary').innerHTML='<div class="pack-loading-state pack-error-state"><div class="pack-error-icon">!</div><h2>No se ha podido abrir</h2><p>'+esc(error.message||'Error de conexión con el catálogo Pokémon.')+'</p><button class="btn gold" id="retryPackOpen">Reintentar</button><button class="btn" id="closePackError">Volver a sobres</button></div>';
+  $('retryPackOpen').onclick=()=>{closePackReveal();setTimeout(()=>openDigitalPackContents(setId,true),80)};
+  $('closePackError').onclick=closePackReveal;
  }finally{openingPack=false;renderPacks()}
 }
 let revealSetName='',revealPulls=[],revealIndex=0,revealFlipped=false,revealPointerX=null,revealAllUsed=false,digitalSetFilter='all',digitalPage=1,digitalAlbumMode='sets';
