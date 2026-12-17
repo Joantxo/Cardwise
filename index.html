@@ -2117,8 +2117,8 @@ function tearDigitalPack(){
 function showRevealCard(index){
  revealIndex=index;revealFlipped=false;
  const c=revealPulls[index];if(!c)return;
- const tier=cardRevealTier(c),headliner=cardwiseHeadliner(c)==='mythic';
- const isSpecial=['rare','ultra','legendary','mythic'].includes(tier)||!!c.grade;
+ const tier=cardRevealTier(c),headliner=cardwiseHeadliner(c)==='apex';
+ const isSpecial=['rare','ultra','legendary','mythic','apex'].includes(tier)||!!c.grade;
  const visualTier=headliner?'apex':tier==='mythic'?'legendary':tier;
  const tierLabel=visualTier==='apex'?'¡HIT DE LEYENDA!':visualTier==='mythic'?'¡HIT LEGENDARIO!':visualTier==='legendary'?'¡ULTRA RARA!':visualTier==='ultra'?'¡CARTA ULTRA!':'¡CARTA RARA!';
  if(isSpecial){playCardwiseSound(headliner?'wheel-win':'hit');if(headliner)setTimeout(()=>playCardwiseSound('wheel-win'),210)}
