@@ -991,6 +991,37 @@ html,body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}body{overs
 .grade-scan-card{width:130px}
 @media(max-height:700px){.grade-flow-panel{padding-top:calc(env(safe-area-inset-top) + 5px);padding-bottom:calc(env(safe-area-inset-bottom) + 5px)}.grade-slab-scene{height:52dvh}.grade-slab{width:min(205px,58vw)}.grade-flow-kicker{margin-bottom:2px}.grade-flow-sub{margin-bottom:4px}.grade-view-caption{margin:0 auto 3px}.grade-continue{min-height:34px}}
 
+
+/* CARDWISE grading studio refresh */
+.grading-intro{border:1px solid #665337;background:radial-gradient(circle at 90% 15%,#67502c66,transparent 36%),linear-gradient(120deg,#1b2c40,#111b29 68%,#332817);border-radius:20px;padding:20px;box-shadow:0 15px 40px #0003}
+.grade-confirm-hero{margin:12px auto;width:min(100%,440px);padding:12px;background:linear-gradient(125deg,#14263a,#0d1724);border-color:#6d5b3b;box-shadow:0 12px 35px #0005}
+.grade-confirm-hero img{width:clamp(112px,30vw,172px);height:clamp(158px,43vw,238px);object-fit:contain;filter:drop-shadow(0 10px 16px #0008)}
+.grade-confirm-hero b{font-size:15px}.grade-confirm-hero small{font-size:11px}
+.grade-flow-panel #gradeFlowContent{width:min(100%,520px)}
+.grade-scan-stage-large{height:min(48dvh,410px);min-height:280px}
+.grade-scan-card-large{width:clamp(190px,52vw,280px);height:auto;aspect-ratio:3/4;border-width:7px;border-radius:17px}
+.grade-scan-card-large img{width:100%;height:100%;object-fit:contain}
+.grade-start-cta{width:100%;max-width:440px;min-height:46px;font-weight:900;letter-spacing:.3px}
+.grade-previous-result{display:flex;align-items:center;gap:12px;width:min(100%,440px);margin:8px auto;padding:10px 14px;border:1px solid #75603d;border-radius:14px;background:#1a2635}
+.grade-previous-result span{font-size:9px;letter-spacing:1px;color:#c5b18a;font-weight:900}
+.grade-previous-result b{font-size:28px;color:#f5d69b}
+.grade-previous-result small{font-size:10px;color:#b9c6d5}
+.grade-disclaimer{font-size:9px;color:#899bb0;margin:9px 0 0;text-align:center}
+.grading-collection-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:34px 0 14px;padding-top:22px;border-top:1px solid #2b3c50}
+.grading-collection-head h3{margin:4px 0;font-size:21px}.grading-collection-head p{margin:0;color:#9eafc3;font-size:11px}
+.grading-collection-head>strong{font-size:9px;letter-spacing:1.3px;padding:8px 11px;border:1px solid #65553a;border-radius:30px;color:#e8c98f;white-space:nowrap}
+.graded-slab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:15px}
+.graded-slab-tile{display:grid;grid-template-columns:minmax(105px,132px) minmax(0,1fr);align-items:center;gap:13px;padding:13px;border:1px solid #35465b;border-radius:18px;background:linear-gradient(145deg,#172538,#101925);box-shadow:0 12px 28px #0003;cursor:pointer;transition:transform .2s,border-color .2s}
+.graded-slab-tile:hover{transform:translateY(-3px);border-color:#a98c5b}
+.graded-slab-mini-wrap{width:100%;display:grid;place-items:center;perspective:700px}
+.graded-slab-mini-wrap .grade-slab-mini{width:100%;max-width:122px}
+.graded-slab-tile-info{min-width:0}.graded-slab-tile-info>b{display:block;font-size:13px;line-height:1.25}.graded-slab-tile-info>small{display:block;color:#9eafc3;font-size:9px;margin:4px 0 9px}
+.graded-slab-tile-grade{display:flex;align-items:center;gap:8px}.graded-slab-tile-grade span{font-size:8px;letter-spacing:1px;color:#9eafc3}.graded-slab-tile-grade strong{font-size:24px;color:#f0d39a;line-height:1}
+.graded-slab-tile-value{font-size:11px;color:#a8e1c0;font-weight:850;margin:7px 0}
+.graded-slab-tile-actions{display:flex;gap:6px;flex-wrap:wrap}.graded-slab-tile-actions .btn{font-size:10px;padding:7px 9px;min-height:30px}
+.graded-empty{grid-column:1/-1}
+@media(max-width:600px){.graded-slab-grid{grid-template-columns:1fr}.graded-slab-tile{grid-template-columns:112px minmax(0,1fr);padding:10px;gap:10px}.graded-slab-mini-wrap .grade-slab-mini{max-width:105px}.grading-collection-head{align-items:center}.grading-collection-head h3{font-size:18px}}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -1015,8 +1046,10 @@ html,body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}body{overs
  <div class="digital-head"><div><span class="eyebrow">CARDWISE LAB</span><h2>Grading</h2><p>Envía tus cartas a calificar y descubre su nota aleatoria.</p></div><div class="digital-count"><strong id="graderCount">0</strong><small>por gradear</small></div></div>
  <div class="grading-intro"><div class="grading-seal">10</div><div><b>Simulación de grading</b><p>Notas del 1 al 10. Los 9 y especialmente los 10 son mucho más difíciles de conseguir.</p><small>Modo test: calificación gratuita. Las notas y los valores son simulados, no oficiales de PSA.</small></div></div>
  <div class="grading-stats" id="gradingStats"></div>
- <div class="sectionhead"><h3>Tus cartas disponibles</h3><small>Elige una carta para gradear</small></div>
+ <div class="sectionhead"><h3>Preparadas para gradear</h3><small>Cartas sin calificación</small></div>
  <div id="graderGrid" class="digital-grid grading-grid"></div>
+ <div class="grading-collection-head"><div><span class="eyebrow">TU VITRINA</span><h3>Cartas gradeadas</h3><p>Abre cada slab, vuelve a intentarlo o véndelo por tickets.</p></div><strong id="gradedCountBadge">0 SLABS</strong></div>
+ <div id="gradedSlabGrid" class="graded-slab-grid"></div>
 </section>
 <section class="view" id="discover">
  <div class="catalog-intro"><div><span class="eyebrow">CATÁLOGO OFICIAL</span><h2>Explora Pokémon TCG</h2><p>Busca una carta o entra en una expansión.</p></div></div>
@@ -1236,22 +1269,39 @@ function randomPSAGrade(){
 
 let gradeAnimationTimer=null;
 function gradeDigitalCard(copyId){
- document.body.classList.add('grade-flow-active');
  const c=digitalAlbum.find(x=>x.copyId===copyId);if(!c||c.grade)return;
- $('gradeFlowContent').innerHTML='<h2 class="grade-flow-title">Preparar para grading</h2><p class="grade-flow-sub">Autenticaremos, inspeccionaremos y encapsularemos tu carta.</p><div class="grade-confirm-card">'+(c.image?'<img src="'+esc(c.image)+'">':'')+'<div><b>'+esc(c.name)+'</b><small>'+esc(c.setName||'Colección')+' · '+esc(c.rarity||'')+'</small><small>Nota aleatoria del 1 al 10</small></div></div><div class="grade-cost-line"><span>Coste del servicio</span><strong>'+(GRADING_TEST_MODE?'GRATIS · 0 TICKETS':gradingCostFor(c)+' TICKETS')+'</strong></div><button class="btn gold" id="confirmGradeBtn" style="width:100%">Iniciar grading</button>';
- $('gradeFlowOverlay').classList.add('open');$('confirmGradeBtn').onclick=()=>startGradingAnimation(copyId);
+ openGradeConfirmation(copyId,false);
 }
-function startGradingAnimation(id){
- const c=digitalAlbum.find(x=>x.copyId===id);if(!c||c.grade)return;const cost=gradingCostFor(c);
- if(walletTickets<cost){closeGradeFlow();toast('No tienes tickets suficientes.');return}if(!GRADING_TEST_MODE)walletTickets-=cost;
- $('gradeFlowContent').innerHTML='<h2 class="grade-flow-title">Inspección en curso</h2><p class="grade-flow-sub">Escaneando superficie, centrado y detalles de impresión.</p><div class="grade-scan-stage"><div class="grade-scan-ring"></div><div class="grade-scan-card">'+(c.image?'<img src="'+esc(c.image)+'">':'')+'</div></div><div class="grade-scan-status" id="gradeScanStatus">ANALIZANDO CARTA · 01/04</div>';
+function regradeDigitalCard(copyId){
+ const c=digitalAlbum.find(x=>x.copyId===copyId);if(!c||!c.grade)return;
+ openGradeConfirmation(copyId,true);
+}
+function openGradeConfirmation(copyId,isRegrade){
+ const c=digitalAlbum.find(x=>x.copyId===copyId);if(!c)return;
+ document.body.classList.add('grade-flow-active');
+ const previous=isRegrade?'<div class="grade-previous-result"><span>NOTA ACTUAL</span><b>'+esc(c.grade)+'</b><small>El nuevo resultado puede subir, mantenerse o bajar.</small></div>':'';
+ $('gradeFlowContent').innerHTML='<div class="grade-flow-kicker">CARDWISE LAB · '+(isRegrade?'NUEVO INTENTO':'PRIMERA EVALUACIÓN')+'</div><h2 class="grade-flow-title">'+(isRegrade?'¿Volvemos a intentarlo?':'Preparar para grading')+'</h2><p class="grade-flow-sub">'+(isRegrade?'La carta se inspeccionará de nuevo. No hay mejora garantizada.':'Inspección de superficie, centrado y detalles de impresión.')+'</p><div class="grade-confirm-card grade-confirm-hero">'+(c.image?'<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'')+'<div><b>'+esc(c.name)+'</b><small>'+esc(c.setName||'Colección')+' · '+esc(c.rarity||'Rareza no disponible')+'</small><small>#'+esc(c.number||'—')+'</small></div></div>'+previous+'<div class="grade-cost-line"><span>Coste del servicio</span><strong>'+(GRADING_TEST_MODE?'GRATIS · MODO TEST':gradingCostFor(c)+' TICKETS')+'</strong></div><button class="btn gold grade-start-cta" id="confirmGradeBtn">'+(isRegrade?'Reintentar grading':'Iniciar grading')+'</button><p class="grade-disclaimer">CARDWISE grading es una simulación de juego; no es una certificación oficial.</p>';
+ $('gradeFlowOverlay').classList.add('open');$('confirmGradeBtn').onclick=()=>startGradingAnimation(copyId,isRegrade);
+}
+function startGradingAnimation(id,isRegrade=false){
+ const c=digitalAlbum.find(x=>x.copyId===id);if(!c||(!isRegrade&&c.grade)||(isRegrade&&!c.grade))return;
+ const cost=gradingCostFor(c);if(walletTickets<cost){closeGradeFlow();toast('No tienes tickets suficientes.');return}if(!GRADING_TEST_MODE)walletTickets-=cost;
+ $('gradeFlowContent').innerHTML='<div class="grade-flow-kicker">CARDWISE LAB · '+(isRegrade?'RECALIBRANDO':'INSPECCIÓN')+'</div><h2 class="grade-flow-title">'+(isRegrade?'Nueva evaluación en curso':'Analizando tu carta')+'</h2><p class="grade-flow-sub">Comprobando superficie, centrado y acabado.</p><div class="grade-scan-stage grade-scan-stage-large"><div class="grade-scan-ring"></div><div class="grade-scan-card grade-scan-card-large">'+(c.image?'<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'')+'</div></div><div class="grade-scan-status" id="gradeScanStatus">ANALIZANDO CARTA · 01/04</div>';
  const stages=['ANALIZANDO CARTA · 01/04','COMPROBANDO SUPERFICIE · 02/04','VERIFICANDO CENTRADO · 03/04','SELLANDO EN SLAB · 04/04'];let n=0;
- gradeAnimationTimer=setInterval(()=>{n++;if($('gradeScanStatus'))$('gradeScanStatus').textContent=stages[Math.min(n,3)];if(n>=4){clearInterval(gradeAnimationTimer);gradeAnimationTimer=null;completeGrading(id)}},850);
+ if(gradeAnimationTimer)clearInterval(gradeAnimationTimer);
+ gradeAnimationTimer=setInterval(()=>{n++;if($('gradeScanStatus'))$('gradeScanStatus').textContent=stages[Math.min(n,3)];if(n>=4){clearInterval(gradeAnimationTimer);gradeAnimationTimer=null;completeGrading(id,isRegrade)}},850);
 }
-function completeGrading(id){
- const c=digitalAlbum.find(x=>x.copyId===id);if(!c||c.grade){closeGradeFlow();return}
- c.grade=String(randomPSAGrade());c.gradeLabel='CARDWISE '+c.grade;c.gradeDate=new Date().toISOString();c.gradingCost=gradingCostFor(c);c.gradedValue=digitalGradedValue(c);c.gradeCert='CW-'+Date.now().toString(36).toUpperCase();
- saveDigitalGame();renderGrader();renderDigitalAlbum();showGradedSlab(c,true);
+function completeGrading(id,isRegrade=false){
+ const c=digitalAlbum.find(x=>x.copyId===id);if(!c||(!isRegrade&&c.grade)||(isRegrade&&!c.grade)){closeGradeFlow();return}
+ const previous=Number(c.grade)||null,next=randomPSAGrade();
+ if(!Array.isArray(c.gradeHistory))c.gradeHistory=[];
+ if(previous)c.gradeHistory.push({grade:previous,date:c.gradeDate||null,cert:c.gradeCert||null});
+ c.grade=String(next);c.gradeLabel='CARDWISE '+c.grade;c.gradeDate=new Date().toISOString();c.gradingCost=gradingCostFor(c);c.gradedValue=digitalGradedValue(c);c.gradeCert='CW-'+Date.now().toString(36).toUpperCase();c.gradeAttempts=(Number(c.gradeAttempts)||0)+1;
+ saveDigitalGame();renderGrader();renderDigitalAlbum();
+ if(isRegrade&&next>previous)toast('¡Ha mejorado! '+previous+' → '+next);
+ else if(isRegrade&&next===previous)toast('La nota se mantiene en '+next+'.');
+ else if(isRegrade)toast('Esta vez la nota baja a '+next+'.');
+ showGradedSlab(c,true);
 }
 function gradeQrMarkup(){
  const rows=['1111111001011111111','1000001011010000001','1011101010010111011','1011101001110111011','1011101011010111011','1000001010110000001','1111111010101111111','0000000011010000000','1101011100101110101','0110110011110011010','1011101110011101011','0010010101110010100','1111111001010110111','1000001011101011001','1011101010111110101','1011101001000011101','1011101011011010111','1000001010010110001','1111111011101101111'];
@@ -1281,18 +1331,22 @@ $('gradeFlowClose').onclick=closeGradeFlow;
 function sellGradedDigitalCard(copyId){
  const card=digitalAlbum.find(c=>c.copyId===copyId);if(!card?.grade)return;
  const value=digitalGradedValue(card);
+ const ok=window.confirm('Vender '+card.name+' · CARDWISE '+card.grade+' por '+value.toLocaleString('es-ES')+' tickets? Esta acción no se puede deshacer.');
+ if(!ok)return;
  digitalAlbum=digitalAlbum.filter(c=>c.copyId!==copyId);
  walletTickets+=value;saveDigitalGame();renderDigitalAlbum();renderGrader();
- toast('Carta vendida por '+value+' tickets.');
+ toast('Carta vendida por '+value.toLocaleString('es-ES')+' tickets.');
 }
 function renderGrader(){
  const grid=$('graderGrid');if(!grid)return;
  const ungraded=digitalAlbum.filter(c=>!c.grade),graded=digitalAlbum.filter(c=>c.grade);
  $('graderCount').textContent=ungraded.length;
- $('gradingStats').innerHTML='<div><b>'+graded.length+'</b><small>Gradeadas</small></div><div><b>'+ungraded.length+'</b><small>Pendientes</small></div><div><b>'+graded.reduce((n,c)=>n+digitalGradedValue(c),0).toLocaleString('es-ES')+'</b><small>Valor estimado · tickets</small></div>';
- grid.innerHTML=ungraded.length?ungraded.map(c=>'<article class="digital-card grading-card">'+(c.image?'<img loading="lazy" src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+'<b>'+esc(c.name)+'</b><small>'+esc(c.setName||'Colección')+' · '+esc(c.rarity||'')+'</small><span class="grading-cost">'+(GRADING_TEST_MODE?'GRATIS · MODO TEST':gradingCostFor(c)+' tickets')+'</span><button class="btn gold" data-grade-card="'+esc(c.copyId)+'">Gradear carta</button></article>').join(''):'<div class="empty">No tienes cartas pendientes de grading. Abre sobres para añadir más cartas.</div>';
+ $('gradingStats').innerHTML='<div><b>'+graded.length+'</b><small>Slabs en vitrina</small></div><div><b>'+ungraded.length+'</b><small>Por gradear</small></div><div><b>'+graded.reduce((n,c)=>n+digitalGradedValue(c),0).toLocaleString('es-ES')+'</b><small>Valor de venta · tickets</small></div>';
+ grid.innerHTML=ungraded.length?ungraded.map(c=>'<article class="digital-card grading-card">'+(c.image?'<img loading="lazy" src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+'<b>'+esc(c.name)+'</b><small>'+esc(c.setName||'Colección')+' · '+esc(c.rarity||'')+'</small><span class="grading-cost">'+(GRADING_TEST_MODE?'GRATIS · MODO TEST':gradingCostFor(c)+' tickets')+'</span><button class="btn gold" data-grade-card="'+esc(c.copyId)+'">Gradear carta</button></article>').join(''):'<div class="empty">No tienes cartas pendientes. Abre sobres para conseguir más.</div>';
+ const slabGrid=$('gradedSlabGrid');if(slabGrid){$('gradedCountBadge').textContent=graded.length+' SLABS';slabGrid.innerHTML=graded.length?graded.slice().sort((a,b)=>Number(b.grade)-Number(a.grade)).map(c=>'<article class="graded-slab-tile" data-graded-view="'+esc(c.copyId)+'"><div class="graded-slab-mini-wrap">'+gradedSlabMarkup(c,true)+'</div><div class="graded-slab-tile-info"><b>'+esc(c.name)+'</b><small>'+esc(c.setName||'Colección')+' · '+esc(c.rarity||'')+'</small><div class="graded-slab-tile-grade"><span>GRADE</span><strong>'+esc(c.grade)+'</strong></div><div class="graded-slab-tile-value">≈ '+digitalGradedValue(c).toLocaleString('es-ES')+' tickets</div><div class="graded-slab-tile-actions"><button class="btn" data-regrade-card="'+esc(c.copyId)+'">Reintentar</button><button class="btn gold" data-sell-graded="'+esc(c.copyId)+'">Vender</button></div></div></article>').join(''):'<div class="empty graded-empty">Tu vitrina está vacía. Gradúa tu primera carta para inaugurarla.</div>'}
  document.querySelectorAll('[data-grade-card]').forEach(button=>button.onclick=()=>gradeDigitalCard(button.dataset.gradeCard));
- document.querySelectorAll('[data-graded-view]').forEach(card=>card.onclick=e=>{if(e.target.closest('[data-sell-graded]'))return;const c=digitalAlbum.find(x=>x.copyId===card.dataset.gradedView);if(c)showGradedSlab(c,false)});
+ document.querySelectorAll('[data-regrade-card]').forEach(button=>button.onclick=e=>{e.stopPropagation();regradeDigitalCard(button.dataset.regradeCard)});
+ document.querySelectorAll('[data-graded-view]').forEach(card=>card.onclick=e=>{if(e.target.closest('button'))return;const c=digitalAlbum.find(x=>x.copyId===card.dataset.gradedView);if(c)showGradedSlab(c,false)});
  document.querySelectorAll('[data-sell-graded]').forEach(button=>button.onclick=e=>{e.stopPropagation();sellGradedDigitalCard(button.dataset.sellGraded)});
 }
 
