@@ -479,6 +479,11 @@ button:active{transform:scale(.975)}
 .pack-opening-box .single-card-wrap{width:min(80vw,340px,52dvh)!important;aspect-ratio:3/4!important;height:auto!important;max-height:none!important}
 .pack-opening-box .single-card{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
 .pack-opening-box .single-card-face{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+
+/* CARDWISE: reveal artwork is decoded before display; no intentional blur on deal-in */
+@keyframes cardwiseDeal{0%{opacity:0;transform:translateY(35px) scale(.86) rotate(-5deg);filter:none}65%{opacity:1;transform:translateY(-5px) scale(1.025) rotate(1deg);filter:none}100%{opacity:1;transform:translateY(0) scale(1) rotate(0);filter:none}}
+@keyframes cardDealIn{0%{opacity:0;transform:translate3d(0,52px,0) scale(.86) rotate(-4deg);filter:none}70%{opacity:1;transform:translate3d(0,-6px,0) scale(1.025) rotate(1deg);filter:none}100%{opacity:1;transform:translate3d(0,0,0) scale(1) rotate(0);filter:none}}
+.single-card-front img.reveal-card-art{filter:none!important;image-rendering:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><button class="daily-bonus" id="dailyWheelBtn">🎡 <span>Ruleta diaria</span></button><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -642,8 +647,30 @@ $('wheelSpinBtn').onclick=()=>{
  setTimeout(()=>{if(wheelSoundTimer){clearInterval(wheelSoundTimer);wheelSoundTimer=null}playCardwiseSound('wheel-win');if(prize.packs){wheelPackCredits+=prize.packs;$('wheelResult').textContent='¡PREMIO ULTRA RARO! Has conseguido un sobre especial.'}else{walletTickets+=prize.tickets;$('wheelResult').textContent='¡Has ganado '+prize.tickets+' tickets!'}wheelClaim=localDay();localStorage.setItem('cw_wheel_day',wheelClaim);saveDigitalGame();renderPacks();$('wheelSpinBtn').textContent='Premio conseguido';wheelSpinning=false;},5300);
 };
 
+async function preloadCardArtwork(cards){
+ const jobs=(cards||[]).map(async card=>{
+  const original=card?.image?imgUrl(card):'';if(!original)return;
+  const candidates=[original];
+  if(/high\\.png(?:[?#]|$)/i.test(original))candidates.push(original.replace(/high\\.png(?=([?#]|$))/i,'high.webp'));
+  for(const url of candidates){
+   try{
+    await new Promise((resolve,reject)=>{
+     const image=new Image();let settled=false;
+     const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);fn(value)};
+     const timer=setTimeout(()=>finish(reject,new Error('timeout')),10000);
+     image.onload=async()=>{try{if(image.decode)await image.decode();finish(resolve,url)}catch(e){finish(reject,e)}};
+     image.onerror=()=>finish(reject,new Error('image load failed'));
+     image.decoding='async';image.src=url;
+     if(image.complete&&image.naturalWidth>0)image.decode?.().then(()=>finish(resolve,url)).catch(e=>finish(reject,e));
+    });
+    card.image=url;return;
+   }catch(e){}
+  }
+ });
+ await Promise.all(jobs);
+}
 function openDigitalPack(setId){if(openingPack)return;openDigitalPackContents(setId,true)}
-async function openDigitalPackContents(setId,isFree){if(openingPack)return;const random=setId==='__cardwise_random__',set=random?{id:setId,name:'Sobre CARDWISE'}:allSets.find(x=>x.id===setId);if(!set)return;openingPack=true;renderPacks();try{let refs=[],loaded=[];if(random){const groups=await Promise.all([...allSets].sort(()=>Math.random()-.5).slice(0,7).map(async st=>{try{const d=await api('/sets/'+encodeURIComponent(st.id));return (d.cards||[]).map(c=>({...c,__set:st}))}catch(e){return []}}));refs=groups.flat().sort(()=>Math.random()-.5).slice(0,18);loaded=await Promise.all(refs.map(async c=>{try{return {...await apiCard(c.id||c.__set.id+'-'+c.localId),__set:c.__set}}catch(e){return c}}))}else{const d=await api('/sets/'+encodeURIComponent(setId));refs=d.cards||[];if(!refs.length)throw Error('Esta expansión no tiene cartas disponibles.');loaded=await Promise.all([...refs].sort(()=>Math.random()-.5).slice(0,8).map(async c=>{try{return await apiCard(c.id||setId+'-'+c.localId)}catch(e){return c}}))}const valid=loaded.filter(c=>c&&(c.id||c.localId));if(!valid.length)throw Error('No se han podido cargar cartas.');const seen=new Set(digitalAlbum.map(c=>c.cardId));const pulls=[...valid].sort(()=>Math.random()-.5).slice(0,5).map(c=>{const st=c.__set||c.set||set,id=c.id||st.id+'-'+c.localId,isNew=!seen.has(id);seen.add(id);const hit=Math.random()<.0005;return {copyId:'digital_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),cardId:id,isNew,setTotal:refs.length,name:localName(c.name)||'Carta Pokémon',number:c.localId||'',setName:localName(st.name||set.name),setId:st.id||set.id,image:c.image?imgUrl(c):'',rarity:localName(c.rarity)||'Rareza no indicada',grade:hit?'CARDWISE '+(Math.random()<.65?'9.5':'10'):'',obtained:new Date().toISOString()}});digitalAlbum.unshift(...pulls);lastPackPulls=pulls;saveDigitalGame();showPackReveal(set.name,pulls,{random,logo:set.logo});renderDigitalAlbum()}catch(e){toast(e.message||'No se ha podido abrir el sobre.')}finally{openingPack=false;renderPacks()}}
+async function openDigitalPackContents(setId,isFree){if(openingPack)return;const random=setId==='__cardwise_random__',set=random?{id:setId,name:'Sobre CARDWISE'}:allSets.find(x=>x.id===setId);if(!set)return;openingPack=true;renderPacks();try{let refs=[],loaded=[];if(random){const groups=await Promise.all([...allSets].sort(()=>Math.random()-.5).slice(0,7).map(async st=>{try{const d=await api('/sets/'+encodeURIComponent(st.id));return (d.cards||[]).map(c=>({...c,__set:st}))}catch(e){return []}}));refs=groups.flat().sort(()=>Math.random()-.5).slice(0,18);loaded=await Promise.all(refs.map(async c=>{try{return {...await apiCard(c.id||c.__set.id+'-'+c.localId),__set:c.__set}}catch(e){return c}}))}else{const d=await api('/sets/'+encodeURIComponent(setId));refs=d.cards||[];if(!refs.length)throw Error('Esta expansión no tiene cartas disponibles.');loaded=await Promise.all([...refs].sort(()=>Math.random()-.5).slice(0,8).map(async c=>{try{return await apiCard(c.id||setId+'-'+c.localId)}catch(e){return c}}))}const valid=loaded.filter(c=>c&&(c.id||c.localId));if(!valid.length)throw Error('No se han podido cargar cartas.');const seen=new Set(digitalAlbum.map(c=>c.cardId));const pulls=[...valid].sort(()=>Math.random()-.5).slice(0,5).map(c=>{const st=c.__set||c.set||set,id=c.id||st.id+'-'+c.localId,isNew=!seen.has(id);seen.add(id);const hit=Math.random()<.0005;return {copyId:'digital_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),cardId:id,isNew,setTotal:refs.length,name:localName(c.name)||'Carta Pokémon',number:c.localId||'',setName:localName(st.name||set.name),setId:st.id||set.id,image:c.image?imgUrl(c):'',rarity:localName(c.rarity)||'Rareza no indicada',grade:hit?'CARDWISE '+(Math.random()<.65?'9.5':'10'):'',obtained:new Date().toISOString()}});await preloadCardArtwork(pulls);digitalAlbum.unshift(...pulls);lastPackPulls=pulls;saveDigitalGame();showPackReveal(set.name,pulls,{random,logo:set.logo});renderDigitalAlbum()}catch(e){toast(e.message||'No se ha podido abrir el sobre.')}finally{openingPack=false;renderPacks()}}
 let revealSetName='',revealPulls=[],revealIndex=0,revealFlipped=false,revealPointerX=null,revealAllUsed=false,digitalSetFilter='all',digitalPage=1,digitalAlbumMode='sets';
 function showPackReveal(setName,pulls,options={}){
  revealSetName=localName(setName);revealPulls=pulls;revealIndex=0;revealFlipped=false;revealAllUsed=false;
