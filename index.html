@@ -2029,7 +2029,7 @@ async function initCatalog(){
   if(!allSets.length)throw Error('TCGdex no ha respondido con expansiones');
   seriesBySet=Object.create(null);allSets.forEach(set=>{const relation=set.serie||set.series||null;const sid=relation?.id||(typeof relation==='string'?relation:null)||set.id;seriesBySet[set.id]=sid});
   renderPacks();console.info('CARDWISE catalogue loaded for boosters',allSets.length,'sets');
- }catch(e){const msg='No se ha podido conectar con TCGdex. Tus cartas guardadas siguen a salvo.';const box=$('packShop');if(box)box.innerHTML='<div class="empty">'+msg+'<br><button class="btn" id="retryCatalogPacks">Reintentar</button></div>';const button=$('retryCatalogPacks');if(button)button.onclick=()=>{button.disabled=true;button.textContent='Conectando…';initCatalog()};console.error('CARDWISE catalogue load failed',e)}
+ }catch(e){const msg='No se ha podido conectar con TCGdex. Tus cartas guardadas siguen a salvo.';const box=$('packShop');if(box)box.innerHTML='<div class="empty">'+msg+'<br><button class="btn" id="retryCatalogPacks">Reintentar</button></div>';const button=document.getElementById('retryCatalogPacks');if(button)button.onclick=()=>{button.disabled=true;button.textContent='Conectando…';initCatalog()};console.error('CARDWISE catalogue load failed',e)}
 }
 
 const GRADING_TEST_MODE=true;
@@ -2875,6 +2875,6 @@ document.addEventListener('touchstart',event=>{const t=event.touches?.[0];if(t){
 document.addEventListener('touchmove',event=>{const t=event.touches?.[0];if(!t||document.querySelector('.modal.open,.pack-reveal.open,.grade-flow-overlay.open'))return;const dy=t.clientY-cwTouchStartY,dx=t.clientX-cwTouchStartX;if(window.scrollY<=0&&dy>0&&Math.abs(dy)>Math.abs(dx)*1.25)event.preventDefault()},{passive:false});
 window.addEventListener('pageshow',event=>{if(event.persisted){document.body.classList.remove('grade-flow-active');document.querySelector('.app')?.classList.remove('pack-opening');setPackNavigationLocked(false);$('appLoader')?.classList.add('done')}});
 
-renderPacks();updateWallet();renderAlbum();const hideStartup=()=>{$('appLoader')?.classList.add('done')};setTimeout(hideStartup,6500);initCatalog().finally(hideStartup);loadFxRate().catch(e=>console.warn('FX init',e));
+const hideStartup=()=>{$('appLoader')?.classList.add('done')};setTimeout(hideStartup,4500);try{renderPacks();updateWallet();renderAlbum()}catch(error){console.error('CARDWISE startup render failed',error);hideStartup();toast('La aplicación ha tenido un problema al iniciar. Recarga la página.')}initCatalog().catch(error=>{console.error('CARDWISE catalogue startup failed',error)}).finally(hideStartup);loadFxRate().catch(e=>console.warn('FX init',e));
 </script></body></html>
 
