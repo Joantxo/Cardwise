@@ -1546,6 +1546,8 @@ function renderDigitalAlbum(){
  document.querySelectorAll('[data-album-page]').forEach(b=>b.onclick=()=>{digitalPage=Number(b.dataset.albumPage)||1;renderDigitalAlbum()});
  document.querySelectorAll('[data-sell-digital]').forEach(b=>b.onclick=()=>sellDigitalDuplicate(b.dataset.sellDigital));
  document.querySelectorAll('[data-digital-detail]').forEach(card=>{const open=()=>showDigitalCardDetail(card.dataset.digitalDetail);card.onclick=open;card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
+ document.querySelectorAll('[data-graded-view]').forEach(card=>{card.onclick=e=>{if(e.target.closest('[data-sell-graded]'))return;const c=digitalAlbum.find(x=>x.copyId===card.dataset.gradedView);if(c)showGradedSlab(c,false)}});
+ document.querySelectorAll('[data-sell-graded]').forEach(b=>b.onclick=e=>{e.stopPropagation();sellGradedDigitalCard(b.dataset.sellGraded)});
 }
 function showDigitalCardDetail(copyId){
  const c=digitalAlbum.find(card=>card.copyId===copyId);if(!c)return;
