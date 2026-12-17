@@ -526,7 +526,7 @@ function renderPacks(){
 $('packSearch')?.addEventListener('input',e=>{packSearchQuery=e.target.value.trim();packPage=1;renderPacks()});
 $('clearPackSearch')?.addEventListener('click',()=>{packSearchQuery='';$('packSearch').value='';packPage=1;renderPacks();$('packSearch').focus()});
 
-function openWheel(){if(wheelClaim===localDay()){toast('Ya has girado hoy. Vuelve mañana a las 00:00.');return}$('wheelOverlay').classList.add('open');$('wheelOverlay').setAttribute('aria-hidden','false')}
+function openWheel(){if(wheelClaim===localDay()){toast('Ya has girado hoy. Vuelve mañana a las 00:00.');return}$('wheelOverlay').classList.add('open');$('wheelOverlay').setAttribute('aria-hidden','false');renderWheelSegments()}
 function closeWheel(){$('wheelOverlay').classList.remove('open');$('wheelOverlay').setAttribute('aria-hidden','true')}
 $('dailyWheelBtn').onclick=openWheel;$('wheelClose').onclick=closeWheel;
 const wheelPrizes=[{label:'1',tickets:1,weight:30},{label:'2',tickets:2,weight:23},{label:'3',tickets:3,weight:18},{label:'5',tickets:5,weight:12},{label:'8',tickets:8,weight:8},{label:'15',tickets:15,weight:5},{label:'25',tickets:25,weight:2.5},{label:'50',tickets:50,weight:1.2},{label:'100',tickets:100,weight:.25},{label:'SOBRE',packs:1,weight:.05}];
