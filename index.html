@@ -793,6 +793,7 @@ let revealSetName='',revealPulls=[],revealIndex=0,revealFlipped=false,revealPoin
 function showPackReveal(setName,pulls,options={}){
  revealSetName=localName(setName);revealPulls=pulls;revealIndex=0;revealFlipped=false;revealAllUsed=false;
  const pack=$('tearPack');pack.classList.toggle('random-pack',!!options.random);pack.classList.toggle('collection-pack',!options.random);const packHue=[...String(setName||'CARDWISE')].reduce((n,ch)=>(n*31+ch.charCodeAt(0))%360,0);pack.style.setProperty('--pack-hue',packHue);const packLogo=options.logo?(String(options.logo).toLowerCase().endsWith('.png')||String(options.logo).toLowerCase().endsWith('.webp')||String(options.logo).toLowerCase().endsWith('.jpg')?options.logo:options.logo+'.png'):'';pack.innerHTML=options.random?'<img class="tear-pack-logo" src="logo.png" alt="CARDWISE"><span class="pack-seal">CARDWISE · SOBRE ESPECIAL</span>':'<span class="pack-set-brand">POKÉMON TCG</span>'+(packLogo?'<img class="tear-pack-set-logo" src="'+esc(packLogo)+'" alt="'+esc(revealSetName)+'" onerror="this.remove()">':'<strong>'+esc(revealSetName)+'</strong>')+'<span class="pack-set-footer">COLLECTION · CARDWISE</span>';
+ $('appLoader')?.classList.add('done');
  $('revealTitle').textContent='Sobre '+revealSetName;$('revealSubtitle').textContent='Desliza para abrir y descubrir tus cartas';$('revealDone').classList.add('hidden');$('tearOpenBtn').classList.add('hidden');$('tearOpenBtn').textContent='Saltar al resumen';
  $('packTearStage').classList.remove('hidden');$('singleRevealStage').classList.add('hidden');$('revealSummary').classList.add('hidden');
  $('tearPack').classList.remove('torn');$('packReveal').classList.add('open');$('packReveal').setAttribute('aria-hidden','false');
@@ -863,7 +864,6 @@ $('singleCardWrap').addEventListener('pointerup',e=>{
    setTimeout(()=>{showRevealCard(target);wrap.classList.remove('card-swipe-left','card-swipe-right')},250);
   }
   }
- }
  cardTouchStart=null;
 });
 $('singleCardWrap').onclick=()=>{if(ignoreCardClick){ignoreCardClick=false;return}flipRevealCard()};
