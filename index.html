@@ -1399,7 +1399,7 @@ body:has(.grade-flow-overlay.open){position:fixed!important;inset:0!important;wi
  <div class="grading-intro"><div class="grading-seal">10</div><div><b>Simulación de grading</b><p>Notas del 1 al 10. Los 9 y especialmente los 10 son mucho más difíciles de conseguir.</p><small>Modo test: calificación gratuita. Las notas y los valores son simulados, no oficiales de PSA.</small></div></div>
  <div class="grading-stats" id="gradingStats"></div>
  <div class="sectionhead"><h3>Preparadas para gradear</h3><small>Cartas sin calificación</small></div>
- <div id="graderGrid" class="digital-grid grading-grid"></div>
+ <div id="graderGrid" class="digital-grid grading-grid"></div><div id="graderPager" class="album-pager grading-pager"></div>
  <div class="grading-collection-head"><div><span class="eyebrow">TU VITRINA</span><h3>Cartas gradeadas</h3><p>Abre cada slab, vuelve a intentarlo o véndelo por tickets.</p></div><strong id="gradedCountBadge">0 SLABS</strong></div>
  <div id="gradedSlabGrid" class="graded-slab-grid"></div>
 </section>
@@ -1639,7 +1639,7 @@ function randomPSAGrade(){
  return 1;
 }
 
-let gradeAnimationTimer=null;
+let gradeAnimationTimer=null,gradingPage=1;const GRADING_PAGE_SIZE=9;
 function gradeDigitalCard(copyId){
  const c=digitalAlbum.find(x=>x.copyId===copyId);if(!c||c.grade)return;
  openGradeConfirmation(copyId,false);
@@ -1714,9 +1714,12 @@ function sellGradedDigitalCard(copyId){
 function renderGrader(){
  const grid=$('graderGrid');if(!grid)return;
  const ungraded=digitalAlbum.filter(c=>!c.grade),graded=digitalAlbum.filter(c=>c.grade);
+ const pages=Math.max(1,Math.ceil(ungraded.length/GRADING_PAGE_SIZE));gradingPage=Math.min(Math.max(1,gradingPage),pages);
+ const visibleUngraded=ungraded.slice((gradingPage-1)*GRADING_PAGE_SIZE,gradingPage*GRADING_PAGE_SIZE);
  $('graderCount').textContent=ungraded.length;
  $('gradingStats').innerHTML='<div><b>'+graded.length+'</b><small>Slabs en vitrina</small></div><div><b>'+ungraded.length+'</b><small>Por gradear</small></div><div><b>'+graded.reduce((n,c)=>n+digitalGradedValue(c),0).toLocaleString('es-ES')+'</b><small>Valor de venta · tickets</small></div>';
- grid.innerHTML=ungraded.length?ungraded.map(c=>'<article class="digital-card grading-card">'+(c.image?'<img loading="lazy" src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+'<b>'+esc(c.name)+'</b><small>'+esc(c.setName||'Colección')+' · '+esc(c.rarity||'')+'</small><span class="grading-cost">'+(GRADING_TEST_MODE?'GRATIS · MODO TEST':gradingCostFor(c)+' tickets')+'</span><button class="btn gold" data-grade-card="'+esc(c.copyId)+'">Gradear carta</button></article>').join(''):'<div class="empty">No tienes cartas pendientes. Abre sobres para conseguir más.</div>';
+ grid.innerHTML=ungraded.length?visibleUngraded.map(c=>'<article class="digital-card grading-card">'+(c.image?'<img loading="lazy" src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+'<b>'+esc(c.name)+'</b><small>'+esc(c.setName||'Colección')+' · '+esc(c.rarity||'')+'</small><span class="grading-cost">'+(GRADING_TEST_MODE?'GRATIS · MODO TEST':gradingCostFor(c)+' tickets')+'</span><button class="btn gold" data-grade-card="'+esc(c.copyId)+'">Gradear carta</button></article>').join(''):'<div class="empty">No tienes cartas pendientes. Abre sobres para conseguir más.</div>';
+ const pager=$('graderPager');if(pager){pager.innerHTML=ungraded.length>GRADING_PAGE_SIZE?albumPager(gradingPage,pages):'';pager.querySelectorAll('[data-album-page]').forEach(b=>b.onclick=()=>{gradingPage=Number(b.dataset.albumPage)||1;renderGrader();document.getElementById('graderGrid')?.scrollIntoView({behavior:'smooth',block:'start'})})}
  const slabGrid=$('gradedSlabGrid');if(slabGrid){$('gradedCountBadge').textContent=graded.length+' SLABS';slabGrid.innerHTML=graded.length?graded.slice().sort((a,b)=>Number(b.grade)-Number(a.grade)).map(c=>'<article class="graded-slab-tile" data-graded-view="'+esc(c.copyId)+'"><div class="graded-slab-mini-wrap">'+gradedSlabMarkup(c,true)+'</div><div class="graded-slab-tile-info"><b>'+esc(c.name)+'</b><small>'+esc(c.setName||'Colección')+' · '+esc(c.rarity||'')+'</small><div class="graded-slab-tile-grade"><span>GRADE</span><strong>'+esc(c.grade)+'</strong></div><div class="graded-slab-tile-value">≈ '+digitalGradedValue(c).toLocaleString('es-ES')+' tickets</div><div class="graded-slab-tile-actions"><button class="btn" data-regrade-card="'+esc(c.copyId)+'">Reintentar</button><button class="btn gold" data-sell-graded="'+esc(c.copyId)+'">Vender</button></div></div></article>').join(''):'<div class="empty graded-empty">Tu vitrina está vacía. Gradúa tu primera carta para inaugurarla.</div>'}
  document.querySelectorAll('[data-grade-card]').forEach(button=>button.onclick=()=>gradeDigitalCard(button.dataset.gradeCard));
  document.querySelectorAll('[data-regrade-card]').forEach(button=>button.onclick=e=>{e.stopPropagation();regradeDigitalCard(button.dataset.regradeCard)});
@@ -1962,7 +1965,7 @@ function showRevealCard(index){
  const cardWrap=$('singleCardWrap'),card=$('singleCard');
  cardWrap.classList.add('card-resetting');card.classList.remove('flipped','logo-hidden');card.style.transition='none';void card.offsetWidth;
  const revealImageMarkup=imgTag(c,'reveal-card-art').replace('loading="lazy"','loading="eager"').replace('decoding="async"','decoding="async" fetchpriority="high"');
- $('singleCardFront').innerHTML=(revealImageMarkup||'<div class="noart">Imagen no disponible</div>')+(c.isNew?'<span class="digital-new">NUEVO</span>':'<span class="digital-repeat">REPETIDA</span>')+(c.grade?'<span class="reveal-grade">'+esc(c.grade)+'</span>':'');
+ $('singleCardFront').innerHTML=(revealImageMarkup||'<div class="noart">Imagen no disponible</div>')+(c.isNew?'<span class="digital-new">NUEVO</span>':'')+(c.grade?'<span class="reveal-grade">'+esc(c.grade)+'</span>':'');
  $('singleCardName').textContent=c.name;$('singleCardRarity').textContent=(c.rarity||'Rareza no indicada')+' · #'+(c.number||'—');
  $('revealProgress').textContent=(index+1)+' / '+revealPulls.length;$('nextRevealBtn').textContent=index===revealPulls.length-1?'Ver resumen':'Siguiente';$('nextRevealBtn').classList.remove('hidden');$('tearOpenBtn').classList.toggle('hidden',index===revealPulls.length-1||revealAllUsed);
  card.style.transform='none';void card.offsetWidth;card.style.transform='';card.style.transition='';cardWrap.classList.remove('card-resetting','card-arrive','card-swipe-left','card-swipe-right');void cardWrap.offsetWidth;cardWrap.classList.add('card-arrive');
@@ -2109,12 +2112,12 @@ async function hydrateDigitalAlbumTypes(){
 function renderDigitalAlbum(){
  const grid=$('digitalGrid');if(!grid)return;
  const back=$('digitalAlbumBack');if(back)back.onclick=()=>view('packs');
- hydrateDigitalAlbumTypes();
  const unique=new Map(),sets=new Map(),repeats=[];
  digitalAlbum.forEach(c=>{if(!unique.has(c.cardId))unique.set(c.cardId,[]);unique.get(c.cardId).push(c)});
  unique.forEach(copies=>{const c=copies[0],sid=c.setId||'unknown';if(!sets.has(sid))sets.set(sid,{name:c.setName||'Expansión',total:c.setTotal||0,cards:[]});const group=sets.get(sid);group.total=Math.max(group.total,c.setTotal||0);group.cards.push(c);copies.slice(1).forEach(copy=>repeats.push(copy))});
  $('digitalCount').textContent=digitalAlbum.length;$('digitalUnique').textContent=unique.size+' cartas únicas';$('digitalDuplicate').textContent=repeats.length+' repetidas';
  const sorted=[...sets.entries()].sort((a,b)=>a[1].name.localeCompare(b[1].name));
+ if(digitalAlbumMode==='sets'&&digitalSetFilter==='all'&&sorted.length)digitalSetFilter=sorted[0][0];
  const selected=digitalSetFilter==='all'?sorted:sorted.filter(([sid])=>sid===digitalSetFilter);
  const totalUnique=[...unique.values()].length;
  const overallTotal=sorted.reduce((n,[,g])=>n+(Number(g.total)||0),0);
@@ -2135,7 +2138,7 @@ function renderDigitalAlbum(){
    return '<section class="album-expansion"><div class="album-expansion-head"><div><span>COLECCIÓN</span><h3>'+esc(g.name)+'</h3></div><strong>'+cards.length+' / '+(g.total||'?')+'</strong></div><div class="album-progress-label"><span>Progreso de la expansión</span><b>'+pct+'%</b></div><div class="album-progress"><i style="width:'+pct+'%"></i></div><div class="digital-grid album-page-grid">'+slice.map((c,i)=>((i===0||digitalTypeRank(c)!==digitalTypeRank(slice[i-1]))?'<div class="type-heading">'+esc(digitalTypeName(c))+'</div>':'')+'<article class="digital-card digital-card-clickable" role="button" tabindex="0" data-digital-detail="'+esc(c.copyId)+'">'+(c.isNew?'<span class="digital-new">NUEVO</span>':'')+(c.grade?'<span class="digital-grade">'+esc(c.grade)+'</span>':'')+(c.image?'<img loading="lazy" src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+'<b>'+esc(c.name)+'</b><span class="digital-type-pill">'+esc(digitalTypeName(c))+'</span><small>#'+esc(c.number||'—')+' · '+esc(c.rarity)+'</small></article>').join('')+'</div>'+albumPager(page,pages)+'</section>';
   }).join('')||'<div class="empty">Todavía no has abierto ningún sobre. ¡Abre uno gratis para empezar tu álbum!</div>';
  }
- grid.innerHTML='<div class="album-overview"><div><span>PROGRESO GLOBAL</span><strong>'+overallPct+'%</strong><small>'+totalUnique+' cartas únicas de '+(overallTotal||'—')+'</small></div><div class="album-progress"><i style="width:'+overallPct+'%"></i></div></div>'+chips+(digitalAlbumMode==='sets'&&sorted.length>1?'<div class="album-set-tabs"><button class="album-set-tab '+(digitalSetFilter==='all'?'active':'')+'" data-set-filter="all">Todas</button>'+sorted.map(([sid,g])=>'<button class="album-set-tab '+(digitalSetFilter===sid?'active':'')+'" data-set-filter="'+esc(sid)+'">'+esc(g.name)+'</button>').join('')+'</div>':'')+content;
+ grid.innerHTML='<div class="album-overview"><div><span>PROGRESO GLOBAL</span><strong>'+overallPct+'%</strong><small>'+totalUnique+' cartas únicas de '+(overallTotal||'—')+'</small></div><div class="album-progress"><i style="width:'+overallPct+'%"></i></div></div>'+chips+(digitalAlbumMode==='sets'&&sorted.length>1?'<div class="album-set-tabs">'+sorted.map(([sid,g])=>'<button class="album-set-tab '+(digitalSetFilter===sid?'active':'')+'" data-set-filter="'+esc(sid)+'">'+esc(g.name)+'</button>').join('')+'</div>':'')+content;
  document.querySelectorAll('[data-album-mode]').forEach(b=>b.onclick=()=>{digitalAlbumMode=b.dataset.albumMode;digitalPage=1;renderDigitalAlbum()});
  document.querySelectorAll('[data-set-filter]').forEach(b=>b.onclick=()=>{digitalSetFilter=b.dataset.setFilter;digitalPage=1;renderDigitalAlbum()});
  document.querySelectorAll('[data-album-page]').forEach(b=>b.onclick=()=>{digitalPage=Number(b.dataset.albumPage)||1;renderDigitalAlbum()});
@@ -2446,3 +2449,23 @@ window.addEventListener('pageshow',event=>{if(event.persisted){document.body.cla
 
 renderPacks();updateWallet();renderAlbum();const hideStartup=()=>{$('appLoader')?.classList.add('done')};setTimeout(hideStartup,6500);initCatalog().finally(hideStartup);loadFxRate().catch(e=>console.warn('FX init',e));
 </script></body></html>
+/* CARDWISE final polish: compact grading list, larger slab and reliable pointer 3D */
+.grading-pager{margin:14px 0 24px}
+.grade-slab-scene{height:min(56dvh,470px)!important;min-height:360px!important;max-height:56dvh!important;padding:8px!important;overflow:visible!important;touch-action:none!important;cursor:grab!important;-webkit-user-select:none!important;user-select:none!important}
+.grade-slab-scene.is-dragging{cursor:grabbing!important}
+.grade-slab{width:min(360px,88vw)!important;max-height:100%!important;transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;pointer-events:none!important}
+.grade-slab-window{min-height:0!important}
+.grade-slab-window img{max-height:46dvh!important;width:100%!important;object-fit:contain!important}
+.grade-continue{margin:7px auto 0!important;min-height:44px!important}
+.grade-view-caption{margin:3px auto 5px!important;font-size:9px!important}
+.grade-flow-panel #gradeFlowContent{gap:7px!important}
+@media(max-height:740px){
+ .grade-slab-scene{height:48dvh!important;min-height:290px!important;max-height:48dvh!important}
+ .grade-slab-window img{max-height:38dvh!important}
+ .grade-flow-panel #gradeFlowContent{gap:4px!important}
+ .grade-continue{margin-top:4px!important;min-height:40px!important}
+}
+@media(max-width:680px){
+ .grading-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .grade-slab{width:min(350px,88vw)!important}
+}
