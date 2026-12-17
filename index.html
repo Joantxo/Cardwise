@@ -948,7 +948,7 @@ async function resolvePokemonTypes(card){
  if(!detail.nameEn||!detail.category){
   try{detail=await apiCard(card.id||card.cardId)}catch(_){}
  }
- const category=String(detail.category||card.category||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
+ const category=String(detail.category||card.category||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
  card.category=detail.category||card.category||'';
  if(!['pokemon','pokmon'].includes(category)){
   card.types=[];
@@ -1355,7 +1355,7 @@ function digitalTypeNames(card){
  };
  const clean=value=>{
   const rawName=typeof value==='string'?value:(value?.name||value?.type||localName(value));
-  const key=String(rawName||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();
+  const key=String(rawName||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   return aliases[key]||'';
  };
  const names=[...new Set(raw.map(clean).filter(Boolean))];
@@ -1384,7 +1384,7 @@ function digitalRarityRank(card){
 let digitalTypeHydrationRunning=false,digitalTypeHydrationDone=false;
 async function hydrateDigitalAlbumTypes(){
  if(digitalTypeHydrationRunning||digitalTypeHydrationDone)return;
- const missing=digitalAlbum.filter(c=>{const category=String(c.category||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');return c.typeSource!=='pokedex'&&(c.typeSource!=='category'||['pokemon','pokmon'].includes(category))});
+ const missing=digitalAlbum.filter(c=>{const category=String(c.category||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');return c.typeSource!=='pokedex'&&(c.typeSource!=='category'||['pokemon','pokmon'].includes(category))});
  if(!missing.length){digitalTypeHydrationDone=true;return}
  digitalTypeHydrationRunning=true;
  try{
