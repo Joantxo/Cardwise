@@ -1189,6 +1189,17 @@ html,body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}body{overs
 .tear-hint{margin:8px 0 0!important;font-size:11px!important;letter-spacing:2px!important;text-align:center}
 .pack-opening-box .open-pack-now{display:none!important}
 @media(max-width:680px){.tear-pack{width:min(68vw,260px)!important;height:min(112vw,430px)!important;max-height:49vh!important}.pack-tear-stage{gap:20px!important}}
+
+/* Emergency layout guard: grading must fit the iPhone viewport without a scroll bar. */
+html:has(.grade-flow-overlay.open),body:has(.grade-flow-overlay.open){height:100%!important;max-height:100%!important;overflow:hidden!important;overscroll-behavior:none!important}
+body:has(.grade-flow-overlay.open){position:fixed!important;inset:0!important;width:100%!important}
+.grade-flow-overlay.open{position:fixed!important;inset:0!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;overscroll-behavior:none!important;align-items:center!important}
+.grade-flow-panel{box-sizing:border-box!important;width:100%!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important;padding:calc(env(safe-area-inset-top) + 6px) 12px calc(env(safe-area-inset-bottom) + 6px)!important;gap:4px!important}
+.grade-flow-panel #gradeFlowContent{box-sizing:border-box!important;width:min(100%,390px)!important;height:100%!important;max-height:100%!important;min-height:0!important;overflow:hidden!important;justify-content:center!important;gap:3px!important}
+.grade-slab-scene{box-sizing:border-box!important;width:100%!important;height:min(43dvh,320px)!important;min-height:0!important;max-height:43dvh!important;padding:2px!important;overflow:hidden!important}
+.grade-slab{max-height:100%!important}
+.grade-scan-stage{max-height:34dvh!important}
+@media(max-height:700px){.grade-slab-scene{height:39dvh!important;max-height:39dvh!important}.grade-flow-panel{padding-top:calc(env(safe-area-inset-top) + 3px)!important;padding-bottom:calc(env(safe-area-inset-bottom) + 3px)!important}}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -1563,7 +1574,7 @@ function packArtworkCandidates(set){
 }
 function packArtworkMarkup(set,opening=false){
  const candidates=packArtworkCandidates(set);if(!candidates.length)return '';
- const img=(cls)=>'<img class="'+cls+'" loading="'+(opening?'eager':'lazy')+'" decoding="async" src="'+esc(candidates[0])+'" alt="'+esc(localName(set?.name||'Sobre Pokémon'))+'" onerror="this.remove();if(!this.closest(\\'.tear-pack-art\\'))this.closest(\\'.pack-product\\')?.remove();else{const p=this.parentElement.querySelector(\\'.pack-open-fallback\\');if(p)p.hidden=false}">';
+ const img=(cls)=>'<img class="'+cls+'" loading="'+(opening?'eager':'lazy')+'" decoding="async" src="'+esc(candidates[0])+'" alt="'+esc(localName(set?.name||'Sobre Pokémon'))+'" onerror="this.remove();if(!this.closest(\'.tear-pack-art\'))this.closest(\'.pack-product\')?.remove();else{const p=this.parentElement.querySelector(\'.pack-open-fallback\');if(p)p.hidden=false}">';
  return opening?'<div class="tear-pack-art">'+img('tear-pack-real-art')+img('tear-pack-fragment fragment-top')+img('tear-pack-fragment fragment-bottom')+'<div class="pack-open-fallback" hidden><b>'+esc(localName(set?.name||'Pokémon TCG'))+'</b><small>IMAGEN NO DISPONIBLE</small></div></div>':img('pack-real-art');
 }
 function renderPacks(){
