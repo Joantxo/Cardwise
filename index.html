@@ -635,12 +635,90 @@ body:has(.pack-reveal.open){overflow:hidden!important}
 .ultra-fx i{position:absolute;left:50%;top:48%;width:7px;height:12px;border-radius:2px;background:hsl(calc(var(--i)*23),95%,72%);box-shadow:0 0 8px currentColor;animation:ultraConfetti 1.25s cubic-bezier(.12,.7,.25,1) var(--delay) both;transform:rotate(var(--angle))}
 @keyframes ultraLabelPop{0%{opacity:0;transform:translate(-50%,-25px) scale(.5)}70%{opacity:1;transform:translate(-50%,5px) scale(1.12)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
 @keyframes ultraConfetti{0%{opacity:0;transform:translate(-50%,-50%) rotate(0) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + cos(var(--angle))*min(42vw,220px)),calc(-50% + sin(var(--angle))*min(38vh,250px))) rotate(780deg) scale(1)}}
+ 
+/* CARDWISE COLLECTION UPDATE · accurate type groups, reward hub and card identity */
+.app.card-detail-open>aside{display:none!important}
+.app.card-detail-open{grid-template-columns:minmax(0,1fr)!important}
+.app.card-detail-open>.main{grid-column:1/-1!important}
+.type-heading{grid-column:1/-1!important;display:flex;align-items:center;gap:12px;margin:17px 0 2px;padding:8px 11px;border:1px solid #3b4b60;border-left:3px solid #d5b16c;border-radius:10px;background:linear-gradient(90deg,#26374c,#172333 75%,transparent);color:#f0d7a2;font-size:10px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase}
+.type-heading:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#b99358aa,transparent)}
+.digital-type-pill{display:inline-flex;align-self:flex-start;max-width:100%;margin:5px 0 2px;padding:3px 7px;border:1px solid #5a503d;border-radius:20px;background:#28271f;color:#e7ce9a;font-size:8px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.digital-card-clickable{cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.digital-card-clickable:hover{transform:translateY(-3px);border-color:#b08b52;box-shadow:0 12px 25px #0006}
+.digital-card-clickable img{background:linear-gradient(145deg,#263b55,#0c1420);box-shadow:inset 0 0 0 1px #ffffff10}
+.album-expansion{padding:18px;border:1px solid #2b3c52;border-radius:20px;background:linear-gradient(145deg,#151f2d,#101824);box-shadow:0 12px 30px #0003}
+.album-expansion-head{padding-bottom:10px;border-bottom:1px solid #ffffff12}
+.album-expansion-head h3{font-size:19px;letter-spacing:-.3px}
+.album-expansion .album-progress{height:8px;border:1px solid #ffffff12}
+.album-overview{box-shadow:0 14px 35px #0004}
+.single-card-wrap{border-radius:21px!important;filter:drop-shadow(0 18px 30px #000b)}
+.single-card{border-radius:21px!important;overflow:hidden}
+.single-card-face{border-radius:21px!important;border:3px solid #d8bd83!important;box-shadow:0 0 0 1px #fff3,0 18px 48px #000b!important}
+.single-card-front{padding:4px!important;background:linear-gradient(145deg,#f1dcae,#8c7049 12%,#111b29 13%)!important}
+.single-card-front img{width:100%;height:100%;object-fit:contain;border-radius:14px!important;background:#0b1420;overflow:hidden}
+.single-card-back{padding:9px!important;background:radial-gradient(ellipse at 50% 30%,#3d5a78 0%,#1b2c43 42%,#0a1422 100%)!important;color:#f4dfb2}
+.cardback-frame{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border:1px solid #e5ca8d;border-radius:14px;background:radial-gradient(circle at 50% 50%,#263e59 0,#14263d 48%,#0c1728 100%)}
+.cardback-frame:before{content:"";position:absolute;inset:8px;border:1px solid #c9a86c99;border-radius:10px;box-shadow:inset 0 0 35px #8eafd01c}
+.cardback-frame:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 11px,#ffffff08 12px 13px);opacity:.7}
+.cardback-orbit{position:absolute;width:72%;aspect-ratio:1;border:1px solid #d9bd7a88;border-radius:50%;box-shadow:0 0 22px #8db4df22,inset 0 0 22px #8db4df19}
+.orbit-one{transform:rotate(25deg) scaleY(.66)}
+.orbit-two{transform:rotate(-25deg) scaleY(.66);border-color:#91b5d077}
+.cardback-core{position:relative;z-index:2;width:47%;aspect-ratio:1;display:grid;place-items:center;border:2px solid #e3c88e;border-radius:50%;background:radial-gradient(circle,#304b68,#101e31 72%);box-shadow:0 0 0 6px #d4b47418,0 0 30px #80a9d055}
+.cardback-app-logo{width:72%!important;height:72%!important;object-fit:contain!important;filter:drop-shadow(0 4px 8px #000b)}
+.cardback-frame strong{position:relative;z-index:2;margin-top:15px;font-size:17px;letter-spacing:4px;color:#f6dfac;text-shadow:0 2px 8px #000}
+.cardback-frame small{position:relative;z-index:2;margin-top:4px;font-size:7px;letter-spacing:2px;color:#b8cce1}
+.cardback-corner{position:absolute;z-index:2;color:#e8cd91;font-size:14px;text-shadow:0 0 10px #e6c77d}
+.cardback-corner.top-left{top:12px;left:13px}.cardback-corner.top-right{top:12px;right:13px}.cardback-corner.bottom-left{bottom:12px;left:13px}.cardback-corner.bottom-right{bottom:12px;right:13px}
+.daily-rewards{margin:0 0 27px;padding:19px;border:1px solid #4b493c;border-radius:22px;background:radial-gradient(ellipse at 0 0,#34445a,#1a2636 55%,#151d29);box-shadow:0 15px 38px #0004}
+.daily-rewards-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.daily-rewards-title h2{margin:4px 0;font-size:22px;letter-spacing:-.5px}
+.daily-rewards-title p{margin:0;color:#aab8ca;font-size:11px}
+.daily-rewards-mark{padding:7px 10px;border:1px solid #a68a58;border-radius:20px;color:#e7cb91;font-size:8px;font-weight:900;letter-spacing:1.5px;white-space:nowrap}
+.daily-rewards-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:stretch}
+.daily-reward-wheel{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #65553d;border-radius:17px;background:linear-gradient(120deg,#302b24,#1a2635)}
+.daily-reward-icon{width:49px;height:49px;flex:0 0 49px;display:grid;place-items:center;border:1px solid #c7a86c;border-radius:15px;background:radial-gradient(circle,#80643a,#30271d);color:#ffe0a2;font-size:29px;box-shadow:0 0 22px #d2a75a33}
+.daily-reward-copy{display:grid;gap:3px;min-width:0;flex:1}
+.daily-reward-copy>span,.free-pack-kicker{color:#d9bd83;font-size:8px;font-weight:900;letter-spacing:1.4px}
+.daily-reward-copy b{font-size:14px}
+.daily-reward-copy small{color:#aab8ca;font-size:9px;line-height:1.4}
+.daily-reward-wheel .daily-bonus{flex:0 0 auto;padding:10px 12px}
+#freePackShop{display:grid;gap:10px}
+#freePackShop .free-pack-card{height:100%;min-height:120px;padding:12px;border:1px solid #4a5870;border-radius:17px;background:linear-gradient(120deg,#253b52,#172638 65%,#30291f);box-shadow:0 8px 24px #0003}
+#freePackShop .free-pack-art{flex-basis:82px;height:98px}
+#freePackShop .free-pack-info{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+#freePackShop .free-pack-info b{font-size:14px}
+#freePackShop .free-pack-info small{font-size:9px;line-height:1.4}
+#freePackShop .free-pack-info button{margin-top:5px;padding:8px 12px;border-radius:10px}
+.wheel-reward-popup{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:20px;background:#050a12dd;backdrop-filter:blur(10px)}
+.wheel-reward-popup.open{display:flex}
+.wheel-reward-card{width:min(330px,100%);padding:27px 22px;border:1px solid #d4b16e;border-radius:22px;background:radial-gradient(circle at 50% 0,#46536a,#151e2c 68%);box-shadow:0 20px 70px #000b;text-align:center;animation:rewardPop .35s cubic-bezier(.16,1,.3,1)}
+.wheel-reward-card>span{font-size:9px;font-weight:950;letter-spacing:2px;color:#f1d69d}
+.wheel-reward-card strong{display:block;margin:15px 0 8px;font-size:27px;color:#ffe1a3}
+.wheel-reward-card p{margin:0 0 20px;color:#c0cada;font-size:12px}
+.wheel-reward-card button{min-width:125px}
+@keyframes rewardPop{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+ .daily-rewards{padding:14px;margin-bottom:22px}
+ .daily-rewards-title h2{font-size:19px}
+ .daily-rewards-grid{grid-template-columns:1fr}
+ .daily-reward-wheel{flex-wrap:wrap}
+ .daily-reward-copy{min-width:calc(100% - 65px)}
+ .daily-reward-wheel .daily-bonus{margin-left:61px}
+ #freePackShop .free-pack-card{min-height:110px}
+ .album-expansion{padding:12px}
+ .digital-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
-<main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><button class="daily-bonus" id="dailyWheelBtn">🎡 <span>Ruleta diaria</span></button><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
+<main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
 <section class="view active" id="packs">
- <div class="pack-heading free-pack-heading"><div><span class="eyebrow">CARDWISE ORIGINAL</span><h3>Sobres gratuitos</h3><p class="muted">Cartas aleatorias de todas las expansiones.</p></div><span class="pack-cost">GRATIS · ILIMITADOS</span></div>
- <div id="freePackShop" class="free-pack-area"></div>
+ <section class="daily-rewards">
+  <div class="daily-rewards-title"><div><span class="eyebrow">CARDWISE · CADA DÍA</span><h2>Recompensas diarias</h2><p>Un pequeño regalo para seguir completando tu álbum.</p></div><span class="daily-rewards-mark">✦ REWARDS</span></div>
+  <div class="daily-rewards-grid">
+   <article class="daily-reward-wheel"><div class="daily-reward-icon">✺</div><div class="daily-reward-copy"><span>UNA TIRADA DIARIA</span><b>Ruleta de premios</b><small>Consigue tickets o incluso un sobre especial.</small></div><button class="daily-bonus" id="dailyWheelBtn">🎡 <span>Girar ruleta</span></button></article>
+   <div id="freePackShop" class="free-pack-area"></div>
+  </div>
+ </section>
  <div class="pack-heading"><div><span class="eyebrow">TUS APERTURAS</span><h3>Elige una expansión</h3><p id="dailyPacksStatus" class="muted">3 sobres gratis disponibles hoy</p></div><span class="pack-cost" id="packTicketCost">3 GRATIS / DÍA · EXTRA 1 🎟</span></div>
  <div class="pack-search-row"><div class="pack-search-box"><span>⌕</span><input id="packSearch" type="search" placeholder="Buscar expansión por nombre… (ej. Base)" autocomplete="off"><button id="clearPackSearch" type="button" aria-label="Borrar búsqueda">×</button></div><small id="packSearchMeta">Todas las expansiones</small></div>
  <div id="packShop" class="pack-shop"><div class="loading">Cargando expansiones Pokémon…</div></div>
@@ -669,7 +747,7 @@ body:has(.pack-reveal.open){overflow:hidden!important}
 </div></section>
 <section class="view" id="album"><div class="sectionhead album-title"><div><h3>Mi álbum</h3><small id="albumMeta">Tus cartas guardadas</small></div><span class="album-count" id="aCount">0 cartas</span></div><div class="album-total-panel"><div><small>Valor total de mi colección</small><strong id="albumTotal">—</strong><span id="albumTotalNote">Suma de los precios disponibles × cantidad</span></div><span class="album-total-icon">€</span></div><div class="albumtools"><div class="album-search"><span>⌕</span><input id="albumSearch" placeholder="Buscar en mi álbum…"></div></div><div class="albumgrid" id="albumGrid"><div class="empty">Tu álbum está vacío. Explora el catálogo y añade tus primeras cartas.</div></div></section>
 </main></div>
-<div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><div><div class="eyebrow">CARDWISE / DOSSIER</div><h2 id="modalTitle">Ficha de carta</h2><p id="modalSub">Datos del catálogo y tu ejemplar.</p></div><button class="close" id="closeModal">Cerrar ✕</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div><div class="wheel-overlay" id="wheelOverlay" aria-hidden="true"><div class="wheel-panel"><button class="wheel-close" id="wheelClose" aria-label="Cerrar">✕</button><span class="eyebrow">CARDWISE · RECOMPENSA DIARIA</span><h2>Ruleta de tickets</h2><p>Una tirada al día. ¡A ver cuántos tickets consigues!</p><div class="wheel-pointer">▼</div><div class="wheel-disc" id="wheelDisc" aria-label="Premios de la ruleta"></div><button class="btn gold wheel-spin" id="wheelSpinBtn">Girar ruleta</button><p class="wheel-result" id="wheelResult">Tu premio te espera</p></div></div><div class="pack-reveal" id="packReveal" aria-hidden="true"><div class="reveal-box pack-opening-box"><div class="reveal-top" aria-hidden="true"><h3 id="revealTitle" class="visually-hidden">Sobre</h3><p id="revealSubtitle" class="visually-hidden"></p><button class="reveal-close" id="revealClose" aria-label="Cerrar">✕</button></div><div id="packTearStage" class="pack-tear-stage"><div class="tear-spark"></div><div class="tear-pack" id="tearPack" role="button" tabindex="0" aria-label="Desliza para abrir el sobre"></div><p class="tear-hint">⇆ DESLIZA PARA ABRIR</p></div><div id="singleRevealStage" class="single-reveal-stage hidden"><div id="rarityAura" class="rarity-aura"></div><div id="ultraFx" class="ultra-fx" aria-hidden="true"></div><div class="single-card-wrap" id="singleCardWrap"><div class="single-card" id="singleCard"><div class="single-card-face single-card-back"><img class="cardback-app-logo" src="logo.png" alt="CARDWISE"></div><div class="single-card-face single-card-front" id="singleCardFront"></div></div></div><p id="singleCardName" class="single-card-name">Carta</p><p id="singleCardRarity" class="single-card-rarity"></p><div class="single-reveal-actions"><span id="revealProgress">1 / 5</span><button class="btn" id="flipCardBtn">Girar carta</button><button class="btn gold" id="nextRevealBtn">Siguiente</button><button class="btn gold tear-open-btn hidden" id="tearOpenBtn" type="button">Revelar todo</button></div><p class="flip-hint">Toca la carta para darle la vuelta</p></div><div id="revealSummary" class="reveal-summary hidden"></div><div class="reveal-foot"><button id="revealDone" class="hidden" type="button">Continuar</button></div></div></div>
+<div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><div><div class="eyebrow">CARDWISE / DOSSIER</div><h2 id="modalTitle">Ficha de carta</h2><p id="modalSub">Datos del catálogo y tu ejemplar.</p></div><button class="close" id="closeModal">Cerrar ✕</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div><div class="wheel-overlay" id="wheelOverlay" aria-hidden="true"><div class="wheel-panel"><button class="wheel-close" id="wheelClose" aria-label="Cerrar">✕</button><span class="eyebrow">CARDWISE · RECOMPENSA DIARIA</span><h2>Ruleta de tickets</h2><p>Una tirada al día. ¡A ver cuántos tickets consigues!</p><div class="wheel-pointer">▼</div><div class="wheel-disc" id="wheelDisc" aria-label="Premios de la ruleta"></div><button class="btn gold wheel-spin" id="wheelSpinBtn">Girar ruleta</button><p class="wheel-result" id="wheelResult">Tu premio te espera</p><div class="wheel-reward-popup" id="wheelRewardPopup" aria-hidden="true"><div class="wheel-reward-card"><span>✦ RECOMPENSA CONSEGUIDA ✦</span><strong id="wheelRewardTitle">¡Premio conseguido!</strong><p id="wheelRewardDescription"></p><button id="wheelRewardOk" class="btn gold">OK</button></div></div></div></div><div class="pack-reveal" id="packReveal" aria-hidden="true"><div class="reveal-box pack-opening-box"><div class="reveal-top" aria-hidden="true"><h3 id="revealTitle" class="visually-hidden">Sobre</h3><p id="revealSubtitle" class="visually-hidden"></p><button class="reveal-close" id="revealClose" aria-label="Cerrar">✕</button></div><div id="packTearStage" class="pack-tear-stage"><div class="tear-spark"></div><div class="tear-pack" id="tearPack" role="button" tabindex="0" aria-label="Desliza para abrir el sobre"></div><p class="tear-hint">⇆ DESLIZA PARA ABRIR</p></div><div id="singleRevealStage" class="single-reveal-stage hidden"><div id="rarityAura" class="rarity-aura"></div><div id="ultraFx" class="ultra-fx" aria-hidden="true"></div><div class="single-card-wrap" id="singleCardWrap"><div class="single-card" id="singleCard"><div class="single-card-face single-card-back"><div class="cardback-frame"><span class="cardback-corner top-left">✦</span><span class="cardback-corner top-right">✦</span><span class="cardback-corner bottom-left">✦</span><span class="cardback-corner bottom-right">✦</span><div class="cardback-orbit orbit-one"></div><div class="cardback-orbit orbit-two"></div><div class="cardback-core"><img class="cardback-app-logo" src="logo.png" alt="CARDWISE"></div><strong>CARDWISE</strong><small>TRADING CARD COLLECTION</small></div></div><div class="single-card-face single-card-front" id="singleCardFront"></div></div></div><p id="singleCardName" class="single-card-name">Carta</p><p id="singleCardRarity" class="single-card-rarity"></p><div class="single-reveal-actions"><span id="revealProgress">1 / 5</span><button class="btn" id="flipCardBtn">Girar carta</button><button class="btn gold" id="nextRevealBtn">Siguiente</button><button class="btn gold tear-open-btn hidden" id="tearOpenBtn" type="button">Revelar todo</button></div><p class="flip-hint">Toca la carta para darle la vuelta</p></div><div id="revealSummary" class="reveal-summary hidden"></div><div class="reveal-foot"><button id="revealDone" class="hidden" type="button">Continuar</button></div></div></div>
 <div hidden aria-hidden="true"><button id="addWish"></button><span id="studioCopies"></span><span id="studioUnique"></span><span id="studioGames"></span><span id="studioGamesNote"></span><span id="studioDuplicates"></span><span id="studioValue"></span><span id="studioValueNote"></span><div id="studioInsights"></div><div id="studioNext"></div><div id="wishboard"></div><input id="toppsSearch"><button id="toppsSearchBtn"></button><button id="toppsBack"></button><input id="toppsCardSearch"><button id="toppsCardSearchBtn"></button><div id="toppsCardsGrid"></div><div id="toppsCardsMeta"></div><div id="toppsCardsTitle"></div><div id="toppsDataNotice"></div><div id="toppsCollections"></div><div id="toppsCardsPanel"></div></div><script>
 'use strict';
 const API='https://api.tcgdex.net/v2/es';
@@ -759,8 +837,8 @@ function renderPacks(){
  const box=$('packShop'),free=$('freePackShop');if(!box||!free)return;updateWallet();
  const status=$('dailyPacksStatus');if(status)status.textContent='Modo de pruebas · aperturas ilimitadas y gratuitas';
  const cost=$('packTicketCost');if(cost)cost.textContent='GRATIS EN MODO TEST';
- const wheel=$('dailyWheelBtn');if(wheel){const ready=wheelClaim!==localDay();wheel.disabled=!ready;wheel.innerHTML=ready?'🎡 <span>Ruleta diaria</span>':'✓ <span>Ruleta completada</span>'}
- free.innerHTML='<article class="free-pack-card"><div class="free-pack-art"><img src="logo.png" alt="CARDWISE"><span>PACK CARDWISE</span></div><div class="free-pack-info"><b>Sobre CARDWISE</b><small>5 cartas aleatorias de distintas expansiones · aperturas gratuitas en modo pruebas</small><button data-open-pack="__cardwise_random__">Abrir sobre gratis</button></div></article>'+(wheelPackCredits?'<article class="free-pack-card wheel-prize-pack"><div class="free-pack-art"><img src="logo.png" alt="CARDWISE"><span>PREMIO</span></div><div class="free-pack-info"><b>Sobre especial conseguido</b><small>Tienes '+wheelPackCredits+' sobre'+(wheelPackCredits===1?'':'s')+' de premio de la ruleta.</small><button data-open-wheel-pack="1">Abrir sobre premio</button></div></article>':'');
+ const wheel=$('dailyWheelBtn');if(wheel){const ready=wheelClaim!==localDay();wheel.disabled=!ready;wheel.innerHTML=ready?'🎡 <span>Girar ruleta</span>':'✓ <span>Premio diario conseguido</span>'}
+ free.innerHTML='<article class="free-pack-card"><div class="free-pack-art"><img src="logo.png" alt="CARDWISE"><span>PACK CARDWISE</span></div><div class="free-pack-info"><span class="free-pack-kicker">5 CARTAS · TODAS LAS EXPANSIONES</span><b>Sobre gratuito CARDWISE</b><small>Cinco cartas de cinco colecciones distintas, elegidas al azar entre todo el catálogo.</small><button data-open-pack="__cardwise_random__">Abrir sobre gratis</button></div></article>'+(wheelPackCredits?'<article class="free-pack-card wheel-prize-pack"><div class="free-pack-art"><img src="logo.png" alt="CARDWISE"><span>PREMIO</span></div><div class="free-pack-info"><span class="free-pack-kicker">RECOMPENSA GUARDADA</span><b>Sobre especial conseguido</b><small>Tienes '+wheelPackCredits+' sobre'+(wheelPackCredits===1?'':'s')+' de premio de la ruleta.</small><button data-open-wheel-pack="1">Abrir sobre premio</button></div></article>':'');
  free.querySelector('[data-open-pack]').onclick=()=>openDigitalPack('__cardwise_random__');
  free.querySelector('[data-open-wheel-pack]')?.addEventListener('click',()=>{if(wheelPackCredits<1)return;wheelPackCredits--;saveDigitalGame();renderPacks();openDigitalPack('__cardwise_random__')});
  if(!allSets.length){box.innerHTML='<div class="loading">Cargando expansiones Pokémon…</div>';return}
@@ -782,7 +860,7 @@ $('clearPackSearch')?.addEventListener('click',()=>{packSearchQuery='';$('packSe
 
 function openWheel(){if(wheelClaim===localDay()){toast('Ya has girado hoy. Vuelve mañana a las 00:00.');return}$('wheelOverlay').classList.add('open');$('wheelOverlay').setAttribute('aria-hidden','false');renderWheelSegments()}
 function closeWheel(){$('wheelOverlay').classList.remove('open');$('wheelOverlay').setAttribute('aria-hidden','true')}
-$('dailyWheelBtn').onclick=openWheel;$('wheelClose').onclick=closeWheel;
+$('dailyWheelBtn').onclick=openWheel;$('wheelClose').onclick=closeWheel;$('wheelRewardOk').onclick=()=>{ $('wheelRewardPopup').classList.remove('open');$('wheelRewardPopup').setAttribute('aria-hidden','true');closeWheel()};
 const wheelPrizes=[{label:'1',tickets:1,weight:30},{label:'2',tickets:2,weight:23},{label:'3',tickets:3,weight:18},{label:'5',tickets:5,weight:12},{label:'8',tickets:8,weight:8},{label:'15',tickets:15,weight:5},{label:'25',tickets:25,weight:2.5},{label:'50',tickets:50,weight:1.2},{label:'100',tickets:100,weight:.25},{label:'SOBRE',packs:1,weight:.05}];
 function renderWheelSegments(){const disc=$('wheelDisc');if(!disc)return;const size=disc.clientWidth||330,radius=size*.34;disc.style.background='conic-gradient('+wheelPrizes.map((p,i)=>{const a=i*36,b=a+36,color=i%2?'#b98d50':'#294968';return color+' '+a+'deg '+b+'deg'}).join(',')+')';disc.innerHTML=wheelPrizes.map((p,i)=>{const angle=i*36+18;return '<span class="wheel-label" style="left:50%;top:50%;transform:translate(-50%,-50%) rotate('+angle+'deg) translateY(-'+radius+'px) rotate(-'+angle+'deg)">'+(p.packs?'🎁 SOBRE':p.label+' 🎟')+'</span>'}).join('')}
 function openWheel(){if(wheelClaim===localDay()){toast('Ya has girado hoy. Vuelve mañana a las 00:00.');return}$('wheelOverlay').classList.add('open');$('wheelOverlay').setAttribute('aria-hidden','false');renderWheelSegments()}
@@ -795,7 +873,7 @@ $('wheelSpinBtn').onclick=()=>{
  for(let i=0;i<wheelPrizes.length;i++){roll-=wheelPrizes[i].weight;if(roll<=0){prizeIndex=i;break}}
  const prize=wheelPrizes[prizeIndex],target=360*7-(360/wheelPrizes.length)*prizeIndex-(360/wheelPrizes.length/2);
  const disc=$('wheelDisc');disc.style.transition='transform 5.2s cubic-bezier(.12,.75,.12,1)';disc.style.transform='rotate('+target+'deg)';
- setTimeout(()=>{if(wheelSoundTimer){clearInterval(wheelSoundTimer);wheelSoundTimer=null}playCardwiseSound('wheel-win');if(prize.packs){wheelPackCredits+=prize.packs;$('wheelResult').textContent='¡PREMIO ULTRA RARO! Has conseguido un sobre especial.'}else{walletTickets+=prize.tickets;$('wheelResult').textContent='¡Has ganado '+prize.tickets+' tickets!'}wheelClaim=localDay();localStorage.setItem('cw_wheel_day',wheelClaim);saveDigitalGame();renderPacks();$('wheelSpinBtn').textContent='Premio conseguido';wheelSpinning=false;},5300);
+ setTimeout(()=>{if(wheelSoundTimer){clearInterval(wheelSoundTimer);wheelSoundTimer=null}playCardwiseSound('wheel-win');let rewardTitle,rewardDescription;if(prize.packs){wheelPackCredits+=prize.packs;rewardTitle='¡Sobre especial!';rewardDescription='Has conseguido 1 sobre especial para abrir cuando quieras.'}else{walletTickets+=prize.tickets;rewardTitle='¡+'+prize.tickets+' tickets!';rewardDescription='Has conseguido '+prize.tickets+' tickets para tu colección.'}$('wheelResult').textContent=rewardTitle;wheelClaim=localDay();localStorage.setItem('cw_wheel_day',wheelClaim);saveDigitalGame();renderPacks();$('wheelSpinBtn').textContent='Premio conseguido';wheelSpinning=false;$('wheelRewardTitle').textContent=rewardTitle;$('wheelRewardDescription').textContent=rewardDescription;$('wheelRewardPopup').classList.add('open');$('wheelRewardPopup').setAttribute('aria-hidden','false');},5300);
 };
 
 async function preloadCardArtwork(cards){
@@ -821,7 +899,57 @@ async function preloadCardArtwork(cards){
  await Promise.all(jobs);
 }
 function openDigitalPack(setId){if(openingPack)return;openDigitalPackContents(setId,true)}
-async function openDigitalPackContents(setId,isFree){if(openingPack)return;const random=setId==='__cardwise_random__',set=random?{id:setId,name:'Sobre CARDWISE'}:allSets.find(x=>x.id===setId);if(!set)return;openingPack=true;renderPacks();try{let refs=[],loaded=[];if(random){const groups=await Promise.all([...allSets].sort(()=>Math.random()-.5).slice(0,7).map(async st=>{try{const d=await api('/sets/'+encodeURIComponent(st.id));return (d.cards||[]).map(c=>({...c,__set:st}))}catch(e){return []}}));refs=groups.flat().sort(()=>Math.random()-.5).slice(0,18);loaded=await Promise.all(refs.map(async c=>{try{return {...await apiCard(c.id||c.__set.id+'-'+c.localId),__set:c.__set}}catch(e){return c}}))}else{const d=await api('/sets/'+encodeURIComponent(setId));refs=d.cards||[];if(!refs.length)throw Error('Esta expansión no tiene cartas disponibles.');loaded=await Promise.all([...refs].sort(()=>Math.random()-.5).slice(0,8).map(async c=>{try{return await apiCard(c.id||setId+'-'+c.localId)}catch(e){return c}}))}const valid=loaded.filter(c=>c&&(c.id||c.localId));if(!valid.length)throw Error('No se han podido cargar cartas.');const seen=new Set(digitalAlbum.map(c=>c.cardId));const pulls=[...valid].sort(()=>Math.random()-.5).slice(0,5).map(c=>{const st=c.__set||c.set||set,id=c.id||st.id+'-'+c.localId,isNew=!seen.has(id);seen.add(id);const hit=Math.random()<.0005;return {copyId:'digital_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),cardId:id,isNew,setTotal:refs.length,name:localName(c.name)||'Carta Pokémon',number:c.localId||'',setName:localName(st.name||set.name),setId:st.id||set.id,image:c.image?imgUrl(c):'',types:Array.isArray(c.types)?c.types.map(t=>localName(t)):[],rarity:localName(c.rarity)||'Rareza no indicada',grade:hit?'CARDWISE '+(Math.random()<.65?'9.5':'10'):'',obtained:new Date().toISOString()}}).sort((a,b)=>{const rank=c=>c.grade?3:/secret|hyper|special illustration|ultra rare|illustration rare|gold/.test(String(c.rarity||'').toLowerCase())?2:/double rare|rare|holo|illustration/.test(String(c.rarity||'').toLowerCase())?1:0;return rank(a)-rank(b)});await preloadCardArtwork(pulls);digitalAlbum.unshift(...pulls);lastPackPulls=pulls;saveDigitalGame();showPackReveal(set.name,pulls,{random,logo:set.logo});renderDigitalAlbum()}catch(e){toast(e.message||'No se ha podido abrir el sobre.')}finally{openingPack=false;renderPacks()}}
+async function openDigitalPackContents(setId,isFree){
+ if(openingPack)return;
+ const random=setId==='__cardwise_random__';
+ const set=random?{id:setId,name:'Sobre CARDWISE'}:allSets.find(x=>x.id===setId);
+ if(!set)return;
+ openingPack=true;renderPacks();
+ try{
+  let refs=[],loaded=[];
+  if(random){
+   const shuffled=[...allSets].sort(()=>Math.random()-.5);
+   const chosen=shuffled.slice(0,Math.min(5,shuffled.length));
+   const perSet=await Promise.all(chosen.map(async st=>{
+    try{
+     const data=await api('/sets/'+encodeURIComponent(st.id));
+     const candidates=[...(data.cards||[])].sort(()=>Math.random()-.5);
+     const brief=candidates[0];
+     if(!brief)return null;
+     try{return {...await apiCard(brief.id||st.id+'-'+brief.localId),__set:st}}
+     catch(error){return {...brief,__set:st}}
+    }catch(error){return null}
+   }));
+   loaded=perSet.filter(Boolean);
+   if(loaded.length<5){
+    const fallbackSets=shuffled.slice(chosen.length,chosen.length+Math.min(8,shuffled.length-chosen.length));
+    const fallback=await Promise.all(fallbackSets.map(async st=>{
+     try{const data=await api('/sets/'+encodeURIComponent(st.id));const brief=[...(data.cards||[])].sort(()=>Math.random()-.5)[0];if(!brief)return null;return {...await apiCard(brief.id||st.id+'-'+brief.localId),__set:st}}catch(_){return null}
+    }));
+    loaded.push(...fallback.filter(Boolean));
+   }
+   refs=loaded;
+  }else{
+   const data=await api('/sets/'+encodeURIComponent(setId));refs=data.cards||[];
+   if(!refs.length)throw Error('Esta expansión no tiene cartas disponibles.');
+   loaded=await Promise.all([...refs].sort(()=>Math.random()-.5).slice(0,10).map(async card=>{
+    try{return {...await apiCard(card.id||setId+'-'+card.localId),__set:set}}
+    catch(error){return {...card,__set:set}}
+   }));
+  }
+  const valid=loaded.filter(card=>card&&(card.id||card.localId));
+  if(!valid.length)throw Error('No se han podido cargar cartas.');
+  const seen=new Set(digitalAlbum.map(card=>card.cardId));
+  const pulls=[...valid].sort(()=>Math.random()-.5).slice(0,5).map(card=>{
+   const st=card.__set||card.set||set,id=card.id||st.id+'-'+card.localId,isNew=!seen.has(id);seen.add(id);
+   const hit=Math.random()<.0005;
+   return {copyId:'digital_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),cardId:id,isNew,setTotal:st.cardCount?.total||st.cardCount?.official||0,name:localName(card.name)||'Carta Pokémon',number:card.localId||'',setName:localName(st.name||set.name),setId:st.id||set.id,image:card.image?imgUrl(card):'',types:Array.isArray(card.types)?card.types.map(localName):(card.types?[localName(card.types)]:[]),category:card.category||'',rarity:localName(card.rarity)||'Rareza no indicada',grade:hit?'CARDWISE '+(Math.random()<.65?'9.5':'10'):'',obtained:new Date().toISOString()};
+  }).sort((a,b)=>{const rank=card=>card.grade?3:/secret|hyper|special illustration|ultra rare|illustration rare|gold/.test(String(card.rarity||'').toLowerCase())?2:/double rare|rare|holo|illustration/.test(String(card.rarity||'').toLowerCase())?1:0;return rank(a)-rank(b)});
+  await preloadCardArtwork(pulls);
+  digitalAlbum.unshift(...pulls);lastPackPulls=pulls;saveDigitalGame();showPackReveal(set.name,pulls,{random,logo:set.logo});renderDigitalAlbum();
+ }catch(error){toast(error.message||'No se ha podido abrir el sobre.')}
+ finally{openingPack=false;renderPacks()}
+}
 let revealSetName='',revealPulls=[],revealIndex=0,revealFlipped=false,revealPointerX=null,revealAllUsed=false,digitalSetFilter='all',digitalPage=1,digitalAlbumMode='sets';
 function setPackNavigationLocked(locked){
  const app=document.querySelector('.app'),aside=document.querySelector('.app>aside');
@@ -927,15 +1055,43 @@ $('singleCardWrap').addEventListener('pointerup',e=>{
 $('singleCardWrap').onclick=()=>{if(ignoreCardClick){ignoreCardClick=false;return}flipRevealCard()};
 $('flipCardBtn').onclick=flipRevealCard;$('nextRevealBtn').onclick=nextRevealCard;
 function digitalTypeNames(card){
- const raw=Array.isArray(card.types)?card.types:(card.type?[card.type]:[]);
- const aliases={grass:'Planta',plant:'Planta',water:'Agua',fire:'Fuego',lightning:'Eléctrico',electric:'Eléctrico',psychic:'Psíquico',fighting:'Lucha',poison:'Veneno',ground:'Tierra',flying:'Volador',bug:'Bicho',rock:'Roca',ghost:'Fantasma',dragon:'Dragón',dark:'Siniestro',darkness:'Siniestro',steel:'Acero',metal:'Acero',fairy:'Hada',ice:'Hielo',normal:'Normal',colorless:'Incoloro'};
- const clean=value=>{const key=String(localName(value)||value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();return aliases[key]||({planta:'Planta',agua:'Agua',fuego:'Fuego',electrico:'Eléctrico',rayo:'Eléctrico',psiquico:'Psíquico',lucha:'Lucha',veneno:'Veneno',tierra:'Tierra',volador:'Volador',bicho:'Bicho',roca:'Roca',fantasma:'Fantasma',dragon:'Dragón',siniestro:'Siniestro',acero:'Acero',hada:'Hada',hielo:'Hielo',normal:'Normal',incoloro:'Incoloro'})[key]||''};
+ const raw=Array.isArray(card?.types)?card.types:(card?.types?[card.types]:(card?.type?[card.type]:[]));
+ const aliases={
+  grass:'Planta',plant:'Planta',planta:'Planta',
+  water:'Agua',agua:'Agua',
+  fire:'Fuego',fuego:'Fuego',
+  lightning:'Rayo',electric:'Rayo',electricity:'Rayo',rayo:'Rayo',electrico:'Rayo',
+  psychic:'Psíquico',psiquico:'Psíquico',
+  fighting:'Lucha',fight:'Lucha',lucha:'Lucha',
+  poison:'Veneno',veneno:'Veneno',
+  rock:'Roca',roca:'Roca',
+  ground:'Tierra',earth:'Tierra',tierra:'Tierra',
+  flying:'Volador',volador:'Volador',
+  bug:'Bicho',insect:'Bicho',bicho:'Bicho',
+  ghost:'Fantasma',fantasma:'Fantasma',
+  dragon:'Dragón',dragón:'Dragón',dragon:'Dragón',
+  dark:'Siniestro',darkness:'Siniestro',siniestro:'Siniestro',
+  steel:'Acero',metal:'Acero',acero:'Acero',
+  fairy:'Hada',hada:'Hada',
+  ice:'Hielo',hielo:'Hielo',
+  normal:'Normal',
+  colorless:'Incoloro',incoloro:'Incoloro'
+ };
+ const clean=value=>{
+  const rawName=typeof value==='string'?value:(value?.name||value?.type||localName(value));
+  const key=String(rawName||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();
+  return aliases[key]||'';
+ };
  const names=[...new Set(raw.map(clean).filter(Boolean))];
- return names.length?names:['Sin tipo'];
+ if(names.length)return names;
+ const category=String(card?.category||'').toLowerCase();
+ if(category==='trainer'||category==='entrenador')return ['Entrenador'];
+ if(category==='energy'||category==='energía'||category==='energia')return ['Energía'];
+ return ['Tipo pendiente'];
 }
 function digitalTypeName(card){return digitalTypeNames(card).join(' / ')}
 function digitalTypeRank(card){
- const order=['Planta','Agua','Fuego','Eléctrico','Psíquico','Lucha','Veneno','Tierra','Volador','Bicho','Roca','Fantasma','Dragón','Siniestro','Acero','Hada','Hielo','Normal','Incoloro','Sin tipo'];
+ const order=['Planta','Agua','Fuego','Rayo','Veneno','Psíquico','Lucha','Roca','Tierra','Volador','Bicho','Fantasma','Dragón','Siniestro','Acero','Hada','Hielo','Normal','Incoloro','Entrenador','Energía','Tipo pendiente'];
  return Math.min(...digitalTypeNames(card).map(name=>{const i=order.indexOf(name);return i<0?order.length:i}));
 }
 function digitalRarityRank(card){
@@ -949,24 +1105,36 @@ function digitalRarityRank(card){
  if(/rare|rara|holo|hologr[aá]fica/.test(r))return 3;
  return 2;
 }
-let digitalTypeHydrationRunning=false;
+let digitalTypeHydrationRunning=false,digitalTypeHydrationDone=false;
 async function hydrateDigitalAlbumTypes(){
- if(digitalTypeHydrationRunning)return;
- const missing=digitalAlbum.filter(c=>!Array.isArray(c.types)||!c.types.length).slice(0,30);
- if(!missing.length)return;
+ if(digitalTypeHydrationRunning||digitalTypeHydrationDone)return;
+ const missing=digitalAlbum.filter(c=>!Array.isArray(c.types)||!c.types.length||digitalTypeNames(c)[0]==='Tipo pendiente');
+ if(!missing.length){digitalTypeHydrationDone=true;return}
  digitalTypeHydrationRunning=true;
  try{
-  await Promise.all(missing.map(async card=>{
-   try{
-    const response=await fetch(API+'/cards/'+encodeURIComponent(card.cardId));
-    if(!response.ok)return;
-    const detail=await response.json();
-    if(Array.isArray(detail.types)&&detail.types.length)card.types=detail.types.map(t=>localName(t));
-   }catch(_){}
-  }));
+  const queue=[...new Map(missing.map(c=>[c.cardId,c])).values()];
+  let cursor=0;
+  const worker=async()=>{
+   while(cursor<queue.length){
+    const card=queue[cursor++];
+    try{
+     const detail=await apiCard(card.cardId);
+     const types=Array.isArray(detail.types)?detail.types:(detail.types?[detail.types]:[]);
+     digitalAlbum.filter(copy=>copy.cardId===card.cardId).forEach(copy=>{
+      if(types.length)copy.types=types.map(localName);
+      copy.category=detail.category||copy.category||'';
+      if(detail.rarity)copy.rarity=localName(detail.rarity);
+     });
+    }catch(error){console.warn('CARDWISE: no se pudo recuperar el tipo de',card.cardId,error)}
+   }
+  };
+  await Promise.all(Array.from({length:Math.min(6,queue.length)},worker));
   saveDigitalGame();
+ }finally{
+  digitalTypeHydrationRunning=false;
+  digitalTypeHydrationDone=true;
   renderDigitalAlbum();
- }finally{digitalTypeHydrationRunning=false}
+ }
 }
 function renderDigitalAlbum(){
  const grid=$('digitalGrid');if(!grid)return;
@@ -990,7 +1158,7 @@ function renderDigitalAlbum(){
    const cards=g.cards.sort((a,b)=>digitalTypeRank(a)-digitalTypeRank(b)||digitalRarityRank(a)-digitalRarityRank(b)||String(a.number).localeCompare(String(b.number),undefined,{numeric:true}));
    const pct=g.total?Math.min(100,Math.round(cards.length/g.total*100)):0;
    const pages=Math.max(1,Math.ceil(cards.length/12)),page=Math.min(digitalPage,pages),slice=cards.slice((page-1)*12,page*12);
-   return '<section class="album-expansion"><div class="album-expansion-head"><div><span>COLECCIÓN</span><h3>'+esc(g.name)+'</h3></div><strong>'+cards.length+' / '+(g.total||'?')+'</strong></div><div class="album-progress-label"><span>Progreso de la expansión</span><b>'+pct+'%</b></div><div class="album-progress"><i style="width:'+pct+'%"></i></div><div class="digital-grid album-page-grid">'+slice.map((c,i)=>((i===0||digitalTypeRank(c)!==digitalTypeRank(slice[i-1]))?'<div class="type-heading">'+esc(digitalTypeName(c))+'</div>':'')+'<article class="digital-card digital-card-clickable" role="button" tabindex="0" data-digital-detail="'+esc(c.copyId)+'">'+(c.isNew?'<span class="digital-new">NUEVO</span>':'')+(c.grade?'<span class="digital-grade">'+esc(c.grade)+'</span>':'')+(c.image?'<img loading="lazy" src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+'<b>'+esc(c.name)+'</b><small>#'+esc(c.number||'—')+' · '+esc(c.rarity)+'</small></article>').join('')+'</div>'+albumPager(page,pages)+'</section>';
+   return '<section class="album-expansion"><div class="album-expansion-head"><div><span>COLECCIÓN</span><h3>'+esc(g.name)+'</h3></div><strong>'+cards.length+' / '+(g.total||'?')+'</strong></div><div class="album-progress-label"><span>Progreso de la expansión</span><b>'+pct+'%</b></div><div class="album-progress"><i style="width:'+pct+'%"></i></div><div class="digital-grid album-page-grid">'+slice.map((c,i)=>((i===0||digitalTypeRank(c)!==digitalTypeRank(slice[i-1]))?'<div class="type-heading">'+esc(digitalTypeName(c))+'</div>':'')+'<article class="digital-card digital-card-clickable" role="button" tabindex="0" data-digital-detail="'+esc(c.copyId)+'">'+(c.isNew?'<span class="digital-new">NUEVO</span>':'')+(c.grade?'<span class="digital-grade">'+esc(c.grade)+'</span>':'')+(c.image?'<img loading="lazy" src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+'<b>'+esc(c.name)+'</b><span class="digital-type-pill">'+esc(digitalTypeName(c))+'</span><small>#'+esc(c.number||'—')+' · '+esc(c.rarity)+'</small></article>').join('')+'</div>'+albumPager(page,pages)+'</section>';
   }).join('')||'<div class="empty">Todavía no has abierto ningún sobre. ¡Abre uno gratis para empezar tu álbum!</div>';
  }
  grid.innerHTML='<div class="album-overview"><div><span>PROGRESO GLOBAL</span><strong>'+overallPct+'%</strong><small>'+totalUnique+' cartas únicas de '+(overallTotal||'—')+'</small></div><div class="album-progress"><i style="width:'+overallPct+'%"></i></div></div>'+chips+(digitalAlbumMode==='sets'&&sorted.length>1?'<div class="album-set-tabs"><button class="album-set-tab '+(digitalSetFilter==='all'?'active':'')+'" data-set-filter="all">Todas</button>'+sorted.map(([sid,g])=>'<button class="album-set-tab '+(digitalSetFilter===sid?'active':'')+'" data-set-filter="'+esc(sid)+'">'+esc(g.name)+'</button>').join('')+'</div>':'')+content;
@@ -1006,7 +1174,7 @@ function showDigitalCardDetail(copyId){
  $('modalSub').textContent='Ficha de tu álbum digital';
  const fields=[['Pokémon',c.name],['Colección',c.setName],['Expansión',c.setName],['Número',c.number?('#'+c.number):'—'],['Tipo',digitalTypeName(c)],['Rareza',c.rarity],['Idioma','Español'],['Estado',c.isNew?'Nueva':'Repetida'],['Calificación CARDWISE',c.grade||'Sin calificación'],['Fecha obtenida',c.obtained?new Date(c.obtained).toLocaleDateString('es-ES'):'—']];
  $('modalBody').innerHTML='<div class="detailgrid"><div class="detailart">'+(c.image?'<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<span>Imagen no disponible</span>')+'</div><div class="detaildata">'+fields.map(([label,value])=>'<div class="datum"><small>'+esc(label)+'</small><b>'+esc(String(value||'—'))+'</b></div>').join('')+'</div></div>';
- $('modal').classList.add('open');
+ document.querySelector('.app')?.classList.add('card-detail-open');$('modal').classList.add('open');
 }
 function albumPager(page,pages){if(pages<=1)return '';return '<div class="album-pager"><button data-album-page="'+Math.max(1,page-1)+'" '+(page<=1?'disabled':'')+'>← Anterior</button><span>Página '+page+' de '+pages+'</span><button data-album-page="'+Math.min(pages,page+1)+'" '+(page>=pages?'disabled':'')+'>Siguiente →</button></div>'}
 function digitalSellPrice(c){const r=String(c.rarity||'').toLowerCase();let n=/illustration|hyper|special|secret|ultra|double rare/.test(r)?45:/rare|holo/.test(r)?25:12;if(c.grade)n*=3;return n}
@@ -1235,7 +1403,7 @@ function renderAlbum(){
 function showOwnedDetail(id,language){const c=collection.find(x=>String(x.id)===String(id)&&String(x.language||'Español')===String(language||'Español'));if(!c)return;const p=ownedPriceEUR(c);const price=p!==null?money(p):'No disponible';$('modalTitle').textContent=localName(c.name);$('modalSub').textContent=(c.game||'Pokémon TCG')+' · '+(c.set||'—');$('modalBody').innerHTML='<div class="owned-detail"><div class="detailart">'+(c.image?'<img src="'+esc(c.image)+'" alt="'+esc(localName(c.name))+'">':'<span class="muted">Imagen no disponible</span>')+'</div><div class="owned-summary"><div class="owned-price"><small>Precio '+esc(c.referenceSource||'de referencia')+'</small><strong>'+esc(price)+'</strong></div><div class="detaildata"><div class="datum"><small>'+(c.game==='Topps'?'Carta Topps':'Pokémon')+'</small><b>'+esc(localName(c.name))+'</b></div><div class="datum"><small>Expansión</small><b>'+esc(c.set||'—')+'</b></div><div class="datum"><small>Rareza</small><b>'+esc(c.rarity||'No indicada')+'</b></div><div class="datum"><small>Estado</small><b>'+esc(c.condition||'Sin revisar')+'</b></div><div class="datum"><small>Coste</small><b>'+(Number(c.purchasePrice)?money(c.purchasePrice):'Sin registrar')+'</b></div><div class="datum"><small>Pregrading</small><b>'+(c.psaGrade!==''&&c.psaGrade!=null?Number(c.psaGrade).toFixed(1)+'/10':'No disponible')+'</b></div><div class="datum"><small>Referencia PSA 10</small><b>'+(Number(c.psa10Price)?(eurValue(c.psa10Price,c.psa10Currency||'USD')!==null?money(eurValue(c.psa10Price,c.psa10Currency||'USD')):'Sin dato'):'Sin dato')+'</b></div></div><div class="actions"><button class="btn gold" id="editOwnedDetail">Editar ficha</button><button class="btn" id="removeOwnedDetail">Eliminar carta</button></div></div></div>';$('editOwnedDetail').onclick=()=>editOwned(c.id,c.language);$('removeOwnedDetail').onclick=()=>{if(confirm('¿Eliminar esta carta de tu colección?')){collection=collection.filter(x=>x!==c);save();renderAlbum();$('modal').classList.remove('open');toast('Carta eliminada.')}};$('modal').classList.add('open')}
 function editOwned(id,language){const c=collection.find(x=>String(x.id)===String(id)&&String(x.language||'Español')===String(language||'Español'));if(!c)return;$('modalTitle').textContent=localName(c.name);$('modalSub').textContent=(c.set||'Pokémon TCG')+' · #'+(c.number||'—');$('modalBody').innerHTML='<div class="formgrid"><div class="field"><label>Idioma</label><select id="fLang"><option>Español</option><option>Inglés</option><option>Japonés</option><option>Francés</option><option>Alemán</option><option>Italiano</option><option>Portugués</option><option>Otro</option></select></div><div class="field"><label>Variante</label><select id="fVariant"><option>Normal</option><option>Holo</option><option>Reverse holo</option><option>Full art</option><option>Alternate art</option><option>Promo</option><option>Otra</option></select></div><div class="field"><label>Estado</label><select id="fCondition"><option>Sin revisar</option><option>Mint</option><option>Near Mint</option><option>Excellent</option><option>Good</option><option>Played</option><option>Poor</option></select></div><div class="field"><label>Cantidad</label><input id="fQty" type="number" min="1" value="1"></div><div class="field"><label>Coste por unidad (€)</label><input id="fCost" type="number" min="0" step=".01"></div><div class="field"><label>Valor estimado propio (€)</label><input id="fValue" type="number" min="0" step=".01"></div><div class="field"><label>Fecha de compra</label><input id="fDate" type="date"></div><div class="field"><label>Ubicación / álbum</label><input id="fLocation" placeholder="Álbum 1 · Página 4"></div><div class="field full"><label>Notas</label><textarea id="fNotes"></textarea></div></div><div class="actions"><button class="btn gold" id="saveOwned">Guardar cambios</button><button class="btn" id="buyOwned">Registrar compra</button><button class="btn" id="sellOwned">Registrar venta</button><button class="btn danger" id="removeOwned">Eliminar carta</button></div><div class="notice">El valor estimado lo introduces tú; no es una cotización de mercado verificada ni una nota de grading.</div>';$('fLang').value=c.language||'Español';$('fVariant').value=c.variant||'Normal';$('fCondition').value=c.condition||'Sin revisar';$('fQty').value=c.quantity||1;$('fCost').value=c.purchasePrice??'';$('fValue').value=c.estimatedValue??'';$('fDate').value=c.purchaseDate||'';$('fLocation').value=c.location||'';$('fNotes').value=c.notes||'';$('saveOwned').onclick=()=>{const previousLanguage=c.language||'Español',nextLanguage=$('fLang').value;if(!c.referenceLanguage&&c.referencePrice)c.referenceLanguage=previousLanguage;if(!c.marketLanguage&&c.marketPrice)c.marketLanguage=previousLanguage;if(c.referenceLanguage&&c.referenceLanguage!==nextLanguage){c.referencePrice='';c.referenceSource='';c.referenceUpdated='';c.referenceLanguage=''}if(c.marketLanguage&&c.marketLanguage!==nextLanguage){c.marketPrice='';c.marketSource='';c.marketUpdated='';c.marketLanguage=''}Object.assign(c,{language:nextLanguage,variant:$('fVariant').value,condition:$('fCondition').value,quantity:Math.max(1,Number($('fQty').value)||1),purchasePrice:$('fCost').value,estimatedValue:$('fValue').value,purchaseDate:$('fDate').value,location:$('fLocation').value,notes:$('fNotes').value});save();renderAlbum();$('modal').classList.remove('open');toast('Ficha guardada.')};$('buyOwned').onclick=()=>transaction(c,'purchase');$('sellOwned').onclick=()=>transaction(c,'sale');$('removeOwned').onclick=()=>{if(!confirm('¿Eliminar esta carta de tu colección?'))return;collection=collection.filter(x=>x!==c);save();renderAlbum();$('modal').classList.remove('open');toast('Carta eliminada.')};$('modal').classList.add('open')}
 function transaction(c,type){const amount=Number(prompt(type==='sale'?'Importe total de la venta (€):':'Importe total de la compra (€):',''));if(!Number.isFinite(amount)||amount<=0)return;const qty=Math.max(1,Number(prompt('Unidades:',String(c.quantity||1)))||1);const date=prompt('Fecha (AAAA-MM-DD):',new Date().toISOString().slice(0,10));if(!date)return;const costBasis=type==='sale'?(Number(c.purchasePrice)||0)*qty:0;transactions.unshift({id:'tx_'+Date.now(),cardId:c.id,cardName:localName(c.name),type,amount,costBasis,quantity:qty,date});if(type==='purchase'){const old=Number(c.quantity)||1;c.purchasePrice=((Number(c.purchasePrice||0)*old+amount)/(old+qty)).toFixed(2);c.quantity=old+qty;c.purchaseDate=date}else{c.quantity=Math.max(0,(Number(c.quantity)||1)-qty);if(c.quantity===0)collection=collection.filter(x=>x!==c)}save();renderAlbum();$('modal').classList.remove('open');toast('Movimiento registrado.')}
-$('closeModal').onclick=()=>$('modal').classList.remove('open');$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('open')};document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('modal').classList.remove('open');$('suggestions').classList.add('hidden')}});
+const closeCardModal=()=>{$('modal').classList.remove('open');document.querySelector('.app')?.classList.remove('card-detail-open')};$('closeModal').onclick=closeCardModal;$('modal').onclick=e=>{if(e.target.id==='modal')closeCardModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('modal').classList.remove('open');$('suggestions').classList.add('hidden')}});
 let scanFrontFile=null,frontUrl=null,scanIdentifiedCard=null;
 async function jpegFile(file){
  if(!file)throw Error('No se ha seleccionado ninguna imagen.');
