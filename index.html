@@ -915,8 +915,8 @@ body:has(.pack-reveal.open){overflow:hidden!important}
 'use strict';
 const API='https://api.tcgdex.net/v2/es';
 const $=id=>document.getElementById(id);
-const safeStorageGet=key=>{try{return window.safeStorageGet(key)}catch(error){console.warn('CARDWISE: almacenamiento privado/no disponible',error);return null}};
-const safeStorageSet=(key,value)=>{try{window.safeStorageSet(key,value);return true}catch(error){console.warn('CARDWISE: no se pudo persistir '+key,error);return false}};
+const safeStorageGet=key=>{try{return window['localStorage']['getItem'](key)}catch(error){console.warn('CARDWISE: almacenamiento privado/no disponible',error);return null}};
+const safeStorageSet=(key,value)=>{try{window['localStorage']['setItem'](key,value);return true}catch(error){console.warn('CARDWISE: no se pudo persistir '+key,error);return false}};
 const read=(key,fallback)=>{try{const v=JSON.parse(safeStorageGet(key)||'null');return v??fallback}catch(e){console.warn('CARDWISE local storage',e);return fallback}};
 let wishlist=read('cw_wishlist',[]);if(!Array.isArray(wishlist))wishlist=[];
 let digitalAlbum=read('cw_digital_album',[]);if(!Array.isArray(digitalAlbum))digitalAlbum=[];
