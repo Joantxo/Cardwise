@@ -527,11 +527,12 @@ body:has(.pack-reveal.open){overflow:hidden!important}
 @media(max-width:680px){
   #packReveal.open .pack-tear-stage{gap:9px!important}
   #packReveal.open .tear-pack{
-    width:min(68vw,270px,39dvh)!important;
-    height:auto!important;
-    aspect-ratio:3/4!important;
-    max-height:46dvh!important;
-    flex:0 1 auto!important;
+    width:min(74vw,290px)!important;
+    height:min(55dvh,480px)!important;
+    min-height:0!important;
+    aspect-ratio:3/5!important;
+    max-height:55dvh!important;
+    flex:0 0 auto!important;
     border-radius:17px!important;
   }
   #packReveal.open .single-reveal-stage{gap:2px!important}
@@ -789,7 +790,7 @@ async function preloadCardArtwork(cards){
  await Promise.all(jobs);
 }
 function openDigitalPack(setId){if(openingPack)return;openDigitalPackContents(setId,true)}
-async function openDigitalPackContents(setId,isFree){if(openingPack)return;const random=setId==='__cardwise_random__',set=random?{id:setId,name:'Sobre CARDWISE'}:allSets.find(x=>x.id===setId);if(!set)return;openingPack=true;renderPacks();try{let refs=[],loaded=[];if(random){const groups=await Promise.all([...allSets].sort(()=>Math.random()-.5).slice(0,7).map(async st=>{try{const d=await api('/sets/'+encodeURIComponent(st.id));return (d.cards||[]).map(c=>({...c,__set:st}))}catch(e){return []}}));refs=groups.flat().sort(()=>Math.random()-.5).slice(0,18);loaded=await Promise.all(refs.map(async c=>{try{return {...await apiCard(c.id||c.__set.id+'-'+c.localId),__set:c.__set}}catch(e){return c}}))}else{const d=await api('/sets/'+encodeURIComponent(setId));refs=d.cards||[];if(!refs.length)throw Error('Esta expansión no tiene cartas disponibles.');loaded=await Promise.all([...refs].sort(()=>Math.random()-.5).slice(0,8).map(async c=>{try{return await apiCard(c.id||setId+'-'+c.localId)}catch(e){return c}}))}const valid=loaded.filter(c=>c&&(c.id||c.localId));if(!valid.length)throw Error('No se han podido cargar cartas.');const seen=new Set(digitalAlbum.map(c=>c.cardId));const pulls=[...valid].sort(()=>Math.random()-.5).slice(0,5).map(c=>{const st=c.__set||c.set||set,id=c.id||st.id+'-'+c.localId,isNew=!seen.has(id);seen.add(id);const hit=Math.random()<.0005;return {copyId:'digital_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),cardId:id,isNew,setTotal:refs.length,name:localName(c.name)||'Carta Pokémon',number:c.localId||'',setName:localName(st.name||set.name),setId:st.id||set.id,image:c.image?imgUrl(c):'',rarity:localName(c.rarity)||'Rareza no indicada',grade:hit?'CARDWISE '+(Math.random()<.65?'9.5':'10'):'',obtained:new Date().toISOString()}}).sort((a,b)=>{const rank=c=>c.grade?3:/secret|hyper|special illustration|ultra rare|illustration rare|gold/.test(String(c.rarity||'').toLowerCase())?2:/double rare|rare|holo|illustration/.test(String(c.rarity||'').toLowerCase())?1:0;return rank(a)-rank(b)});await preloadCardArtwork(pulls);digitalAlbum.unshift(...pulls);lastPackPulls=pulls;saveDigitalGame();showPackReveal(set.name,pulls,{random,logo:set.logo});renderDigitalAlbum()}catch(e){toast(e.message||'No se ha podido abrir el sobre.')}finally{openingPack=false;renderPacks()}}
+async function openDigitalPackContents(setId,isFree){if(openingPack)return;const random=setId==='__cardwise_random__',set=random?{id:setId,name:'Sobre CARDWISE'}:allSets.find(x=>x.id===setId);if(!set)return;openingPack=true;renderPacks();try{let refs=[],loaded=[];if(random){const groups=await Promise.all([...allSets].sort(()=>Math.random()-.5).slice(0,7).map(async st=>{try{const d=await api('/sets/'+encodeURIComponent(st.id));return (d.cards||[]).map(c=>({...c,__set:st}))}catch(e){return []}}));refs=groups.flat().sort(()=>Math.random()-.5).slice(0,18);loaded=await Promise.all(refs.map(async c=>{try{return {...await apiCard(c.id||c.__set.id+'-'+c.localId),__set:c.__set}}catch(e){return c}}))}else{const d=await api('/sets/'+encodeURIComponent(setId));refs=d.cards||[];if(!refs.length)throw Error('Esta expansión no tiene cartas disponibles.');loaded=await Promise.all([...refs].sort(()=>Math.random()-.5).slice(0,8).map(async c=>{try{return await apiCard(c.id||setId+'-'+c.localId)}catch(e){return c}}))}const valid=loaded.filter(c=>c&&(c.id||c.localId));if(!valid.length)throw Error('No se han podido cargar cartas.');const seen=new Set(digitalAlbum.map(c=>c.cardId));const pulls=[...valid].sort(()=>Math.random()-.5).slice(0,5).map(c=>{const st=c.__set||c.set||set,id=c.id||st.id+'-'+c.localId,isNew=!seen.has(id);seen.add(id);const hit=Math.random()<.0005;return {copyId:'digital_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),cardId:id,isNew,setTotal:refs.length,name:localName(c.name)||'Carta Pokémon',number:c.localId||'',setName:localName(st.name||set.name),setId:st.id||set.id,image:c.image?imgUrl(c):'',types:Array.isArray(c.types)?c.types.map(t=>localName(t)):[],rarity:localName(c.rarity)||'Rareza no indicada',grade:hit?'CARDWISE '+(Math.random()<.65?'9.5':'10'):'',obtained:new Date().toISOString()}}).sort((a,b)=>{const rank=c=>c.grade?3:/secret|hyper|special illustration|ultra rare|illustration rare|gold/.test(String(c.rarity||'').toLowerCase())?2:/double rare|rare|holo|illustration/.test(String(c.rarity||'').toLowerCase())?1:0;return rank(a)-rank(b)});await preloadCardArtwork(pulls);digitalAlbum.unshift(...pulls);lastPackPulls=pulls;saveDigitalGame();showPackReveal(set.name,pulls,{random,logo:set.logo});renderDigitalAlbum()}catch(e){toast(e.message||'No se ha podido abrir el sobre.')}finally{openingPack=false;renderPacks()}}
 let revealSetName='',revealPulls=[],revealIndex=0,revealFlipped=false,revealPointerX=null,revealAllUsed=false,digitalSetFilter='all',digitalPage=1,digitalAlbumMode='sets';
 function showPackReveal(setName,pulls,options={}){
  revealSetName=localName(setName);revealPulls=pulls;revealIndex=0;revealFlipped=false;revealAllUsed=false;
@@ -868,6 +869,23 @@ $('singleCardWrap').addEventListener('pointerup',e=>{
 });
 $('singleCardWrap').onclick=()=>{if(ignoreCardClick){ignoreCardClick=false;return}flipRevealCard()};
 $('flipCardBtn').onclick=flipRevealCard;$('nextRevealBtn').onclick=nextRevealCard;
+function digitalTypeName(card){
+ const raw=Array.isArray(card.types)?card.types[0]:(card.type||'');
+ const key=String(raw||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+ const names={grass:'Planta',plant:'Planta',water:'Agua',fire:'Fuego',lightning:'Rayo',electric:'Rayo',psychic:'Psíquico',fighting:'Lucha',darkness:'Oscuridad',dark:'Oscuridad',metal:'Metal',steel:'Metal',dragon:'Dragón',colorless:'Incoloro',normal:'Incoloro'};
+ return names[key]||'Sin tipo';
+}
+function digitalTypeRank(card){
+ const order=['Planta','Agua','Fuego','Rayo','Psíquico','Lucha','Oscuridad','Metal','Dragón','Incoloro','Sin tipo'];
+ return order.indexOf(digitalTypeName(card));
+}
+function digitalRarityRank(card){
+ const r=String(card.rarity||'').toLowerCase();
+ if(/common|com[uú]n/.test(r))return 0;
+ if(/uncommon|infrecuente/.test(r))return 1;
+ if(/double rare|rare|holo|illustration|ultra|hyper|secret|special|gold|ace spec/.test(r))return 2;
+ return 3;
+}
 function renderDigitalAlbum(){
  const grid=$('digitalGrid');if(!grid)return;
  const unique=new Map(),sets=new Map(),repeats=[];
@@ -886,7 +904,7 @@ function renderDigitalAlbum(){
   content='<section class="album-expansion"><div class="album-expansion-head"><div><span>INVENTARIO</span><h3>Copias repetidas</h3></div><strong>'+repeats.length+' copias</strong></div><p class="muted">Descarta las copias extra para ganar monedas. Siempre conservas una copia de cada carta.</p><div class="digital-grid">'+(slice.length?slice.map(c=>'<article class="digital-card">'+(c.grade?'<span class="digital-grade">'+esc(c.grade)+'</span>':'')+(c.image?'<img loading="lazy" src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+'<b>'+esc(c.name)+'</b><small>'+esc(c.setName)+' · #'+esc(c.number||'—')+'</small><button class="digital-sell" data-sell-digital="'+esc(c.copyId)+'">Descartar · +'+digitalSellPrice(c)+' ◈</button></article>').join(''):'<div class="empty">Todavía no tienes repetidas. ¡Sigue abriendo sobres!</div>')+'</div>'+albumPager(digitalPage,pages)+'</section>';
  }else{
   content=selected.map(([sid,g])=>{
-   const cards=g.cards.sort((a,b)=>String(a.number).localeCompare(String(b.number),undefined,{numeric:true}));
+   const cards=g.cards.sort((a,b)=>digitalTypeRank(a)-digitalTypeRank(b)||digitalRarityRank(a)-digitalRarityRank(b)||String(a.number).localeCompare(String(b.number),undefined,{numeric:true}));
    const pct=g.total?Math.min(100,Math.round(cards.length/g.total*100)):0;
    const pages=Math.max(1,Math.ceil(cards.length/12)),page=Math.min(digitalPage,pages),slice=cards.slice((page-1)*12,page*12);
    return '<section class="album-expansion"><div class="album-expansion-head"><div><span>COLECCIÓN</span><h3>'+esc(g.name)+'</h3></div><strong>'+cards.length+' / '+(g.total||'?')+'</strong></div><div class="album-progress-label"><span>Progreso de la expansión</span><b>'+pct+'%</b></div><div class="album-progress"><i style="width:'+pct+'%"></i></div><div class="digital-grid album-page-grid">'+slice.map(c=>'<article class="digital-card digital-card-clickable" role="button" tabindex="0" data-digital-detail="'+esc(c.copyId)+'">'+(c.isNew?'<span class="digital-new">NUEVO</span>':'')+(c.grade?'<span class="digital-grade">'+esc(c.grade)+'</span>':'')+(c.image?'<img loading="lazy" src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+'<b>'+esc(c.name)+'</b><small>#'+esc(c.number||'—')+' · '+esc(c.rarity)+'</small></article>').join('')+'</div>'+albumPager(page,pages)+'</section>';
@@ -903,7 +921,7 @@ function showDigitalCardDetail(copyId){
  const c=digitalAlbum.find(card=>card.copyId===copyId);if(!c)return;
  $('modalTitle').textContent=c.name||'Carta Pokémon';
  $('modalSub').textContent='Ficha de tu álbum digital';
- const fields=[['Pokémon',c.name],['Colección',c.setName],['Expansión',c.setName],['Número',c.number?('#'+c.number):'—'],['Rareza',c.rarity],['Idioma','Español'],['Estado',c.isNew?'Nueva':'Repetida'],['Calificación CARDWISE',c.grade||'Sin calificación'],['Fecha obtenida',c.obtained?new Date(c.obtained).toLocaleDateString('es-ES'):'—']];
+ const fields=[['Pokémon',c.name],['Colección',c.setName],['Expansión',c.setName],['Número',c.number?('#'+c.number):'—'],['Tipo',digitalTypeName(c)],['Rareza',c.rarity],['Idioma','Español'],['Estado',c.isNew?'Nueva':'Repetida'],['Calificación CARDWISE',c.grade||'Sin calificación'],['Fecha obtenida',c.obtained?new Date(c.obtained).toLocaleDateString('es-ES'):'—']];
  $('modalBody').innerHTML='<div class="detailgrid"><div class="detailart">'+(c.image?'<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<span>Imagen no disponible</span>')+'</div><div class="detaildata">'+fields.map(([label,value])=>'<div class="datum"><small>'+esc(label)+'</small><b>'+esc(String(value||'—'))+'</b></div>').join('')+'</div></div>';
  $('modal').classList.add('open');
 }
