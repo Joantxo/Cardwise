@@ -1120,6 +1120,7 @@ $('singleCardWrap').addEventListener('pointerup',e=>{
 $('singleCardWrap').onclick=()=>{if(ignoreCardClick){ignoreCardClick=false;return}flipRevealCard()};
 $('flipCardBtn').onclick=flipRevealCard;$('nextRevealBtn').onclick=nextRevealCard;
 function digitalTypeNames(card){
+ if(card?.typeSource==='tcg-fallback'||card?.typeSource==='unresolved')return ['Tipo pendiente'];
  const raw=Array.isArray(card?.types)?card.types:(card?.types?[card.types]:(card?.type?[card.type]:[]));
  const aliases={
   grass:'Planta',plant:'Planta',planta:'Planta',
