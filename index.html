@@ -1697,9 +1697,6 @@ function showGradedSlab(c,celebrate=false){
  scene.onpointerdown=e=>{e.preventDefault();start(e.clientX,e.clientY);try{scene.setPointerCapture(e.pointerId)}catch(_){}};
  scene.onpointermove=e=>{if(dragging){e.preventDefault();move(e.clientX,e.clientY)}};
  scene.onpointerup=end;scene.onpointercancel=end;scene.onlostpointercapture=end;
- scene.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;e.preventDefault();const t=e.touches[0];start(t.clientX,t.clientY)},{passive:false});
- scene.addEventListener('touchmove',e=>{if(!dragging||e.touches.length!==1)return;e.preventDefault();const t=e.touches[0];move(t.clientX,t.clientY)},{passive:false});
- scene.addEventListener('touchend',end,{passive:true});scene.addEventListener('touchcancel',end,{passive:true});
  $('gradeSlabDone').onclick=closeGradeFlow;
 }
 function closeGradeFlow(){if(gradeAnimationTimer){clearInterval(gradeAnimationTimer);gradeAnimationTimer=null}$('gradeFlowOverlay').classList.remove('open');document.body.classList.remove('grade-flow-active')}
@@ -1969,7 +1966,7 @@ function showRevealCard(index){
  $('singleCardName').textContent=c.name;$('singleCardRarity').textContent=(c.rarity||'Rareza no indicada')+' · #'+(c.number||'—');
  $('revealProgress').textContent=(index+1)+' / '+revealPulls.length;$('nextRevealBtn').textContent=index===revealPulls.length-1?'Ver resumen':'Siguiente';$('nextRevealBtn').classList.remove('hidden');$('tearOpenBtn').classList.toggle('hidden',index===revealPulls.length-1||revealAllUsed);
  card.style.transform='none';void card.offsetWidth;card.style.transform='';card.style.transition='';cardWrap.classList.remove('card-resetting','card-arrive','card-swipe-left','card-swipe-right');void cardWrap.offsetWidth;cardWrap.classList.add('card-arrive');
- $('revealSubtitle').textContent=revealSetName+' · '+(c.isNew?'¡Carta nueva!':'Carta repetida');
+ $('revealSubtitle').textContent=revealSetName+(c.isNew?' · ¡Carta nueva!':'');
 }
 let cardwiseAudio=null;
 function playCardwiseSound(kind){
