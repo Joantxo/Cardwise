@@ -2203,7 +2203,7 @@ function showDigitalCardDetail(copyId){
  const art=c.grade?'<div class="detail-slab-stage" id="detailSlabStage">'+gradedSlabMarkup(c)+'</div><p class="detail-slab-hint">DESLIZA PARA GIRAR EL SLAB EN 3D</p>':'<div class="detailart">'+(c.image?'<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<span>Imagen no disponible</span>')+'</div>';
  $('modalBody').innerHTML='<div class="detailgrid '+(c.grade?'detailgrid-graded':'')+'">'+art+'<div class="detaildata">'+fields.map(([label,value])=>'<div class="datum"><small>'+esc(label)+'</small><b>'+esc(String(value||'—'))+'</b></div>').join('')+'</div></div>';
  document.querySelector('.app')?.classList.add('card-detail-open');$('modal').classList.add('open');
- if(c.grade)bindSlab3D($('detailSlabStage'));
+ if(c.grade)bindSlab3D(document.getElementById('detailSlabStage'));
 }
 function albumPager(page,pages){if(pages<=1)return '';return '<div class="album-pager"><button data-album-page="'+Math.max(1,page-1)+'" '+(page<=1?'disabled':'')+'>← Anterior</button><span>Página '+page+' de '+pages+'</span><button data-album-page="'+Math.min(pages,page+1)+'" '+(page>=pages?'disabled':'')+'>Siguiente →</button></div>'}
 function digitalSellPrice(c){const r=String(c.rarity||'').toLowerCase();let n=/illustration|hyper|special|secret|ultra|double rare/.test(r)?45:/rare|holo/.test(r)?25:12;if(c.grade)n*=3;return n}
