@@ -1023,6 +1023,19 @@ html,body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}body{overs
 @media(max-width:600px){.graded-slab-grid{grid-template-columns:1fr}.graded-slab-tile{grid-template-columns:112px minmax(0,1fr);padding:10px;gap:10px}.graded-slab-mini-wrap .grade-slab-mini{max-width:105px}.grading-collection-head{align-items:center}.grading-collection-head h3{font-size:18px}}
 
 .graded-album-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.graded-album-actions .digital-sell{flex:1;min-width:110px;font-size:10px;padding:8px 7px}.graded-card .graded-value{display:block;margin:8px 0 2px;color:#e8c98f}.graded-card{cursor:pointer}
+
+/* CARDWISE pack shop polish + album navigation */
+.pack-product{padding:10px 10px 12px;border-radius:20px;background:linear-gradient(155deg,#1d2b40 0%,#101927 72%);border-color:#40516b;box-shadow:0 10px 24px #0004}
+.pack-product:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#e4c27e,#9b78e8,#75c8e8,transparent);opacity:.9}
+.pack-product-art.set-pack-art{height:184px;margin:-1px -1px 13px;border-radius:15px;isolation:isolate;background:radial-gradient(ellipse at 50% 24%,hsl(var(--pack-hue) 52% 42% / .78),#111c2c 72%);border:1px solid hsl(var(--pack-hue) 48% 68% / .55);box-shadow:inset 0 0 30px #0007,0 8px 18px #0004}
+.pack-product-art.set-pack-art:after{content:"";position:absolute;inset:6px;border:1px solid #fff4;border-radius:11px;pointer-events:none;z-index:3}
+.pack-product-art .pack-art-shine{z-index:2;inset:-50%;background:linear-gradient(112deg,transparent 37%,#ffffff0c 45%,#ffffff38 50%,#ffffff0c 55%,transparent 63%);animation:packShine 4.8s ease-in-out infinite;pointer-events:none}
+.pack-product-art.set-pack-art img{z-index:1;max-width:90%;max-height:112px;object-fit:contain;filter:drop-shadow(0 12px 14px #000b);transition:transform .35s,filter .35s}
+.pack-product:hover .set-pack-art img{transform:scale(1.07);filter:drop-shadow(0 14px 18px #000b) saturate(1.18)}
+.pack-product>b{font-size:12px;min-height:34px;letter-spacing:.1px}.pack-product small{font-size:9px;color:#aabbd0}.pack-product button{border-radius:12px;background:linear-gradient(110deg,#d5b16c,#f4dfa9);box-shadow:0 4px 12px #0003;font-weight:900;letter-spacing:.1px}
+.album-back-btn{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;padding:8px 12px;border:1px solid #52647d;border-radius:999px;background:linear-gradient(110deg,#1b2b40,#111b29);color:#e8d5aa;font-size:10px;font-weight:800;cursor:pointer}
+.album-back-btn:active{transform:scale(.97)}
+@media(max-width:600px){.pack-product-art.set-pack-art{height:166px}.pack-product{padding:9px;border-radius:17px}.album-back-btn{margin-bottom:10px}}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -1039,7 +1052,7 @@ html,body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}body{overs
  <div id="packShop" class="pack-shop"><div class="loading">Cargando expansiones Pokémon…</div></div>
 </section>
 <section class="view" id="digitalAlbum">
- <div class="digital-head"><div><span class="eyebrow">TU COLECCIÓN DIGITAL</span><h2>Álbum digital</h2><p>Completa cada expansión carta a carta.</p></div><div class="digital-count"><strong id="digitalCount">0</strong><small>cartas</small></div></div>
+ <div class="digital-head"><div><button class="album-back-btn" id="digitalAlbumBack" type="button">← Volver a sobres</button><span class="eyebrow">TU COLECCIÓN DIGITAL</span><h2>Álbum digital</h2><p>Completa cada expansión carta a carta.</p></div><div class="digital-count"><strong id="digitalCount">0</strong><small>cartas</small></div></div>
  <div class="digital-tools"><span id="digitalUnique">0 cartas diferentes</span><span id="digitalDuplicate">0 duplicados</span></div>
  <div id="digitalGrid" class="digital-album-content"><div class="empty">Todavía no has abierto ningún sobre. ¡Tu primera carta te está esperando!</div></div>
 </section>
@@ -1434,18 +1447,19 @@ async function preloadCardArtwork(cards){
 function openDigitalPack(setId){if(openingPack)return;openDigitalPackContents(setId,true)}
 function normalizeCardRarity(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 function cardRevealTier(card){
- const rarity=normalizeCardRarity([localName(card.rarity),localName(card.rarityRaw),localName(card.variant),localName(card.variantName)].filter(Boolean).join(' '));
+ const rarity=normalizeCardRarity([localName(card.rarity),localName(card.rarityRaw),localName(card.variant),localName(card.variantName),localName(card.rarityTier)].filter(Boolean).join(' '));
+ const name=normalizeCardRarity([localName(card.nameEn),localName(card.name)].filter(Boolean).join(' '));
  const setId=String(card.setId||card.__set?.id||card.set?.id||'').toLowerCase();
  const number=String(card.number||card.localId||'').replace(/^0+/,'');
- const name=normalizeCardRarity(card.nameEn||card.name);
  const holo=!!(card.variants?.holo||(Array.isArray(card.variants_detailed)&&card.variants_detailed.some(v=>normalizeCardRarity(localName(v.type))==='holo')));
- // Priorizar señales de la propia carta: algunas respuestas de TCGdex devuelven la rareza localizada como objeto.
- if(/secret|hyper|special illustration|ultra rare|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|black white rare|mega attack rare|trainer gallery|character rare|rara secreta|hiper rara|ultra rara|ilustracion especial|rara ilustracion especial|rara ilustracion|dorada|arcoiris|brillante|galeria de entrenadores|rare secret|rare rainbow|rare gold/.test(rarity))return 'mythic';
- if(/vmax|vstar|alternate art|alt art|full art|double rare|illustration|special art|tag team|fullart|arte alternativo|arte completo|doble rara|ilustracion/.test(rarity+' '+name))return 'legendary';
- if(setId==='base1'&&number==='4'&&name==='charizard'&&holo)return 'mythic';
+ const signals=rarity+' '+name;
+ // Clasificación tolerante con las distintas etiquetas de TCGdex y nombres de cartas.
+ if(/secret|hyper|special illustration|ultra rare|ultra rara|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|black white rare|mega attack rare|trainer gallery|character rare|rara secreta|hiper rara|ilustracion especial|rara ilustracion|dorada|arcoiris|brillante|galeria de entrenadores|rare secret|rare rainbow|rare gold|rare shiny|rare prism|black star promo/.test(signals))return 'mythic';
+ if(/vmax|vstar|v max|v star|\bgx\b|\bex\b|\bultra\b|alternate art|alt art|full art|double rare|illustration|special art|tag team|fullart|arte alternativo|arte completo|doble rara|ilustracion/.test(signals))return 'legendary';
+ if(setId==='base1'&&number==='4'&&name.includes('charizard')&&holo)return 'mythic';
  if(setId==='base1'&&holo)return 'legendary';
  if(holo||/rare holo|holographic|holo rare|rara holo|rara holografica|holografica/.test(rarity))return 'rare';
- if(/rare|rara|double rare|uncommon|infrecuente|poco comun/.test(rarity))return 'rare';
+ if(/rare|rara|uncommon|infrecuente|poco comun/.test(rarity))return 'rare';
  return 'common';
 }
 async function openDigitalPackContents(setId,isFree){
@@ -1531,13 +1545,16 @@ function tearDigitalPack(){
 function showRevealCard(index){
  revealIndex=index;revealFlipped=false;
  const c=revealPulls[index];if(!c)return;
- const tier=c.rarityTier||cardRevealTier(c);
- const isSpecial=tier==='mythic'||tier==='legendary'||tier==='ultra'||!!c.grade;
- const tierLabel=tier==='mythic'?'¡MÍTICA!':tier==='legendary'?'¡LEGENDARIA!':'¡ULTRA RARA!';
+ const tier=cardRevealTier(c);
+ const specialSignals=normalizeCardRarity([localName(c.rarity),localName(c.rarityRaw),localName(c.name),localName(c.nameEn),localName(c.variant),localName(c.variantName)].join(' '));
+ const forceSpecial=/ultra|secret|hyper|special illustration|illustration rare|rainbow|gold|shiny|radiant|amazing rare|ace spec|vmax|vstar|\bgx\b|\bex\b|alternate art|alt art|full art|tag team|double rare|rare v|rare holo v/.test(specialSignals);
+ const isSpecial=tier==='mythic'||tier==='legendary'||tier==='ultra'||forceSpecial||!!c.grade;
+ const visualTier=tier==='mythic'||/secret|hyper|rainbow|gold|special illustration|ultra rare|ultra rara/.test(specialSignals)?'mythic':isSpecial?'legendary':tier;
+ const tierLabel=visualTier==='mythic'?'¡MÍTICA!':visualTier==='legendary'?'¡ULTRA RARA!':'¡CARTA ESPECIAL!';
  if(isSpecial){playCardwiseSound('hit');setTimeout(()=>playCardwiseSound('wheel-win'),170)}
- $('rarityAura').className='rarity-aura '+(tier==='mythic'?'aura-mythic':tier==='legendary'?'aura-legendary':isSpecial?'aura-ultra':tier==='rare'?'aura-rare':'');
+ $('rarityAura').className='rarity-aura '+(visualTier==='mythic'?'aura-mythic':visualTier==='legendary'?'aura-legendary':isSpecial?'aura-ultra':tier==='rare'?'aura-rare':'');
  $('singleRevealStage').classList.toggle('ultra-reveal',isSpecial);
- const fx=$('ultraFx');if(fx)fx.innerHTML=isSpecial?'<span class="ultra-label">'+tierLabel+'</span>'+Array.from({length:tier==='mythic'?44:32},(_,i)=>'<i style="--i:'+i+';--angle:'+(i*137.5)+'deg;--delay:'+(i%7)*.025+'s"></i>').join(''):'';
+ const fx=$('ultraFx');if(fx)fx.innerHTML=isSpecial?'<span class="ultra-label">'+tierLabel+'</span>'+Array.from({length:visualTier==='mythic'?52:40},(_,i)=>'<i style="--i:'+i+';--angle:'+(i*137.5)+'deg;--delay:'+(i%7)*.025+'s"></i>').join(''):'';
  const cardWrap=$('singleCardWrap'),card=$('singleCard');
  cardWrap.classList.add('card-resetting');
  card.classList.remove('flipped','logo-hidden');
@@ -1691,6 +1708,7 @@ async function hydrateDigitalAlbumTypes(){
 }
 function renderDigitalAlbum(){
  const grid=$('digitalGrid');if(!grid)return;
+ const back=$('digitalAlbumBack');if(back)back.onclick=()=>view('packs');
  hydrateDigitalAlbumTypes();
  const unique=new Map(),sets=new Map(),repeats=[];
  digitalAlbum.forEach(c=>{if(!unique.has(c.cardId))unique.set(c.cardId,[]);unique.get(c.cardId).push(c)});
