@@ -1251,15 +1251,24 @@ const GRADING_TEST_MODE=true;
 const GRADING_COST_BASE=120;
 function gradingCostFor(card){if(GRADING_TEST_MODE)return 0;const base=digitalCardBaseValue(card);return base>=1000?500:base>=600?350:base>=300?220:base>=150?130:75;}
 function digitalCardBaseValue(card){
+ const setId=String(card.setId||'').toLowerCase(),number=String(card.number||card.localId||'').replace(/^0+/,'');
+ const name=normalizeCardRarity(card.nameEn||card.name);
+ // Referencias de valor virtual para cartas icónicas cuando no hay precio de mercado fiable.
+ if(setId==='base1'&&number==='4'&&name==='charizard')return 30000;
+ if(/umbreon/.test(name)&&/vmax/.test(name)){
+  if(/swsh7|evolving skies|cielos evolutivos/.test(setId+' '+normalizeCardRarity(card.setName||''))&&(/215|alternate|alt art/.test(number+' '+normalizeCardRarity(card.rarity||''))))return 45000;
+  return 18000;
+ }
  const market=ownedPriceEUR(card);
- if(market!==null)return Math.max(20,Math.round(market*100));
- const rarity=digitalRarityRank(card);
- return rarity>=7?1200:rarity>=5?750:rarity>=4?420:rarity>=3?260:rarity>=2?160:rarity===1?100:65;
+ if(market!==null)return Math.max(100,Math.round(market*100));
+ const rarity=digitalRarityRank(card),tier=card.rarityTier||cardRevealTier(card);
+ const tierBase={mythic:5000,legendary:2400,ultra:1800,rare:550,common:120}[tier]||0;
+ return Math.max(tierBase,rarity>=7?5000:rarity>=5?2600:rarity>=4?1500:rarity>=3?850:rarity>=2?500:rarity===1?250:120);
 }
 function digitalGradedValue(card){
  const grade=Number(card.grade)||0;
- const multiplier={1:.3,2:.4,3:.5,4:.62,5:.75,6:.9,7:1.12,8:1.55,9:2.55,10:5.2}[grade]||1;
- return Math.max(1,Math.round(digitalCardBaseValue(card)*multiplier));
+ const multiplier={1:.55,2:.68,3:.82,4:1,5:1.2,6:1.45,7:1.8,8:2.4,9:3.5,10:6}[grade]||1;
+ return Math.max(10,Math.round(digitalCardBaseValue(card)*multiplier));
 }
 function randomPSAGrade(){
  const outcomes=[{grade:1,weight:2},{grade:2,weight:3},{grade:3,weight:5},{grade:4,weight:8},{grade:5,weight:13},{grade:6,weight:18},{grade:7,weight:20},{grade:8,weight:16},{grade:9,weight:12},{grade:10,weight:3}];
@@ -1425,15 +1434,14 @@ async function preloadCardArtwork(cards){
 function openDigitalPack(setId){if(openingPack)return;openDigitalPackContents(setId,true)}
 function normalizeCardRarity(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 function cardRevealTier(card){
- const rarity=normalizeCardRarity([card.rarity,card.rarityRaw,card.variant,card.variantName].filter(Boolean).join(' '));
+ const rarity=normalizeCardRarity([localName(card.rarity),localName(card.rarityRaw),localName(card.variant),localName(card.variantName)].filter(Boolean).join(' '));
  const setId=String(card.setId||card.__set?.id||card.set?.id||'').toLowerCase();
  const number=String(card.number||card.localId||'').replace(/^0+/,'');
  const name=normalizeCardRarity(card.nameEn||card.name);
- const holo=!!(card.variants?.holo||(Array.isArray(card.variants_detailed)&&card.variants_detailed.some(v=>normalizeCardRarity(v.type)==='holo')));
+ const holo=!!(card.variants?.holo||(Array.isArray(card.variants_detailed)&&card.variants_detailed.some(v=>normalizeCardRarity(localName(v.type))==='holo')));
+ // Priorizar señales de la propia carta: algunas respuestas de TCGdex devuelven la rareza localizada como objeto.
  if(/secret|hyper|special illustration|ultra rare|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|black white rare|mega attack rare|trainer gallery|character rare|rara secreta|hiper rara|ultra rara|ilustracion especial|rara ilustracion especial|rara ilustracion|dorada|arcoiris|brillante|galeria de entrenadores|rare secret|rare rainbow|rare gold/.test(rarity))return 'mythic';
- if(/full art|alternate art|alt art|double rare|illustration|special art|ex ultra|mega ex|vmax|vstar|tag team|fullart|arte alternativo|arte completo|doble rara|ilustracion/.test(rarity))return 'legendary';
- // TCGdex registra Base Set Charizard como "Rare", pero su variante Holo
- // es la carta emblemática de la expansión. La rareza textual por sí sola no basta.
+ if(/vmax|vstar|alternate art|alt art|full art|double rare|illustration|special art|tag team|fullart|arte alternativo|arte completo|doble rara|ilustracion/.test(rarity+' '+name))return 'legendary';
  if(setId==='base1'&&number==='4'&&name==='charizard'&&holo)return 'mythic';
  if(setId==='base1'&&holo)return 'legendary';
  if(holo||/rare holo|holographic|holo rare|rara holo|rara holografica|holografica/.test(rarity))return 'rare';
