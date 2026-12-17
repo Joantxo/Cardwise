@@ -593,6 +593,15 @@ body:has(.pack-reveal.open){overflow:hidden!important}
 }
 @keyframes cardwiseUltraPulse{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
 
+
+/* REVEAL CONTROLS + SUMMARY IMAGE FIT */
+#packReveal.open #revealProgress{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1!important;padding:0 10px!important;min-width:48px!important;height:38px!important;white-space:nowrap!important}
+#packReveal.open .reveal-summary{overflow-x:hidden!important}
+#packReveal.open .summary-strip{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:start!important;gap:8px!important;width:100%!important}
+#packReveal.open .summary-card{min-width:0!important;overflow:visible!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;text-align:center!important}
+#packReveal.open .summary-card img.summary-card-art{display:block!important;width:100%!important;height:auto!important;aspect-ratio:3/4!important;max-height:19dvh!important;object-fit:contain!important;object-position:center!important;border:0!important;outline:0!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important}
+@media(max-width:680px){#packReveal.open .summary-strip{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}#packReveal.open .summary-card img.summary-card-art{max-height:16dvh!important}#packReveal.open .summary-card b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15!important}}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><button class="daily-bonus" id="dailyWheelBtn">🎡 <span>Ruleta diaria</span></button><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -822,12 +831,16 @@ function playCardwiseSound(kind){
  }catch(e){console.debug('Audio no disponible',e)}
 }
 function flipRevealCard(){revealFlipped=!revealFlipped;$('singleCard').classList.toggle('flipped',revealFlipped);playCardwiseSound('flip')}
-function nextRevealCard(){
- if(revealIndex<revealPulls.length-1){playCardwiseSound('card');showRevealCard(revealIndex+1);return}
+function finishRevealSummary(){
  const fresh=revealPulls.filter(c=>c.isNew).length,repeated=revealPulls.length-fresh;
  $('tearOpenBtn').classList.add('hidden');$('singleRevealStage').classList.add('hidden');$('revealSummary').classList.remove('hidden');
  $('revealTitle').textContent='¡Sobre completado!';$('revealSubtitle').textContent='';$('revealDone').textContent='Continuar';$('revealDone').classList.remove('hidden');
- $('revealSummary').innerHTML='<div class="summary-stats"><div class="summary-stat new"><span>✦</span><strong>'+fresh+'</strong><small>CARTAS NUEVAS</small></div><div class="summary-stat repeat"><span>↻</span><strong>'+repeated+'</strong><small>REPETIDAS</small></div></div><div class="summary-strip">'+revealPulls.map(c=>'<div class="summary-card">'+imgTag(c,'summary-card-art')+'<span class="'+(c.isNew?'summary-new':'summary-repeat')+'">'+(c.isNew?'NUEVA':'REPETIDA')+'</span><b>'+esc(c.name)+'</b></div>').join('')+'</div><p class="summary-saved">✓ Todas las cartas se han guardado en tu álbum digital.</p>';
+ $('revealSummary').innerHTML='<div class="summary-stats"><div class="summary-stat new"><span>✦</span><strong>'+fresh+'</strong><small>CARTAS NUEVAS</small></div><div class="summary-stat repeat"><span>↻</span><strong>'+repeated+'</strong><small>REPETIDAS</small></div></div><div class="summary-strip">'+revealPulls.map(c=>'<div class="summary-card">'+imgTag(c,'summary-card-art').replace('loading="lazy"','loading="eager"')+'<span class="'+(c.isNew?'summary-new':'summary-repeat')+'">'+(c.isNew?'NUEVA':'REPETIDA')+'</span><b>'+esc(c.name)+'</b></div>').join('')+'</div><p class="summary-saved">✓ Todas las cartas se han guardado en tu álbum digital.</p>';
+}
+function nextRevealCard(){
+ if(!revealFlipped){flipRevealCard();return}
+ if(revealIndex<revealPulls.length-1){playCardwiseSound('card');showRevealCard(revealIndex+1);return}
+ finishRevealSummary();
 }
 $('tearOpenBtn').onclick=()=>{if($('singleRevealStage').classList.contains('hidden')||revealAllUsed||revealIndex>=revealPulls.length-1)return;revealAllUsed=true;$('tearOpenBtn').classList.add('hidden');playCardwiseSound('hit');revealIndex=revealPulls.length-1;nextRevealCard()};
 $('tearPack').addEventListener('pointerdown',e=>{revealPointerX=e.clientX;$('tearPack').setPointerCapture?.(e.pointerId)});
@@ -841,10 +854,14 @@ $('singleCardWrap').addEventListener('pointerup',e=>{
  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)){
   ignoreCardClick=true;
   const target=dx<0?revealIndex+1:Math.max(0,revealIndex-1);
-  if(target!==revealIndex){
+  if(dx<0&&revealIndex===revealPulls.length-1){
+   const wrap=$('singleCardWrap');wrap.classList.remove('card-swipe-left');void wrap.offsetWidth;wrap.classList.add('card-swipe-left');
+   setTimeout(()=>{finishRevealSummary();wrap.classList.remove('card-swipe-left')},250);
+  }else if(target!==revealIndex){
    const wrap=$('singleCardWrap'),direction=dx<0?'card-swipe-left':'card-swipe-right';
    wrap.classList.remove('card-swipe-left','card-swipe-right');void wrap.offsetWidth;wrap.classList.add(direction);
    setTimeout(()=>{showRevealCard(target);wrap.classList.remove('card-swipe-left','card-swipe-right')},250);
+  }
   }
  }
  cardTouchStart=null;
