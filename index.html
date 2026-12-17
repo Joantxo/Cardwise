@@ -39,9 +39,23 @@ aside{background:#0b111b;border-right:1px solid #263449;padding:25px 16px}.brand
 .pack-opening-box{width:min(650px,100%);text-align:center}.pack-opening-box .reveal-top{text-align:left}
 .pack-tear-stage{min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .tear-spark{position:absolute;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle,#d5a85a30,transparent 68%);filter:blur(8px)}
-.pack-tear-stage{touch-action:none!important}.tear-pack{touch-action:none!important;position:relative;width:205px;height:290px;border:2px solid #d5b16c;border-radius:15px;background:linear-gradient(145deg,#293d59 0%,#111b2b 50%,#4a3424 100%);box-shadow:0 24px 65px #0009,inset 0 0 35px #d4ae5b25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:grab;touch-action:pan-y;user-select:none;transition:transform .35s,opacity .35s}
-.tear-pack:before,.tear-pack:after{content:"";position:absolute;left:0;right:0;height:15px;border-top:1px dashed #e7c98288;border-bottom:1px dashed #e7c98255}
-.tear-pack:before{top:18px}.tear-pack:after{bottom:18px}
+.pack-tear-stage{touch-action:none!important}.tear-pack{touch-action:none!important;position:relative;width:220px;height:390px;border:0;border-radius:0;background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:center;cursor:grab;user-select:none;transition:transform .35s,opacity .35s;overflow:visible}
+.tear-pack:before,.tear-pack:after{display:none}
+.tear-pack-art{position:absolute;inset:0;display:block;width:100%;height:100%;filter:drop-shadow(0 22px 24px #000b)}
+.tear-pack-real-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 18px #0008)}
+.tear-pack-fragment{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none}
+.tear-pack-fragment.fragment-top{clip-path:polygon(0 0,100% 0,100% 51%,0 48%)}
+.tear-pack-fragment.fragment-bottom{clip-path:polygon(0 48%,100% 51%,100% 100%,0 100%)}
+.tear-pack.torn .tear-pack-real-art{opacity:0;transition:opacity .12s}
+.tear-pack.torn .fragment-top{opacity:1;animation:packTearTop .62s cubic-bezier(.2,.8,.2,1) forwards}
+.tear-pack.torn .fragment-bottom{opacity:1;animation:packTearBottom .62s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes packTearTop{to{transform:translate(-18px,-78px) rotate(-17deg);opacity:0}}
+@keyframes packTearBottom{to{transform:translate(20px,88px) rotate(13deg);opacity:0}}
+.pack-open-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:20px;background:linear-gradient(145deg,#f6d78e,#a96b35 16%,#202c47 17%,#111827 80%,#c18a48);box-shadow:0 22px 45px #000b;color:#fff;text-align:center;padding:20px}
+.pack-open-fallback[hidden]{display:none}
+.pack-open-fallback b{font-size:21px;text-shadow:0 2px 12px #000}
+.pack-open-fallback small{font-size:9px;letter-spacing:2px;color:#f2d69b}
+.tear-pack.torn{transform:none;opacity:1}
 .tear-pack-brand{font-size:13px;letter-spacing:4px;color:#f5dca8}.tear-pack strong{font-size:62px;line-height:1;color:#f5dca8;text-shadow:0 4px 20px #d7ae5b55}.tear-pack small{letter-spacing:3px;color:#d4bd91}.tear-pack i{position:absolute;bottom:48px;font-size:8px;letter-spacing:2px;color:#fff9;font-style:normal}
 .tear-pack.torn{transform:translateX(120px) rotate(24deg) scale(.8);opacity:0}
 .tear-hint{position:relative;margin:19px 0 9px;color:#c5b18a;font-size:11px;letter-spacing:1px}.tear-open-btn{position:relative}
@@ -1513,16 +1527,28 @@ let packPage=1;const PACKS_PER_PAGE=10;
 function packArtworkCandidates(set){
  const id=String(set?.id||'').toLowerCase(),name=normalizeCardRarity(localName(set?.name||''));
  const aliases=[];
- if(id==='base1'||/base set/.test(name))aliases.push('base1');
- if(/prismatic evolutions/.test(name)||id==='sv08.5'||id==='sv8pt5')aliases.push('sv8pt5');
- if(id)aliases.push(id.replace(/[^a-z0-9]/g,''));
- const slug=String(localName(set?.name||'')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- if(slug)aliases.push(slug);
- return [...new Set(aliases)].map(x=>'https://holobrook.com/assets/packs/'+x+'.v2.webp');
+ if(id)aliases.push(id);
+ const compact=id.replace(/[^a-z0-9]/g,'');if(compact&&compact!==id)aliases.push(compact);
+ const known={
+  'base set':'base1','base':'base1','151':'sv03.5','pokemon 151':'sv03.5',
+  'prismatic evolutions':'sv8pt5','evolving skies':'swsh7','crown zenith':'swsh12.5',
+  'celebrations':'cel25','hidden fates':'sm115','shining fates':'swsh4.5',
+  'paldean fates':'sv4.5','team rocket':'base5','jungle':'base2','fossil':'base3',
+  'evolutions':'xy12','mega evolution':'me01','destined rivals':'sv10',
+  'surging sparks':'sv08','journey together':'sv09','pokemon go':'swsh10.5',
+  'lost origin':'swsh11','fusion strike':'swsh8','brilliant stars':'swsh9',
+  'obsidian flames':'sv03','paldea evolved':'sv02','scarlet violet':'sv01',
+  'twilight masquerade':'sv06','temporal forces':'sv05','paradox rift':'sv04',
+  'stellar crown':'sv07','shrouded fable':'sv06.5'
+ };
+ for(const [label,code] of Object.entries(known))if(name===label||name.includes(label))aliases.push(code);
+ return [...new Set(aliases)].map(x=>'https://holobrook.com/assets/packs/'+encodeURIComponent(x)+'.v2.webp');
 }
 function packArtworkMarkup(set,opening=false){
  const candidates=packArtworkCandidates(set),fallback=opening?'pack-open-fallback':'pack-art-fallback';
- return '<img class="'+(opening?'tear-pack-real-art':'pack-real-art')+'" loading="'+(opening?'eager':'lazy')+'" decoding="async" src="'+esc(candidates[0]||'')+'" data-fallbacks=\''+esc(JSON.stringify(candidates))+'\' alt="'+esc(localName(set?.name||'Sobre Pokémon'))+'" onerror="const a=JSON.parse(this.dataset.fallbacks||\'[]\');const n=(Number(this.dataset.try||0)+1);this.dataset.try=n;if(a[n])this.src=a[n];else{this.remove();const p=this.parentElement.querySelector(\'.'+fallback+'\');if(p)p.hidden=false}"><span class="'+fallback+'" '+(candidates.length?'hidden':'')+' aria-hidden="true"><b>'+esc(localName(set?.name||'Pokémon TCG'))+'</b><small>COLECCIÓN OFICIAL · CARDWISE</small></span>';
+ const img=(cls)=>'<img class="'+cls+'" loading="'+(opening?'eager':'lazy')+'" decoding="async" src="'+esc(candidates[0]||'')+'" data-fallbacks=\\''+esc(JSON.stringify(candidates))+'\\' alt="'+esc(localName(set?.name||'Sobre Pokémon'))+'" onerror="const a=JSON.parse(this.dataset.fallbacks||\\'[]\\');const n=(Number(this.dataset.try||0)+1);this.dataset.try=n;if(a[n])this.src=a[n];else{this.remove();const p=this.parentElement.querySelector(\\'.'+fallback+'\\');if(p)p.hidden=false}">';
+ if(!candidates.length)return '<div class="'+fallback+'"><b>'+esc(localName(set?.name||'Pokémon TCG'))+'</b><small>COLECCIÓN · CARDWISE</small><span class="fallback-shine">✦</span></div>';
+ return opening?'<div class="tear-pack-art">'+img('tear-pack-real-art')+img('tear-pack-fragment fragment-top')+img('tear-pack-fragment fragment-bottom')+'<div class="pack-open-fallback" hidden><b>'+esc(localName(set?.name||'Pokémon TCG'))+'</b><small>COLECCIÓN · CARDWISE</small></div></div>':img('pack-real-art')+'<span class="pack-art-fallback" hidden><b>'+esc(localName(set?.name||'Pokémon TCG'))+'</b><small>COLECCIÓN · CARDWISE</small></span>';
 }
 function renderPacks(){
  const box=$('packShop'),free=$('freePackShop');if(!box||!free)return;updateWallet();
@@ -1534,7 +1560,7 @@ function renderPacks(){
  free.querySelector('[data-open-wheel-pack]')?.addEventListener('click',()=>{if(wheelPackCredits<1)return;wheelPackCredits--;saveDigitalGame();renderPacks();openDigitalPack('__cardwise_random__')});
  if(!allSets.length){box.innerHTML='<div class="loading">Cargando expansiones Pokémon…</div>';return}
  const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- const popularOrder=[/base set/i,/151/i,/evolving skies/i,/crown zenith/i,/evolutions/i,/celebrations/i,/hidden fates/i,/shining fates/i,/paldean fates/i,/prismatic evolutions/i,/destined rivals/i,/mega evolution/i,/fuegos fantasmales|phantasmal flames/i,/team rocket/i,/fossil/i,/jungle/i];
+ const popularOrder=[/prismatic evolutions/i,/151/i,/base set/i,/evolving skies/i,/crown zenith/i,/mega evolution/i,/celebrations/i,/destined rivals/i,/surging sparks/i,/paldean fates/i,/hidden fates/i,/shining fates/i,/team rocket/i,/jungle/i,/fossil/i,/evolutions/i,/lost origin/i,/fusion strike/i,/brilliant stars/i,/pokemon go/i,/fuegos fantasmales|phantasmal flames/i];
  const rankSet=set=>{const name=localName(set.name||'');const i=popularOrder.findIndex(rx=>rx.test(name));return i<0?999:i};
  const allSorted=[...allSets].sort((a,b)=>rankSet(a)-rankSet(b)||String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
  const sets=allSorted.filter(set=>normalize(localName(set.name||'')).includes(normalize(packSearchQuery)));
@@ -1611,9 +1637,9 @@ function cardRevealTier(card){
  const holo=!!(card.variants?.holo||(Array.isArray(card.variants_detailed)&&card.variants_detailed.some(v=>normalizeCardRarity(localName(v.type))==='holo')));
  const signals=rarity+' '+name;
  if(cardwiseHeadliner(card))return 'mythic';
- if(/secret|hyper|special illustration|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|black white rare|mega attack rare|trainer gallery|character rare|rara secreta|hiper rara|ilustracion especial|rara ilustracion|dorada|arcoiris|brillante|galeria de entrenadores|rare secret|rare rainbow|rare gold|rare shiny|rare prism/.test(signals))return 'legendary';
+ if(/secret|hyper|special illustration|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|black white rare|mega attack rare|trainer gallery|character rare|rara secreta|hiper rara|ilustracion especial|rara ilustracion|dorada|arcoiris|brillante|galeria de entrenadores|rare secret|rare rainbow|rare gold|rare shiny|rare prism|mega hyper|futuristic rare|rgb rare|pikachu rare/.test(signals))return 'legendary';
  if(setId==='base1'&&number==='4'&&name.includes('charizard')&&holo)return 'mythic';
- if(/vmax|vstar|v max|v star|\bgx\b|\bex\b|\bultra\b|alternate art|alt art|full art|double rare|illustration|special art|tag team|fullart|arte alternativo|arte completo|doble rara|ilustracion|rare v|ultra rare|ultra rara/.test(signals))return 'ultra';
+ if(/vmax|vstar|v max|v star|\\bgx\\b|\\bex\\b|\\bultra\\b|alternate art|alt art|full art|double rare|triple rare|illustration|special art|tag team|fullart|arte alternativo|arte completo|doble rara|ilustracion|rare v|ultra rare|ultra rara|holo rare v|holo rare vmax|holo rare vstar|rare holo lv|rare prime|rare shining|prism star|classic collection|shiny ultra rare|shiny rare/.test(signals))return 'ultra';
  if(setId==='base1'&&holo)return 'ultra';
  if(holo||/rare holo|holographic|holo rare|rara holo|rara holografica|holografica|rare|rara|uncommon|infrecuente|poco comun/.test(rarity))return 'rare';
  return 'common';
@@ -1648,7 +1674,7 @@ async function openDigitalPackContents(setId,isFree){
   const card={...brief,...(detail||{})};
   card.id=card.id||id;card.localId=card.localId||brief.localId;
   card.image=card.image||brief.image;card.name=card.name||brief.name;
-  card.rarity=card.rarity||brief.rarity||detail?.rarity||'';
+  card.rarity=detail?.rarity||detail?.rarityRaw||card.rarity||brief.rarity||'';
   return {...card,__set:st};
  };
  try{
@@ -1717,13 +1743,13 @@ function tearDigitalPack(){
  const stage=$('packTearStage');if(!stage||stage.classList.contains('hidden')||packTearing||!revealPulls.length)return;
  packTearing=true;const openNow=$('openPackNow');if(openNow){openNow.disabled=true;openNow.textContent='ABRIENDO…'}
  playCardwiseSound('open');$('tearPack').classList.add('torn');
- setTimeout(()=>{stage.classList.add('hidden');$('singleRevealStage').classList.remove('hidden');$('tearOpenBtn').classList.remove('hidden');showRevealCard(0)},420);
+ setTimeout(()=>{stage.classList.add('hidden');$('singleRevealStage').classList.remove('hidden');$('tearOpenBtn').classList.remove('hidden');showRevealCard(0)},620);
 }
 function showRevealCard(index){
  revealIndex=index;revealFlipped=false;
  const c=revealPulls[index];if(!c)return;
  const tier=cardRevealTier(c),headliner=cardwiseHeadliner(c)==='mythic';
- const isSpecial=['ultra','legendary','mythic'].includes(tier)||!!c.grade;
+ const isSpecial=['rare','ultra','legendary','mythic'].includes(tier)||!!c.grade;
  const visualTier=headliner?'mythic':tier==='mythic'?'legendary':tier;
  const tierLabel=visualTier==='mythic'?'¡HIT LEGENDARIO!':visualTier==='legendary'?'¡ULTRA RARA!':visualTier==='ultra'?'¡CARTA ULTRA!':'¡CARTA RARA!';
  if(isSpecial){playCardwiseSound(headliner?'wheel-win':'hit');if(headliner)setTimeout(()=>playCardwiseSound('wheel-win'),210)}
@@ -1928,7 +1954,7 @@ function albumPager(page,pages){if(pages<=1)return '';return '<div class="album-
 function digitalSellPrice(c){const r=String(c.rarity||'').toLowerCase();let n=/illustration|hyper|special|secret|ultra|double rare/.test(r)?45:/rare|holo/.test(r)?25:12;if(c.grade)n*=3;return n}
 function sellDigitalDuplicate(copyId){const c=digitalAlbum.find(x=>x.copyId===copyId);if(!c)return;const copies=digitalAlbum.filter(x=>x.cardId===c.cardId);if(copies.length<2){toast('Conserva al menos una copia de cada carta.');return}digitalAlbum=digitalAlbum.filter(x=>x.copyId!==copyId);const earned=digitalSellPrice(c);walletTickets+=earned;saveDigitalGame();renderDigitalAlbum();renderPacks();toast('Repetida descartada: +'+earned+' tickets.')}
 $('revealClose').onclick=closePackReveal;$('revealDone').onclick=closePackReveal;
-function rankPopularSet(set){const patterns=[/base set/i,/151/i,/evolving skies/i,/crown zenith/i,/evolutions/i,/celebrations/i,/hidden fates/i,/shining fates/i,/paldean fates/i,/prismatic evolutions/i,/destined rivals/i,/mega evolution/i,/phantasmal flames|fuegos fantasmales/i,/team rocket/i,/fossil/i,/jungle/i];const i=patterns.findIndex(rx=>rx.test(localName(set.name||'')));return i<0?999:i}
+function rankPopularSet(set){const patterns=[/prismatic evolutions/i,/151/i,/base set/i,/evolving skies/i,/crown zenith/i,/mega evolution/i,/celebrations/i,/destined rivals/i,/surging sparks/i,/paldean fates/i,/hidden fates/i,/shining fates/i,/team rocket/i,/jungle/i,/fossil/i,/evolutions/i,/lost origin/i,/fusion strike/i,/brilliant stars/i,/pokemon go/i,/phantasmal flames|fuegos fantasmales/i];const i=patterns.findIndex(rx=>rx.test(localName(set.name||'')));return i<0?999:i}
 function renderSeries(){
  $('seriesGrid').classList.remove('hidden');$('setGrid').classList.add('hidden');$('cardsGrid').classList.add('hidden');$('cardsHeading').classList.add('hidden');$('loadMoreWrap').classList.add('hidden');$('breadcrumb').classList.add('hidden');
  $('catalogHeading').textContent='Explora por colección';$('catalogMeta').textContent=seriesData.length+' series oficiales';
