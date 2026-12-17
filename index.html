@@ -674,21 +674,21 @@ body:has(.pack-reveal.open){overflow:hidden!important}
 .daily-rewards-title h2{margin:4px 0;font-size:22px;letter-spacing:-.5px}
 .daily-rewards-title p{margin:0;color:#aab8ca;font-size:11px}
 .daily-rewards-mark{padding:7px 10px;border:1px solid #a68a58;border-radius:20px;color:#e7cb91;font-size:8px;font-weight:900;letter-spacing:1.5px;white-space:nowrap}
-.daily-rewards-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:stretch}
-.daily-reward-wheel{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #65553d;border-radius:17px;background:linear-gradient(120deg,#302b24,#1a2635)}
-.daily-reward-icon{width:49px;height:49px;flex:0 0 49px;display:grid;place-items:center;border:1px solid #c7a86c;border-radius:15px;background:radial-gradient(circle,#80643a,#30271d);color:#ffe0a2;font-size:29px;box-shadow:0 0 22px #d2a75a33}
+.daily-rewards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.daily-reward-wheel{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:8px 10px;padding:12px;border:1px solid #65553d;border-radius:17px;background:linear-gradient(120deg,#302b24,#1a2635)}
+.daily-reward-icon{width:46px;height:46px;display:grid;place-items:center;border:1px solid #c7a86c;border-radius:14px;background:radial-gradient(circle,#80643a,#30271d);color:#ffe0a2;font-size:25px;box-shadow:0 0 22px #d2a75a33}.daily-reward-icon svg{width:28px;height:28px;display:block}
 .daily-reward-copy{display:grid;gap:3px;min-width:0;flex:1}
 .daily-reward-copy>span,.free-pack-kicker{color:#d9bd83;font-size:8px;font-weight:900;letter-spacing:1.4px}
 .daily-reward-copy b{font-size:14px}
 .daily-reward-copy small{color:#aab8ca;font-size:9px;line-height:1.4}
-.daily-reward-wheel .daily-bonus{flex:0 0 auto;padding:10px 12px}
+.daily-reward-wheel .daily-bonus{grid-column:1/-1;justify-self:start;margin:0;padding:8px 11px;font-size:10px}
 #freePackShop{display:grid;gap:10px}
-#freePackShop .free-pack-card{height:100%;min-height:120px;padding:12px;border:1px solid #4a5870;border-radius:17px;background:linear-gradient(120deg,#253b52,#172638 65%,#30291f);box-shadow:0 8px 24px #0003}
-#freePackShop .free-pack-art{flex-basis:82px;height:98px}
-#freePackShop .free-pack-info{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
-#freePackShop .free-pack-info b{font-size:14px}
-#freePackShop .free-pack-info small{font-size:9px;line-height:1.4}
-#freePackShop .free-pack-info button{margin-top:5px;padding:8px 12px;border-radius:10px}
+#freePackShop .free-pack-card{height:100%;min-height:0;padding:11px;border:1px solid #4a5870;border-radius:17px;background:linear-gradient(120deg,#253b52,#172638 65%,#30291f);box-shadow:0 8px 24px #0003;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center}
+#freePackShop .free-pack-art{width:44px;min-width:44px;height:58px;flex-basis:auto;border-radius:9px}#freePackShop .free-pack-art img{width:34px;height:34px}#freePackShop .free-pack-art span{font-size:5px;letter-spacing:1px}
+#freePackShop .free-pack-info{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:3px}
+#freePackShop .free-pack-info b{font-size:12px;line-height:1.2}
+#freePackShop .free-pack-info small{font-size:8px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#freePackShop .free-pack-info button{margin-top:4px;padding:7px 9px;border-radius:9px;font-size:9px}
 .wheel-reward-popup{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:20px;background:#050a12dd;backdrop-filter:blur(10px)}
 .wheel-reward-popup.open{display:flex}
 .wheel-reward-card{width:min(330px,100%);padding:27px 22px;border:1px solid #d4b16e;border-radius:22px;background:radial-gradient(circle at 50% 0,#46536a,#151e2c 68%);box-shadow:0 20px 70px #000b;text-align:center;animation:rewardPop .35s cubic-bezier(.16,1,.3,1)}
@@ -698,13 +698,25 @@ body:has(.pack-reveal.open){overflow:hidden!important}
 .wheel-reward-card button{min-width:125px}
 @keyframes rewardPop{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
 @media(max-width:760px){
- .daily-rewards{padding:14px;margin-bottom:22px}
- .daily-rewards-title h2{font-size:19px}
- .daily-rewards-grid{grid-template-columns:1fr}
- .daily-reward-wheel{flex-wrap:wrap}
- .daily-reward-copy{min-width:calc(100% - 65px)}
- .daily-reward-wheel .daily-bonus{margin-left:61px}
- #freePackShop .free-pack-card{min-height:110px}
+ .daily-rewards{padding:12px;margin-bottom:18px;border-radius:18px}
+ .daily-rewards-title{margin-bottom:10px;gap:8px}
+ .daily-rewards-title h2{font-size:17px;margin:2px 0}
+ .daily-rewards-title p{font-size:9px;line-height:1.35;max-width:245px}
+ .daily-rewards-mark{font-size:7px;padding:6px 8px}
+ .daily-rewards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .daily-reward-wheel{grid-template-columns:34px minmax(0,1fr);gap:7px;padding:9px;border-radius:13px}
+ .daily-reward-icon{width:34px;height:34px;border-radius:11px;font-size:20px}
+ .daily-reward-icon svg{width:22px;height:22px}
+ .daily-reward-copy>span,.free-pack-kicker{font-size:6px;letter-spacing:1px}
+ .daily-reward-copy b{font-size:10px;line-height:1.2}
+ .daily-reward-copy small{font-size:7px;line-height:1.25}
+ .daily-reward-wheel .daily-bonus{font-size:8px;padding:7px 8px}
+ #freePackShop .free-pack-card{min-height:0;padding:9px;grid-template-columns:34px minmax(0,1fr);gap:7px}
+ #freePackShop .free-pack-art{width:34px;min-width:34px;height:48px}
+ #freePackShop .free-pack-art img{width:26px;height:26px}
+ #freePackShop .free-pack-info b{font-size:10px}
+ #freePackShop .free-pack-info small{font-size:7px}
+ #freePackShop .free-pack-info button{font-size:8px;padding:7px 8px}
  .album-expansion{padding:12px}
  .digital-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -715,7 +727,7 @@ body:has(.pack-reveal.open){overflow:hidden!important}
  <section class="daily-rewards">
   <div class="daily-rewards-title"><div><span class="eyebrow">CARDWISE · CADA DÍA</span><h2>Recompensas diarias</h2><p>Un pequeño regalo para seguir completando tu álbum.</p></div><span class="daily-rewards-mark">✦ REWARDS</span></div>
   <div class="daily-rewards-grid">
-   <article class="daily-reward-wheel"><div class="daily-reward-icon">✺</div><div class="daily-reward-copy"><span>UNA TIRADA DIARIA</span><b>Ruleta de premios</b><small>Consigue tickets o incluso un sobre especial.</small></div><button class="daily-bonus" id="dailyWheelBtn">🎡 <span>Girar ruleta</span></button></article>
+   <article class="daily-reward-wheel"><div class="daily-reward-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="17" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="5" fill="currentColor"/><path d="M24 3v9M24 36v9M3 24h9M36 24h9M9.15 9.15l6.36 6.36m17 17 6.36 6.36m0-29.72-6.36 6.36m-17 17-6.36 6.36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="m24 13 3.2 7.8L35 24l-7.8 3.2L24 35l-3.2-7.8L13 24l7.8-3.2L24 13Z" fill="#f7dfa8"/></svg></div><div class="daily-reward-copy"><span>UNA TIRADA DIARIA</span><b>Ruleta de premios</b><small>Consigue tickets o incluso un sobre especial.</small></div><button class="daily-bonus" id="dailyWheelBtn">🎡 <span>Girar ruleta</span></button></article>
    <div id="freePackShop" class="free-pack-area"></div>
   </div>
  </section>
@@ -805,7 +817,7 @@ async function resolvePokemonTypes(card){
  if(!detail.nameEn||!detail.category){
   try{detail=await apiCard(card.id||card.cardId)}catch(_){}
  }
- const category=String(detail.category||card.category||'').toLowerCase();
+ const category=String(detail.category||card.category||'').toLowerCase().replace(/[^a-z]/g,'');
  card.category=detail.category||card.category||'';
  if(category!=='pokemon'){
   card.types=[];
@@ -817,7 +829,7 @@ async function resolvePokemonTypes(card){
   .replace(/\s*[-–—]?\s*(?:GX|EX|ex|VSTAR|VMAX|VMAX|V-UNION|V|BREAK|LEGEND|PRIME|LV\.X)\s*$/i,'')
   .replace(/\s+(?:GX|EX|ex|VSTAR|VMAX|V-UNION|V|BREAK|LEGEND|PRIME|LV\.X)$/i,'')
   .replace(/\s*☆$/,'').trim();
- const parts=cleanBase(englishName).split(/\s*(?:&|\+|\/|\band\b)\s*/i).filter(Boolean);
+ const parts=cleanBase(englishName).replace(/\s+(?:and|&|\+)\s+/gi,' & ').split(/\s*(?:&|\+|\/|\band\b)\s*/i).filter(Boolean);
  const typeNames=[];
  const typeMap={normal:'Normal',fire:'Fuego',water:'Agua',electric:'Rayo',grass:'Planta',ice:'Hielo',fighting:'Lucha',poison:'Veneno',ground:'Tierra',flying:'Volador',psychic:'Psíquico',bug:'Bicho',rock:'Roca',ghost:'Fantasma',dragon:'Dragón',dark:'Siniestro',steel:'Acero',fairy:'Hada'};
  const slug=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/♀/g,'-f').replace(/♂/g,'-m').replace(/[.’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -829,8 +841,11 @@ async function resolvePokemonTypes(card){
   const regional=value.match(/^(Alolan|Galarian|Hisuian|Paldean)\s+(.+)$/i);
   if(regional){const region={alolan:'alola',galarian:'galar',hisuian:'hisui',paldean:'paldea'}[regional[1].toLowerCase()];candidates.unshift(regional[2]+' '+region)}
   const mega=value.match(/^Mega\s+(.+)$/i);if(mega){candidates.unshift(mega[1]+' mega');const megaX=mega[1].match(/^(.+?)\s+([XY])$/i);if(megaX)candidates.unshift(megaX[1]+' mega '+megaX[2])}
-  for(let i=1;i<tokens.length;i++)candidates.push(tokens.slice(i).join(' '));
-  return [...new Set(candidates.map(slug).filter(Boolean))];
+  const aliases={'mr-mime':['mr-mime'],'mime-jr':['mime-jr'],'farfetchd':['farfetchd','farfetchd-galar'],'sirfetchd':['sirfetchd'],'flabebe':['flabebe'],'type-null':['type-null'],'jangmo-o':['jangmo-o'],'hakamo-o':['hakamo-o'],'kommo-o':['kommo-o'],'ho-oh':['ho-oh'],'porygon-z':['porygon-z'],'mr-rime':['mr-rime'],'nidoran-f':['nidoran-f'],'nidoran-m':['nidoran-m'],'shaymin':['shaymin-land'],'wormadam':['wormadam-plant'],'giratina':['giratina-altered'],'darmanitan':['darmanitan-standard'],'keldeo':['keldeo-ordinary'],'meloetta':['meloetta-aria'],'tornadus':['tornadus-incarnate'],'thundurus':['thundurus-incarnate'],'landorus':['landorus-incarnate'],'aegislash':['aegislash-shield'],'zygarde':['zygarde-50'],'wishiwashi':['wishiwashi-solo'],'minior':['minior-red-meteor'],'mimikyu':['mimikyu-disguised'],'toxtricity':['toxtricity-amped'],'eiscue':['eiscue-ice'],'indeedee':['indeedee-male'],'morpeko':['morpeko-full-belly'],'urshifu':['urshifu-single-strike'],'basculegion':['basculegion-male'],'enamorus':['enamorus-incarnate'],'palafin':['palafin-zero'],'maushold':['maushold-family-of-four'],'dudunsparce':['dudunsparce-two-segment'],'squawkabilly':['squawkabilly-green-plumage'],'tatsugiri':['tatsugiri-curly'],'ogerpon':['ogerpon-teal-mask'],'terapagos':['terapagos-normal']};
+  const normalized=candidates.map(slug).filter(Boolean);
+  for(const key of normalized){if(aliases[key])normalized.push(...aliases[key])}
+  for(let i=1;i<tokens.length;i++)normalized.push(slug(tokens.slice(i).join(' ')));
+  return [...new Set(normalized.filter(Boolean))];
  };
  for(const part of parts){
   let found=null;
@@ -842,6 +857,22 @@ async function resolvePokemonTypes(card){
     found=(data.types||[]).map(entry=>typeMap[entry.type?.name]).filter(Boolean);
     if(found.length)break;
    }catch(_){}
+  }
+  if(!found){
+   for(const candidate of candidatesFor(part)){
+    try{
+     const response=await fetch('https://pokeapi.co/api/v2/pokemon-species/'+encodeURIComponent(candidate));
+     if(!response.ok)continue;
+     const species=await response.json();
+     const variety=species.varieties?.find(item=>item.is_default)?.pokemon?.name;
+     if(!variety)continue;
+     const pokemonResponse=await fetch('https://pokeapi.co/api/v2/pokemon/'+encodeURIComponent(variety));
+     if(!pokemonResponse.ok)continue;
+     const data=await pokemonResponse.json();
+     found=(data.types||[]).map(entry=>typeMap[entry.type?.name]).filter(Boolean);
+     if(found.length)break;
+    }catch(_){}
+   }
   }
   if(found)typeNames.push(...found);
  }
@@ -1185,7 +1216,7 @@ async function hydrateDigitalAlbumTypes(){
     const card=queue[cursor++];
     try{
      const detail=await apiCard(card.cardId);
-     const resolved={...detail,...card,nameEn:detail.nameEn||detail.name||card.nameEn||''};
+     const resolved={...card,...detail,nameEn:detail.nameEn||detail.name||card.nameEn||''};
      await resolvePokemonTypes(resolved);
      digitalAlbum.filter(copy=>copy.cardId===card.cardId).forEach(copy=>{
       copy.types=[...(resolved.types||[])];
@@ -1507,3 +1538,14 @@ finally{progress.classList.add('hidden');btn.disabled=false}
 };
 renderPacks();renderDigitalAlbum();updateWallet();renderAlbum();const hideStartup=()=>{$('appLoader')?.classList.add('done')};setTimeout(hideStartup,6500);initCatalog().finally(hideStartup);loadFxRate().catch(e=>console.warn('FX init',e));
 </script></body></html>
+/* CARDWISE: stable 3D flip on Safari/iOS */
+.pack-opening-box .single-card{transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;transform:rotateY(0deg)!important}
+.pack-opening-box .single-card.flipped{transform:rotateY(180deg)!important;-webkit-transform:rotateY(180deg)!important}
+.pack-opening-box .single-card-face{position:absolute!important;inset:0!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;visibility:visible!important}
+.pack-opening-box .single-card-back{transform:rotateY(0deg)!important;-webkit-transform:rotateY(0deg)!important;z-index:2!important}
+.pack-opening-box .single-card-front{transform:rotateY(180deg)!important;-webkit-transform:rotateY(180deg)!important;z-index:1!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
+.pack-opening-box .single-card.flipped .single-card-front{z-index:3!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
+.pack-opening-box .single-card.flipped .single-card-back{z-index:1!important}
+.summary-card{border:1.5px solid #b9955d!important;box-shadow:inset 0 0 0 1px #ffffff12,0 8px 18px #0004!important}
+.summary-card img{border:1px solid #8e754e!important;border-radius:9px!important;background:#101a28!important}
+@media(max-width:390px){.daily-rewards{padding:10px}.daily-rewards-title p{max-width:205px}.daily-rewards-grid{gap:7px}.daily-reward-wheel{padding:8px;grid-template-columns:30px minmax(0,1fr)}.daily-reward-icon{width:30px;height:30px}.daily-reward-copy b{font-size:9px}#freePackShop .free-pack-card{padding:8px;grid-template-columns:30px minmax(0,1fr)}#freePackShop .free-pack-art{width:30px;min-width:30px;height:44px}}
