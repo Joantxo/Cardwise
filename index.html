@@ -1673,7 +1673,7 @@ function packArtworkCandidates(set){
 }
 function customSetPackMarkup(set,opening=false){
  const title=localName(set?.name||'Expansión Pokémon'),logo=setArtCandidates(set);
- const logoMarkup='<img class="custom-pack-set-logo" src="'+esc(logo[0]||'logo.png')+'" alt="'+esc(title)+'" onerror="if(!this.dataset.appFallback){this.dataset.appFallback=\\'1\\';this.src=\\'logo.png\\'}else this.remove()">';
+ const logoMarkup='<img class="custom-pack-set-logo" src="'+esc(logo[0]||'logo.png')+'" alt="'+esc(title)+'" onerror="this.onerror=null;this.src=&quot;logo.png&quot;">';
  return '<div class="custom-expansion-pack'+(opening?' opening-custom-pack':'')+'"><span class="custom-pack-crimp crimp-top"></span><span class="custom-pack-brand">POKÉMON TCG</span><div class="custom-pack-emblem">'+logoMarkup+'</div><div class="custom-pack-nameplate"><strong>'+esc(title)+'</strong></div><span class="custom-pack-art-glow"></span><div class="custom-pack-feature"><span class="custom-pack-star">✦</span><span>EXPANSIÓN OFICIAL</span></div><span class="custom-pack-count">5 CARTAS</span><span class="custom-pack-crimp crimp-bottom"></span></div>';
 }
 function packArtworkMarkup(set,opening=false){
