@@ -844,6 +844,17 @@ body:has(.pack-reveal.open){overflow:hidden!important}
 .digital-grade{z-index:2}
 @media(max-width:680px){.grading-intro{padding:12px}.grading-stats>div{padding:9px 5px}.grading-stats b{font-size:15px}.grading-stats small{font-size:7px}.grading-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
+/* CARDWISE: stable 3D flip on Safari/iOS */
+.pack-opening-box .single-card{transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;transform:rotateY(0deg)!important}
+.pack-opening-box .single-card.flipped{transform:rotateY(180deg)!important;-webkit-transform:rotateY(180deg)!important}
+.pack-opening-box .single-card-face{position:absolute!important;inset:0!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;visibility:visible!important}
+.pack-opening-box .single-card-back{transform:rotateY(0deg)!important;-webkit-transform:rotateY(0deg)!important;z-index:2!important}
+.pack-opening-box .single-card-front{transform:rotateY(180deg)!important;-webkit-transform:rotateY(180deg)!important;z-index:1!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
+.pack-opening-box .single-card.flipped .single-card-front{z-index:3!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
+.pack-opening-box .single-card.flipped .single-card-back{z-index:1!important}
+.summary-card{border:1.5px solid #b9955d!important;box-shadow:inset 0 0 0 1px #ffffff12,0 8px 18px #0004!important}
+.summary-card img{border:1px solid #8e754e!important;border-radius:9px!important;background:#101a28!important}
+@media(max-width:390px){.daily-rewards{padding:10px}.daily-rewards-title p{max-width:205px}.daily-rewards-grid{gap:7px}.daily-reward-wheel{padding:8px;grid-template-columns:30px minmax(0,1fr)}.daily-reward-icon{width:30px;height:30px}.daily-reward-copy b{font-size:9px}#freePackShop .free-pack-card{padding:8px;grid-template-columns:30px minmax(0,1fr)}#freePackShop .free-pack-art{width:30px;min-width:30px;height:44px}}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -1718,16 +1729,5 @@ try{
 }catch(e){const msg=e instanceof TypeError?'No se ha podido conectar con el servicio de identificación. Puede ser un bloqueo de red o CORS del proveedor; la foto sí se ha cargado y preparado.':(e.message||'Servicio temporalmente no disponible.');results.innerHTML='<div class="scan-result"><h4>No se ha podido analizar la foto</h4><p class="muted">'+esc(msg)+'</p><p class="muted">No vamos a inventar la identidad ni una nota PSA. Si PokeInvest exige una clave o bloquea las peticiones desde CARDWISE, necesitaremos un pequeño backend seguro para conectarlo sin exponer claves en la web.</p></div>'}
 finally{progress.classList.add('hidden');btn.disabled=false}
 };
-renderPacks();renderDigitalAlbum();updateWallet();renderAlbum();const hideStartup=()=>{$('appLoader')?.classList.add('done')};setTimeout(hideStartup,6500);initCatalog().finally(hideStartup);loadFxRate().catch(e=>console.warn('FX init',e));
+renderPacks();updateWallet();renderAlbum();const hideStartup=()=>{$('appLoader')?.classList.add('done')};setTimeout(hideStartup,6500);initCatalog().finally(hideStartup);loadFxRate().catch(e=>console.warn('FX init',e));
 </script></body></html>
-/* CARDWISE: stable 3D flip on Safari/iOS */
-.pack-opening-box .single-card{transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;transform:rotateY(0deg)!important}
-.pack-opening-box .single-card.flipped{transform:rotateY(180deg)!important;-webkit-transform:rotateY(180deg)!important}
-.pack-opening-box .single-card-face{position:absolute!important;inset:0!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;visibility:visible!important}
-.pack-opening-box .single-card-back{transform:rotateY(0deg)!important;-webkit-transform:rotateY(0deg)!important;z-index:2!important}
-.pack-opening-box .single-card-front{transform:rotateY(180deg)!important;-webkit-transform:rotateY(180deg)!important;z-index:1!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
-.pack-opening-box .single-card.flipped .single-card-front{z-index:3!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
-.pack-opening-box .single-card.flipped .single-card-back{z-index:1!important}
-.summary-card{border:1.5px solid #b9955d!important;box-shadow:inset 0 0 0 1px #ffffff12,0 8px 18px #0004!important}
-.summary-card img{border:1px solid #8e754e!important;border-radius:9px!important;background:#101a28!important}
-@media(max-width:390px){.daily-rewards{padding:10px}.daily-rewards-title p{max-width:205px}.daily-rewards-grid{gap:7px}.daily-reward-wheel{padding:8px;grid-template-columns:30px minmax(0,1fr)}.daily-reward-icon{width:30px;height:30px}.daily-reward-copy b{font-size:9px}#freePackShop .free-pack-card{padding:8px;grid-template-columns:30px minmax(0,1fr)}#freePackShop .free-pack-art{width:30px;min-width:30px;height:44px}}
