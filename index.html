@@ -1716,8 +1716,91 @@ body:has(.grade-flow-overlay.open){position:fixed!important;inset:0!important;wi
  .digital-card.graded-card .grade-slab-mini{width:clamp(88px,29vw,108px)!important;max-width:108px!important}
 }
 
+
+/* CARDWISE visual refresh — refined navigation, packs and consistent graded slabs */
+.app>aside .nav button{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:11px 13px;border:1px solid transparent;border-radius:13px;background:transparent;color:#9eafc3;font-weight:750;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.app>aside .nav button.active{background:linear-gradient(115deg,#263a52,#18283b);border-color:#6e5d3d;color:#f4d9a0;box-shadow:inset 0 0 0 1px #e6c47b22,0 6px 18px #0003}
+.app>aside .nav button.active:before{content:"";position:absolute;left:-1px;top:20%;bottom:20%;width:3px;border-radius:4px;background:linear-gradient(#fff0bd,#c3944d)}
+.app>aside .nav .ico{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:10px;background:#ffffff08;border:1px solid #ffffff12;color:#b9c9dc}
+.app>aside .nav .ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app>aside .nav button.active .ico{background:linear-gradient(145deg,#f3d89e,#b98743);color:#152236;border-color:#ffe7b0;box-shadow:0 3px 12px #d5a85a40}
+@media(max-width:680px){
+ .app>aside .nav{gap:7px!important;align-items:center!important}
+ .app>aside .nav button{height:56px!important;flex-direction:column!important;justify-content:center!important;gap:3px!important;padding:4px 2px!important;border-radius:12px!important;font-size:9px!important;letter-spacing:.1px}
+ .app>aside .nav button.active:before{left:20%;right:20%;top:-2px;bottom:auto;width:auto;height:2px}
+ .app>aside .nav .ico{width:28px;height:27px;border:0;background:transparent}
+ .app>aside .nav .ico svg{width:20px;height:20px}
+ .app>aside .nav button.active .ico{background:transparent;color:#f1d59a;box-shadow:none}
+}
+/* Custom free booster: illustrated foil wrapper, not a plain logo tile */
+#freePackShop .free-pack-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #b99455;background:radial-gradient(ellipse at 18% 0%,#6e5a36 0%,transparent 42%),linear-gradient(125deg,#243951,#101a2a 64%,#3a2b20);box-shadow:0 14px 32px #0005,inset 0 0 0 1px #f4d79a20}
+#freePackShop .free-pack-card:after{content:"";position:absolute;inset:5px;border:1px solid #e8cc8a55;border-radius:13px;pointer-events:none;z-index:-1}
+#freePackShop .free-pack-visual{position:relative;isolation:isolate;width:88px;height:124px;min-width:88px;overflow:hidden;border:1px solid #e5c27c;border-radius:9px;background:linear-gradient(155deg,#365b7d,#14263e 45%,#8d6336);box-shadow:0 8px 18px #0008,inset 0 0 0 3px #ffffff18}
+#freePackShop .free-pack-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 22%,#ffffff45 37%,transparent 51%),repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 5px);z-index:0}
+#freePackShop .free-pack-visual:after{content:"";position:absolute;inset:4px;border:1px solid #f4dca077;border-radius:6px;z-index:2;pointer-events:none}
+#freePackShop .free-pack-visual .free-pack-orbit{position:absolute;width:72px;height:72px;left:8px;top:17px;border:1px solid #f2d89a99;border-radius:50%;box-shadow:0 0 24px #f4d58c55,inset 0 0 15px #f4d58c33}
+#freePackShop .free-pack-visual img{position:absolute;z-index:1;top:29px;left:50%;transform:translateX(-50%);width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 3px 8px #0009)}
+#freePackShop .free-pack-visual i{position:absolute;z-index:3;top:8px;font-style:normal;font-size:6px;letter-spacing:1.5px;font-weight:1000;color:#ffe4a9}
+#freePackShop .free-pack-visual b{position:absolute;z-index:3;bottom:19px;font-size:7px;letter-spacing:1px;color:#fff4d8}
+#freePackShop .free-pack-visual em{position:absolute;z-index:3;bottom:8px;font-size:5px;letter-spacing:1.4px;font-style:normal;color:#e7c98f}
+#freePackShop .free-pack-copy{position:relative;z-index:1}
+#freePackShop .free-pack-copy strong{font-size:15px;letter-spacing:.1px}
+#freePackShop .free-pack-copy small{color:#e5c78e;letter-spacing:1.5px;font-weight:900}
+#freePackShop .reward-pill{box-shadow:0 5px 16px #d4ad6630}
+#freePackShop .wheel-prize-pack .free-pack-visual{background:linear-gradient(155deg,#5d477e,#211b3c 52%,#a36b36)}
+/* Slab proportions: keep the certification frame tight around the actual card */
+.grade-slab{width:min(390px,90vw)!important;padding:5px!important;border-radius:17px!important}
+.grade-slab:before{inset:3px!important;border-radius:12px!important}
+.grade-slab-top{height:45px!important;min-height:45px!important;padding:3px 8px 5px!important;border-bottom-width:2px!important}
+.grade-slab-brand{gap:6px!important;font-size:10px!important;letter-spacing:1.1px!important}
+.grade-brand-mark{width:25px!important;height:25px!important;font-size:13px!important}
+.grade-slab-label-grade b{font-size:25px!important}
+.grade-slab-id{padding:4px 3px 3px!important;font-size:8px!important}
+.grade-slab-meta{padding:0 3px 4px!important;font-size:7px!important}
+.grade-slab-window{padding:3px!important;border-radius:5px!important}
+.grade-slab-window img{width:100%!important;height:auto!important;max-height:min(54dvh,520px)!important;object-fit:contain!important}
+.grade-slab-footer{padding:5px 3px 2px!important;font-size:6px!important;letter-spacing:.25px!important}
+.grade-slab-seal{bottom:2px!important}
+.grade-slab-mini{width:100%!important;max-width:126px!important;padding:3px!important;border-radius:9px!important}
+.grade-slab-mini .grade-slab-top{height:28px!important;min-height:28px!important;padding:2px 3px!important}
+.grade-slab-mini .grade-slab-brand{font-size:5px!important;gap:2px!important;letter-spacing:.25px!important}
+.grade-slab-mini .grade-brand-mark{width:13px!important;height:13px!important;font-size:7px!important}
+.grade-slab-mini .grade-slab-brand small{font-size:3px!important;letter-spacing:0!important}
+.grade-slab-mini .grade-slab-label-grade b{font-size:14px!important}
+.grade-slab-mini .grade-slab-label-grade small{font-size:4px!important}
+.grade-slab-mini .grade-slab-id{padding:3px 1px 2px!important;font-size:4px!important}
+.grade-slab-mini .grade-slab-meta{padding:0 1px 2px!important;font-size:3.5px!important;letter-spacing:0!important}
+.grade-slab-mini .grade-slab-window{padding:2px!important}
+.grade-slab-mini .grade-slab-window img{max-height:125px!important;width:100%!important;height:auto!important;object-fit:contain!important}
+.grade-slab-mini .grade-slab-footer{padding:3px 1px 1px!important;font-size:3.5px!important;gap:2px!important;letter-spacing:0!important}
+.grade-slab-mini .grade-slab-footer b,.grade-slab-mini .grade-slab-footer span{font-size:3.5px!important}
+.graded-slab-tile{grid-template-columns:minmax(0,126px) minmax(0,1fr)!important;gap:10px!important;padding:10px!important}
+.graded-slab-mini-wrap{width:100%!important;max-width:126px!important}
+.digital-card.graded-card .grade-slab-mini{max-width:126px!important}
+.detail-slab-stage{width:100%!important;display:flex!important;justify-content:center!important;align-items:center!important;padding:5px 0 10px!important;overflow:visible!important}
+.detail-slab-stage .grade-slab{width:min(430px,94vw)!important}
+.detail-slab-stage .grade-slab-window img{max-height:min(53dvh,500px)!important}
+.detailgrid-graded{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+.grade-slab-scene{width:100%!important;display:flex!important;justify-content:center!important;align-items:center!important;padding:4px 0!important}
+.grade-slab-scene .grade-slab{width:min(430px,94vw)!important}
+.grade-slab-scene .grade-slab-window img{max-height:min(50dvh,480px)!important}
+.grade-flow-panel{justify-content:flex-start!important;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 20px)!important}
+.grade-flow-panel #gradeFlowContent{width:min(100%,600px)!important}
+.grade-scan-stage-large{height:min(62dvh,560px)!important;min-height:360px!important;max-height:none!important;margin:10px auto 16px!important;width:100%!important}
+.grade-scan-card-large{width:clamp(220px,64vw,340px)!important;max-width:82%!important;max-height:52dvh!important;aspect-ratio:3/4!important}
+.grade-scan-card-large img{object-fit:contain!important}
+@media(max-width:680px){
+ .graded-slab-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .graded-slab-tile{grid-template-columns:minmax(0,1fr)!important;justify-items:center!important;gap:7px!important}
+ .graded-slab-mini{width:min(100%,118px)!important;max-width:118px!important}
+ .graded-slab-tile-info{text-align:center!important}
+ .detail-slab-stage .grade-slab,.grade-slab-scene .grade-slab{width:min(430px,94vw)!important}
+ .grade-slab-window img{max-height:min(51dvh,480px)!important}
+ .grade-scan-stage-large{height:min(60dvh,520px)!important;min-height:340px!important}
+}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
-<div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
+<div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
 <section class="view active" id="packs">
  <section class="daily-rewards">
@@ -1745,14 +1828,7 @@ body:has(.grade-flow-overlay.open){position:fixed!important;inset:0!important;wi
  <div class="grading-collection-head"><div><span class="eyebrow">TU VITRINA</span><h3>Cartas gradeadas</h3><p>Abre cada slab, vuelve a intentarlo o véndelo por tickets.</p></div><strong id="gradedCountBadge">0 SLABS</strong></div>
  <div id="gradedSlabGrid" class="graded-slab-grid"></div>
 </section>
-<section class="view" id="discover">
- <div class="catalog-intro"><div><span class="eyebrow">CATÁLOGO OFICIAL</span><h2>Explora Pokémon TCG</h2><p>Busca una carta o entra en una expansión.</p></div></div>
- <div class="toolbar"><div class="search"><span class="glass">⌕</span><input id="query" placeholder="Busca Pokémon, carta, expansión o número…" autocomplete="off"><button class="search-clear hidden" id="clearSearch" type="button" aria-label="Borrar búsqueda">×</button><div class="suggest hidden" id="suggestions"></div></div><button class="btn gold icon" id="searchBtn" title="Buscar cartas" aria-label="Buscar cartas">⌕</button></div>
- <div class="sectionhead"><h3 id="catalogHeading">Explora por colección</h3><small id="catalogMeta">Series oficiales del catálogo</small></div><div class="crumb hidden" id="breadcrumb"></div>
- <div id="seriesGrid" class="seriesgrid"><div class="loading">Conectando con el catálogo Pokémon…</div></div><div id="setGrid" class="seriesgrid hidden"></div>
- <div class="sectionhead hidden" id="cardsHeading"><h3 id="cardsTitle">Cartas de la colección</h3><small id="cardsMeta"></small></div><div id="cardsGrid" class="results hidden"></div>
- <div class="toolbar hidden" id="loadMoreWrap"><button class="btn" id="loadMore">Cargar más cartas</button></div>
-</section>
+
 <section class="view" id="scanner">
 <div class="panel scan-panel"><div class="eyebrow">CARDWISE / AI LAB</div><h3>Analiza tu carta</h3><p>Sube una foto frontal nítida para identificar la carta y consultar una estimación orientativa de estado. Sin prometer una nota oficial.</p>
 <div class="scan-pair scan-single">
@@ -1924,7 +2000,7 @@ function setArtMarkup(set,className='set-cover'){
  if(!candidates.length)return fallback;
  return '<img class="'+className+'" loading="lazy" decoding="async" src="'+esc(candidates[0])+'" data-fallbacks=\''+esc(JSON.stringify(candidates))+'\' alt="" onerror="const a=JSON.parse(this.dataset.fallbacks||\'[]\');const n=(Number(this.dataset.try||0)+1);this.dataset.try=n;if(a[n]){this.src=a[n]}else{this.remove();const p=this.parentElement.querySelector(\'.set-art-placeholder\');if(p)p.hidden=false}"><span class="series-cover-placeholder set-art-placeholder" hidden aria-hidden="true"></span>';
 }
-function view(name){document.querySelector('.app')?.classList.remove('card-detail-open');document.querySelectorAll('.app>aside').forEach(el=>el.style.removeProperty('display'));document.querySelectorAll('.view').forEach(x=>{x.classList.toggle('active',x.id===name);if(x.id===name){x.classList.remove('view-enter');void x.offsetWidth;x.classList.add('view-enter')}});document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===name));const t={packs:['Sobres',''],digitalAlbum:['Álbum digital',''],discover:['Explorar Pokémon',''],grader:['Grading',''],scanner:['Escáner de cartas',''],album:['Colección física','']};$('pageTitle').textContent=t[name]?.[0]||'CARDWISE';if(name==='digitalAlbum')renderDigitalAlbum();if(name==='grader')renderGrader();if(name==='album')renderAlbum();if(name==='packs')renderPacks()}
+function view(name){document.querySelector('.app')?.classList.remove('card-detail-open');document.querySelectorAll('.app>aside').forEach(el=>el.style.removeProperty('display'));document.querySelectorAll('.view').forEach(x=>{x.classList.toggle('active',x.id===name);if(x.id===name){x.classList.remove('view-enter');void x.offsetWidth;x.classList.add('view-enter')}});document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===name));const t={packs:['Sobres',''],digitalAlbum:['Álbum digital',''],grader:['Grading',''],scanner:['Escáner de cartas',''],album:['Colección física','']};$('pageTitle').textContent=t[name]?.[0]||'CARDWISE';if(name==='digitalAlbum')renderDigitalAlbum();if(name==='grader')renderGrader();if(name==='album')renderAlbum();if(name==='packs')renderPacks()}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>view(b.dataset.go));
 let seriesBySet=Object.create(null);
