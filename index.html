@@ -1210,7 +1210,7 @@ async function initCatalog(){
   });
   seriesData=[...grouped.values()].sort((a,b)=>String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
   renderSeries();renderPacks();console.info('CARDWISE catalogue loaded',seriesData.length,'groups',allSets.length,'sets');
- }catch(e){$('seriesGrid').innerHTML='<div class="empty">No se ha podido cargar el catálogo oficial. Comprueba tu conexión y recarga.</div>';const box=$('packShop');if(box)box.innerHTML='<div class="empty">No se han podido cargar los sobres. Inténtalo de nuevo en unos segundos.</div>';console.error('CARDWISE catalog',e)}
+ }catch(e){const msg='No se ha podido conectar con TCGdex. Tus cartas guardadas siguen a salvo.';$('seriesGrid').innerHTML='<div class="empty"><b>'+msg+'</b><br><button class="btn" id="retryCatalogSeries">Reintentar conexión</button></div>';const box=$('packShop');if(box)box.innerHTML='<div class="empty">'+msg+'<br><button class="btn" id="retryCatalogPacks">Reintentar</button></div>';['retryCatalogSeries','retryCatalogPacks'].forEach(id=>{const button=$(id);if(button)button.onclick=()=>{button.disabled=true;button.textContent='Conectando…';initCatalog()}});console.error('CARDWISE catalog load failed',e)}
 }
 
 const GRADING_TEST_MODE=true;
