@@ -1238,6 +1238,30 @@ body:has(.grade-flow-overlay.open){position:fixed!important;inset:0!important;wi
 .tear-pack-art .pack-open-fallback{position:absolute;inset:0}
 .opening-custom-pack{box-shadow:0 22px 55px #000b,0 0 38px #d5b16c22}
 @media(max-width:390px){#freePackShop .free-pack-card{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:10px}#freePackShop .free-pack-visual{height:132px}}
+
+@media(max-width:760px){
+ .daily-rewards-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;gap:10px!important}
+ .daily-reward-wheel,#freePackShop{width:100%!important;min-width:0!important;grid-column:1/-1!important}
+ #freePackShop{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ #freePackShop .free-pack-card{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:132px!important;height:auto!important;padding:12px!important;display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;align-items:center!important;gap:13px!important;overflow:hidden!important;border-radius:17px!important}
+ #freePackShop .free-pack-visual{box-sizing:border-box!important;width:100%!important;height:112px!important;min-width:0!important;transform:rotate(-2deg)!important;border-radius:9px!important}
+ #freePackShop .free-pack-visual img{width:42px!important;height:42px!important}
+ #freePackShop .free-pack-visual i{font-size:7px!important;letter-spacing:1.4px!important}
+ #freePackShop .free-pack-visual b{font-size:8px!important;letter-spacing:1px!important}
+ #freePackShop .free-pack-visual em{font-size:7px!important;font-style:normal!important;color:#ffe8b7!important;letter-spacing:1.3px!important;font-weight:900!important}
+ #freePackShop .free-pack-copy{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+ #freePackShop .free-pack-copy>strong{font-size:14px!important;line-height:1.15!important;white-space:normal!important}
+ #freePackShop .free-pack-copy>span{font-size:9px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important}
+ #freePackShop .free-pack-copy .reward-pill{margin-top:5px!important;padding:8px 11px!important;white-space:nowrap!important}
+}
+.custom-expansion-pack{padding:10px 8px!important;gap:3px!important;background:radial-gradient(ellipse at 50% 35%,hsl(var(--pack-hue,215) 44% 34%),transparent 65%),linear-gradient(155deg,#233b57,#101a2b 68%,#3b3024)!important}
+.custom-pack-topline,.custom-pack-bottomline{font-size:5px!important;letter-spacing:1px!important;opacity:.72}
+.custom-pack-emblem{min-height:65px!important;max-height:88px!important}
+.custom-pack-set-logo{max-width:84%!important;max-height:78px!important;width:auto!important;height:auto!important;object-fit:contain!important;filter:drop-shadow(0 5px 12px #000d)!important}
+.custom-expansion-pack>strong{max-width:94%!important;font-size:clamp(9px,2.1vw,12px)!important;line-height:1.12!important;letter-spacing:.25px!important;text-transform:uppercase!important}
+.custom-pack-character{font-size:12px!important}
+.custom-expansion-pack>small{font-size:5px!important;letter-spacing:.8px!important}
+.pack-art-fallback .custom-expansion-pack,.tear-pack-art .custom-expansion-pack{width:100%!important;height:100%!important;min-height:0!important}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -1592,27 +1616,17 @@ function canOpenFreePack(){return freePackClaim!==localDay()||Number(read('cw_fr
 function freePacksUsed(){return freePackClaim===localDay()?Number(read('cw_free_pack_count',0))||0:0}
 let packPage=1;const PACKS_PER_PAGE=10;
 function packArtworkCandidates(set){
- const id=String(set?.id||'').toLowerCase(),name=normalizeCardRarity(localName(set?.name||''));
- const known={
-  'base set':'base1','base':'base1','151':'sv3pt5','pokemon 151':'sv3pt5','pokemon tcg 151':'sv3pt5',
-  'prismatic evolutions':'sv8pt5','evolving skies':'swsh7','crown zenith':'swsh12pt5',
-  'celebrations':'cel25','hidden fates':'sm115','shining fates':'swsh4pt5',
-  'paldean fates':'sv4pt5','team rocket':'base5','jungle':'base2','fossil':'base3',
-  'evolutions':'xy12','mega evolution':'me01','destined rivals':'sv10',
-  'surging sparks':'sv08','journey together':'sv09','pokemon go':'swsh10pt5',
-  'lost origin':'swsh11','fusion strike':'swsh8','brilliant stars':'swsh9',
-  'obsidian flames':'sv03','paldea evolved':'sv02','scarlet violet':'sv01',
-  'twilight masquerade':'sv06','temporal forces':'sv05','paradox rift':'sv04',
-  'stellar crown':'sv07','shrouded fable':'sv6pt5','phantasmal flames':'me02'
- };
- const directCodes=new Set(['base1','base2','base3','base5','cel25','me01','me02','sm115','sv01','sv02','sv03','sv04','sv05','sv06','sv07','sv08','sv09','sv10','sv3pt5','sv4pt5','sv6pt5','sv8pt5','swsh4pt5','swsh7','swsh8','swsh9','swsh10pt5','swsh11','swsh12pt5','xy12']);
- const aliases=[];if(directCodes.has(id))aliases.push(id);
+ const id=String(set?.id||'').toLowerCase().replace(/\./g,'pt');
+ const name=normalizeCardRarity(localName(set?.name||'')).replace(/[^a-z0-9]+/g,' ').trim();
+ const known={'base set':'base1','base':'base1','base set 2':'base4','jungle':'base2','fossil':'base3','team rocket':'base5','151':'sv3pt5','pokemon 151':'sv3pt5','pokemon tcg 151':'sv3pt5','scarlet violet':'sv1','paldea evolved':'sv2','obsidian flames':'sv3','paradox rift':'sv4','paldean fates':'sv4pt5','temporal forces':'sv5','twilight masquerade':'sv6','shrouded fable':'sv6pt5','stellar crown':'sv7','surging sparks':'sv8','prismatic evolutions':'sv8pt5','journey together':'sv9','destined rivals':'sv10','white flare':'sv10pt5w','black bolt':'sv10pt5b','mega evolution':'me1','phantasmal flames':'me2','ascended heroes':'me2pt5','perfect order':'me3','chaos rising':'me4','pitch black':'me5','delta reign':'me6','30th celebration':'me6pt5','sword shield':'swsh1','rebel clash':'swsh2','darkness ablaze':'swsh3','champions path':'swsh3pt5','vivid voltage':'swsh4','shining fates':'swsh4pt5','battle styles':'swsh5','chilling reign':'swsh6','evolving skies':'swsh7','fusion strike':'swsh8','brilliant stars':'swsh9','astral radiance':'swsh10','pokemon go':'swsh10pt5','lost origin':'swsh11','silver tempest':'swsh12','crown zenith':'swsh12pt5','sun moon':'sm1','guardians rising':'sm2','burning shadows':'sm3','shining legends':'sm3pt5','crimson invasion':'sm4','ultra prism':'sm5','forbidden light':'sm6','celestial storm':'sm7','dragon majesty':'sm7pt5','lost thunder':'sm8','team up':'sm9','unbroken bonds':'sm10','unified minds':'sm11','cosmic eclipse':'sm12','hidden fates':'sm115','xy':'xy1','flashfire':'xy2','furious fists':'xy3','phantom forces':'xy4','primal clash':'xy5','roaring skies':'xy6','ancient origins':'xy7','breakthrough':'xy8','breakpoint':'xy9','fates collide':'xy10','steam siege':'xy11','evolutions':'xy12','black white':'bw1','emerging powers':'bw2','noble victories':'bw3','next destinies':'bw4','dark explorers':'bw5','dragons exalted':'bw6','boundaries crossed':'bw7','plasma storm':'bw8','plasma freeze':'bw9','plasma blast':'bw10','legendary treasures':'bw11','ruby sapphire':'ex1','sandstorm':'ex2','dragon':'ex3','team magma vs team aqua':'ex4','hidden legends':'ex5','firered leafgreen':'ex6','team rocket returns':'ex7','deoxys':'ex8','emerald':'ex9','unseen forces':'ex10','delta species':'ex11','legend maker':'ex12','holon phantoms':'ex13','crystal guardians':'ex14','dragon frontiers':'ex15','power keepers':'ex16','diamond pearl':'dp1','mysterious treasures':'dp2','secret wonders':'dp3','great encounters':'dp4','majestic dawn':'dp5','legends awakened':'dp6','stormfront':'dp7','platinum':'pl1','rising rivals':'pl2','supreme victors':'pl3','arceus':'pl4','heartgold soulsilver':'hgss1','unleashed':'hgss2','undaunted':'hgss3','triumphant':'hgss4','call of legends':'col1','generations':'g1','double crisis':'dc1','detective pikachu':'det1','expedition base set':'ecard1','aquapolis':'ecard2','skyridge':'ecard3','legendary collection':'lc','neo genesis':'neo1','neo discovery':'neo2','neo revelation':'neo3','neo destiny':'neo4','gym heroes':'gym1','gym challenge':'gym2'};
+ const directCodes=new Set(Object.values(known)),aliases=[];
+ if(directCodes.has(id))aliases.push(id);
  for(const [label,code] of Object.entries(known))if(name===label||name.includes(label))aliases.push(code);
- return [...new Set(aliases)].map(x=>'https://holobrook.com/assets/packs/'+encodeURIComponent(x)+'.v2.webp');
+ return [...new Set(aliases)].map(code=>'https://holobrook.com/assets/packs/'+encodeURIComponent(code)+'.v2.webp');
 }
 function customSetPackMarkup(set,opening=false){
  const title=localName(set?.name||'Expansión Pokémon'),logo=setArtCandidates(set);
- const logoMarkup=logo.length?'<img class="custom-pack-set-logo" src="'+esc(logo[0])+'" data-fallbacks=\''+esc(JSON.stringify(logo))+'\' alt="" onerror="const a=JSON.parse(this.dataset.fallbacks||\'[]\'),n=(Number(this.dataset.try||0)+1);this.dataset.try=n;if(a[n])this.src=a[n];else this.remove()">':'<span class="custom-pack-monogram">'+esc(title.slice(0,1).toUpperCase())+'</span>';
+ const logoMarkup='<img class="custom-pack-set-logo" src="'+esc(logo[0]||'logo.png')+'" alt="" onerror="if(!this.dataset.appFallback){this.dataset.appFallback=\'1\';this.src=\'logo.png\'}else this.remove()">';
  return '<div class="custom-expansion-pack'+(opening?' opening-custom-pack':'')+'"><span class="custom-pack-topline">POKÉMON · TRADING CARD GAME</span><div class="custom-pack-emblem">'+logoMarkup+'</div><strong>'+esc(title)+'</strong><span class="custom-pack-character">✦</span><small>5 CARTAS · SOBRE GRATUITO</small><span class="custom-pack-bottomline">CARDWISE COLLECTION</span></div>';
 }
 function packArtworkMarkup(set,opening=false){
@@ -1628,7 +1642,7 @@ function renderPacks(){
  const status=$('dailyPacksStatus');if(status)status.textContent='Modo de pruebas · aperturas ilimitadas y gratuitas';
  const cost=$('packTicketCost');if(cost)cost.textContent='GRATIS EN MODO TEST';
  const wheel=$('dailyWheelBtn');if(wheel){const ready=wheelClaim!==localDay();wheel.disabled=!ready;wheel.innerHTML=ready?'<span class="reward-action-icon">🎡</span><span>Girar ruleta</span>':'<span class="reward-action-icon">✓</span><span>Premio conseguido</span>'}
- free.innerHTML='<article class="free-pack-card reward-free-action"><div class="free-pack-visual"><span class="free-pack-orbit"></span><img src="logo.png" alt="CARDWISE"><i>EDICIÓN GRATUITA</i><b>5 CARTAS</b></div><div class="free-pack-copy"><small>REGALO DIARIO</small><strong>Sobre CARDWISE</strong><span>Cinco descubrimientos para tu álbum</span><button class="reward-pill" data-open-pack="__cardwise_random__">Abrir sobre <span>✦</span></button></div></article>'+(wheelPackCredits?'<article class="free-pack-card wheel-prize-pack"><div class="free-pack-visual prize-visual"><span class="free-pack-orbit"></span><img src="logo.png" alt="CARDWISE"><i>RECOMPENSA</i><b>5 CARTAS</b></div><div class="free-pack-copy"><small>PREMIO DE RULETA · ×'+wheelPackCredits+'</small><strong>Sobre especial</strong><span>Un sobre extra para tu colección</span><button class="reward-pill" data-open-wheel-pack="1">Abrir sobre <span>✦</span></button></div></article>':'');
+ free.innerHTML='<article class="free-pack-card reward-free-action"><div class="free-pack-visual"><span class="free-pack-orbit"></span><img src="logo.png" alt="CARDWISE"><i>CARDWISE</i><b>SOBRE DIARIO</b><em>5 CARTAS</em></div><div class="free-pack-copy"><small>REGALO DIARIO</small><strong>Sobre gratuito</strong><span>Cinco cartas para descubrir y añadir a tu álbum.</span><button class="reward-pill" data-open-pack="__cardwise_random__">Abrir sobre <span>✦</span></button></div></article>'+(wheelPackCredits?'<article class="free-pack-card wheel-prize-pack"><div class="free-pack-visual prize-visual"><span class="free-pack-orbit"></span><img src="logo.png" alt="CARDWISE"><i>CARDWISE</i><b>SOBRE PREMIO</b><em>5 CARTAS</em></div><div class="free-pack-copy"><small>PREMIO DE RULETA · ×'+wheelPackCredits+'</small><strong>Sobre especial</strong><span>Un sobre extra para tu colección.</span><button class="reward-pill" data-open-wheel-pack="1">Abrir sobre <span>✦</span></button></div></article>':'');
  free.querySelector('[data-open-pack]').onclick=()=>openDigitalPack('__cardwise_random__');
  free.querySelector('[data-open-wheel-pack]')?.addEventListener('click',()=>{if(wheelPackCredits<1)return;wheelPackCredits--;saveDigitalGame();renderPacks();openDigitalPack('__cardwise_random__')});
  if(!allSets.length){box.innerHTML='<div class="loading">Cargando expansiones Pokémon…</div>';return}
