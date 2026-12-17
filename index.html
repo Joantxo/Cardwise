@@ -1148,6 +1148,15 @@ html,body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}body{overs
 .pack-product-art .set-pack-logo{display:block;width:min(84%,220px);height:auto;max-height:78px;object-fit:contain;object-position:center;filter:drop-shadow(0 8px 14px #0009)}
 .pack-product-art .pack-logo-fallback{font-size:clamp(22px,5vw,36px);max-width:90%;text-align:center;overflow-wrap:anywhere}
 @media(max-width:680px){.series-cover,.set-cover{height:58px;max-height:58px}.pack-product-art{height:150px}.pack-product-art .set-pack-logo{max-height:74px}}
+
+/* Expansion covers: official logo/symbol only, without oversized booster copy. */
+.series-cover,.set-cover{width:100%;height:72px;max-height:72px;object-fit:contain;object-position:center;padding:4px;box-sizing:border-box}
+.series-cover-placeholder{height:72px;min-height:72px;letter-spacing:0}
+.set-pack-art .booster-art-logo{height:126px;min-height:126px}
+.set-pack-art .booster-art-logo img.set-pack-logo{max-width:92%!important;max-height:112px!important;width:auto!important;height:auto!important;object-fit:contain}
+.set-pack-art .booster-edition{margin-top:3px}
+.set-pack-art .booster-bottom-seal{display:none!important}
+@media(max-width:680px){.series-cover,.set-cover{height:62px;max-height:62px}.series-cover-placeholder{height:62px;min-height:62px}.set-pack-art .booster-art-logo{height:112px;min-height:112px}.set-pack-art .booster-art-logo img.set-pack-logo{max-height:98px!important}}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -1341,15 +1350,17 @@ async function resolvePokemonTypes(card){
 function imgUrl(c,size='high.png'){if(!c?.image)return '';let x=String(c.image);if(c.game==='Topps'||/\.(png|jpe?g|webp)(?:[?#]|$)/i.test(x))return x;return x+'/'+size}
 function imgTag(c,cls=''){const url=imgUrl(c);return url?'<img class="'+cls+'" loading="lazy" src="'+esc(url)+'" alt="'+esc(localName(c.name)||'Carta')+'" onerror="if(!this.dataset.tryWebp){this.dataset.tryWebp=1;this.src=this.src.replace(/high\\.png$/i,\'high.webp\')}else{this.style.display=\'none\';const n=this.parentElement.querySelector(\'.noart\');if(n)n.classList.remove(\'hidden\')}">':''}
 function setArtCandidates(set){
- const value=set?.logo||'';
- if(!value)return[];
- const raw=String(value),match=raw.match(/\.(png|webp|jpe?g)(?=([?#]|$))/i);
- if(!match)return ['.png','.webp','.jpg'].map(ext=>raw+ext);
- const base=raw.slice(0,match.index),tail=raw.slice(match.index+match[0].length);
- return [raw,...['.png','.webp','.jpg'].filter(ext=>ext!==match[0].toLowerCase()).map(ext=>base+ext+tail)];
+ const variants=value=>{
+  if(!value)return[];
+  const raw=String(value),match=raw.match(/\.(png|webp|jpe?g)(?=([?#]|$))/i);
+  if(!match)return ['.png','.webp','.jpg'].map(ext=>raw+ext);
+  const base=raw.slice(0,match.index),tail=raw.slice(match.index+match[0].length);
+  return [raw,...['.png','.webp','.jpg'].filter(ext=>ext!==match[0].toLowerCase()).map(ext=>base+ext+tail)];
+ };
+ return [...new Set([...(variants(set?.logo)||[]),...(variants(set?.symbol)||[])])];
 }
 function setArtMarkup(set,className='set-cover'){
- const candidates=setArtCandidates(set),fallback='<span class="series-cover-placeholder set-art-placeholder">TCG</span>';
+ const candidates=setArtCandidates(set),fallback='<span class="series-cover-placeholder set-art-placeholder" aria-hidden="true"></span>';
  if(!candidates.length)return fallback;
  return '<img class="'+className+'" loading="lazy" decoding="async" src="'+esc(candidates[0])+'" data-fallbacks=\''+esc(JSON.stringify(candidates))+'\' alt="" onerror="const a=JSON.parse(this.dataset.fallbacks||\'[]\');const n=(Number(this.dataset.try||0)+1);this.dataset.try=n;if(a[n]){this.src=a[n]}else{this.remove();const p=this.parentElement.querySelector(\'.set-art-placeholder\');if(p)p.hidden=false}"><span class="series-cover-placeholder set-art-placeholder" hidden>TCG</span>';
 }
@@ -1907,7 +1918,7 @@ function renderSeries(){
  $('seriesGrid').classList.remove('hidden');$('setGrid').classList.add('hidden');$('cardsGrid').classList.add('hidden');$('cardsHeading').classList.add('hidden');$('loadMoreWrap').classList.add('hidden');$('breadcrumb').classList.add('hidden');
  $('catalogHeading').textContent='Explora por colección';$('catalogMeta').textContent=seriesData.length+' series oficiales';
  const popularSeries=[...seriesData].sort((a,b)=>{const rank=serie=>Math.min(999,...allSets.filter(x=>getSeriesId(x)===serie.id).map(rankPopularSet));return rank(a)-rank(b)||allSets.filter(x=>getSeriesId(x)===b.id).length-allSets.filter(x=>getSeriesId(x)===a.id).length});
- $('seriesGrid').innerHTML=popularSeries.map(serie=>{const sets=allSets.filter(x=>getSeriesId(x)===serie.id);const coverSet=[...sets].sort((a,b)=>String(b.releaseDate||'').localeCompare(String(a.releaseDate||''))).find(x=>x.logo);return '<button class="seriescard" data-series="'+esc(serie.id)+'">'+setArtMarkup(coverSet,'series-cover')+'<b>'+esc(localName(serie.name))+'</b><small>'+sets.length+' expansiones</small></button>'}).join('')||'<div class="empty">No se han podido cargar series oficiales.</div>';
+ $('seriesGrid').innerHTML=popularSeries.map(serie=>{const sets=allSets.filter(x=>getSeriesId(x)===serie.id);const coverSet=[...sets].sort((a,b)=>String(b.releaseDate||'').localeCompare(String(a.releaseDate||''))).find(x=>x.logo||x.symbol);return '<button class="seriescard" data-series="'+esc(serie.id)+'">'+setArtMarkup(coverSet,'series-cover')+'<b>'+esc(localName(serie.name))+'</b><small>'+sets.length+' expansiones</small></button>'}).join('')||'<div class="empty">No se han podido cargar series oficiales.</div>';
  document.querySelectorAll('[data-series]').forEach(b=>b.onclick=()=>openSeries(b.dataset.series))
 }
 function openSeries(id){
@@ -2160,7 +2171,12 @@ finally{progress.classList.add('hidden');btn.disabled=false}
 };
 
 let lastRuntimeNotice=0;
-window.addEventListener('error',event=>{console.error('CARDWISE runtime error',event.error||event.message,event.filename,event.lineno);const now=Date.now();if(now-lastRuntimeNotice>5000){lastRuntimeNotice=now;try{toast('Una función ha fallado. Tu colección sigue guardada; puedes continuar sin recargar.')}catch(_){}}});
+window.addEventListener('error',event=>{
+ if(event.target&&event.target!==window){console.warn('CARDWISE asset failed to load',event.target.currentSrc||event.target.src||event.target.href||event.target.tagName);return}
+ console.error('CARDWISE runtime error',event.error||event.message,event.filename,event.lineno);
+ const now=Date.now();
+ if(now-lastRuntimeNotice>5000){lastRuntimeNotice=now;try{toast('Una función ha fallado. Tu colección sigue guardada; puedes continuar sin recargar.')}catch(_){}}
+});
 window.addEventListener('unhandledrejection',event=>{console.error('CARDWISE unhandled promise rejection',event.reason);const now=Date.now();if(now-lastRuntimeNotice>5000){lastRuntimeNotice=now;try{toast('No se pudo completar esa operación. No hace falta recargar la página.')}catch(_){}}});
 /* Evita que el gesto pull-to-refresh de Safari iOS recargue la app al tirar desde arriba. */
 let cwTouchStartY=0,cwTouchStartX=0;
