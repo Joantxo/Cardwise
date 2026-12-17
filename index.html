@@ -57,7 +57,7 @@ aside{background:#0b111b;border-right:1px solid #263449;padding:25px 16px}.brand
 .pack-open-fallback small{font-size:9px;letter-spacing:2px;color:#f2d69b}
 .tear-pack.torn{transform:none;opacity:1}
 .tear-pack-brand{font-size:13px;letter-spacing:4px;color:#f5dca8}.tear-pack strong{font-size:62px;line-height:1;color:#f5dca8;text-shadow:0 4px 20px #d7ae5b55}.tear-pack small{letter-spacing:3px;color:#d4bd91}.tear-pack i{position:absolute;bottom:48px;font-size:8px;letter-spacing:2px;color:#fff9;font-style:normal}
-.tear-pack.torn{transform:translateX(120px) rotate(24deg) scale(.8);opacity:0}
+
 .tear-hint{position:relative;margin:19px 0 9px;color:#c5b18a;font-size:11px;letter-spacing:1px}.tear-open-btn{position:relative}
 .single-reveal-stage{position:relative;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 .rarity-aura{position:absolute;width:390px;height:390px;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .4s}
@@ -1639,7 +1639,7 @@ function cardRevealTier(card){
  if(cardwiseHeadliner(card))return 'mythic';
  if(/secret|hyper|special illustration|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|black white rare|mega attack rare|trainer gallery|character rare|rara secreta|hiper rara|ilustracion especial|rara ilustracion|dorada|arcoiris|brillante|galeria de entrenadores|rare secret|rare rainbow|rare gold|rare shiny|rare prism|mega hyper|futuristic rare|rgb rare|pikachu rare/.test(signals))return 'legendary';
  if(setId==='base1'&&number==='4'&&name.includes('charizard')&&holo)return 'mythic';
- if(/vmax|vstar|v max|v star|\\bgx\\b|\\bex\\b|\\bultra\\b|alternate art|alt art|full art|double rare|triple rare|illustration|special art|tag team|fullart|arte alternativo|arte completo|doble rara|ilustracion|rare v|ultra rare|ultra rara|holo rare v|holo rare vmax|holo rare vstar|rare holo lv|rare prime|rare shining|prism star|classic collection|shiny ultra rare|shiny rare/.test(signals))return 'ultra';
+ if(/vmax|vstar|v max|v star|\bgx\b|\bex\b|\bultra\b|alternate art|alt art|full art|double rare|triple rare|illustration|special art|tag team|fullart|arte alternativo|arte completo|doble rara|ilustracion|rare v|ultra rare|ultra rara|holo rare v|holo rare vmax|holo rare vstar|rare holo lv|rare prime|rare shining|prism star|classic collection|shiny ultra rare|shiny rare/.test(signals))return 'ultra';
  if(setId==='base1'&&holo)return 'ultra';
  if(holo||/rare holo|holographic|holo rare|rara holo|rara holografica|holografica|rare|rara|uncommon|infrecuente|poco comun/.test(rarity))return 'rare';
  return 'common';
