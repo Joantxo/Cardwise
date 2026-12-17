@@ -941,6 +941,56 @@ body.grade-flow-active .main{padding-bottom:24px!important}
 @media(max-width:680px){.grade-flow-panel{padding:calc(env(safe-area-inset-top) + 22px) 14px calc(env(safe-area-inset-bottom) + 18px)}.grade-slab-scene{min-height:clamp(390px,55vh,530px)}.grade-slab{width:min(315px,82vw)}.grade-slab-back{inset:10px;padding:15px 12px}.grade-qr{width:88px;height:88px}.grade-back-content{gap:10px}.grade-back-data>strong{font-size:11px}.grade-view-caption{font-size:8px;letter-spacing:1.2px}}
 \n.set-art-placeholder[hidden]{display:none!important}\n
 html,body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}body{overscroll-behavior: none}.app{overscroll-behavior-y:contain}
+
+/* CARDWISE grading: compact, responsive, no forced vertical scrolling */
+.grade-flow-overlay.open{overflow:hidden;align-items:center}
+.grade-flow-panel{min-height:0;height:100dvh;max-height:100dvh;overflow:hidden;justify-content:center;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 10px)}
+.grade-flow-panel #gradeFlowContent{width:min(100%,390px);max-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.grade-flow-kicker{font-size:8px;letter-spacing:2px;margin:0 0 5px}
+.grade-flow-title{font-size:clamp(17px,4.5vw,21px);margin:2px 0 3px}
+.grade-flow-sub{font-size:10px;margin:0 auto 7px;line-height:1.35}
+.grade-slab-scene{width:100%;height:min(57dvh,430px);min-height:0;padding:4px;display:grid;place-items:center;perspective:1100px;touch-action:none;overflow:visible}
+.grade-slab{width:min(232px,62vw);height:min(100%,390px);padding:7px;border-radius:14px;transform-style:preserve-3d;box-shadow:0 15px 38px #0009,inset 0 0 0 2px #fff,inset 0 0 0 4px #aab4bf}
+.grade-slab-front,.grade-slab-back{position:absolute;inset:7px;border-radius:9px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.grade-slab-front{display:flex;flex-direction:column;padding:6px;background:linear-gradient(145deg,#fff,#e1e8ef 52%,#f8fafc)}
+.grade-slab-top{height:42px;min-height:42px;padding:4px 7px;border-bottom-width:2px}
+.grade-slab-brand{font-size:9px;gap:5px;letter-spacing:1px}
+.grade-brand-mark{width:23px;height:23px;font-size:12px}
+.grade-slab-brand small{font-size:5px}
+.grade-slab-label-grade b{font-size:25px}
+.grade-slab-label-grade small{font-size:6px}
+.grade-slab-id{font-size:8px;padding:5px 2px 3px}
+.grade-slab-meta{font-size:7px;padding:0 2px 5px}
+.grade-slab-window{flex:1;min-height:0;display:grid;place-items:center;padding:3px}
+.grade-slab-window img{width:100%;height:100%;max-height:none;object-fit:contain}
+.grade-slab-footer{padding:5px 2px 2px;font-size:7px;letter-spacing:.3px}
+.grade-slab-footer b{font-size:8px}
+.grade-slab-footer span{font-size:6px}
+.grade-slab-back{padding:7px;background:#102039;color:#fff;display:flex;flex-direction:column;gap:7px;justify-content:flex-start}
+.grade-back-qrbar{height:48px;min-height:48px;display:flex;align-items:center;gap:8px;padding:4px 7px;border-radius:6px;background:linear-gradient(110deg,#fff,#dce5ed);color:#14283d;border-bottom:3px solid #c92c35}
+.grade-back-qrbar .grade-qr{width:39px;height:39px;padding:2px;border:0;border-radius:2px}
+.grade-back-qrbar div{display:flex;flex-direction:column;text-align:left;gap:2px}
+.grade-back-qrbar b{font-size:8px;letter-spacing:.5px}
+.grade-back-qrbar small{font-size:6px;color:#62748a;letter-spacing:1px}
+.grade-cardback{position:relative;flex:1;min-height:0;overflow:hidden;border:1px solid #d8bc7e;border-radius:7px;background:radial-gradient(circle at 50% 50%,#385678,#111c2c 68%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#e9d09b}
+.grade-cardback:before{content:'';position:absolute;inset:6px;border:1px solid #c9a86c99;border-radius:5px;background:repeating-linear-gradient(135deg,transparent 0 9px,#ffffff08 10px 11px)}
+.grade-cardback .grade-back-orbit{position:absolute;width:72%;aspect-ratio:1;border:1px solid #d9bd7a88;border-radius:50%}
+.grade-cardback .grade-back-orbit.one{transform:rotate(25deg) scaleY(.66)}
+.grade-cardback .grade-back-orbit.two{transform:rotate(-25deg) scaleY(.66);border-color:#91b5d077}
+.grade-back-core{z-index:1;width:37%;aspect-ratio:1;display:grid;place-items:center;border:2px solid #e3c88e;border-radius:50%;background:radial-gradient(circle,#304b68,#101e31 72%);box-shadow:0 0 0 5px #d4b47418,0 0 24px #80a9d055}
+.grade-back-core img{width:70%;height:70%;object-fit:contain}
+.grade-cardback>strong{z-index:1;font-size:clamp(12px,4vw,16px);letter-spacing:3px}
+.grade-cardback>small{z-index:1;font-size:6px;letter-spacing:1.5px}
+.grade-back-corner{position:absolute;z-index:2;top:8px;left:9px;font-size:11px}
+.grade-back-corner:not(.bottom){right:9px;left:auto}
+.grade-back-corner.bottom{top:auto;bottom:8px;left:auto;right:9px}
+.grade-back-foot{font-size:5px;letter-spacing:.6px;text-align:center;padding-top:3px;border-top:1px solid #71869d;color:#b9c9d9}
+.grade-view-caption{font-size:8px;letter-spacing:1px;margin:2px auto 5px;min-height:13px}
+.grade-continue{min-height:38px;padding:8px 22px;font-size:12px;border-radius:12px}
+.grade-scan-stage{height:min(40dvh,260px)}
+.grade-scan-card{width:130px}
+@media(max-height:700px){.grade-flow-panel{padding-top:calc(env(safe-area-inset-top) + 5px);padding-bottom:calc(env(safe-area-inset-bottom) + 5px)}.grade-slab-scene{height:52dvh}.grade-slab{width:min(205px,58vw)}.grade-flow-kicker{margin-bottom:2px}.grade-flow-sub{margin-bottom:4px}.grade-view-caption{margin:0 auto 3px}.grade-continue{min-height:34px}}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -1209,19 +1259,19 @@ function gradeQrMarkup(){
 }
 function gradedSlabMarkup(c,mini=false){
  const set=allSets.find(x=>x.id===c.setId),year=(set?.releaseDate||c.releaseDate||c.gradeDate||'').slice(0,4)||'—';
- const cardBack='<div class="grade-slab-back"><div class="grade-back-head"><span>CARDWISE</span><b>VERIFICACIÓN DIGITAL</b></div><div class="grade-back-content">'+gradeQrMarkup()+'<div class="grade-back-data"><b>'+esc(c.gradeCert||'CW-000000')+'</b><small>CERTIFICADO ÚNICO</small><strong>'+esc(c.name)+'</strong><small>'+esc(c.setName||'POKÉMON TCG')+' · '+year+'</small><small>N.º '+esc(c.number||'—')+' · GRADE '+esc(c.grade)+'</small></div></div><div class="grade-back-foot">CARDWISE COLLECTOR SERVICES · REGISTRO INTERNO</div><div class="grade-back-pattern">CW · AUTHENTIC · CW · AUTHENTIC · CW</div></div>';
+ const cardBack='<div class="grade-slab-back"><div class="grade-back-qrbar">'+gradeQrMarkup()+'<div><b>'+esc(c.gradeCert||'CW-000000')+'</b><small>REGISTRO CARDWISE</small></div></div><div class="grade-cardback"><span class="grade-back-corner">✦</span><div class="grade-back-orbit one"></div><div class="grade-back-orbit two"></div><div class="grade-back-core"><img src="logo.png" alt="CARDWISE"></div><strong>CARDWISE</strong><small>TRADING CARD COLLECTION</small><span class="grade-back-corner bottom">✦</span></div><div class="grade-back-foot">REVERSO ORIGINAL CARDWISE · '+esc(c.name)+' · '+year+'</div></div>';
  return '<div class="grade-slab'+(mini?' grade-slab-mini':'')+'" data-grade-slab><div class="grade-slab-front"><div class="grade-slab-top"><div class="grade-slab-brand"><span class="grade-brand-mark">C</span><span>CARDWISE<br><small>CERTIFIED COLLECTIBLES</small></span></div><div class="grade-slab-label-grade"><b>'+esc(c.grade)+'</b><small>GRADE</small></div></div><div class="grade-slab-id"><span>'+esc(c.name)+'</span><span>#'+esc(c.number||'—')+'</span></div><div class="grade-slab-meta">'+esc(c.setName||'POKÉMON TCG')+' <i>•</i> '+year+'</div><div class="grade-slab-window">'+(c.image?'<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'')+'</div><div class="grade-slab-footer"><b>CARDWISE VERIFIED</b><span>CERT. '+esc(c.gradeCert||'CW-000000')+'</span></div><div class="grade-slab-seal"></div></div>'+cardBack+'</div>';
 }
 function showGradedSlab(c,celebrate=false){
  document.body.classList.add('grade-flow-active');
  const set=allSets.find(x=>x.id===c.setId),year=(set?.releaseDate||c.releaseDate||c.gradeDate||'').slice(0,4)||'AÑO NO DISPONIBLE';
- $('gradeFlowContent').innerHTML=(celebrate?'<div class="grade-flow-kicker">CARDWISE · CERTIFICACIÓN COMPLETADA</div><h2 class="grade-flow-title">¡CARTA CERTIFICADA!</h2><p class="grade-flow-sub">Tu ejemplar ya está protegido y registrado.</p>':'<div class="grade-flow-kicker">CARDWISE · CERTIFIED COLLECTIBLES</div><h2 class="grade-flow-title">'+esc(c.name)+'</h2><p class="grade-flow-sub">'+esc(c.setName||'Pokémon TCG')+' · '+year+' · #'+esc(c.number||'—')+'</p>')+'<div class="grade-slab-scene" id="gradeSlabScene">'+gradedSlabMarkup(c)+'</div><div class="grade-view-caption">ANVERSO <span>·</span> GIRA LA PIEZA PARA VER EL CERTIFICADO</div><button class="btn gold grade-continue" id="gradeSlabDone">Continuar</button>';
+ $('gradeFlowContent').innerHTML=(celebrate?'<div class="grade-flow-kicker">CARDWISE · CERTIFICACIÓN COMPLETADA</div><h2 class="grade-flow-title">¡CARTA CERTIFICADA!</h2><p class="grade-flow-sub">Tu carta ya forma parte de tu colección gradeada.</p>':'<div class="grade-flow-kicker">CARDWISE · CERTIFIED COLLECTIBLES</div><h2 class="grade-flow-title">'+esc(c.name)+'</h2><p class="grade-flow-sub">'+esc(c.setName||'Pokémon TCG')+' · '+year+' · #'+esc(c.number||'—')+'</p>')+'<div class="grade-slab-scene" id="gradeSlabScene">'+gradedSlabMarkup(c)+'</div><div class="grade-view-caption">ANVERSO · DESLIZA A IZQUIERDA O DERECHA PARA GIRAR</div><button class="btn gold grade-continue" id="gradeSlabDone">Continuar</button>';
  const scene=$('gradeSlabScene'),slab=scene.querySelector('[data-grade-slab]');
- let dragging=false,lastX=0,lastY=0,rotY=0,rotX=0,back=false,startX=0;
- const paint=()=>{slab.style.transform='rotateY('+(rotY+(back?180:0))+'deg) rotateX('+rotX+'deg) translateZ(8px)'};
- scene.onpointerdown=e=>{dragging=true;lastX=startX=e.clientX;lastY=e.clientY;scene.setPointerCapture?.(e.pointerId)};
- scene.onpointermove=e=>{if(!dragging)return;rotY+=(e.clientX-lastX)*.9;rotX=Math.max(-20,Math.min(20,rotX-(e.clientY-lastY)*.45));lastX=e.clientX;lastY=e.clientY;paint()};
- const end=e=>{if(!dragging)return;dragging=false;if(Math.abs(e.clientX-startX)>55){back=e.clientX<startX;rotY=0;rotX=0;paint();const cap=document.querySelector('.grade-view-caption');if(cap)cap.innerHTML=back?'REVERSO · CERTIFICADO Y CÓDIGO QR':'ANVERSO · CARTA CERTIFICADA'}};
+ let dragging=false,lastX=0,lastY=0,rotY=0,rotX=0,back=false,startX=0,moved=false;
+ const paint=()=>{slab.style.transform='rotateY('+(rotY+(back?180:0))+'deg) rotateX('+rotX+'deg) translateZ(4px)'};
+ scene.onpointerdown=e=>{dragging=true;moved=false;lastX=startX=e.clientX;lastY=e.clientY;scene.setPointerCapture?.(e.pointerId)};
+ scene.onpointermove=e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(e.clientX-startX)>5)moved=true;rotY+=dx*.75;rotX=Math.max(-10,Math.min(10,rotX-dy*.25));lastX=e.clientX;lastY=e.clientY;paint()};
+ const end=e=>{if(!dragging)return;dragging=false;if(Math.abs(e.clientX-startX)>42){back=e.clientX<startX;rotY=0;rotX=0;paint();const cap=document.querySelector('.grade-view-caption');if(cap)cap.textContent=back?'REVERSO · TRASERA CARDWISE + QR':'ANVERSO · CARTA Y NOTA'}};
  scene.onpointerup=end;scene.onpointercancel=()=>{dragging=false};
  $('gradeSlabDone').onclick=closeGradeFlow;
 }
