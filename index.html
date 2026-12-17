@@ -484,6 +484,40 @@ button:active{transform:scale(.975)}
 @keyframes cardwiseDeal{0%{opacity:0;transform:translateY(35px) scale(.86) rotate(-5deg);filter:none}65%{opacity:1;transform:translateY(-5px) scale(1.025) rotate(1deg);filter:none}100%{opacity:1;transform:translateY(0) scale(1) rotate(0);filter:none}}
 @keyframes cardDealIn{0%{opacity:0;transform:translate3d(0,52px,0) scale(.86) rotate(-4deg);filter:none}70%{opacity:1;transform:translate3d(0,-6px,0) scale(1.025) rotate(1deg);filter:none}100%{opacity:1;transform:translate3d(0,0,0) scale(1) rotate(0);filter:none}}
 .single-card-front img.reveal-card-art{filter:none!important;image-rendering:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+
+/* FIX: pack reveal fits the viewport and keeps the mobile navigation visible. */
+@media(max-width:680px){
+  aside{z-index:10020!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;height:calc(67px + env(safe-area-inset-bottom))!important;padding:6px 7px calc(6px + env(safe-area-inset-bottom))!important}
+  .pack-reveal.open{z-index:10000!important;height:100vh;height:100dvh;overflow:hidden!important;overscroll-behavior:none!important}
+  .pack-opening-box{width:100%!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;overflow:hidden!important;overscroll-behavior:none!important;box-sizing:border-box!important;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(67px + env(safe-area-inset-bottom) + 10px)!important;gap:8px!important;justify-content:space-between!important}
+  .pack-opening-box .reveal-top{flex:0 0 auto!important;padding-bottom:7px!important;margin:0 auto!important}
+  .pack-opening-box .reveal-close{width:38px!important;height:38px!important}
+  .pack-opening-box .pack-tear-stage{flex:1 1 auto!important;min-height:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px!important;overflow:hidden!important}
+  .pack-opening-box .tear-pack{width:min(66vw,260px,40dvh)!important;height:min(90vw,360px,44dvh)!important;max-height:44dvh!important;flex:0 1 auto!important}
+  .pack-opening-box .tear-hint{margin:0!important;flex:0 0 auto}
+  .pack-opening-box .single-reveal-stage{flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow:hidden!important;justify-content:center!important;gap:3px!important;padding:0!important}
+  .pack-opening-box .single-card-wrap{width:min(76vw,290px,39dvh)!important;max-height:39dvh!important;flex:0 1 auto!important}
+  .pack-opening-box .single-card-name{font-size:clamp(14px,4vw,18px)!important;margin:5px 0 0!important}
+  .pack-opening-box .single-card-rarity{font-size:10px!important;margin:0!important}
+  .pack-opening-box .flip-hint{margin:2px 0!important;font-size:9px!important}
+  .pack-opening-box .single-reveal-actions{flex:0 0 auto!important;width:min(100%,440px)!important;margin:5px auto 0!important;padding:6px!important;gap:6px!important;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)!important}
+  .pack-opening-box .single-reveal-actions .btn{min-height:43px!important;padding:7px 4px!important;font-size:10px!important}
+  .pack-opening-box .reveal-foot{flex:0 0 auto!important;min-height:0!important;margin:4px auto 0!important;padding:0!important}
+  .pack-opening-box .reveal-foot button{min-height:44px!important}
+  .pack-opening-box .reveal-summary{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;padding:8px 2px!important;display:flex;flex-direction:column;justify-content:center}
+  .pack-opening-box .summary-strip{gap:5px!important}
+  .pack-opening-box .summary-card{min-width:0!important;padding:4px!important}
+  .pack-opening-box .summary-card img{max-height:17dvh!important;object-fit:contain}
+}
+@media(max-width:680px) and (max-height:650px){
+  .pack-opening-box{padding-top:calc(env(safe-area-inset-top) + 5px)!important;gap:4px!important}
+  .pack-opening-box .single-card-wrap{width:min(67vw,230px,34dvh)!important;max-height:34dvh!important}
+  .pack-opening-box .single-reveal-actions .btn{min-height:38px!important}
+  .pack-opening-box .single-card-name{margin-top:2px!important}
+}
+@media(min-width:681px){.pack-opening-box{overflow:hidden!important}}
+body:has(.pack-reveal.open){overflow:hidden!important}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><button class="daily-bonus" id="dailyWheelBtn">🎡 <span>Ruleta diaria</span></button><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
