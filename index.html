@@ -1510,6 +1510,41 @@ body:has(.grade-flow-overlay.open){position:fixed!important;inset:0!important;wi
  }
 }
 
+
+/* CARDWISE APEX HITS: gold-tier celebration and mystery until card flip */
+.rarity-aura.aura-apex{
+ background:conic-gradient(from 0deg,#fffbe0,#ffe17b,#ff9b24,#fff4bb,#d68a24,#fffbe0);
+ -webkit-mask:radial-gradient(circle,transparent 0 19%,#000 29% 54%,transparent 72%);
+ mask:radial-gradient(circle,transparent 0 19%,#000 29% 54%,transparent 72%);
+ filter:drop-shadow(0 0 38px #ffd65c) drop-shadow(0 0 72px #ff9a22);
+ animation:apexOrbit 2.2s linear infinite,apexPulse .48s ease-in-out infinite;
+}
+@keyframes apexOrbit{to{transform:rotate(360deg)}}
+@keyframes apexPulse{0%,100%{scale:.94;filter:brightness(1.15) drop-shadow(0 0 30px #ffd65c)}50%{scale:1.2;filter:brightness(2) drop-shadow(0 0 75px #ffb52e)}}
+.single-reveal-stage:has(.aura-apex):before{
+ content:"";position:absolute;inset:-22%;z-index:0;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 48%,#fff0a788 0%,#ffb52f66 24%,#d8891f33 46%,transparent 72%);
+ animation:apexPulse .48s ease-in-out infinite;
+}
+.single-reveal-stage:has(.aura-apex) .single-card-face{
+ border-color:#ffe08a!important;
+ box-shadow:0 0 0 3px #f4c66d,0 0 34px #ffda65,0 0 85px #ff9d28aa,0 22px 75px #000e!important;
+}
+.single-reveal-stage:has(.aura-apex) .ultra-label{
+ background:linear-gradient(100deg,#6b3b08,#f4c65d,#fff1b0,#b97818)!important;
+ color:#241707!important;border-color:#fff0b8!important;
+ box-shadow:0 0 32px #ffcf52,0 0 70px #ff9c24!important;
+ font-size:14px!important;padding:10px 22px!important;
+}
+.single-reveal-stage:has(.aura-apex) .ultra-fx i{
+ width:9px;height:15px;background:#ffe18a!important;
+ box-shadow:0 0 12px #ffd34e,0 0 24px #ff9b24!important;
+}
+#singleRevealStage:not(.is-revealed) .single-card-name,
+#singleRevealStage:not(.is-revealed) .single-card-rarity{visibility:hidden!important;opacity:0!important}
+#singleRevealStage.is-revealed .single-card-name,
+#singleRevealStage.is-revealed .single-card-rarity{visibility:visible!important;opacity:1!important;transition:opacity .2s ease}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -1953,11 +1988,14 @@ function cardwiseHeadliner(card){
  const setId=String(card.setId||card.__set?.id||card.set?.id||'').toLowerCase();
  const number=String(card.number||card.localId||'').replace(/^0+/,'');
  const id=String(card.id||card.cardId||'').toLowerCase();
- if((setId==='base1'||id==='base1-4')&&number==='4'&&name.includes('charizard'))return 'mythic';
- if((setId==='swsh7'||setId==='sws07'||id==='swsh7-215')&&number==='215'&&name.includes('umbreon')&&name.includes('vmax'))return 'mythic';
+ if((setId==='base1'||id==='base1-4')&&number==='4'&&name.includes('charizard'))return 'apex';
+ if((setId==='base1'||id==='base1-2')&&number==='2'&&name.includes('blastoise'))return 'apex';
+ if((setId==='base1'||id==='base1-15')&&number==='15'&&name.includes('venusaur'))return 'apex';
+ if((setId==='swsh8'||id==='swsh8-271')&&number==='271'&&name.includes('gengar')&&name.includes('vmax'))return 'apex';
+ if((setId==='swsh7'||setId==='sws07'||id==='swsh7-215')&&number==='215'&&name.includes('umbreon')&&name.includes('vmax'))return 'apex';
  const setName=normalizeCardRarity(localName(card.setName||card.set?.name||card.expansion||''));
  const hits=[['evolving skies','rayquaza vmax','218'],['fusion strike','gengar vmax','271'],['team up','latias & latios gx','170'],['team up','gengar & mimikyu gx','165'],['lost origin','giratina v','186'],['hidden fates','charizard gx','sv49'],['151','charizard ex','199'],['paldean fates','mew ex','232'],['twilight masquerade','greninja ex','214'],['ancient origins','m rayquaza ex','98'],['neo destiny','shining charizard','107'],['dragon frontiers','charizard','100'],['aquapolis','lugia','149'],['skyridge','charizard','146']];
- if(hits.some(([set,n,num])=>setName.includes(set)&&name.includes(normalizeCardRarity(n))&&number===num))return 'mythic';
+ if(hits.some(([set,n,num])=>setName.includes(set)&&name.includes(normalizeCardRarity(n))&&number===num))return 'apex';
  return '';
 }
 function cardRevealTier(card){
@@ -1967,7 +2005,7 @@ function cardRevealTier(card){
  const number=String(card.number||card.localId||'').replace(/^0+/,'');
  const holo=!!(card.variants?.holo||(Array.isArray(card.variants_detailed)&&card.variants_detailed.some(v=>normalizeCardRarity(localName(v.type))==='holo')));
  const signals=rarity+' '+name;
- if(cardwiseHeadliner(card))return 'mythic';
+ if(cardwiseHeadliner(card))return 'apex';
  if(/secret|hyper|special illustration|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|black white rare|mega attack rare|trainer gallery|character rare|rara secreta|hiper rara|ilustracion especial|rara ilustracion|dorada|arcoiris|brillante|galeria de entrenadores|rare secret|rare rainbow|rare gold|rare shiny|rare prism|mega hyper|futuristic rare|rgb rare|pikachu rare/.test(signals))return 'legendary';
  if(setId==='base1'&&number==='4'&&name.includes('charizard')&&holo)return 'mythic';
  if(/vmax|vstar|v max|v star|\bgx\b|\bex\b|\bultra\b|alternate art|alt art|full art|double rare|triple rare|illustration|special art|tag team|fullart|arte alternativo|arte completo|doble rara|ilustracion|rare v|ultra rare|ultra rara|holo rare v|holo rare vmax|holo rare vstar|rare holo lv|rare prime|rare shining|prism star|classic collection|shiny ultra rare|shiny rare/.test(signals))return 'ultra';
@@ -2081,12 +2119,13 @@ function showRevealCard(index){
  const c=revealPulls[index];if(!c)return;
  const tier=cardRevealTier(c),headliner=cardwiseHeadliner(c)==='mythic';
  const isSpecial=['rare','ultra','legendary','mythic'].includes(tier)||!!c.grade;
- const visualTier=headliner?'mythic':tier==='mythic'?'legendary':tier;
- const tierLabel=visualTier==='mythic'?'¡HIT LEGENDARIO!':visualTier==='legendary'?'¡ULTRA RARA!':visualTier==='ultra'?'¡CARTA ULTRA!':'¡CARTA RARA!';
+ const visualTier=headliner?'apex':tier==='mythic'?'legendary':tier;
+ const tierLabel=visualTier==='apex'?'¡HIT DE LEYENDA!':visualTier==='mythic'?'¡HIT LEGENDARIO!':visualTier==='legendary'?'¡ULTRA RARA!':visualTier==='ultra'?'¡CARTA ULTRA!':'¡CARTA RARA!';
  if(isSpecial){playCardwiseSound(headliner?'wheel-win':'hit');if(headliner)setTimeout(()=>playCardwiseSound('wheel-win'),210)}
- $('rarityAura').className='rarity-aura '+(visualTier==='mythic'?'aura-mythic':visualTier==='legendary'?'aura-legendary':visualTier==='ultra'?'aura-ultra':tier==='rare'?'aura-rare':'');
+ $('rarityAura').className='rarity-aura '+(visualTier==='apex'?'aura-apex':visualTier==='mythic'?'aura-mythic':visualTier==='legendary'?'aura-legendary':visualTier==='ultra'?'aura-ultra':tier==='rare'?'aura-rare':'');
  $('singleRevealStage').classList.toggle('ultra-reveal',isSpecial);
- const fx=$('ultraFx');if(fx)fx.innerHTML=isSpecial?'<span class="ultra-label">'+tierLabel+'</span>'+Array.from({length:visualTier==='mythic'?44:visualTier==='legendary'?30:visualTier==='ultra'?20:12},(_,i)=>'<i style="--i:'+i+';--angle:'+(i*137.5)+'deg;--delay:'+(i%7)*.025+'s"></i>').join(''):'';
+ const fx=$('ultraFx');if(fx)fx.innerHTML=isSpecial?'<span class="ultra-label">'+tierLabel+'</span>'+Array.from({length:visualTier==='apex'?88:visualTier==='mythic'?44:visualTier==='legendary'?30:visualTier==='ultra'?20:12},(_,i)=>'<i style="--i:'+i+';--angle:'+(i*137.5)+'deg;--delay:'+(i%7)*.025+'s"></i>').join(''):'';
+ $('singleRevealStage').classList.remove('is-revealed');
  const cardWrap=$('singleCardWrap'),card=$('singleCard');
  cardWrap.classList.add('card-resetting');card.classList.remove('flipped','logo-hidden');card.style.transition='none';void card.offsetWidth;
  const revealImageMarkup=imgTag(c,'reveal-card-art').replace('loading="lazy"','loading="eager"').replace('decoding="async"','decoding="async" fetchpriority="high"');
@@ -2108,7 +2147,7 @@ function playCardwiseSound(kind){
  else {tone(320,now,.11,'triangle',.035,470);tone(470,now+.07,.12,'sine',.025,620)}
  }catch(e){console.debug('Audio no disponible',e)}
 }
-function flipRevealCard(){revealFlipped=!revealFlipped;const card=$('singleCard');card.classList.toggle('flipped',revealFlipped);card.setAttribute('aria-label',revealFlipped?'Cara Pokémon':'Reverso CARDWISE');playCardwiseSound('flip')}
+function flipRevealCard(){revealFlipped=!revealFlipped;const card=$('singleCard');card.classList.toggle('flipped',revealFlipped);$('singleRevealStage').classList.toggle('is-revealed',revealFlipped);card.setAttribute('aria-label',revealFlipped?'Cara Pokémon':'Reverso CARDWISE');playCardwiseSound('flip')}
 function finishRevealSummary(){
  const fresh=revealPulls.filter(c=>c.isNew).length,repeated=revealPulls.length-fresh;
  $('tearOpenBtn').classList.add('hidden');$('singleRevealStage').classList.add('hidden');$('revealSummary').classList.remove('hidden');
