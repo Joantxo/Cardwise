@@ -1036,6 +1036,20 @@ html,body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}body{overs
 .album-back-btn{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;padding:8px 12px;border:1px solid #52647d;border-radius:999px;background:linear-gradient(110deg,#1b2b40,#111b29);color:#e8d5aa;font-size:10px;font-weight:800;cursor:pointer}
 .album-back-btn:active{transform:scale(.97)}
 @media(max-width:600px){.pack-product-art.set-pack-art{height:166px}.pack-product{padding:9px;border-radius:17px}.album-back-btn{margin-bottom:10px}}
+
+/* Distinct reveal identities: rare / ultra / legendary chase cards */
+.rarity-aura.aura-rare{background:radial-gradient(circle,#68aaff99 0%,#397fe044 32%,#2456a522 55%,transparent 73%);filter:drop-shadow(0 0 18px #65aaff66);animation:auraPulse 2.4s ease-in-out infinite}
+.rarity-aura.aura-ultra{background:radial-gradient(circle,#d49affcc 0%,#8d4be888 24%,#4a8dff55 47%,transparent 72%);filter:drop-shadow(0 0 28px #b36aff99);animation:auraPulse 1.05s ease-in-out infinite}
+.rarity-aura.aura-legendary{background:conic-gradient(from 0deg,#fff1ad,#f7a83e,#ff5eae,#9c64ff,#5ee8ff,#fff1ad);-webkit-mask:radial-gradient(circle,transparent 0 24%,#000 34% 48%,transparent 64%);mask:radial-gradient(circle,transparent 0 24%,#000 34% 48%,transparent 64%);filter:drop-shadow(0 0 32px #ffcf6e);animation:legendaryOrbit 3s linear infinite,auraPulse .8s ease-in-out infinite}
+.rarity-aura.aura-mythic{background:radial-gradient(circle,#fffbd8 0%,#ffe18a 13%,#ff9b37 27%,#f24b9c 43%,#8c4dff 60%,transparent 76%);filter:drop-shadow(0 0 40px #ffd36b);animation:mythicPulse .65s ease-in-out infinite}
+@keyframes legendaryOrbit{to{transform:rotate(360deg)}}@keyframes mythicPulse{0%,100%{transform:scale(.94);filter:brightness(1.05) drop-shadow(0 0 25px #ffc45c)}50%{transform:scale(1.18);filter:brightness(1.8) drop-shadow(0 0 55px #ff8a36)}}
+.single-reveal-stage:has(.aura-mythic) .single-card-face{border-color:#ffe6a0;box-shadow:0 0 0 2px #f4c66d,0 0 24px #ffbd52,0 20px 70px #000d}
+.single-reveal-stage:has(.aura-legendary) .single-card-face{border-color:#e8a7ff;box-shadow:0 0 0 2px #9b64d8,0 0 25px #bb75ff,0 20px 65px #000d}
+.single-reveal-stage:has(.aura-ultra) .single-card-face{border-color:#c99bff;box-shadow:0 0 18px #a76bff99,0 18px 50px #000c}
+.album-back-btn{position:relative;overflow:hidden;min-height:42px;padding:9px 16px 9px 13px;border:1px solid #8e7448;border-radius:13px;background:linear-gradient(115deg,#27394f,#172333 48%,#342a1d);color:#f5dfb0;font-size:11px;font-weight:850;letter-spacing:.25px;box-shadow:inset 0 1px #ffffff18,0 5px 16px #0004;transition:transform .18s,border-color .18s,box-shadow .18s}
+.album-back-btn:hover{transform:translateY(-1px);border-color:#e8c77e;box-shadow:0 7px 22px #0006,0 0 16px #d4ae5a22}
+.album-back-btn:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.rarity-aura,.album-back-btn{animation:none!important;transition:none!important}}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -1446,6 +1460,18 @@ async function preloadCardArtwork(cards){
 }
 function openDigitalPack(setId){if(openingPack)return;openDigitalPackContents(setId,true)}
 function normalizeCardRarity(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function cardwiseHeadliner(card){
+ const name=normalizeCardRarity([localName(card.nameEn),localName(card.name)].join(' '));
+ const setId=String(card.setId||card.__set?.id||card.set?.id||'').toLowerCase();
+ const number=String(card.number||card.localId||'').replace(/^0+/,'');
+ const id=String(card.id||card.cardId||'').toLowerCase();
+ if((setId==='base1'||id==='base1-4')&&number==='4'&&name.includes('charizard'))return 'mythic';
+ if((setId==='swsh7'||setId==='sws07'||id==='swsh7-215')&&number==='215'&&name.includes('umbreon')&&name.includes('vmax'))return 'mythic';
+ const setName=normalizeCardRarity(localName(card.setName||card.set?.name||card.expansion||''));
+ const hits=[['evolving skies','rayquaza vmax','218'],['fusion strike','gengar vmax','271'],['team up','latias & latios gx','170'],['team up','gengar & mimikyu gx','165'],['lost origin','giratina v','186'],['hidden fates','charizard gx','sv49'],['151','charizard ex','199'],['paldean fates','mew ex','232'],['twilight masquerade','greninja ex','214'],['ancient origins','m rayquaza ex','98'],['neo destiny','shining charizard','107'],['dragon frontiers','charizard','100'],['aquapolis','lugia','149'],['skyridge','charizard','146']];
+ if(hits.some(([set,n,num])=>setName.includes(set)&&name.includes(normalizeCardRarity(n))&&number===num))return 'mythic';
+ return '';
+}
 function cardRevealTier(card){
  const rarity=normalizeCardRarity([localName(card.rarity),localName(card.rarityRaw),localName(card.variant),localName(card.variantName),localName(card.rarityTier)].filter(Boolean).join(' '));
  const name=normalizeCardRarity([localName(card.nameEn),localName(card.name)].filter(Boolean).join(' '));
@@ -1453,13 +1479,12 @@ function cardRevealTier(card){
  const number=String(card.number||card.localId||'').replace(/^0+/,'');
  const holo=!!(card.variants?.holo||(Array.isArray(card.variants_detailed)&&card.variants_detailed.some(v=>normalizeCardRarity(localName(v.type))==='holo')));
  const signals=rarity+' '+name;
- // Clasificación tolerante con las distintas etiquetas de TCGdex y nombres de cartas.
- if(/secret|hyper|special illustration|ultra rare|ultra rara|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|black white rare|mega attack rare|trainer gallery|character rare|rara secreta|hiper rara|ilustracion especial|rara ilustracion|dorada|arcoiris|brillante|galeria de entrenadores|rare secret|rare rainbow|rare gold|rare shiny|rare prism|black star promo/.test(signals))return 'mythic';
- if(/vmax|vstar|v max|v star|\bgx\b|\bex\b|\bultra\b|alternate art|alt art|full art|double rare|illustration|special art|tag team|fullart|arte alternativo|arte completo|doble rara|ilustracion/.test(signals))return 'legendary';
+ if(cardwiseHeadliner(card))return 'mythic';
+ if(/secret|hyper|special illustration|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|black white rare|mega attack rare|trainer gallery|character rare|rara secreta|hiper rara|ilustracion especial|rara ilustracion|dorada|arcoiris|brillante|galeria de entrenadores|rare secret|rare rainbow|rare gold|rare shiny|rare prism/.test(signals))return 'legendary';
  if(setId==='base1'&&number==='4'&&name.includes('charizard')&&holo)return 'mythic';
- if(setId==='base1'&&holo)return 'legendary';
- if(holo||/rare holo|holographic|holo rare|rara holo|rara holografica|holografica/.test(rarity))return 'rare';
- if(/rare|rara|uncommon|infrecuente|poco comun/.test(rarity))return 'rare';
+ if(/vmax|vstar|v max|v star|\bgx\b|\bex\b|\bultra\b|alternate art|alt art|full art|double rare|illustration|special art|tag team|fullart|arte alternativo|arte completo|doble rara|ilustracion|rare v|ultra rare|ultra rara/.test(signals))return 'ultra';
+ if(setId==='base1'&&holo)return 'ultra';
+ if(holo||/rare holo|holographic|holo rare|rara holo|rara holografica|holografica|rare|rara|uncommon|infrecuente|poco comun/.test(rarity))return 'rare';
  return 'common';
 }
 async function openDigitalPackContents(setId,isFree){
@@ -1545,32 +1570,21 @@ function tearDigitalPack(){
 function showRevealCard(index){
  revealIndex=index;revealFlipped=false;
  const c=revealPulls[index];if(!c)return;
- const tier=cardRevealTier(c);
- const specialSignals=normalizeCardRarity([localName(c.rarity),localName(c.rarityRaw),localName(c.name),localName(c.nameEn),localName(c.variant),localName(c.variantName)].join(' '));
- const forceSpecial=/ultra|secret|hyper|special illustration|illustration rare|rainbow|gold|shiny|radiant|amazing rare|ace spec|vmax|vstar|\bgx\b|\bex\b|alternate art|alt art|full art|tag team|double rare|rare v|rare holo v/.test(specialSignals);
- const isSpecial=tier==='mythic'||tier==='legendary'||tier==='ultra'||forceSpecial||!!c.grade;
- const visualTier=tier==='mythic'||/secret|hyper|rainbow|gold|special illustration|ultra rare|ultra rara/.test(specialSignals)?'mythic':isSpecial?'legendary':tier;
- const tierLabel=visualTier==='mythic'?'¡MÍTICA!':visualTier==='legendary'?'¡ULTRA RARA!':'¡CARTA ESPECIAL!';
- if(isSpecial){playCardwiseSound('hit');setTimeout(()=>playCardwiseSound('wheel-win'),170)}
- $('rarityAura').className='rarity-aura '+(visualTier==='mythic'?'aura-mythic':visualTier==='legendary'?'aura-legendary':isSpecial?'aura-ultra':tier==='rare'?'aura-rare':'');
+ const tier=cardRevealTier(c),headliner=cardwiseHeadliner(c)==='mythic';
+ const isSpecial=['ultra','legendary','mythic'].includes(tier)||!!c.grade;
+ const visualTier=headliner?'mythic':tier==='mythic'?'legendary':tier;
+ const tierLabel=visualTier==='mythic'?'¡HIT LEGENDARIO!':visualTier==='legendary'?'¡ULTRA RARA!':visualTier==='ultra'?'¡CARTA ULTRA!':'¡CARTA RARA!';
+ if(isSpecial){playCardwiseSound(headliner?'wheel-win':'hit');if(headliner)setTimeout(()=>playCardwiseSound('wheel-win'),210)}
+ $('rarityAura').className='rarity-aura '+(visualTier==='mythic'?'aura-mythic':visualTier==='legendary'?'aura-legendary':visualTier==='ultra'?'aura-ultra':tier==='rare'?'aura-rare':'');
  $('singleRevealStage').classList.toggle('ultra-reveal',isSpecial);
- const fx=$('ultraFx');if(fx)fx.innerHTML=isSpecial?'<span class="ultra-label">'+tierLabel+'</span>'+Array.from({length:visualTier==='mythic'?52:40},(_,i)=>'<i style="--i:'+i+';--angle:'+(i*137.5)+'deg;--delay:'+(i%7)*.025+'s"></i>').join(''):'';
+ const fx=$('ultraFx');if(fx)fx.innerHTML=isSpecial?'<span class="ultra-label">'+tierLabel+'</span>'+Array.from({length:visualTier==='mythic'?72:visualTier==='legendary'?48:visualTier==='ultra'?34:20},(_,i)=>'<i style="--i:'+i+';--angle:'+(i*137.5)+'deg;--delay:'+(i%7)*.025+'s"></i>').join(''):'';
  const cardWrap=$('singleCardWrap'),card=$('singleCard');
- cardWrap.classList.add('card-resetting');
- card.classList.remove('flipped','logo-hidden');
- card.style.transition='none';
- void card.offsetWidth;
+ cardWrap.classList.add('card-resetting');card.classList.remove('flipped','logo-hidden');card.style.transition='none';void card.offsetWidth;
  const revealImageMarkup=imgTag(c,'reveal-card-art').replace('loading="lazy"','loading="eager"').replace('decoding="async"','decoding="async" fetchpriority="high"');
  $('singleCardFront').innerHTML=(revealImageMarkup||'<div class="noart">Imagen no disponible</div>')+(c.isNew?'<span class="digital-new">NUEVO</span>':'<span class="digital-repeat">REPETIDA</span>')+(c.grade?'<span class="reveal-grade">'+esc(c.grade)+'</span>':'');
  $('singleCardName').textContent=c.name;$('singleCardRarity').textContent=(c.rarity||'Rareza no indicada')+' · #'+(c.number||'—');
- $('revealProgress').textContent=(index+1)+' / '+revealPulls.length;
- $('nextRevealBtn').textContent=index===revealPulls.length-1?'Ver resumen':'Siguiente';
- $('nextRevealBtn').classList.remove('hidden');
- $('tearOpenBtn').classList.toggle('hidden',index===revealPulls.length-1||revealAllUsed);
- card.style.transform='none';void card.offsetWidth;card.style.transform='';
- card.style.transition='';
- cardWrap.classList.remove('card-resetting','card-arrive','card-swipe-left','card-swipe-right');
- void cardWrap.offsetWidth;cardWrap.classList.add('card-arrive');
+ $('revealProgress').textContent=(index+1)+' / '+revealPulls.length;$('nextRevealBtn').textContent=index===revealPulls.length-1?'Ver resumen':'Siguiente';$('nextRevealBtn').classList.remove('hidden');$('tearOpenBtn').classList.toggle('hidden',index===revealPulls.length-1||revealAllUsed);
+ card.style.transform='none';void card.offsetWidth;card.style.transform='';card.style.transition='';cardWrap.classList.remove('card-resetting','card-arrive','card-swipe-left','card-swipe-right');void cardWrap.offsetWidth;cardWrap.classList.add('card-arrive');
  $('revealSubtitle').textContent=revealSetName+' · '+(c.isNew?'¡Carta nueva!':'Carta repetida');
 }
 let cardwiseAudio=null;
@@ -2015,7 +2029,13 @@ finally{progress.classList.add('hidden');btn.disabled=false}
 };
 
 let lastRuntimeNotice=0;
-window.addEventListener('error',event=>{console.error('CARDWISE runtime error',event.error||event.message,event.filename,event.lineno);const now=Date.now();if(now-lastRuntimeNotice>5000){lastRuntimeNotice=now;try{toast('Se ha detectado un error en una función. CARDWISE sigue abierta; inténtalo de nuevo.')}catch(_){}}});
-window.addEventListener('unhandledrejection',event=>{console.error('CARDWISE unhandled promise rejection',event.reason);const now=Date.now();if(now-lastRuntimeNotice>5000){lastRuntimeNotice=now;try{toast('Una operación no ha podido completarse. No se ha recargado la página.')}catch(_){}}});
+window.addEventListener('error',event=>{console.error('CARDWISE runtime error',event.error||event.message,event.filename,event.lineno);const now=Date.now();if(now-lastRuntimeNotice>5000){lastRuntimeNotice=now;try{toast('Una función ha fallado. Tu colección sigue guardada; puedes continuar sin recargar.')}catch(_){}}});
+window.addEventListener('unhandledrejection',event=>{console.error('CARDWISE unhandled promise rejection',event.reason);const now=Date.now();if(now-lastRuntimeNotice>5000){lastRuntimeNotice=now;try{toast('No se pudo completar esa operación. No hace falta recargar la página.')}catch(_){}}});
+/* Evita que el gesto pull-to-refresh de Safari iOS recargue la app al tirar desde arriba. */
+let cwTouchStartY=0,cwTouchStartX=0;
+document.addEventListener('touchstart',event=>{const t=event.touches?.[0];if(t){cwTouchStartY=t.clientY;cwTouchStartX=t.clientX}},{passive:true});
+document.addEventListener('touchmove',event=>{const t=event.touches?.[0];if(!t||document.querySelector('.modal.open,.pack-reveal.open,.grade-flow-overlay.open'))return;const dy=t.clientY-cwTouchStartY,dx=t.clientX-cwTouchStartX;if(window.scrollY<=0&&dy>0&&Math.abs(dy)>Math.abs(dx)*1.25)event.preventDefault()},{passive:false});
+window.addEventListener('pageshow',event=>{if(event.persisted){document.body.classList.remove('grade-flow-active');document.querySelector('.app')?.classList.remove('pack-opening');setPackNavigationLocked(false);$('appLoader')?.classList.add('done')}});
+
 renderPacks();updateWallet();renderAlbum();const hideStartup=()=>{$('appLoader')?.classList.add('done')};setTimeout(hideStartup,6500);initCatalog().finally(hideStartup);loadFxRate().catch(e=>console.warn('FX init',e));
 </script></body></html>
