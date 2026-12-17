@@ -1056,7 +1056,7 @@ async function initCatalog(){
 
 const GRADING_TEST_MODE=true;
 const GRADING_COST_BASE=120;
-function gradingCostFor(card){if(GRADING_TEST_MODE)return 0;const rarity=digitalRarityRank(card);return Math.round(GRADING_COST_BASE*(rarity>=5?2.5:rarity>=3?1.6:1));}
+function gradingCostFor(card){if(GRADING_TEST_MODE)return 0;const base=digitalCardBaseValue(card);return base>=1000?500:base>=600?350:base>=300?220:base>=150?130:75;}
 function digitalCardBaseValue(card){
  const market=ownedPriceEUR(card);
  if(market!==null)return Math.max(20,Math.round(market*100));
