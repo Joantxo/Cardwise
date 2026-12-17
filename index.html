@@ -1653,8 +1653,8 @@ async function openDigitalPackContents(setId,isFree){
   $('packTearStage').classList.add('hidden');$('singleRevealStage').classList.add('hidden');
   $('revealSummary').classList.remove('hidden');
   $('revealSummary').innerHTML='<div class="pack-loading-state pack-error-state"><div class="pack-error-icon">!</div><h2>No se ha podido abrir</h2><p>'+esc(error.message||'Error de conexión con el catálogo Pokémon.')+'</p><button class="btn gold" id="retryPackOpen">Reintentar</button><button class="btn" id="closePackError">Volver a sobres</button></div>';
-  $('retryPackOpen').onclick=()=>{closePackReveal();setTimeout(()=>openDigitalPackContents(setId,true),80)};
-  $('closePackError').onclick=closePackReveal;
+  document.getElementById('retryPackOpen').onclick=()=>{closePackReveal();setTimeout(()=>openDigitalPackContents(setId,true),80)};
+  document.getElementById('closePackError').onclick=closePackReveal;
  }finally{openingPack=false;renderPacks()}
 }
 let revealSetName='',revealPulls=[],revealIndex=0,revealFlipped=false,revealPointerX=null,revealAllUsed=false,digitalSetFilter='all',digitalPage=1,digitalAlbumMode='sets';
