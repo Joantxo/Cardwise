@@ -1141,6 +1141,13 @@ html,body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}body{overs
 @keyframes packLoadSpin{to{transform:rotate(360deg)}}
 @media(max-width:600px){.pack-product-art.set-pack-art{height:192px!important}.pack-product{padding:9px!important}}
 @media(prefers-reduced-motion:reduce){.booster-art-orbit,.booster-art-logo img,.pack-art-shine,.pack-loading-orbit,.pack-loading-orbit span{animation:none!important}}
+
+/* Expansion artwork: show only the official set logo, never card-art collages. */
+.series-cover,.set-cover{display:block;width:100%;height:68px;max-height:68px;object-fit:contain;object-position:center;margin:0 auto 9px}
+.seriescard{overflow:hidden}
+.pack-product-art .set-pack-logo{display:block;width:min(84%,220px);height:auto;max-height:78px;object-fit:contain;object-position:center;filter:drop-shadow(0 8px 14px #0009)}
+.pack-product-art .pack-logo-fallback{font-size:clamp(22px,5vw,36px);max-width:90%;text-align:center;overflow-wrap:anywhere}
+@media(max-width:680px){.series-cover,.set-cover{height:58px;max-height:58px}.pack-product-art{height:150px}.pack-product-art .set-pack-logo{max-height:74px}}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -1244,8 +1251,8 @@ function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');
 async function fetchJsonWithTimeout(url,timeout=12000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);try{const response=await fetch(url,{signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);return await response.json()}finally{clearTimeout(timer)}}
 async function api(path){
  const urls=[API+path,'https://api.tcgdex.net/v2/en'+path],errors=[];
- for(const url of urls){try{return await fetchJsonWithTimeout(url,6500)}catch(error){errors.push(error?.message||'error')}}
- throw Error('No se pudo conectar con el catálogo Pokémon. '+errors.join(' / '));
+ for(const url of urls){try{return await fetchJsonWithTimeout(url,4500)}catch(error){errors.push(error?.message||'error')}}
+ throw Error('El catálogo Pokémon no ha respondido a tiempo. '+errors.join(' / '));
 }
 async function apiCard(id){const [es,en]=await Promise.all([fetchJsonWithTimeout(API+'/cards/'+encodeURIComponent(id),10000).catch(()=>null),fetchJsonWithTimeout('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(id),10000).catch(()=>null)]);if(!es&&!en)throw Error('Carta no encontrada en TCGdex');const merged={...(en||{}),...(es||{})};merged.nameEn=en?.name||es?.name||'';merged.image=es?.image||en?.image||null;merged.name=es?.name||en?.name||'';merged.types=Array.isArray(es?.types)&&es.types.length?es.types:(Array.isArray(en?.types)?en.types:[]);merged.category=es?.category||en?.category||'';merged.set={...(en?.set||{}),...(es?.set||{})};merged.pricing={...(en?.pricing||{}),...(es?.pricing||{}),cardmarket:es?.pricing?.cardmarket||en?.pricing?.cardmarket||null,tcgplayer:es?.pricing?.tcgplayer||en?.pricing?.tcgplayer||null};const ev=es?.variants_detailed||[],nv=en?.variants_detailed||[];const vm=new Map(nv.map(v=>[v.variantId||v.type,v]));ev.forEach(v=>vm.set(v.variantId||v.type,{...(vm.get(v.variantId||v.type)||{}),...v,pricing:{...(vm.get(v.variantId||v.type)?.pricing||{}),...(v.pricing||{}),cardmarket:v.pricing?.cardmarket||vm.get(v.variantId||v.type)?.pricing?.cardmarket||null}}));merged.variants_detailed=[...vm.values()];return merged}
 async function resolvePokemonTypes(card){
@@ -1334,8 +1341,12 @@ async function resolvePokemonTypes(card){
 function imgUrl(c,size='high.png'){if(!c?.image)return '';let x=String(c.image);if(c.game==='Topps'||/\.(png|jpe?g|webp)(?:[?#]|$)/i.test(x))return x;return x+'/'+size}
 function imgTag(c,cls=''){const url=imgUrl(c);return url?'<img class="'+cls+'" loading="lazy" src="'+esc(url)+'" alt="'+esc(localName(c.name)||'Carta')+'" onerror="if(!this.dataset.tryWebp){this.dataset.tryWebp=1;this.src=this.src.replace(/high\\.png$/i,\'high.webp\')}else{this.style.display=\'none\';const n=this.parentElement.querySelector(\'.noart\');if(n)n.classList.remove(\'hidden\')}">':''}
 function setArtCandidates(set){
- const variants=value=>{if(!value)return[];const raw=String(value),match=raw.match(/\.(png|webp|jpe?g)(?=([?#]|$))/i);if(!match)return ['.png','.webp','.jpg'].map(ext=>raw+ext);const base=raw.slice(0,match.index),tail=raw.slice(match.index+match[0].length);return [raw,...['.png','.webp','.jpg'].filter(ext=>ext!==match[0].toLowerCase()).map(ext=>base+ext+tail)]};
- return [...new Set([...(variants(set?.logo)||[]),...(variants(set?.symbol)||[])])];
+ const value=set?.logo||'';
+ if(!value)return[];
+ const raw=String(value),match=raw.match(/\.(png|webp|jpe?g)(?=([?#]|$))/i);
+ if(!match)return ['.png','.webp','.jpg'].map(ext=>raw+ext);
+ const base=raw.slice(0,match.index),tail=raw.slice(match.index+match[0].length);
+ return [raw,...['.png','.webp','.jpg'].filter(ext=>ext!==match[0].toLowerCase()).map(ext=>base+ext+tail)];
 }
 function setArtMarkup(set,className='set-cover'){
  const candidates=setArtCandidates(set),fallback='<span class="series-cover-placeholder set-art-placeholder">TCG</span>';
@@ -1618,7 +1629,7 @@ async function openDigitalPackContents(setId,isFree){
   let loaded=[];
   if(random){
    if(!allSets.length)throw Error('El catálogo todavía se está cargando. Pulsa Reintentar en unos segundos.');
-   const candidates=shuffled(allSets);
+   const candidates=shuffled(allSets).slice(0,12);
    for(let i=0;i<candidates.length&&loaded.length<5;i+=2){
     const batch=candidates.slice(i,i+2);
     const results=await Promise.all(batch.map(async st=>{
@@ -1639,7 +1650,7 @@ async function openDigitalPackContents(setId,isFree){
    return {copyId:'digital_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),cardId:id,isNew,setTotal:st.cardCount?.total||st.cardCount?.official||0,name:localName(card.name)||'Carta Pokémon',number:card.localId||'',setName:localName(st.name||set.name),setId:st.id||set.id,image:card.image?imgUrl(card):'',types:Array.isArray(card.types)?card.types.map(localName):(card.types?[localName(card.types)]:[]),typeSource:Array.isArray(card.types)&&card.types.length?'tcgdex':'unresolved',category:card.category||'',nameEn:card.nameEn||'',rarity:localName(card.rarity)||'Rareza no indicada',rarityRaw:card.rarity||'',rarityTier:cardRevealTier({...card,setId:st.id||set.id,number:card.localId||'',nameEn:card.nameEn||card.name}),isHolo:!!(card.variants?.holo||(Array.isArray(card.variants_detailed)&&card.variants_detailed.some(v=>normalizeCardRarity(v.type)==='holo'))),grade:'',obtained:new Date().toISOString()};
   }).sort((x,y)=>{const rank=card=>({common:0,rare:1,ultra:2,legendary:3,mythic:4}[card.rarityTier||cardRevealTier(card)]??0);return rank(x)-rank(y)});
   digitalAlbum.unshift(...pulls);lastPackPulls=pulls;saveDigitalGame();
-  showPackReveal(set.name,pulls,{random,logo:set.logo,symbol:set.symbol});renderDigitalAlbum();
+  showPackReveal(set.name,pulls,{random,logo:set.logo,symbol:set.symbol});
  }catch(error){
   console.error('CARDWISE pack opening failed',error);
   $('revealTitle').textContent='No se ha podido abrir el sobre';
@@ -1896,7 +1907,7 @@ function renderSeries(){
  $('seriesGrid').classList.remove('hidden');$('setGrid').classList.add('hidden');$('cardsGrid').classList.add('hidden');$('cardsHeading').classList.add('hidden');$('loadMoreWrap').classList.add('hidden');$('breadcrumb').classList.add('hidden');
  $('catalogHeading').textContent='Explora por colección';$('catalogMeta').textContent=seriesData.length+' series oficiales';
  const popularSeries=[...seriesData].sort((a,b)=>{const rank=serie=>Math.min(999,...allSets.filter(x=>getSeriesId(x)===serie.id).map(rankPopularSet));return rank(a)-rank(b)||allSets.filter(x=>getSeriesId(x)===b.id).length-allSets.filter(x=>getSeriesId(x)===a.id).length});
- $('seriesGrid').innerHTML=popularSeries.map(serie=>{const sets=allSets.filter(x=>getSeriesId(x)===serie.id);const coverSet=[...sets].sort((a,b)=>String(b.releaseDate||'').localeCompare(String(a.releaseDate||''))).find(x=>x.logo||x.symbol);return '<button class="seriescard" data-series="'+esc(serie.id)+'">'+setArtMarkup(coverSet,'series-cover')+'<b>'+esc(localName(serie.name))+'</b><small>'+sets.length+' expansiones</small></button>'}).join('')||'<div class="empty">No se han podido cargar series oficiales.</div>';
+ $('seriesGrid').innerHTML=popularSeries.map(serie=>{const sets=allSets.filter(x=>getSeriesId(x)===serie.id);const coverSet=[...sets].sort((a,b)=>String(b.releaseDate||'').localeCompare(String(a.releaseDate||''))).find(x=>x.logo);return '<button class="seriescard" data-series="'+esc(serie.id)+'">'+setArtMarkup(coverSet,'series-cover')+'<b>'+esc(localName(serie.name))+'</b><small>'+sets.length+' expansiones</small></button>'}).join('')||'<div class="empty">No se han podido cargar series oficiales.</div>';
  document.querySelectorAll('[data-series]').forEach(b=>b.onclick=()=>openSeries(b.dataset.series))
 }
 function openSeries(id){
