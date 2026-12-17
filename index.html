@@ -826,6 +826,9 @@ async function resolvePokemonTypes(card){
   let value=String(name||'').replace(ownerPrefixes,'').replace(/^(?:dark|light|shining|radiant|ancient|neo|rocket's)\s+/i,'').trim();
   const tokens=value.split(/\s+/);
   const candidates=[value];
+  const regional=value.match(/^(Alolan|Galarian|Hisuian|Paldean)\s+(.+)$/i);
+  if(regional){const region={alolan:'alola',galarian:'galar',hisuian:'hisui',paldean:'paldea'}[regional[1].toLowerCase()];candidates.unshift(regional[2]+' '+region)}
+  const mega=value.match(/^Mega\s+(.+)$/i);if(mega){candidates.unshift(mega[1]+' mega');const megaX=mega[1].match(/^(.+?)\s+([XY])$/i);if(megaX)candidates.unshift(megaX[1]+' mega '+megaX[2])}
   for(let i=1;i<tokens.length;i++)candidates.push(tokens.slice(i).join(' '));
   return [...new Set(candidates.map(slug).filter(Boolean))];
  };
