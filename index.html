@@ -2253,9 +2253,6 @@ function normalizeCardRarity(value){return String(value||'').normalize('NFD').re
 function cardwiseHeadliner(card){
  const name=normalizeCardRarity([localName(card.nameEn),localName(card.name)].join(' '));
  const setId=String(card.setId||card.__set?.id||card.set?.id||'').toLowerCase();
- const setName=normalizeCardRarity(localName(card.setName||card.__set?.name||card.set?.name||card.expansion||''));
- const number=String(card.number||card.localId||'').replace(/^0+/,'');
- if(name.includes('charizard')&&number==='4'&&(/base set 2|base2/.test(setName+' '+setId)))return 'apex';
  const number=String(card.number||card.localId||'').replace(/^0+/,'');
  const id=String(card.id||card.cardId||'').toLowerCase();
  if((setId==='base1'||id==='base1-4')&&number==='4'&&name.includes('charizard'))return 'apex';
@@ -2264,6 +2261,7 @@ function cardwiseHeadliner(card){
  if((setId==='swsh8'||id==='swsh8-271')&&number==='271'&&name.includes('gengar')&&name.includes('vmax'))return 'apex';
  if((setId==='swsh7'||setId==='sws07'||id==='swsh7-215')&&number==='215'&&name.includes('umbreon')&&name.includes('vmax'))return 'apex';
  const setName=normalizeCardRarity(localName(card.setName||card.set?.name||card.expansion||''));
+ if(name.includes('charizard')&&number==='4'&&(/base set 2|base2/.test(setName+' '+setId)))return 'apex';
  const hits=[['evolving skies','rayquaza vmax','218'],['fusion strike','gengar vmax','271'],['team up','latias & latios gx','170'],['team up','gengar & mimikyu gx','165'],['lost origin','giratina v','186'],['hidden fates','charizard gx','sv49'],['151','charizard ex','199'],['paldean fates','mew ex','232'],['twilight masquerade','greninja ex','214'],['ancient origins','m rayquaza ex','98'],['neo destiny','shining charizard','107'],['dragon frontiers','charizard','100'],['aquapolis','lugia','149'],['skyridge','charizard','146']];
  if(hits.some(([set,n,num])=>setName.includes(set)&&name.includes(normalizeCardRarity(n))&&number===num))return 'apex';
  return '';
