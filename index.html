@@ -1813,6 +1813,8 @@ input,select,textarea,[contenteditable="true"]{font-size:16px!important;touch-ac
  input,select,textarea{font-size:16px!important}
 }
 
+/* Keep legacy catalogue controls mounted for shared startup handlers, while removing the section from navigation and display. */
+#discover{display:none!important}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -1843,6 +1845,14 @@ input,select,textarea,[contenteditable="true"]{font-size:16px!important;touch-ac
  <div id="gradedSlabGrid" class="graded-slab-grid"></div>
 </section>
 
+<section class="view" id="discover">
+ <div class="catalog-intro"><div><span class="eyebrow">CATÁLOGO OFICIAL</span><h2>Explora Pokémon TCG</h2><p>Busca una carta o entra en una expansión.</p></div></div>
+ <div class="toolbar"><div class="search"><span class="glass">⌕</span><input id="query" placeholder="Busca Pokémon, carta, expansión o número…" autocomplete="off"><button class="search-clear hidden" id="clearSearch" type="button" aria-label="Borrar búsqueda">×</button><div class="suggest hidden" id="suggestions"></div></div><button class="btn gold icon" id="searchBtn" title="Buscar cartas" aria-label="Buscar cartas">⌕</button></div>
+ <div class="sectionhead"><h3 id="catalogHeading">Explora por colección</h3><small id="catalogMeta">Series oficiales del catálogo</small></div><div class="crumb hidden" id="breadcrumb"></div>
+ <div id="seriesGrid" class="seriesgrid"><div class="loading">Conectando con el catálogo Pokémon…</div></div><div id="setGrid" class="seriesgrid hidden"></div>
+ <div class="sectionhead hidden" id="cardsHeading"><h3 id="cardsTitle">Cartas de la colección</h3><small id="cardsMeta"></small></div><div id="cardsGrid" class="results hidden"></div>
+ <div class="toolbar hidden" id="loadMoreWrap"><button class="btn" id="loadMore">Cargar más cartas</button></div>
+</section>
 <section class="view" id="scanner">
 <div class="panel scan-panel"><div class="eyebrow">CARDWISE / AI LAB</div><h3>Analiza tu carta</h3><p>Sube una foto frontal nítida para identificar la carta y consultar una estimación orientativa de estado. Sin prometer una nota oficial.</p>
 <div class="scan-pair scan-single">
