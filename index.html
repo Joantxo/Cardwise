@@ -1639,6 +1639,83 @@ body:has(.grade-flow-overlay.open){position:fixed!important;inset:0!important;wi
  .digital-card.graded-card .grade-slab-mini{max-width:132px!important}
 }
 
+
+/* Final compact slab system: cards remain card-sized across every collection surface */
+.graded-slab-grid{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;
+ align-items:start!important;
+}
+.graded-slab-tile{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ gap:8px!important;
+ padding:10px 8px!important;
+ min-width:0!important;
+ overflow:hidden!important;
+}
+.graded-slab-mini{
+ display:block!important;
+ width:clamp(94px,30vw,116px)!important;
+ max-width:116px!important;
+ height:auto!important;
+ min-height:0!important;
+ padding:4px!important;
+ border-radius:11px!important;
+ overflow:hidden!important;
+ transform:none!important;
+}
+.graded-slab-mini .grade-slab-front{
+ position:relative!important;
+ display:flex!important;
+ flex-direction:column!important;
+ height:auto!important;
+ min-height:0!important;
+ padding:4px!important;
+ border-radius:7px!important;
+ overflow:hidden!important;
+}
+.graded-slab-mini .grade-slab-back{display:none!important}
+.graded-slab-mini .grade-slab-top{height:30px!important;min-height:30px!important;padding:2px 3px!important;border-bottom-width:2px!important}
+.graded-slab-mini .grade-slab-brand{font-size:6px!important;gap:3px!important;letter-spacing:.35px!important}
+.graded-slab-mini .grade-brand-mark{width:15px!important;height:15px!important;font-size:8px!important}
+.graded-slab-mini .grade-slab-brand small{font-size:3px!important;letter-spacing:.2px!important}
+.graded-slab-mini .grade-slab-label-grade{gap:2px!important}
+.graded-slab-mini .grade-slab-label-grade b{font-size:16px!important}
+.graded-slab-mini .grade-slab-label-grade small{font-size:4px!important}
+.graded-slab-mini .grade-slab-id{font-size:5px!important;padding:3px 1px!important}
+.graded-slab-mini .grade-slab-meta{font-size:4px!important;padding:0 1px 3px!important;letter-spacing:0!important}
+.graded-slab-mini .grade-slab-window{padding:2px!important;border-radius:4px!important}
+.graded-slab-mini .grade-slab-window img{width:100%!important;height:auto!important;max-height:132px!important;object-fit:contain!important}
+.graded-slab-mini .grade-slab-footer{font-size:4px!important;padding:3px 1px 1px!important;gap:2px!important;letter-spacing:0!important}
+.graded-slab-mini .grade-slab-footer b{font-size:4px!important}
+.graded-slab-mini .grade-slab-footer span{font-size:3px!important;overflow-wrap:anywhere!important}
+.graded-slab-tile-info{width:100%!important;min-width:0!important;text-align:center!important}
+.graded-slab-tile-info>b{font-size:12px!important;overflow-wrap:anywhere!important}
+.graded-slab-tile-info>small{font-size:9px!important}
+.graded-slab-tile-grade{justify-content:center!important}
+.graded-slab-tile-grade strong{font-size:20px!important}
+.graded-slab-tile-value{font-size:10px!important;margin:5px 0!important}
+.graded-slab-tile-actions{justify-content:center!important;width:100%!important;gap:5px!important}
+.graded-slab-tile-actions .btn{flex:1 1 0!important;min-width:0!important;font-size:9px!important;padding:7px 4px!important}
+.digital-card.graded-card{display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;min-width:0!important;padding:8px!important;overflow:hidden!important}
+.digital-card.graded-card .grade-slab-mini{width:clamp(94px,30vw,116px)!important;max-width:116px!important}
+.digital-card.graded-card .graded-value{width:100%!important;text-align:center!important;font-size:10px!important}
+.digital-card.graded-card .graded-album-actions{width:100%!important;display:grid!important;grid-template-columns:1fr!important;gap:5px!important}
+.digital-card.graded-card .graded-album-actions button{width:100%!important;min-width:0!important;font-size:9px!important;padding:7px 4px!important}
+.summary-open-another{display:block;width:min(100%,340px);margin:18px auto 8px;padding:14px 18px;font-weight:900;border-radius:14px}
+@media(max-width:600px){
+ .graded-slab-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .graded-slab-tile{padding:8px 5px!important}
+ .graded-slab-mini{width:clamp(88px,29vw,108px)!important;max-width:108px!important}
+ .graded-slab-mini .grade-slab-window img{max-height:118px!important}
+ .digital-grid:has(.graded-card){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .digital-card.graded-card .grade-slab-mini{width:clamp(88px,29vw,108px)!important;max-width:108px!important}
+}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -1699,7 +1776,7 @@ let wishlist=read('cw_wishlist',[]);if(!Array.isArray(wishlist))wishlist=[];
 let digitalAlbum=read('cw_digital_album',[]);if(!Array.isArray(digitalAlbum))digitalAlbum=[];
 const legacyWallet=Math.max(0,Number(read('cw_digital_wallet',500))||0);let walletCoins=0;let walletTickets=Number(read('cw_digital_tickets',NaN));if(!Number.isFinite(walletTickets)||walletTickets<0){walletTickets=legacyWallet||500;safeStorageSet('cw_digital_tickets',String(walletTickets))}try{safeStorageSet('cw_digital_wallet','0')}catch(_){}
 const localDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let lastPackPulls=[];let openingPack=false;let freePackClaim=read('cw_free_pack_day','');let wheelClaim=read('cw_wheel_day','');let wheelSpinning=false;let wheelPackCredits=Math.max(0,Number(read('cw_wheel_pack_credits',0))||0);let packSearchQuery='';
+let lastPackPulls=[];let lastOpenedPack={setId:'__cardwise_random__',isFree:true};let openingPack=false;let freePackClaim=read('cw_free_pack_day','');let wheelClaim=read('cw_wheel_day','');let wheelSpinning=false;let wheelPackCredits=Math.max(0,Number(read('cw_wheel_pack_credits',0))||0);let packSearchQuery='';
 let collection=read('cw_album',[]);if(!Array.isArray(collection))collection=[];
 let transactions=read('cw_transactions',[]);if(!Array.isArray(transactions))transactions=[];
 let seriesData=[],allSets=[],currentSet=null,currentCards=[],page=1,searchTimer=null,requestToken=0,stream=null,activeFilter='all',activeGame='pokemon',selectedToppsSet=null,toppsFilter='all';
@@ -2121,7 +2198,7 @@ async function openDigitalPackContents(setId,isFree){
  const random=setId==='__cardwise_random__';
  const set=random?{id:setId,name:'Sobre CARDWISE'}:allSets.find(x=>x.id===setId);
  if(!set){toast('No encuentro esta expansión. Actualiza el catálogo e inténtalo de nuevo.');if(!allSets.length)initCatalog();return}
- openingPack=true;renderPacks();showPackLoading(set.name);
+ openingPack=true;lastOpenedPack={setId,isFree:true};renderPacks();showPackLoading(set.name);
  const shuffled=items=>{const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out};
  const loadSetCards=async st=>{
   const data=await api('/sets/'+encodeURIComponent(st.id));
@@ -2246,7 +2323,8 @@ function finishRevealSummary(){
  const fresh=revealPulls.filter(c=>c.isNew).length,repeated=revealPulls.length-fresh;
  $('tearOpenBtn').classList.add('hidden');$('singleRevealStage').classList.add('hidden');$('revealSummary').classList.remove('hidden');
  $('revealTitle').textContent='¡Sobre completado!';$('revealSubtitle').textContent='';$('revealDone').textContent='Continuar';$('revealDone').classList.remove('hidden');
- $('revealSummary').innerHTML='<div class="summary-stats"><div class="summary-stat new"><span>✦</span><strong>'+fresh+'</strong><small>CARTAS NUEVAS</small></div><div class="summary-stat repeat"><span>↻</span><strong>'+repeated+'</strong><small>REPETIDAS</small></div></div><div class="summary-strip">'+revealPulls.map(c=>'<div class="summary-card">'+imgTag(c,'summary-card-art').replace('loading="lazy"','loading="eager"')+'<span class="'+(c.isNew?'summary-new':'summary-repeat')+'">'+(c.isNew?'NUEVA':'REPETIDA')+'</span><b>'+esc(c.name)+'</b></div>').join('')+'</div><p class="summary-saved">✓ Todas las cartas se han guardado en tu álbum digital.</p>';
+ $('revealSummary').innerHTML='<div class="summary-stats"><div class="summary-stat new"><span>✦</span><strong>'+fresh+'</strong><small>CARTAS NUEVAS</small></div><div class="summary-stat repeat"><span>↻</span><strong>'+repeated+'</strong><small>REPETIDAS</small></div></div><div class="summary-strip">'+revealPulls.map(c=>'<div class="summary-card">'+imgTag(c,'summary-card-art').replace('loading="lazy"','loading="eager"')+'<span class="'+(c.isNew?'summary-new':'summary-repeat')+'">'+(c.isNew?'NUEVA':'REPETIDA')+'</span><b>'+esc(c.name)+'</b></div>').join('')+'</div><p class="summary-saved">✓ Todas las cartas se han guardado en tu álbum digital.</p><button class="btn gold summary-open-another" id="summaryOpenAnother" type="button">Abrir otro sobre gratis</button>';
+ const another=document.getElementById('summaryOpenAnother');if(another)another.onclick=()=>{const next=lastOpenedPack||{setId:'__cardwise_random__',isFree:true};closePackReveal();setTimeout(()=>openDigitalPackContents(next.setId,true),100)};
 }
 function nextRevealCard(){
  if(revealIndex>=revealPulls.length-1){finishRevealSummary();return}
