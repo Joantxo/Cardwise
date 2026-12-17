@@ -1422,6 +1422,94 @@ body:has(.grade-flow-overlay.open){position:fixed!important;inset:0!important;wi
  .grade-slab-scene .grade-slab{width:min(360px,92vw)!important}
 }
 
+
+/* FIX: slab proportions and card artwork must stay fully inside the case on mobile */
+.grade-slab-scene .grade-slab,
+.detail-slab-stage .grade-slab{
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ width:min(390px,88vw)!important;
+ aspect-ratio:auto!important;
+ overflow:hidden!important;
+}
+.grade-slab-front{
+ position:relative!important;
+ display:flex!important;
+ flex-direction:column!important;
+ min-height:0!important;
+ height:auto!important;
+ padding:6px!important;
+ overflow:hidden!important;
+ border-radius:11px!important;
+}
+.grade-slab-window{
+ flex:0 0 auto!important;
+ min-height:0!important;
+ height:auto!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ overflow:hidden!important;
+ padding:4px!important;
+}
+.grade-slab-window img{
+ display:block!important;
+ width:100%!important;
+ height:auto!important;
+ max-height:min(39dvh,350px)!important;
+ object-fit:contain!important;
+ object-position:center!important;
+}
+.grade-slab-footer{
+ flex:0 0 auto!important;
+ min-height:25px!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere!important;
+}
+.grade-slab-back{
+ inset:6px!important;
+ overflow:hidden!important;
+}
+.grade-slab-scene{
+ min-height:0!important;
+ height:auto!important;
+ max-height:none!important;
+ padding:10px 8px 14px!important;
+ overflow:visible!important;
+}
+.detail-slab-stage{
+ min-height:0!important;
+ height:auto!important;
+ padding:12px 6px 18px!important;
+ overflow:visible!important;
+}
+.detail-slab-stage .grade-slab-window img{
+ max-height:min(38dvh,330px)!important;
+}
+@media(max-width:680px){
+ .grade-slab-scene .grade-slab,
+ .detail-slab-stage .grade-slab{
+  width:min(390px,90vw)!important;
+ }
+ .grade-slab-window img{
+  max-height:min(37dvh,320px)!important;
+ }
+ .detail-slab-stage .grade-slab-window img{
+  max-height:min(36dvh,305px)!important;
+ }
+ .grade-flow-panel{
+  justify-content:flex-start!important;
+  padding:calc(env(safe-area-inset-top) + 18px) 12px calc(env(safe-area-inset-bottom) + 22px)!important;
+ }
+ .grade-flow-panel #gradeFlowContent{
+  width:min(100%,520px)!important;
+ }
+ .detailgrid-graded{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
