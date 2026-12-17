@@ -720,6 +720,39 @@ body:has(.pack-reveal.open){overflow:hidden!important}
  .album-expansion{padding:12px}
  .digital-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* Mobile follow-up: compact reward tiles and Safari-safe card face swap. */
+.daily-rewards-grid{align-items:start!important;grid-auto-rows:max-content!important}
+.daily-reward-wheel,#freePackShop{align-self:start!important;height:auto!important;min-height:0!important}
+.daily-reward-wheel{align-content:start!important;grid-template-rows:auto auto!important;gap:8px 10px!important}
+#freePackShop .free-pack-card{height:auto!important;min-height:0!important;align-self:start!important}
+.daily-reward-icon{display:grid!important;place-items:center!important}
+.daily-reward-icon .wheel-icon-emoji{display:block;font-size:27px;line-height:1;filter:drop-shadow(0 2px 5px #f4d28a55)}
+.daily-reward-wheel .daily-bonus{align-self:start!important}
+@media(max-width:680px){
+ .daily-rewards{padding:13px!important;margin-bottom:19px!important}
+ .daily-rewards-title{margin-bottom:10px!important}
+ .daily-rewards-title h2{font-size:19px!important}
+ .daily-rewards-title p{font-size:10px!important}
+ .daily-rewards-grid{gap:8px!important}
+ .daily-reward-wheel{padding:9px!important;grid-template-columns:34px minmax(0,1fr)!important;gap:7px!important}
+ .daily-reward-icon{width:34px!important;height:34px!important;border-radius:11px!important}
+ .daily-reward-icon .wheel-icon-emoji{font-size:21px}
+ .daily-reward-copy b{font-size:10px!important}
+ .daily-reward-copy small{font-size:7px!important}
+ .daily-reward-wheel .daily-bonus{font-size:8px!important;padding:7px 8px!important}
+ #freePackShop .free-pack-card{padding:9px!important;grid-template-columns:34px minmax(0,1fr)!important;gap:7px!important}
+}
+.single-card{transform:none!important;transform-style:flat!important;-webkit-transform-style:flat!important;transition:none!important}
+.single-card.flipped,.single-card:not(.flipped){transform:none!important}
+.single-card-face{transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;transition:opacity .26s ease,visibility .26s ease,transform .32s ease!important}
+.single-card-back{z-index:2!important;opacity:1!important;visibility:visible!important;transform:translateX(0) scale(1)!important}
+.single-card-front{z-index:1!important;opacity:0!important;visibility:hidden!important;transform:translateX(9px) scale(.985)!important}
+.single-card.flipped .single-card-back{opacity:0!important;visibility:hidden!important;transform:translateX(-9px) scale(.985)!important}
+.single-card.flipped .single-card-front{opacity:1!important;visibility:visible!important;transform:translateX(0) scale(1)!important}
+#packReveal.open .summary-card{padding:5px!important;border:1px solid #c5a366!important;border-radius:11px!important;background:linear-gradient(145deg,#1a293b,#101925)!important;box-shadow:0 5px 16px #0005!important}
+#packReveal.open .summary-card img.summary-card-art{border:1px solid #b99860!important;border-radius:7px!important;background:#0b1420!important;box-shadow:0 2px 8px #0007!important}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -727,7 +760,7 @@ body:has(.pack-reveal.open){overflow:hidden!important}
  <section class="daily-rewards">
   <div class="daily-rewards-title"><div><span class="eyebrow">CARDWISE · CADA DÍA</span><h2>Recompensas diarias</h2><p>Un pequeño regalo para seguir completando tu álbum.</p></div><span class="daily-rewards-mark">✦ REWARDS</span></div>
   <div class="daily-rewards-grid">
-   <article class="daily-reward-wheel"><div class="daily-reward-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="17" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="5" fill="currentColor"/><path d="M24 3v9M24 36v9M3 24h9M36 24h9M9.15 9.15l6.36 6.36m17 17 6.36 6.36m0-29.72-6.36 6.36m-17 17-6.36 6.36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="m24 13 3.2 7.8L35 24l-7.8 3.2L24 35l-3.2-7.8L13 24l7.8-3.2L24 13Z" fill="#f7dfa8"/></svg></div><div class="daily-reward-copy"><span>UNA TIRADA DIARIA</span><b>Ruleta de premios</b><small>Consigue tickets o incluso un sobre especial.</small></div><button class="daily-bonus" id="dailyWheelBtn">🎡 <span>Girar ruleta</span></button></article>
+   <article class="daily-reward-wheel"><div class="daily-reward-icon" aria-hidden="true"><span class="wheel-icon-emoji">🎡</span></div><div class="daily-reward-copy"><span>UNA TIRADA DIARIA</span><b>Ruleta de premios</b><small>Consigue tickets o incluso un sobre especial.</small></div><button class="daily-bonus" id="dailyWheelBtn">🎡 <span>Girar ruleta</span></button></article>
    <div id="freePackShop" class="free-pack-area"></div>
   </div>
  </section>
@@ -932,7 +965,7 @@ function renderPacks(){
  const box=$('packShop'),free=$('freePackShop');if(!box||!free)return;updateWallet();
  const status=$('dailyPacksStatus');if(status)status.textContent='Modo de pruebas · aperturas ilimitadas y gratuitas';
  const cost=$('packTicketCost');if(cost)cost.textContent='GRATIS EN MODO TEST';
- const wheel=$('dailyWheelBtn');if(wheel){const ready=wheelClaim!==localDay();wheel.disabled=!ready;wheel.innerHTML=ready?'🎡 <span>Girar ruleta</span>':'✓ <span>Premio diario conseguido</span>'}
+ const wheel=$('dailyWheelBtn');if(wheel){const ready=wheelClaim!==localDay();wheel.disabled=!ready;wheel.innerHTML=ready?'<span>Girar ruleta</span>':'<span>Premio diario conseguido</span>'}
  free.innerHTML='<article class="free-pack-card"><div class="free-pack-art"><img src="logo.png" alt="CARDWISE"><span>PACK CARDWISE</span></div><div class="free-pack-info"><span class="free-pack-kicker">5 CARTAS · TODAS LAS EXPANSIONES</span><b>Sobre gratuito CARDWISE</b><small>Cinco cartas de cinco colecciones distintas, elegidas al azar entre todo el catálogo.</small><button data-open-pack="__cardwise_random__">Abrir sobre gratis</button></div></article>'+(wheelPackCredits?'<article class="free-pack-card wheel-prize-pack"><div class="free-pack-art"><img src="logo.png" alt="CARDWISE"><span>PREMIO</span></div><div class="free-pack-info"><span class="free-pack-kicker">RECOMPENSA GUARDADA</span><b>Sobre especial conseguido</b><small>Tienes '+wheelPackCredits+' sobre'+(wheelPackCredits===1?'':'s')+' de premio de la ruleta.</small><button data-open-wheel-pack="1">Abrir sobre premio</button></div></article>':'');
  free.querySelector('[data-open-pack]').onclick=()=>openDigitalPack('__cardwise_random__');
  free.querySelector('[data-open-wheel-pack]')?.addEventListener('click',()=>{if(wheelPackCredits<1)return;wheelPackCredits--;saveDigitalGame();renderPacks();openDigitalPack('__cardwise_random__')});
@@ -1115,7 +1148,7 @@ function playCardwiseSound(kind){
  else {tone(320,now,.11,'triangle',.035,470);tone(470,now+.07,.12,'sine',.025,620)}
  }catch(e){console.debug('Audio no disponible',e)}
 }
-function flipRevealCard(){revealFlipped=!revealFlipped;$('singleCard').classList.toggle('flipped',revealFlipped);playCardwiseSound('flip')}
+function flipRevealCard(){revealFlipped=!revealFlipped;const card=$('singleCard');card.classList.toggle('flipped',revealFlipped);card.setAttribute('aria-label',revealFlipped?'Cara Pokémon':'Reverso CARDWISE');playCardwiseSound('flip')}
 function finishRevealSummary(){
  const fresh=revealPulls.filter(c=>c.isNew).length,repeated=revealPulls.length-fresh;
  $('tearOpenBtn').classList.add('hidden');$('singleRevealStage').classList.add('hidden');$('revealSummary').classList.remove('hidden');
