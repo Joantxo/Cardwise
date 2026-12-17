@@ -48,6 +48,8 @@ aside{background:#0b111b;border-right:1px solid #263449;padding:25px 16px}.brand
 .single-reveal-stage{position:relative;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 .rarity-aura{position:absolute;width:390px;height:390px;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .4s}
 .rarity-aura.aura-rare{opacity:1;background:radial-gradient(circle,#5d9de455 0%,#357ac322 38%,transparent 70%);animation:auraPulse 2.2s ease-in-out infinite}
+.rarity-aura.aura-legendary{opacity:1;background:radial-gradient(circle,#8edbff99 0%,#4c8cff66 28%,#a7e8ff33 48%,transparent 72%);animation:auraPulse 1.25s ease-in-out infinite}
+.rarity-aura.aura-mythic{opacity:1;background:radial-gradient(circle,#fff0a8dd 0%,#ffb84f99 22%,#ed5cbd66 42%,#9c55ff44 62%,transparent 76%);animation:auraPulse .95s ease-in-out infinite}
 .rarity-aura.aura-ultra{opacity:1;background:radial-gradient(circle,#ffe69a88 0%,#c47bff55 28%,#49c7e533 48%,transparent 72%);animation:auraPulse 1.4s ease-in-out infinite}
 .rarity-aura.aura-ultra:after{content:"✦  ✧  ✦  ✧  ✦";position:absolute;inset:0;display:grid;place-items:center;color:#ffe7a4;font-size:26px;letter-spacing:20px;animation:starOrbit 8s linear infinite}
 @keyframes auraPulse{50%{transform:scale(1.13);filter:brightness(1.4)}}@keyframes starOrbit{to{transform:rotate(360deg)}}
@@ -1230,6 +1232,23 @@ async function preloadCardArtwork(cards){
  await Promise.all(jobs);
 }
 function openDigitalPack(setId){if(openingPack)return;openDigitalPackContents(setId,true)}
+function normalizeCardRarity(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function cardRevealTier(card){
+ const rarity=normalizeCardRarity([card.rarity,card.rarityRaw,card.variant,card.variantName].filter(Boolean).join(' '));
+ const setId=String(card.setId||card.__set?.id||card.set?.id||'').toLowerCase();
+ const number=String(card.number||card.localId||'').replace(/^0+/,'');
+ const name=normalizeCardRarity(card.nameEn||card.name);
+ const holo=!!(card.variants?.holo||(Array.isArray(card.variants_detailed)&&card.variants_detailed.some(v=>normalizeCardRarity(v.type)==='holo')));
+ if(/secret|hyper|special illustration|ultra rare|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|black white rare|mega attack rare|trainer gallery|character rare|rara secreta|hiper rara|ultra rara|ilustracion especial|rara ilustracion especial|rara ilustracion|dorada|arcoiris|brillante|galeria de entrenadores|rare secret|rare rainbow|rare gold/.test(rarity))return 'mythic';
+ if(/full art|alternate art|alt art|double rare|illustration|special art|ex ultra|mega ex|vmax|vstar|tag team|fullart|arte alternativo|arte completo|doble rara|ilustracion/.test(rarity))return 'legendary';
+ // TCGdex registra Base Set Charizard como "Rare", pero su variante Holo
+ // es la carta emblemática de la expansión. La rareza textual por sí sola no basta.
+ if(setId==='base1'&&number==='4'&&name==='charizard'&&holo)return 'mythic';
+ if(setId==='base1'&&holo)return 'legendary';
+ if(holo||/rare holo|holographic|holo rare|rara holo|rara holografica|holografica/.test(rarity))return 'rare';
+ if(/rare|rara|double rare|uncommon|infrecuente|poco comun/.test(rarity))return 'rare';
+ return 'common';
+}
 async function openDigitalPackContents(setId,isFree){
  if(openingPack)return;
  const random=setId==='__cardwise_random__';
@@ -1275,8 +1294,8 @@ async function openDigitalPackContents(setId,isFree){
   const pulls=[...valid].sort(()=>Math.random()-.5).slice(0,5).map(card=>{
    const st=card.__set||card.set||set,id=card.id||st.id+'-'+card.localId,isNew=!seen.has(id);seen.add(id);
    const hit=Math.random()<.0005;
-   return {copyId:'digital_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),cardId:id,isNew,setTotal:st.cardCount?.total||st.cardCount?.official||0,name:localName(card.name)||'Carta Pokémon',number:card.localId||'',setName:localName(st.name||set.name),setId:st.id||set.id,image:card.image?imgUrl(card):'',types:Array.isArray(card.types)?card.types.map(localName):(card.types?[localName(card.types)]:[]),typeSource:card.typeSource||'unresolved',category:card.category||'',nameEn:card.nameEn||'',rarity:localName(card.rarity)||'Rareza no indicada',grade:hit?'CARDWISE '+(Math.random()<.65?'9.5':'10'):'',obtained:new Date().toISOString()};
-  }).sort((a,b)=>{const rank=card=>card.grade?3:/secret|hyper|special illustration|ultra rare|illustration rare|gold/.test(String(card.rarity||'').toLowerCase())?2:/double rare|rare|holo|illustration/.test(String(card.rarity||'').toLowerCase())?1:0;return rank(a)-rank(b)});
+   return {copyId:'digital_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),cardId:id,isNew,setTotal:st.cardCount?.total||st.cardCount?.official||0,name:localName(card.name)||'Carta Pokémon',number:card.localId||'',setName:localName(st.name||set.name),setId:st.id||set.id,image:card.image?imgUrl(card):'',types:Array.isArray(card.types)?card.types.map(localName):(card.types?[localName(card.types)]:[]),typeSource:card.typeSource||'unresolved',category:card.category||'',nameEn:card.nameEn||'',rarity:localName(card.rarity)||'Rareza no indicada',rarityRaw:card.rarity||'',rarityTier:cardRevealTier({...card,setId:st.id||set.id,number:card.localId||'',nameEn:card.nameEn||card.name}),isHolo:!!(card.variants?.holo||(Array.isArray(card.variants_detailed)&&card.variants_detailed.some(v=>normalizeCardRarity(v.type)==='holo'))),grade:hit?'CARDWISE '+(Math.random()<.65?'9.5':'10'):'',obtained:new Date().toISOString()};
+  }).sort((a,b)=>{const rank=card=>({common:0,rare:1,ultra:2,legendary:3,mythic:4}[card.rarityTier||cardRevealTier(card)]??0);return rank(a)-rank(b)});
   await preloadCardArtwork(pulls);
   digitalAlbum.unshift(...pulls);lastPackPulls=pulls;saveDigitalGame();showPackReveal(set.name,pulls,{random,logo:set.logo});renderDigitalAlbum();
  }catch(error){toast(error.message||'No se ha podido abrir el sobre.')}
@@ -1313,14 +1332,13 @@ function tearDigitalPack(){
 function showRevealCard(index){
  revealIndex=index;revealFlipped=false;
  const c=revealPulls[index];if(!c)return;
- const rarity=String(c.rarity||'').toLowerCase();
- const tier=/secret|hyper|special illustration|ultra rare|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|black white rare|mega attack rare|trainer gallery|character rare/.test(rarity)?'ultra':/double rare|rare|holo|illustration/.test(rarity)?'rare':'common';
- const isUltra=tier==='ultra'||!!c.grade;
- if(isUltra){playCardwiseSound('hit');setTimeout(()=>playCardwiseSound('wheel-win'),170)}
-
- $('rarityAura').className='rarity-aura '+(isUltra?'aura-ultra':tier==='rare'?'aura-rare':'');
- $('singleRevealStage').classList.toggle('ultra-reveal',isUltra);
- const fx=$('ultraFx');if(fx)fx.innerHTML=isUltra?'<span class="ultra-label">✦ ¡ULTRA RARA! ✦</span>'+Array.from({length:28},(_,i)=>'<i style="--i:'+i+';--angle:'+(i*137.5)+'deg;--delay:'+(i%7)*.025+'s"></i>').join(''):'';
+ const tier=c.rarityTier||cardRevealTier(c);
+ const isSpecial=tier==='mythic'||tier==='legendary'||tier==='ultra'||!!c.grade;
+ const tierLabel=tier==='mythic'?'¡MÍTICA!':tier==='legendary'?'¡LEGENDARIA!':'¡ULTRA RARA!';
+ if(isSpecial){playCardwiseSound('hit');setTimeout(()=>playCardwiseSound('wheel-win'),170)}
+ $('rarityAura').className='rarity-aura '+(tier==='mythic'?'aura-mythic':tier==='legendary'?'aura-legendary':isSpecial?'aura-ultra':tier==='rare'?'aura-rare':'');
+ $('singleRevealStage').classList.toggle('ultra-reveal',isSpecial);
+ const fx=$('ultraFx');if(fx)fx.innerHTML=isSpecial?'<span class="ultra-label">'+tierLabel+'</span>'+Array.from({length:tier==='mythic'?44:32},(_,i)=>'<i style="--i:'+i+';--angle:'+(i*137.5)+'deg;--delay:'+(i%7)*.025+'s"></i>').join(''):'';
  const cardWrap=$('singleCardWrap'),card=$('singleCard');
  cardWrap.classList.add('card-resetting');
  card.classList.remove('flipped','logo-hidden');
