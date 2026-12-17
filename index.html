@@ -1540,10 +1540,10 @@ body:has(.grade-flow-overlay.open){position:fixed!important;inset:0!important;wi
  width:9px;height:15px;background:#ffe18a!important;
  box-shadow:0 0 12px #ffd34e,0 0 24px #ff9b24!important;
 }
-#singleRevealStage:not(.is-revealed) .single-card-name,
-#singleRevealStage:not(.is-revealed) .single-card-rarity{visibility:hidden!important;opacity:0!important}
-#singleRevealStage.is-revealed .single-card-name,
-#singleRevealStage.is-revealed .single-card-rarity{visibility:visible!important;opacity:1!important;transition:opacity .2s ease}
+#singleRevealStage:not(.is-revealed) + .single-card-name,
+#singleRevealStage:not(.is-revealed) + .single-card-name + .single-card-rarity{visibility:hidden!important;opacity:0!important}
+#singleRevealStage.is-revealed + .single-card-name,
+#singleRevealStage.is-revealed + .single-card-name + .single-card-rarity{visibility:visible!important;opacity:1!important;transition:opacity .2s ease}
 
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico">✦</span>Sobres</button><button data-view="digitalAlbum"><span class="ico">▤</span>Álbum digital</button><button data-view="discover"><span class="ico">⌕</span>Explorar cartas</button><button data-view="grader"><span class="ico">✧</span>Grading</button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
