@@ -74,7 +74,7 @@ aside{background:#0b111b;border-right:1px solid #263449;padding:25px 16px}.brand
 .album-page-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .album-pager{display:flex;align-items:center;justify-content:center;gap:18px;margin:17px 0 8px;color:#aab8ca;font-size:10px}
 .album-pager button{border:1px solid #35465c;border-radius:9px;background:#172333;color:#e8d5aa;padding:9px 13px;font-size:10px}.album-pager button:disabled{opacity:.35;cursor:not-allowed}
-@media(max-width:760px){.pack-opening-box{padding:13px}.pack-tear-stage{min-height:390px}.tear-pack{width:178px;height:252px}.single-reveal-stage{min-height:420px}.single-card-wrap{width:min(62vw,215px)}.rarity-aura{width:310px;height:310px}.single-reveal-actions{gap:6px}.single-reveal-actions .btn{padding:9px 10px;font-size:10px}.album-overview{gap:12px;padding:13px}.album-overview>div:first-child{min-width:112px}.album-page-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.album-pager{gap:10px}.album-pager button{padding:8px 9px}}
+@media(max-width:760px){.pack-opening-box{padding:13px}.pack-tear-stage{min-height:390px}.tear-pack{width:218px;height:306px}.single-reveal-stage{min-height:420px}.single-card-wrap{width:min(62vw,215px)}.rarity-aura{width:310px;height:310px}.single-reveal-actions{gap:6px}.single-reveal-actions .btn{padding:9px 10px;font-size:10px}.album-overview{gap:12px;padding:13px}.album-overview>div:first-child{min-width:112px}.album-page-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.album-pager{gap:10px}.album-pager button{padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){.rarity-aura,.tear-pack,.single-card{animation:none!important;transition:none!important}}
 
 /* CARDWISE mobile album layout correction: the album root is a flow container, only card collections use CSS grid. */
@@ -239,11 +239,11 @@ aside{background:#0b111b;border-right:1px solid #263449;padding:25px 16px}.brand
 .pack-heading:not(.free-pack-heading){margin-top:28px}
 .pack-opening-box .reveal-top{display:none!important}.pack-opening-box .reveal-foot{display:flex!important;align-items:center;justify-content:center!important;gap:10px;width:100%;text-align:center}.pack-opening-box .reveal-foot button{margin-inline:auto}
 .pack-tear-stage{gap:14px}
-.tear-pack{width:min(54vw,220px)!important;height:min(91vw,360px)!important;max-height:62vh;border-radius:17px}
+.tear-pack{width:min(66vw,270px)!important;height:min(112vw,440px)!important;max-height:70vh;border-radius:19px}
 .tear-pack .tear-pack-logo{width:65px;height:65px}.tear-pack .tear-pack-set-logo{max-width:82%;max-height:58%}
 .tear-hint{display:block!important;margin:5px 0 0;font-size:10px;letter-spacing:2px;color:#f0d7a0;text-align:center;animation:swipeNudge 1.5s ease-in-out infinite}
 @keyframes swipeNudge{0%,100%{opacity:.55;transform:translateX(-4px)}50%{opacity:1;transform:translateX(4px)}}
-@media(max-width:600px){.free-pack-card{gap:12px;padding:11px}.free-pack-art{flex-basis:88px;height:124px}.free-pack-art img{width:58px;height:58px}.free-pack-info b{font-size:12px}.summary-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.summary-stat{padding:10px}.tear-pack{width:min(52vw,205px)!important;height:min(82vw,330px)!important}}
+@media(max-width:600px){.free-pack-card{gap:12px;padding:11px}.free-pack-art{flex-basis:88px;height:124px}.free-pack-art img{width:58px;height:58px}.free-pack-info b{font-size:12px}.summary-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.summary-stat{padding:10px}.tear-pack{width:min(62vw,245px)!important;height:min(82vw,330px)!important}}
 
 /* Final pack-opening controls */
 .main>.top>div:first-child .eyebrow,.main>.top>div:first-child #pageTitle{display:none!important}
@@ -594,6 +594,7 @@ body:has(.pack-reveal.open){overflow:hidden!important}
 @keyframes cardwiseUltraPulse{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
 
 
+.digital-card-clickable{cursor:pointer;transition:transform .18s,border-color .18s}.digital-card-clickable:active{transform:scale(.98)}.digital-card-clickable:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 /* REVEAL CONTROLS + SUMMARY IMAGE FIT */
 #packReveal.open #revealProgress{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1!important;padding:0 10px!important;min-width:48px!important;height:38px!important;white-space:nowrap!important}
 #packReveal.open .reveal-summary{overflow-x:hidden!important}
@@ -814,7 +815,8 @@ function showRevealCard(index){
  const revealImageMarkup=imgTag(c,'reveal-card-art').replace('loading="lazy"','loading="eager"').replace('decoding="async"','decoding="async" fetchpriority="high"');$('singleCardFront').innerHTML=(revealImageMarkup||'<div class="noart">Imagen no disponible</div>')+(c.isNew?'<span class="digital-new">NUEVO</span>':'<span class="digital-repeat">REPETIDA</span>')+(c.grade?'<span class="reveal-grade">'+esc(c.grade)+'</span>':'');
  $('singleCardName').textContent=c.name;$('singleCardRarity').textContent=(c.rarity||'Rareza no indicada')+' · #'+(c.number||'—');
  $('revealProgress').textContent=(index+1)+' / '+revealPulls.length;
- $('nextRevealBtn').textContent=index===revealPulls.length-1?'Ver resumen':'Siguiente';
+ $('nextRevealBtn').textContent='Siguiente';
+ $('nextRevealBtn').classList.toggle('hidden',index===revealPulls.length-1);
  $('tearOpenBtn').classList.toggle('hidden',index===revealPulls.length-1||revealAllUsed);
  const cardWrap=$('singleCardWrap');cardWrap.classList.remove('card-arrive');void cardWrap.offsetWidth;cardWrap.classList.add('card-arrive');
  $('revealSubtitle').textContent=revealSetName+' · '+(c.isNew?'¡Carta nueva!':'Carta repetida');
@@ -831,7 +833,7 @@ function playCardwiseSound(kind){
  else {tone(320,now,.11,'triangle',.035,470);tone(470,now+.07,.12,'sine',.025,620)}
  }catch(e){console.debug('Audio no disponible',e)}
 }
-function flipRevealCard(){revealFlipped=!revealFlipped;$('singleCard').classList.toggle('flipped',revealFlipped);playCardwiseSound('flip')}
+function flipRevealCard(){revealFlipped=!revealFlipped;$('singleCard').classList.toggle('flipped',revealFlipped);playCardwiseSound('flip');if(revealFlipped&&revealIndex===revealPulls.length-1)$('nextRevealBtn').classList.add('hidden')}
 function finishRevealSummary(){
  const fresh=revealPulls.filter(c=>c.isNew).length,repeated=revealPulls.length-fresh;
  $('tearOpenBtn').classList.add('hidden');$('singleRevealStage').classList.add('hidden');$('revealSummary').classList.remove('hidden');
@@ -839,9 +841,9 @@ function finishRevealSummary(){
  $('revealSummary').innerHTML='<div class="summary-stats"><div class="summary-stat new"><span>✦</span><strong>'+fresh+'</strong><small>CARTAS NUEVAS</small></div><div class="summary-stat repeat"><span>↻</span><strong>'+repeated+'</strong><small>REPETIDAS</small></div></div><div class="summary-strip">'+revealPulls.map(c=>'<div class="summary-card">'+imgTag(c,'summary-card-art').replace('loading="lazy"','loading="eager"')+'<span class="'+(c.isNew?'summary-new':'summary-repeat')+'">'+(c.isNew?'NUEVA':'REPETIDA')+'</span><b>'+esc(c.name)+'</b></div>').join('')+'</div><p class="summary-saved">✓ Todas las cartas se han guardado en tu álbum digital.</p>';
 }
 function nextRevealCard(){
+ if(revealIndex>=revealPulls.length-1)return;
  if(!revealFlipped){flipRevealCard();return}
- if(revealIndex<revealPulls.length-1){playCardwiseSound('card');showRevealCard(revealIndex+1);return}
- finishRevealSummary();
+ playCardwiseSound('card');showRevealCard(revealIndex+1);
 }
 $('tearOpenBtn').onclick=()=>{if($('singleRevealStage').classList.contains('hidden')||revealAllUsed||revealIndex>=revealPulls.length-1)return;revealAllUsed=true;$('tearOpenBtn').classList.add('hidden');playCardwiseSound('hit');revealIndex=revealPulls.length-1;nextRevealCard()};
 $('tearPack').addEventListener('pointerdown',e=>{revealPointerX=e.clientX;$('tearPack').setPointerCapture?.(e.pointerId)});
@@ -854,14 +856,12 @@ $('singleCardWrap').addEventListener('pointerup',e=>{
  const dx=e.clientX-cardTouchStart.x,dy=e.clientY-cardTouchStart.y;
  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)){
   ignoreCardClick=true;
-  const target=dx<0?revealIndex+1:Math.max(0,revealIndex-1);
-  if(dx<0&&revealIndex===revealPulls.length-1){
-   const wrap=$('singleCardWrap');wrap.classList.remove('card-swipe-left');void wrap.offsetWidth;wrap.classList.add('card-swipe-left');
+  const wrap=$('singleCardWrap');
+  wrap.classList.remove('card-swipe-left','card-swipe-right');void wrap.offsetWidth;wrap.classList.add('card-swipe-left');
+  if(revealIndex===revealPulls.length-1){
    setTimeout(()=>{finishRevealSummary();wrap.classList.remove('card-swipe-left')},250);
-  }else if(target!==revealIndex){
-   const wrap=$('singleCardWrap'),direction=dx<0?'card-swipe-left':'card-swipe-right';
-   wrap.classList.remove('card-swipe-left','card-swipe-right');void wrap.offsetWidth;wrap.classList.add(direction);
-   setTimeout(()=>{showRevealCard(target);wrap.classList.remove('card-swipe-left','card-swipe-right')},250);
+  }else{
+   setTimeout(()=>{showRevealCard(revealIndex+1);wrap.classList.remove('card-swipe-left')},250);
   }
   }
  cardTouchStart=null;
@@ -889,7 +889,7 @@ function renderDigitalAlbum(){
    const cards=g.cards.sort((a,b)=>String(a.number).localeCompare(String(b.number),undefined,{numeric:true}));
    const pct=g.total?Math.min(100,Math.round(cards.length/g.total*100)):0;
    const pages=Math.max(1,Math.ceil(cards.length/12)),page=Math.min(digitalPage,pages),slice=cards.slice((page-1)*12,page*12);
-   return '<section class="album-expansion"><div class="album-expansion-head"><div><span>COLECCIÓN</span><h3>'+esc(g.name)+'</h3></div><strong>'+cards.length+' / '+(g.total||'?')+'</strong></div><div class="album-progress-label"><span>Progreso de la expansión</span><b>'+pct+'%</b></div><div class="album-progress"><i style="width:'+pct+'%"></i></div><div class="digital-grid album-page-grid">'+slice.map(c=>'<article class="digital-card">'+(c.isNew?'<span class="digital-new">NUEVO</span>':'')+(c.grade?'<span class="digital-grade">'+esc(c.grade)+'</span>':'')+(c.image?'<img loading="lazy" src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+'<b>'+esc(c.name)+'</b><small>#'+esc(c.number||'—')+' · '+esc(c.rarity)+'</small></article>').join('')+'</div>'+albumPager(page,pages)+'</section>';
+   return '<section class="album-expansion"><div class="album-expansion-head"><div><span>COLECCIÓN</span><h3>'+esc(g.name)+'</h3></div><strong>'+cards.length+' / '+(g.total||'?')+'</strong></div><div class="album-progress-label"><span>Progreso de la expansión</span><b>'+pct+'%</b></div><div class="album-progress"><i style="width:'+pct+'%"></i></div><div class="digital-grid album-page-grid">'+slice.map(c=>'<article class="digital-card digital-card-clickable" role="button" tabindex="0" data-digital-detail="'+esc(c.copyId)+'">'+(c.isNew?'<span class="digital-new">NUEVO</span>':'')+(c.grade?'<span class="digital-grade">'+esc(c.grade)+'</span>':'')+(c.image?'<img loading="lazy" src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+'<b>'+esc(c.name)+'</b><small>#'+esc(c.number||'—')+' · '+esc(c.rarity)+'</small></article>').join('')+'</div>'+albumPager(page,pages)+'</section>';
   }).join('')||'<div class="empty">Todavía no has abierto ningún sobre. ¡Abre uno gratis para empezar tu álbum!</div>';
  }
  grid.innerHTML='<div class="album-overview"><div><span>PROGRESO GLOBAL</span><strong>'+overallPct+'%</strong><small>'+totalUnique+' cartas únicas de '+(overallTotal||'—')+'</small></div><div class="album-progress"><i style="width:'+overallPct+'%"></i></div></div>'+chips+(digitalAlbumMode==='sets'&&sorted.length>1?'<div class="album-set-tabs"><button class="album-set-tab '+(digitalSetFilter==='all'?'active':'')+'" data-set-filter="all">Todas</button>'+sorted.map(([sid,g])=>'<button class="album-set-tab '+(digitalSetFilter===sid?'active':'')+'" data-set-filter="'+esc(sid)+'">'+esc(g.name)+'</button>').join('')+'</div>':'')+content;
@@ -897,6 +897,15 @@ function renderDigitalAlbum(){
  document.querySelectorAll('[data-set-filter]').forEach(b=>b.onclick=()=>{digitalSetFilter=b.dataset.setFilter;digitalPage=1;renderDigitalAlbum()});
  document.querySelectorAll('[data-album-page]').forEach(b=>b.onclick=()=>{digitalPage=Number(b.dataset.albumPage)||1;renderDigitalAlbum()});
  document.querySelectorAll('[data-sell-digital]').forEach(b=>b.onclick=()=>sellDigitalDuplicate(b.dataset.sellDigital));
+ document.querySelectorAll('[data-digital-detail]').forEach(card=>{const open=()=>showDigitalCardDetail(card.dataset.digitalDetail);card.onclick=open;card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
+}
+function showDigitalCardDetail(copyId){
+ const c=digitalAlbum.find(card=>card.copyId===copyId);if(!c)return;
+ $('modalTitle').textContent=c.name||'Carta Pokémon';
+ $('modalSub').textContent='Ficha de tu álbum digital';
+ const fields=[['Pokémon',c.name],['Colección',c.setName],['Expansión',c.setName],['Número',c.number?('#'+c.number):'—'],['Rareza',c.rarity],['Idioma','Español'],['Estado',c.isNew?'Nueva':'Repetida'],['Calificación CARDWISE',c.grade||'Sin calificación'],['Fecha obtenida',c.obtained?new Date(c.obtained).toLocaleDateString('es-ES'):'—']];
+ $('modalBody').innerHTML='<div class="detailgrid"><div class="detailart">'+(c.image?'<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'">':'<span>Imagen no disponible</span>')+'</div><div class="detaildata">'+fields.map(([label,value])=>'<div class="datum"><small>'+esc(label)+'</small><b>'+esc(String(value||'—'))+'</b></div>').join('')+'</div></div>';
+ $('modal').classList.add('open');
 }
 function albumPager(page,pages){if(pages<=1)return '';return '<div class="album-pager"><button data-album-page="'+Math.max(1,page-1)+'" '+(page<=1?'disabled':'')+'>← Anterior</button><span>Página '+page+' de '+pages+'</span><button data-album-page="'+Math.min(pages,page+1)+'" '+(page>=pages?'disabled':'')+'>Siguiente →</button></div>'}
 function digitalSellPrice(c){const r=String(c.rarity||'').toLowerCase();let n=/illustration|hyper|special|secret|ultra|double rare/.test(r)?45:/rare|holo/.test(r)?25:12;if(c.grade)n*=3;return n}
