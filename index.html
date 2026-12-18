@@ -3637,6 +3637,12 @@ body.pack-scroll-locked{touch-action:pan-x pan-y}
 .grade-slab-scene .grade-slab-window img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
 @media(max-width:680px){.grade-slab-scene>.grade-slab{width:min(430px,calc(clamp(220px,64vw,340px) + 26px),calc(82vw + 26px))!important}}
 
+
+/* CARDWISE hotfix: compact scan-matched slab with reliable 3D transform. */
+.grade-slab-scene>.grade-slab{width:min(356px,calc(clamp(190px,64vw,340px) + 16px),calc(82vw + 16px))!important;height:auto!important;aspect-ratio:.619!important;max-width:356px!important;max-height:none!important;transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important}
+.grade-slab-scene>.grade-slab>.grade-slab-front,.grade-slab-scene>.grade-slab>.grade-slab-back{backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
+.grade-slab-scene>.grade-slab>.grade-slab-back{display:flex!important}
+@media(max-width:680px){.grade-slab-scene>.grade-slab{width:min(356px,calc(clamp(190px,64vw,340px) + 14px),calc(88vw + 14px))!important}}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button><button data-view="arena"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.2 7l4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.3 2.2.8-4.7-3.4-3.3L9.8 7z"/><path d="M4 17.5c2.1 2.1 4.8 3.2 8 3.2s5.9-1.1 8-3.2M6.5 18.5l-2.8 2M17.5 18.5l2.8 2"/></svg></span><span>Arena</span></button><button data-view="store"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 12h-15zM5 9l2-6h10l2 6M9 13v4M15 13v4"/></svg></span><span>Tienda</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -4063,16 +4069,14 @@ const arenaMoves={
 function arenaTypeForCard(c){const t=(c?.types||[]).map(x=>String(x).toLowerCase());const map={'fire':'fire','fuego':'fire','water':'water','agua':'water','grass':'grass','planta':'grass','lightning':'electric','electric':'electric','eléctrico':'electric','rayo':'electric','psychic':'psychic','psíquico':'psychic','fighting':'fighting','lucha':'fighting','darkness':'dark','dark':'dark','siniestro':'dark','metal':'metal','acero':'metal','dragon':'dragon','dragón':'dragon','colorless':'normal','normal':'normal'};return map[t[0]]||'normal'}
 function arenaIsPokemonCard(c){
  if(!c||c.grade)return false;
- const labels=[c.category,c.supertype,c.cardType,c.card_type,c.kind,c.subtype].filter(v=>typeof v==='string').join(' ').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+ const labels=[c.category,c.supertype,c.cardType,c.card_type,c.kind,c.subtype].filter(v=>typeof v==='string').join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  if(/trainer|energia|energy|supporter|support|item|objeto|stadium|estadio|tool|herramienta/.test(labels))return false;
  if(/pokemon/.test(labels))return true;
- const hp=Number(String(c.hp??c.hitPoints??c.health??c.stats?.hp??'').match(/\\d+/)?.[0]||0);
+ const hp=Number(String(c.hp??c.hitPoints??c.health??c.stats?.hp??'').match(/\d+/)?.[0]||0);
  const hasTypes=Array.isArray(c.types)?c.types.length>0:!!c.types;
  const hasAttacks=Array.isArray(c.attacks)&&c.attacks.length>0;
  if(hasTypes||hasAttacks||hp>0)return true;
- // Las cartas guardadas en el álbum digital proceden del catálogo Pokémon TCG.
- // Si el proveedor no devuelve categoría/PS/tipos, solo excluimos explícitamente entrenadores y energías.
- return !!(c.copyId&&c.cardId&&c.image&&!labels.trim());
+ return !!(c.copyId&&c.cardId&&c.image&&!/trainer|energia|energy|supporter|item|stadium|tool/.test(labels));
 }
 function arenaPower(c){const tier=c?.rarityTier||cardRevealTier(c||{});return ({common:1,rare:2,ultra:3,legendary:4,mythic:5}[tier]||1)+(c?.grade?Math.min(2,Math.floor(Number(c.grade)/5)):0)}
 function arenaTypeWins(a,b){const wins={fire:['grass','metal'],water:['fire'],grass:['water'],electric:['water'],psychic:['fighting'],fighting:['dark','normal'],dark:['psychic'],metal:['ice','normal'],dragon:['dragon'],normal:[]};return (wins[a]||[]).includes(b)}
@@ -4093,6 +4097,12 @@ function renderDailyTicketChallenge(){
  const root=$('arenaGame');if(!root)return;
  renderArenaLeague();
  const owned=digitalAlbum.filter(c=>!c.grade&&c.copyId&&arenaIsPokemonCard(c));
+ // Limpia selecciones persistidas de cartas gradeadas o vendidas, que bloquearían nuevos picks.
+ const validTeamIds=arenaTeamIds.filter(id=>owned.some(c=>c.copyId===id)).slice(0,3);
+ if(validTeamIds.length!==arenaTeamIds.length||validTeamIds.some((id,n)=>id!==arenaTeamIds[n])){
+  arenaTeamIds=validTeamIds;
+  safeStorageSet('cw_arena_team',JSON.stringify(arenaTeamIds));
+ }
  const selected=arenaTeamIds.map(id=>owned.find(c=>c.copyId===id)).filter(Boolean);
  if(!arenaState)arenaState={phase:'team',round:0,playerWins:0,enemyWins:0,playerHp:100,enemyHp:100,team:[],opponents:[],rival:'',difficulty:0};
  document.body.classList.toggle('arena-battle-active',arenaState.phase==='battle'||arenaState.phase==='result');
@@ -4592,7 +4602,7 @@ function renderDigitalAlbum(){
 function bindSlab3D(scene){
  if(!scene)return;const slab=scene.querySelector('[data-grade-slab]');if(!slab)return;
  let dragging=false,lastX=0,lastY=0,rotY=0,rotX=0;
- const paint=()=>{slab.style.transform='rotateY('+rotY+'deg) rotateX('+rotX+'deg) translateZ(2px)'};
+ const paint=()=>{slab.style.setProperty('transform','rotateY('+rotY+'deg) rotateX('+rotX+'deg) translateZ(2px)','important')};
  scene.style.touchAction='none';
  scene.onpointerdown=e=>{if(e.target.closest('button'))return;e.preventDefault();dragging=true;lastX=e.clientX;lastY=e.clientY;slab.style.transition='none';scene.classList.add('is-dragging');try{scene.setPointerCapture(e.pointerId)}catch(_){}};
  scene.onpointermove=e=>{if(!dragging)return;e.preventDefault();rotY+=(e.clientX-lastX)*.85;rotX=Math.max(-18,Math.min(18,rotX-(e.clientY-lastY)*.55));lastX=e.clientX;lastY=e.clientY;paint()};
