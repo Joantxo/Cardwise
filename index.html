@@ -3025,7 +3025,8 @@ function arenaCardMarkup(c,side,index){const type=arenaTypeForCard(c),meta=arena
 function renderArenaLeague(){
  const el=$('arenaLeaguePanel');if(!el)return;
  const idx=arenaCurrentLeague(),league=arenaLeagues[idx],wins=Number(read('cw_arena_total_wins',0))||0,next=arenaLeagues[idx+1],progress=next?Math.min(100,Math.round((wins-league.wins)/(next.wins-league.wins)*100)):100;
- el.innerHTML='<div class="arena-league-top"><div><small>TU DIVISIÓN ACTUAL</small><b>'+league.name+'</b><span>'+wins+' victorias acumuladas</span></div><div class="arena-league-medal">★</div></div><div class="arena-league-progress"><div><span>'+(next?'Siguiente: '+next.name:'Rango máximo alcanzado')+'</span><b>'+(next?Math.max(0,next.wins-wins)+' victorias':'LEYENDA')+'</b></div><i><em style="width:'+progress+'%"></em></i></div><div class="arena-league-foot"><span>🏅 '+(next?next.wins+' victorias para ascender':'Has alcanzado la cima')+'</span><span>🎟 '+league.reward+' tickets por victoria</span></div>';
+ const medalTier=['bronze','silver','gold','purple','purple','gold','legend'][idx]||'bronze';
+ el.innerHTML='<div class="arena-league-top"><div><small>TU DIVISIÓN ACTUAL</small><b>'+league.name+'</b><span>'+wins+' victorias acumuladas</span></div><div class="arena-league-medal arena-medal-'+medalTier+'" aria-label="Insignia de '+league.name+'"><span>⚔</span></div></div><div class="arena-league-progress"><div><span>'+(next?'Siguiente: '+next.name:'Rango máximo alcanzado')+'</span><b>'+(next?Math.max(0,next.wins-wins)+' victorias':'LEYENDA')+'</b></div><i><em style="width:'+progress+'%"></em></i></div><div class="arena-league-foot"><span>🏅 '+(next?next.wins+' victorias para ascender':'Has alcanzado la cima')+'</span><span>🎟 '+league.reward+' tickets por victoria</span></div>';
 }
 function renderDailyTicketChallenge(){
  const root=$('arenaGame');if(!root)return;
@@ -3825,3 +3826,28 @@ window.addEventListener('pageshow',event=>{if(event.persisted){document.body.cla
 const hideStartup=()=>{$('appLoader')?.classList.add('done')};setTimeout(hideStartup,4500);try{renderPacks();updateWallet();renderAlbum()}catch(error){console.error('CARDWISE startup render failed',error);hideStartup();toast('La aplicación ha tenido un problema al iniciar. Recarga la página.')}initCatalog().catch(error=>{console.error('CARDWISE catalogue startup failed',error)}).finally(hideStartup);loadFxRate().catch(e=>console.warn('FX init',e));
 </script></body></html>
 
+
+
+/* CARDWISE responsive navigation: tablet and smaller devices use the bottom bar. */
+@media(max-width:1000px){
+ .app{display:block!important;min-height:100dvh!important}
+ .app>aside{position:fixed!important;top:auto!important;right:0!important;bottom:0!important;left:0!important;width:100%!important;height:calc(70px + env(safe-area-inset-bottom))!important;min-height:calc(70px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;padding:6px 9px calc(6px + env(safe-area-inset-bottom))!important;border:0!important;border-top:1px solid #39475b!important;background:#0b111bf7!important;z-index:2147483000!important;transform:none!important}
+ .app>aside .brand,.app>aside .navlabel,.app>aside .sidefoot{display:none!important}
+ .app>aside .nav{display:flex!important;width:100%!important;height:100%!important;align-items:stretch!important;justify-content:space-around!important;gap:3px!important}
+ .app>aside .nav button{flex:1 1 0!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:5px 2px!important;font-size:10px!important}
+ .app>aside .nav .ico{font-size:19px!important;line-height:1.1!important}
+ .app>.main{width:100%!important;max-width:none!important;margin:0!important;padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+}
+@media(min-width:681px) and (max-width:1000px){
+ .daily-rewards-grid{grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important}
+ .daily-reward-wheel,#freePackShop{width:100%!important;min-width:0!important;grid-column:1/-1!important}
+ #freePackShop{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ #freePackShop .free-pack-card{width:100%!important;min-height:112px!important;height:auto!important;box-sizing:border-box!important}
+}
+.arena-league-medal{position:relative;overflow:hidden;isolation:isolate}
+.arena-league-medal span{font-size:25px;font-weight:1000;line-height:1;transform:rotate(-12deg);text-shadow:0 2px 5px #0009}
+.arena-medal-bronze{color:#f0bd83!important;border-color:#b87943!important;background:radial-gradient(circle at 35% 25%,#8d5a35,#38251d 72%)!important;box-shadow:0 0 18px #b8794350,inset 0 0 0 3px #d69a5a25}
+.arena-medal-silver{color:#f1f3f7!important;border-color:#aeb9c9!important;background:radial-gradient(circle at 35% 25%,#8494a8,#273445 72%)!important;box-shadow:0 0 18px #b8c5d650,inset 0 0 0 3px #fff2}
+.arena-medal-gold{color:#ffe7a4!important;border-color:#e7bd58!important;background:radial-gradient(circle at 35% 25%,#b58a32,#493116 72%)!important;box-shadow:0 0 20px #e6b84966,inset 0 0 0 3px #ffe4a833}
+.arena-medal-purple{color:#ead0ff!important;border-color:#a875dc!important;background:radial-gradient(circle at 35% 25%,#7445a7,#251b3b 72%)!important;box-shadow:0 0 20px #a45ce866,inset 0 0 0 3px #d8aaff33}
+.arena-medal-legend{color:#fff0bf!important;border-color:#d6a5ff!important;background:radial-gradient(circle at 35% 25%,#8b5dc6,#33204c 70%)!important;box-shadow:0 0 24px #b779ff88,inset 0 0 0 3px #ffe4a855}
