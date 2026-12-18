@@ -2798,6 +2798,83 @@ body.pack-scroll-locked{touch-action:pan-x pan-y}
 .grade-slab-scene>.grade-slab,.detail-slab-stage>.grade-slab{transition:transform .28s ease!important}
 .grade-slab-mini{aspect-ratio:auto!important}
 
+/* CARDWISE slab reverse + mini-vitrine proportions */
+.grade-slab-scene>.grade-slab,.detail-slab-stage>.grade-slab{transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important}
+.grade-slab-scene>.grade-slab .grade-slab-front,.detail-slab-stage>.grade-slab .grade-slab-front{transform:rotateY(0deg) translateZ(1px)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
+.grade-slab-scene>.grade-slab .grade-slab-back,.detail-slab-stage>.grade-slab .grade-slab-back{transform:rotateY(180deg) translateZ(1px)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;background:linear-gradient(145deg,#10233b,#071321)!important;color:#f4f7fb!important}
+.grade-slab-scene>.grade-slab .grade-slab-back .grade-cardback-frame,.detail-slab-stage>.grade-slab .grade-slab-back .grade-cardback-frame{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;height:auto!important;min-height:0!important;flex:1 1 auto!important;aspect-ratio:2/3!important;overflow:hidden!important;border-radius:8px!important}
+.grade-slab-scene>.grade-slab .grade-slab-back .grade-cardback-frame .cardback-core,.detail-slab-stage>.grade-slab .grade-slab-back .grade-cardback-frame .cardback-core{width:35%!important;max-width:76px!important}
+.grade-slab-scene>.grade-slab .grade-slab-back .grade-cardback-frame>strong,.detail-slab-stage>.grade-slab .grade-slab-back .grade-cardback-frame>strong{font-size:clamp(12px,4vw,16px)!important;letter-spacing:2px!important}
+.grade-slab-scene>.grade-slab .grade-slab-back .grade-cardback-frame>small,.detail-slab-stage>.grade-slab .grade-slab-back .grade-cardback-frame>small{font-size:6px!important;letter-spacing:1px!important}
+.grade-slab-scene>.grade-slab .grade-slab-back .grade-back-qrbar,.detail-slab-stage>.grade-slab .grade-slab-back .grade-back-qrbar{z-index:2!important}
+.graded-slab-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;align-items:start!important}
+.graded-slab-tile{display:flex!important;flex-direction:column!important;align-items:center!important;min-width:0!important}
+.graded-slab-mini-wrap{width:100%!important;display:flex!important;justify-content:center!important;align-items:flex-start!important;overflow:visible!important}
+.graded-slab-mini-wrap .grade-slab-mini,.graded-slab-mini{box-sizing:border-box!important;display:block!important;position:relative!important;width:clamp(100px,27vw,122px)!important;max-width:122px!important;min-width:0!important;height:auto!important;min-height:0!important;aspect-ratio:.625!important;padding:3px!important;border-radius:10px!important;overflow:hidden!important;transform:none!important;transform-style:preserve-3d!important}
+.graded-slab-mini .grade-slab-front{position:absolute!important;inset:3px!important;display:flex!important;flex-direction:column!important;width:auto!important;height:auto!important;min-height:0!important;padding:4px!important;overflow:hidden!important}
+.graded-slab-mini .grade-slab-top{height:28px!important;min-height:28px!important;flex:0 0 28px!important;padding:2px 4px!important}
+.graded-slab-mini .grade-slab-brand{font-size:5px!important;gap:3px!important;letter-spacing:.3px!important}
+.graded-slab-mini .grade-brand-mark{width:15px!important;height:15px!important;font-size:8px!important}
+.graded-slab-mini .grade-slab-brand small{font-size:3px!important}
+.graded-slab-mini .grade-slab-label-grade b{font-size:15px!important}
+.graded-slab-mini .grade-slab-label-grade small{font-size:4px!important}
+.graded-slab-mini .grade-slab-id{font-size:5px!important;padding:3px 1px 2px!important}
+.graded-slab-mini .grade-slab-meta{font-size:4px!important;padding:0 1px 2px!important}
+.graded-slab-mini .grade-slab-window{flex:1 1 auto!important;min-height:0!important;height:auto!important;padding:2px!important}
+.graded-slab-mini .grade-slab-window img{width:100%!important;height:100%!important;max-height:100%!important;object-fit:contain!important}
+.graded-slab-mini .grade-slab-footer{flex:0 0 12px!important;height:12px!important;padding:2px 1px 0!important;font-size:3.5px!important}
+.graded-slab-mini .grade-slab-footer b,.graded-slab-mini .grade-slab-footer span{font-size:3.5px!important}
+.graded-slab-mini .grade-slab-back{display:none!important}
+@media(max-width:680px){.graded-slab-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.graded-slab-mini{width:clamp(100px,30vw,118px)!important;max-width:118px!important}}
+/* Arena mobile: make the battlefield the dominant element, controls compact below */
+@media(max-width:680px){
+ body.arena-battle-active .main{padding:0!important}
+ body.arena-battle-active #arena.view.active{top:62px!important;bottom:65px!important;padding:5px 8px 6px!important;overflow:hidden!important}
+ body.arena-battle-active .arena-game-panel:has(.arena-duel-stage){height:100%!important;max-height:100%!important;gap:4px!important;overflow:hidden!important}
+ body.arena-battle-active .arena-match-top{min-height:32px!important;padding:0 2px!important}
+ body.arena-battle-active .arena-match-top h3{font-size:15px!important;margin:0!important}
+ body.arena-battle-active .arena-match-top>div:first-child>small{font-size:7px!important}
+ body.arena-battle-active .arena-score-badge{padding:3px 7px!important;min-width:56px!important;gap:4px!important}
+ body.arena-battle-active .arena-score-badge b{font-size:14px!important}
+ body.arena-battle-active .arena-duel-stage{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) 30px minmax(0,1fr)!important;flex:1 1 0!important;width:100%!important;min-height:230px!important;max-height:none!important;height:auto!important;margin:0!important;padding:24px 7px 7px!important;gap:2px!important;border-radius:17px!important}
+ body.arena-battle-active .arena-stage-ribbon{position:absolute!important;top:6px!important;left:9px!important;right:9px!important;font-size:6px!important}
+ body.arena-battle-active .arena-duel-platform{display:grid!important;grid-template-columns:minmax(78px,29%) minmax(0,1fr)!important;grid-template-rows:15px minmax(0,1fr)!important;align-items:center!important;gap:2px 7px!important;width:100%!important;max-width:none!important;min-height:0!important;height:100%!important;padding:4px 6px!important;margin:0!important;border-radius:11px!important}
+ body.arena-battle-active .arena-duel-platform.enemy-platform{grid-row:1!important;align-self:stretch!important}
+ body.arena-battle-active .arena-duel-platform.player-platform{grid-row:3!important;align-self:stretch!important}
+ body.arena-battle-active .arena-platform-label{grid-column:1/-1!important;grid-row:1!important;font-size:6px!important;line-height:1!important;margin:0!important;text-align:left!important}
+ body.arena-battle-active .arena-duel-platform .arena-fighter-card{grid-column:1!important;grid-row:2!important;width:100%!important;max-width:76px!important;min-width:0!important;margin:0 auto!important;padding:2px!important;border-radius:6px!important;animation:none!important}
+ body.arena-battle-active .arena-duel-platform .arena-fighter-image{height:clamp(68px,10vh,88px)!important;border-radius:4px!important}
+ body.arena-battle-active .arena-duel-platform .arena-fighter-info{display:none!important}
+ body.arena-battle-active .arena-platform-hp{grid-column:2!important;grid-row:2!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-content:center!important;gap:5px!important;margin:0!important;min-width:0!important}
+ body.arena-battle-active .arena-platform-hp>b{font-size:10px!important;white-space:normal!important;line-height:1.15!important}
+ body.arena-battle-active .arena-platform-hp>span{font-size:8px!important}
+ body.arena-battle-active .arena-platform-hp>i{grid-column:1/-1!important;height:6px!important}
+ body.arena-battle-active .arena-duel-vs{grid-column:1!important;grid-row:2!important;width:29px!important;height:29px!important;font-size:12px!important}
+ body.arena-battle-active .arena-turn-prompt{margin:0!important;gap:0!important}
+ body.arena-battle-active .arena-turn-prompt b{font-size:10px!important}
+ body.arena-battle-active .arena-turn-prompt small{font-size:7px!important;line-height:1.1!important}
+ body.arena-battle-active .arena-move-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+ body.arena-battle-active .arena-move-card{min-height:49px!important;padding:4px 2px!important;gap:1px!important;border-radius:8px!important}
+ body.arena-battle-active .arena-move-card>span{font-size:16px!important}
+ body.arena-battle-active .arena-move-card>b{font-size:7px!important;line-height:1.1!important}
+ body.arena-battle-active .arena-move-card>small{font-size:6px!important;line-height:1!important}
+ body.arena-battle-active .arena-tactics-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+ body.arena-battle-active .arena-tactic-btn{min-height:34px!important;padding:4px 5px!important;display:grid!important;grid-template-columns:20px 1fr!important;grid-template-rows:auto auto!important;gap:0 5px!important;text-align:left!important}
+ body.arena-battle-active .arena-tactic-btn>span{grid-row:1/3!important;font-size:15px!important}
+ body.arena-battle-active .arena-tactic-btn>b{font-size:7px!important}
+ body.arena-battle-active .arena-tactic-btn>small{font-size:6px!important;line-height:1!important}
+ body.arena-battle-active .arena-battle-log{max-height:22px!important;min-height:18px!important;padding:2px 5px!important;font-size:6px!important;overflow:hidden!important}
+ body.arena-battle-active .arena-log-entry{display:flex!important;padding:1px 2px!important;gap:4px!important}
+ body.arena-battle-active .arena-log-entry>div{display:block!important}
+ body.arena-battle-active .arena-log-entry b{font-size:6px!important}
+ body.arena-battle-active .arena-log-entry small{font-size:6px!important}
+ body.arena-battle-active .arena-round-track{margin:0!important;gap:3px!important}
+ body.arena-battle-active .arena-round-track span{padding:1px 4px!important;font-size:6px!important}
+ body.arena-battle-active .arena-battle-controls{display:flex!important;justify-content:space-between!important;gap:6px!important}
+ body.arena-battle-active .arena-switch-pokemon,body.arena-battle-active .arena-retreat{padding:4px 7px!important;font-size:7px!important;min-height:25px!important}
+}
+@media(max-width:380px){body.arena-battle-active .arena-duel-platform{grid-template-columns:68px minmax(0,1fr)!important}body.arena-battle-active .arena-duel-platform .arena-fighter-image{height:64px!important}body.arena-battle-active .arena-move-card{min-height:45px!important}body.arena-battle-active .arena-battle-log{display:none!important}}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button><button data-view="arena"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.2 7l4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.3 2.2.8-4.7-3.4-3.3L9.8 7z"/><path d="M4 17.5c2.1 2.1 4.8 3.2 8 3.2s5.9-1.1 8-3.2M6.5 18.5l-2.8 2M17.5 18.5l2.8 2"/></svg></span><span>Arena</span></button><button data-view="store"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 12h-15zM5 9l2-6h10l2 6M9 13v4M15 13v4"/></svg></span><span>Tienda</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -3149,10 +3226,29 @@ function openPaymentChoice(kind,id,isRegrade=false){let price;if(kind==='pack'){
 function completeGamePayment(currency,amount){if(currency==='coins'){if(walletCoins<amount){toast('No tienes monedas suficientes. Visita la tienda.');return}walletCoins-=amount}else if(!TEST_INFINITE_TICKETS){if(walletTickets<amount){toast('No tienes tickets suficientes.');return}walletTickets-=amount}saveDigitalGame();$('paymentChoice').classList.remove('open');$('paymentChoice').setAttribute('aria-hidden','true');const action=pendingPaymentAction;pendingPaymentAction=null;if(action)action()}
 function closePaymentChoice(){$('paymentChoice').classList.remove('open');$('paymentChoice').setAttribute('aria-hidden','true');pendingPaymentAction=null}
 function renderStore(){const el=$('coinStoreGrid');if(!el)return;const packs=[{coins:200,price:'1,99 €',name:'Bolsa inicial'},{coins:650,price:'4,99 €',name:'Bolsa aventurera'},{coins:1500,price:'9,99 €',name:'Bolsa premium'},{coins:3500,price:'19,99 €',name:'Caja de monedas'},{coins:8000,price:'39,99 €',name:'Gran reserva'},{coins:18000,price:'79,99 €',name:'Tesoro CARDWISE'}];el.innerHTML=packs.map((p,i)=>'<article class="coin-pack-card '+(i===2?'featured':'')+'"><div class="coin-pack-art">◈<span>✦</span></div><small>'+p.name+'</small><strong>'+p.coins.toLocaleString('es-ES')+' monedas</strong><b>'+p.price+'</b><button type="button" data-demo-buy="'+p.coins+'">Comprar</button></article>').join('');el.querySelectorAll('[data-demo-buy]').forEach(b=>b.onclick=()=>toast('Tienda de demostración: los pagos reales todavía no están activados. No se ha realizado ningún cargo.'))}
-function freePacksUsed(){return freePackClaim===localDay()?Math.max(0,Number(read('cw_free_pack_count',0))||0):0}
+function dailyQuotaRead(){
+ const today=localDay(),saved=read('cw_daily_quota_v2',null);
+ if(saved&&saved.day===today)return {day:today,freePacks:Math.max(0,Math.min(3,Number(saved.freePacks)||0)),wheelUsed:!!saved.wheelUsed};
+ const legacyFree=freePackClaim===today?Math.max(0,Math.min(3,Number(read('cw_free_pack_count',0))||0)):0;
+ const legacyWheel=wheelClaim===today;
+ const migrated={day:today,freePacks:legacyFree,wheelUsed:legacyWheel};
+ safeStorageSet('cw_daily_quota_v2',JSON.stringify(migrated));
+ return migrated;
+}
+function dailyQuotaWrite(next){
+ const state={day:localDay(),freePacks:Math.max(0,Math.min(3,Number(next.freePacks)||0)),wheelUsed:!!next.wheelUsed};
+ safeStorageSet('cw_daily_quota_v2',JSON.stringify(state));
+ freePackClaim=state.day;wheelClaim=state.wheelUsed?state.day:'';
+ safeStorageSet('cw_free_pack_day',state.day);safeStorageSet('cw_free_pack_count',String(state.freePacks));
+ safeStorageSet('cw_wheel_day',state.wheelUsed?state.day:'');
+ return state;
+}
+function freePacksUsed(){return dailyQuotaRead().freePacks}
 function dailyFreeRemaining(){return Math.max(0,3-freePacksUsed())}
 function canOpenFreePack(){return dailyFreeRemaining()>0}
-function registerFreePackOpening(){const used=freePacksUsed()+1;freePackClaim=localDay();safeStorageSet('cw_free_pack_day',freePackClaim);safeStorageSet('cw_free_pack_count',String(used));}
+function registerFreePackOpening(){const state=dailyQuotaRead();if(state.freePacks>=3)return false;state.freePacks++;dailyQuotaWrite(state);return true}
+function dailyWheelUsed(){return dailyQuotaRead().wheelUsed}
+function registerDailyWheelUse(){const state=dailyQuotaRead();if(state.wheelUsed)return false;state.wheelUsed=true;dailyQuotaWrite(state);return true}
 let packPage=1;const PACKS_PER_PAGE=10;
 function packArtworkCandidates(set){
  const rawId=String(set?.id||'').toLowerCase().trim(),id=rawId.replace(/^([a-z]+)0+(\d)/,'$1$2').replace(/\./g,'pt').replace(/[^a-z0-9]/g,'');
@@ -3314,7 +3410,7 @@ function renderDailyTicketChallenge(){
  root.querySelectorAll('[data-arena-move]').forEach(btn=>btn.onclick=()=>resolveArenaAction('attack',Number(btn.dataset.arenaMove)));
  root.querySelectorAll('[data-arena-action]').forEach(btn=>btn.onclick=()=>resolveArenaAction(btn.dataset.arenaAction));
  root.querySelector('#arenaSwitchPokemon')?.addEventListener('click',()=>{if(arenaState.busy||arenaState.phase!=='battle')return;const next=(Number(arenaState.playerActiveIndex||0)+1)%arenaState.team.length;if(next===arenaState.playerActiveIndex)return;const incoming=arenaState.team[next];if(!window.confirm('¿Quieres cambiar a '+(incoming.name||'este Pokémon')+'? Perderás los PS restantes del Pokémon que está luchando y el rival aprovechará el cambio para atacar.'))return;arenaState.busy=true;const button=root.querySelector('#arenaSwitchPokemon');if(button)button.disabled=true;arenaState.playerActiveIndex=next;arenaState.playerActiveCard=incoming;arenaState.playerHp=arenaCardHp(incoming);arenaState.enemyIntent=null;arenaState.focused=false;arenaState.turnLog.push({side:'player',icon:'🔄',label:'CAMBIO DE POKÉMON',text:'Entra '+(incoming.name||'tu Pokémon')+'.'});arenaState.busy=false;renderDailyTicketChallenge()});
- root.querySelector('#arenaRetreat')?.addEventListener('click',()=>{arenaState={phase:'team'};renderDailyTicketChallenge()});
+ root.querySelector('#arenaRetreat')?.addEventListener('click',()=>{if(arenaState.busy)return;if(!window.confirm('¿Seguro que quieres abandonar el combate? Perderás el progreso de este duelo y no recibirás recompensa por esta partida.'))return;arenaState={phase:'team',round:0,playerWins:0,enemyWins:0,playerHp:100,enemyHp:100,team:[],opponents:[],rival:'',difficulty:0};renderDailyTicketChallenge()});
 }
 function advanceArenaRound(){
  if(arenaState.playerWins>=2||arenaState.enemyWins>=2||arenaState.round>=2){arenaState.busy=false;arenaState.phase='result';renderDailyTicketChallenge();return}
@@ -3326,7 +3422,7 @@ function advanceArenaRound(){
 function renderPacks(){
  const box=$('packShop'),free=$('freePackShop');if(!box||!free)return;updateWallet();
  const status=$('dailyPacksStatus');if(status)status.textContent=dailyFreeRemaining()+' de 3 sobres gratuitos disponibles hoy · consigue tickets jugando y en la ruleta';
- const wheel=$('dailyWheelBtn');if(wheel){const ready=wheelClaim!==localDay();wheel.disabled=!ready;wheel.innerHTML=ready?'<span class="wheel-cta-icon">🎡</span><span class="wheel-cta-copy"><b>Gira la ruleta</b><small>Prueba suerte y gana tickets</small></span><span class="wheel-cta-arrow">→</span>':'<span class="wheel-cta-icon">✓</span><span class="wheel-cta-copy"><b>Premio conseguido</b><small>Vuelve mañana para otra tirada</small></span>'}
+ const wheel=$('dailyWheelBtn');if(wheel){const ready=!dailyWheelUsed();wheel.disabled=!ready;wheel.innerHTML=ready?'<span class="wheel-cta-icon">🎡</span><span class="wheel-cta-copy"><b>Gira la ruleta</b><small>Prueba suerte y gana tickets</small></span><span class="wheel-cta-arrow">→</span>':'<span class="wheel-cta-icon">✓</span><span class="wheel-cta-copy"><b>Premio conseguido</b><small>Vuelve mañana para otra tirada</small></span>'}
  const freeRemaining=dailyFreeRemaining();
  free.innerHTML='<article class="free-pack-card reward-free-action"><div class="free-pack-visual booster-illustration"><span class="free-pack-orbit"></span><div class="booster-shine"></div><img src="logo.png" alt="CARDWISE"><i>CARDWISE</i><b>SOBRE DIARIO</b><em>5 CARTAS</em><span class="booster-bottom">EDICIÓN ESPECIAL</span></div><div class="free-pack-copy"><small>REGALO DIARIO</small><strong>Sobre gratuito · '+freeRemaining+'/3</strong><span>'+(freeRemaining?'Cinco cartas para descubrir y añadir a tu álbum.':'Has utilizado tus tres sobres gratuitos de hoy. Vuelve mañana.')+'</span><button class="reward-pill" data-open-pack="__cardwise_random__" '+(freeRemaining?'':'disabled')+'>'+(freeRemaining?'Abrir sobre':'Límite diario alcanzado')+' <span>✦</span></button></div></article>'+(wheelPackCredits?'<article class="free-pack-card wheel-prize-pack"><div class="free-pack-visual prize-visual"><span class="free-pack-orbit"></span><img src="logo.png" alt="CARDWISE"><i>CARDWISE</i><b>SOBRE PREMIO</b><em>5 CARTAS</em></div><div class="free-pack-copy"><small>PREMIO DE RULETA · ×'+wheelPackCredits+'</small><strong>Sobre especial</strong><span>Un sobre extra para tu colección.</span><button class="reward-pill" data-open-wheel-pack="1">Abrir sobre <span>✦</span></button></div></article>':'');
  free.querySelector('[data-open-pack]').onclick=()=>{if(!canOpenFreePack()){toast('Has abierto los tres sobres gratuitos de hoy. Vuelve mañana.');return}openDigitalPackContents('__cardwise_random__',true)};
@@ -3348,22 +3444,22 @@ function renderPacks(){
 $('packSearch')?.addEventListener('input',e=>{packSearchQuery=e.target.value.trim();packPage=1;renderPacks()});
 $('clearPackSearch')?.addEventListener('click',()=>{packSearchQuery='';$('packSearch').value='';packPage=1;renderPacks();$('packSearch').focus()});
 
-function openWheel(){if(wheelClaim===localDay()){toast('Ya has girado hoy. Vuelve mañana a las 00:00.');return}$('wheelRewardPopup')?.classList.remove('open');$('wheelRewardPopup')?.setAttribute('aria-hidden','true');$('wheelSpinBtn').disabled=false;$('wheelSpinBtn').textContent='Girar ruleta';$('wheelResult').textContent='Tu premio te espera';$('wheelDisc').style.transition='none';$('wheelDisc').style.transform='rotate(0deg)';void $('wheelDisc').offsetWidth;$('wheelDisc').style.transition='transform 5.2s cubic-bezier(.12,.75,.12,1)';$('wheelOverlay').classList.add('open');$('wheelOverlay').setAttribute('aria-hidden','false');renderWheelSegments()}
+function openWheel(){if(dailyWheelUsed()){toast('Ya has girado hoy. Vuelve mañana a las 00:00.');renderPacks();return}$('wheelRewardPopup')?.classList.remove('open');$('wheelRewardPopup')?.setAttribute('aria-hidden','true');$('wheelSpinBtn').disabled=false;$('wheelSpinBtn').textContent='Girar ruleta';$('wheelResult').textContent='Tu premio te espera';$('wheelDisc').style.transition='none';$('wheelDisc').style.transform='rotate(0deg)';void $('wheelDisc').offsetWidth;$('wheelDisc').style.transition='transform 5.2s cubic-bezier(.12,.75,.12,1)';$('wheelOverlay').classList.add('open');$('wheelOverlay').setAttribute('aria-hidden','false');renderWheelSegments()}
 function closeWheel(){$('wheelOverlay').classList.remove('open');$('wheelOverlay').setAttribute('aria-hidden','true');$('wheelRewardPopup')?.classList.remove('open');$('wheelRewardPopup')?.setAttribute('aria-hidden','true')}
 $('dailyWheelBtn').onclick=openWheel;$('wheelClose').onclick=closeWheel;$('wheelRewardOk').onclick=()=>{ $('wheelRewardPopup').classList.remove('open');$('wheelRewardPopup').setAttribute('aria-hidden','true');closeWheel()};
 const wheelPrizes=[{label:'2',tickets:2,weight:20},{label:'5',tickets:5,weight:18},{label:'10',tickets:10,weight:16},{label:'20',tickets:20,weight:14},{label:'50',tickets:50,weight:10},{label:'100',tickets:100,weight:8},{label:'250',tickets:250,weight:6},{label:'500',tickets:500,weight:3},{label:'1.000',tickets:1000,weight:2},{label:'2.500',tickets:2500,weight:1.5},{label:'5.000',tickets:5000,weight:1},{label:'SOBRE',packs:1,weight:.5}];
 function renderWheelSegments(){const disc=$('wheelDisc');if(!disc)return;const size=disc.clientWidth||330,radius=size*.34;disc.style.background='conic-gradient('+wheelPrizes.map((p,i)=>{const step=360/wheelPrizes.length,a=i*step,b=a+step,color=i%2?'#b98d50':'#294968';return color+' '+a+'deg '+b+'deg'}).join(',')+')';disc.innerHTML=wheelPrizes.map((p,i)=>{const angle=i*(360/wheelPrizes.length)+(180/wheelPrizes.length);return '<span class="wheel-label" style="left:50%;top:50%;transform:translate(-50%,-50%) rotate('+angle+'deg) translateY(-'+radius+'px) rotate(-'+angle+'deg)">'+(p.packs?'🎁 SOBRE':p.label+' 🎟')+'</span>'}).join('')}
 function openWheel(){if(wheelClaim===localDay()){toast('Ya has girado hoy. Vuelve mañana a las 00:00.');return}$('wheelRewardPopup')?.classList.remove('open');$('wheelRewardPopup')?.setAttribute('aria-hidden','true');$('wheelSpinBtn').disabled=false;$('wheelSpinBtn').textContent='Girar ruleta';$('wheelResult').textContent='Tu premio te espera';$('wheelDisc').style.transition='none';$('wheelDisc').style.transform='rotate(0deg)';void $('wheelDisc').offsetWidth;$('wheelDisc').style.transition='transform 5.2s cubic-bezier(.12,.75,.12,1)';$('wheelOverlay').classList.add('open');$('wheelOverlay').setAttribute('aria-hidden','false');renderWheelSegments()}
 function closeWheel(){$('wheelOverlay').classList.remove('open');$('wheelOverlay').setAttribute('aria-hidden','true');$('wheelRewardPopup')?.classList.remove('open');$('wheelRewardPopup')?.setAttribute('aria-hidden','true')}
-let wheelSoundTimer=null;let renderedDay=localDay();setInterval(()=>{const today=localDay();if(today!==renderedDay){renderedDay=today;renderPacks();}},30000);
+let wheelSoundTimer=null;let renderedDay=localDay();dailyQuotaRead();setInterval(()=>{const today=localDay();if(today!==renderedDay){renderedDay=today;dailyQuotaWrite({freePacks:0,wheelUsed:false});renderPacks()}else{const state=dailyQuotaRead();freePackClaim=state.day;wheelClaim=state.wheelUsed?state.day:''}},15000);
 $('wheelSpinBtn').onclick=()=>{
- if(wheelSpinning||wheelClaim===localDay())return;
+ if(wheelSpinning||dailyWheelUsed())return;
  wheelSpinning=true;$('wheelSpinBtn').disabled=true;playCardwiseSound('open');if(wheelSoundTimer)clearInterval(wheelSoundTimer);wheelSoundTimer=setInterval(()=>playCardwiseSound('wheel-tick'),145);
  let roll=Math.random()*100,prizeIndex=wheelPrizes.length-1;
  for(let i=0;i<wheelPrizes.length;i++){roll-=wheelPrizes[i].weight;if(roll<=0){prizeIndex=i;break}}
  const prize=wheelPrizes[prizeIndex],target=360*7-(360/wheelPrizes.length)*prizeIndex-(360/wheelPrizes.length/2);
  const disc=$('wheelDisc');disc.style.transition='transform 5.2s cubic-bezier(.12,.75,.12,1)';disc.style.transform='rotate('+target+'deg)';
- setTimeout(()=>{if(wheelSoundTimer){clearInterval(wheelSoundTimer);wheelSoundTimer=null}playCardwiseSound('wheel-win');let rewardTitle,rewardDescription;if(prize.packs){wheelPackCredits+=prize.packs;rewardTitle='¡Sobre especial!';rewardDescription='Has conseguido 1 sobre especial para abrir cuando quieras.'}else{walletTickets+=prize.tickets;rewardTitle='¡+'+prize.tickets+' tickets!';rewardDescription='Has conseguido '+prize.tickets+' tickets para tu colección.'}$('wheelResult').textContent=rewardTitle;wheelClaim=localDay();safeStorageSet('cw_wheel_day',wheelClaim);saveDigitalGame();renderPacks();$('wheelSpinBtn').textContent='Premio conseguido';wheelSpinning=false;$('wheelRewardTitle').textContent=rewardTitle;$('wheelRewardDescription').textContent=rewardDescription;$('wheelRewardPopup').classList.add('open');$('wheelRewardPopup').setAttribute('aria-hidden','false');},5300);
+ setTimeout(()=>{if(wheelSoundTimer){clearInterval(wheelSoundTimer);wheelSoundTimer=null}playCardwiseSound('wheel-win');let rewardTitle,rewardDescription;if(prize.packs){wheelPackCredits+=prize.packs;rewardTitle='¡Sobre especial!';rewardDescription='Has conseguido 1 sobre especial para abrir cuando quieras.'}else{walletTickets+=prize.tickets;rewardTitle='¡+'+prize.tickets+' tickets!';rewardDescription='Has conseguido '+prize.tickets+' tickets para tu colección.'}$('wheelResult').textContent=rewardTitle;if(!registerDailyWheelUse()){wheelSpinning=false;renderPacks();return}saveDigitalGame();renderPacks();$('wheelSpinBtn').textContent='Premio conseguido';wheelSpinning=false;$('wheelRewardTitle').textContent=rewardTitle;$('wheelRewardDescription').textContent=rewardDescription;$('wheelRewardPopup').classList.add('open');$('wheelRewardPopup').setAttribute('aria-hidden','false');},5300);
 };
 
 async function preloadCardArtwork(cards){
@@ -3486,7 +3582,7 @@ async function openDigitalPackContents(setId,isFree){
    const st=card.__set||card.set||set,id=card.id||st.id+'-'+card.localId,isNew=!seen.has(id);seen.add(id);
    return {copyId:'digital_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),cardId:id,isNew,setTotal:st.cardCount?.total||st.cardCount?.official||0,name:localName(card.name)||'Carta Pokémon',number:card.localId||'',setName:localName(st.name||set.name),setId:st.id||set.id,image:card.image?imgUrl(card):'',hp:card.hp||card.hitPoints||null,types:Array.isArray(card.types)?card.types.map(localName):(card.types?[localName(card.types)]:[]),typeSource:Array.isArray(card.types)&&card.types.length?'tcgdex':'unresolved',category:card.category||'',nameEn:card.nameEn||'',rarity:localName(card.rarity)||'Rareza no indicada',rarityRaw:card.rarity||'',rarityTier:cardRevealTier({...card,setId:st.id||set.id,setName:localName(st.name||set.name),number:card.localId||'',nameEn:card.nameEn||card.name}),isHolo:!!(card.variants?.holo||(Array.isArray(card.variants_detailed)&&card.variants_detailed.some(v=>normalizeCardRarity(v.type)==='holo'))),grade:'',obtained:new Date().toISOString()};
   }).sort((x,y)=>{const rank=card=>({common:0,rare:1,ultra:2,legendary:3,mythic:4}[card.rarityTier||cardRevealTier(card)]??0);return rank(x)-rank(y)});
-  digitalAlbum.unshift(...pulls);lastPackPulls=pulls;if(isFree)registerFreePackOpening();saveDigitalGame();
+  digitalAlbum.unshift(...pulls);lastPackPulls=pulls;if(isFree&&!registerFreePackOpening()){digitalAlbum.splice(0,pulls.length);throw Error('Has alcanzado el límite de tres sobres gratuitos de hoy.')}saveDigitalGame();
   showPackReveal(set.name,pulls,{random,set,setId:set.id});
  }catch(error){
   console.error('CARDWISE pack opening failed',error);
