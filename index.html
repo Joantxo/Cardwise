@@ -2022,7 +2022,7 @@ async function resolvePokemonTypes(card){
  return card.types;
 }
 function imgUrl(c,size='high.png'){if(!c?.image)return '';let x=String(c.image);if(c.game==='Topps'||/\.(png|jpe?g|webp)(?:[?#]|$)/i.test(x))return x;return x+'/'+size}
-function imgTag(c,cls=''){const url=imgUrl(c);return url?'<img class="'+cls+'" loading="lazy" decoding="async" src="'+esc(url)+'" alt="'+esc(localName(c.name)||'Carta')+'" onerror="(function(img){var u=img.currentSrc||img.src;var base=u.replace(/\\/(high|low)\\.(png|webp|jpe?g)(?=([?#]|$))/i,'');var tries=[base+'/high.webp',base+'/low.png',base+'/low.webp'];var n=Number(img.dataset.fallbackIndex||0);if(n<tries.length){img.dataset.fallbackIndex=String(n+1);img.src=tries[n]}else{img.style.display='none';var p=img.parentElement;var f=p&&p.querySelector('.noart');if(f)f.classList.remove('hidden')}})(this)"':''}
+function imgTag(c,cls=''){const url=imgUrl(c);return url?`<img class="${cls}" loading="lazy" decoding="async" src="${esc(url)}" alt="${esc(localName(c.name)||'Carta')}" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src=this.src.replace('high.png','high.webp')}else if(this.dataset.fallback==='1'){this.dataset.fallback='2';this.src=this.src.replace('high.webp','low.png')}else if(this.dataset.fallback==='2'){this.dataset.fallback='3';this.src=this.src.replace('low.png','low.webp')}else{this.style.display='none';var n=this.parentElement.querySelector('.noart');if(n)n.classList.remove('hidden')}">` : ''}
 function setArtCandidates(set){
  const variants=value=>{
   if(!value)return[];
