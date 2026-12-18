@@ -3266,6 +3266,83 @@ body.pack-scroll-locked{touch-action:pan-x pan-y}
  body.arena-battle-active .arena-slot.filled .arena-fighter-card{max-width:210px!important;margin:0 auto!important}
 }
 
+
+
+/* CARDWISE sizing correction: enlarge the certified slab proportionally and stack graded-card actions below it. */
+/* Newly graded result: increase the slab as a whole (both width and height), preserving its proportions. */
+#gradeFlowContent:has(.grade-slab-scene){width:min(100%,760px)!important;max-width:760px!important}
+.grade-flow-panel #gradeFlowContent{width:min(100%,760px)!important;max-width:760px!important}
+.grade-flow-panel .grade-flow-kicker{margin-bottom:10px!important}
+.grade-flow-panel .grade-flow-title{margin:4px 0 6px!important}
+.grade-flow-panel .grade-flow-sub{margin-bottom:10px!important}
+.grade-slab-scene{width:100%!important;height:84dvh!important;min-height:0!important;max-height:900px!important;padding:4px!important;display:grid!important;place-items:center!important}
+.grade-slab-scene>.grade-slab{width:min(520px,94vw)!important;height:min(80dvh,840px)!important;max-width:520px!important;max-height:840px!important;min-height:0!important;aspect-ratio:0.619!important}
+.grade-slab-scene>.grade-slab>.grade-slab-front{inset:7px!important}
+.grade-slab-scene .grade-slab-top{flex:0 0 60px!important;height:60px!important;min-height:60px!important}
+.grade-slab-scene .grade-slab-id{font-size:clamp(9px,1.7vw,12px)!important;padding:6px 3px!important}
+.grade-slab-scene .grade-slab-meta{font-size:clamp(8px,1.35vw,10px)!important;padding:3px 2px!important}
+.grade-slab-scene .grade-slab-window{flex:1 1 0!important;min-height:0!important;margin:4px 0!important}
+.grade-slab-scene .grade-slab-window img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important}
+.grade-slab-scene .grade-slab-footer{font-size:clamp(7px,1.1vw,9px)!important;padding:7px 3px!important}
+.grade-slab-scene .grade-slab-label-grade b{font-size:clamp(26px,4.6vw,36px)!important}
+.grade-flow-panel .grade-continue{margin-top:8px!important}
+@media(max-height:700px){
+ .grade-slab-scene{height:80dvh!important}
+ .grade-slab-scene>.grade-slab{height:76dvh!important}
+}
+@media(max-width:430px){
+ .grade-flow-panel{padding:calc(env(safe-area-inset-top) + 12px) 8px calc(env(safe-area-inset-bottom) + 12px)!important}
+ .grade-flow-panel .grade-flow-kicker{font-size:8px!important;letter-spacing:2px!important}
+ .grade-flow-panel .grade-flow-title{font-size:19px!important}
+ .grade-flow-panel .grade-flow-sub{font-size:10px!important}
+ .grade-slab-scene{height:82dvh!important}
+ .grade-slab-scene>.grade-slab{width:min(94vw,390px)!important;height:78dvh!important}
+}
+
+/* Graded cards in the Grading section: give the slab its own full row; details and compact actions sit underneath. */
+.graded-slab-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important;gap:14px!important}
+.graded-slab-tile{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;min-height:0!important;height:auto!important;padding:14px!important;overflow:visible!important}
+.graded-slab-tile .graded-slab-mini-wrap{width:100%!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:2px 0 6px!important}
+.graded-slab-tile .grade-slab-mini{width:min(210px,68vw)!important;max-width:210px!important;height:auto!important;min-height:0!important;aspect-ratio:.625!important;padding:5px!important;flex:0 0 auto!important}
+.graded-slab-tile .grade-slab-mini .grade-slab-front{inset:3px!important;padding:5px!important}
+.graded-slab-tile .grade-slab-mini .grade-slab-top{flex:0 0 34px!important;height:34px!important;min-height:34px!important}
+.graded-slab-tile .grade-slab-mini .grade-slab-brand{font-size:7px!important}
+.graded-slab-tile .grade-slab-mini .grade-brand-mark{width:18px!important;height:18px!important;font-size:9px!important}
+.graded-slab-tile .grade-slab-mini .grade-slab-brand small{font-size:4px!important}
+.graded-slab-tile .grade-slab-mini .grade-slab-label-grade b{font-size:18px!important}
+.graded-slab-tile .grade-slab-mini .grade-slab-label-grade small{font-size:5px!important}
+.graded-slab-tile .grade-slab-mini .grade-slab-id{font-size:7px!important;line-height:1.15!important;padding:4px 2px!important}
+.graded-slab-tile .grade-slab-mini .grade-slab-meta{font-size:5px!important;line-height:1.15!important;padding:2px!important}
+.graded-slab-tile .grade-slab-mini .grade-slab-window{flex:1 1 0!important;min-height:0!important;height:auto!important;margin:3px 0!important;padding:0!important;display:flex!important;overflow:hidden!important}
+.graded-slab-tile .grade-slab-mini .grade-slab-window img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
+.graded-slab-tile .grade-slab-mini .grade-slab-footer{font-size:5px!important;line-height:1!important;padding:4px 2px 2px!important}
+.graded-slab-tile .grade-slab-mini .grade-slab-footer b,.graded-slab-tile .grade-slab-mini .grade-slab-footer span{font-size:5px!important;line-height:1!important}
+.graded-slab-tile-info{width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;text-align:center!important;padding:2px 4px 0!important}
+.graded-slab-tile-info>b{font-size:14px!important;line-height:1.25!important}
+.graded-slab-tile-info>small{font-size:10px!important;line-height:1.3!important;margin:0!important}
+.graded-slab-tile-grade{justify-content:center!important;gap:8px!important;margin-top:3px!important}
+.graded-slab-tile-grade strong{font-size:21px!important}
+.graded-slab-tile-value{font-size:10px!important;margin:1px 0 2px!important}
+.graded-slab-tile-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;width:100%!important;margin:4px 0 0!important}
+.graded-slab-tile-actions .btn{width:100%!important;min-width:0!important;min-height:30px!important;padding:6px 8px!important;font-size:9px!important;line-height:1.1!important;border-radius:9px!important}
+@media(max-width:430px){
+ .graded-slab-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .graded-slab-tile{padding:9px!important;gap:6px!important}
+ .graded-slab-tile .grade-slab-mini{width:min(100%,180px)!important;max-width:180px!important}
+ .graded-slab-tile .grade-slab-mini .grade-slab-top{flex-basis:30px!important;height:30px!important;min-height:30px!important}
+ .graded-slab-tile .grade-slab-mini .grade-slab-id{font-size:6px!important}
+ .graded-slab-tile .grade-slab-mini .grade-slab-meta{font-size:4.5px!important}
+ .graded-slab-tile-info>b{font-size:12px!important}
+ .graded-slab-tile-info>small{font-size:8px!important}
+ .graded-slab-tile-actions{gap:5px!important}
+ .graded-slab-tile-actions .btn{font-size:8px!important;padding:6px 3px!important}
+}
+@media(max-width:340px){
+ .graded-slab-grid{grid-template-columns:minmax(0,1fr)!important}
+ .graded-slab-tile .grade-slab-mini{width:min(100%,190px)!important;max-width:190px!important}
+ .graded-slab-tile-actions .btn{font-size:9px!important}
+}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button><button data-view="arena"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.2 7l4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.3 2.2.8-4.7-3.4-3.3L9.8 7z"/><path d="M4 17.5c2.1 2.1 4.8 3.2 8 3.2s5.9-1.1 8-3.2M6.5 18.5l-2.8 2M17.5 18.5l2.8 2"/></svg></span><span>Arena</span></button><button data-view="store"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 12h-15zM5 9l2-6h10l2 6M9 13v4M15 13v4"/></svg></span><span>Tienda</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
