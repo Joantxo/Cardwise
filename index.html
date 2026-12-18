@@ -2555,6 +2555,49 @@ body.arena-battle-active .arena-fighter-card.arena-guarding{filter:drop-shadow(0
  body.arena-battle-active .arena-duel-stage:before,
  body.arena-battle-active .arena-fighter-card{animation:none!important}
 }
+
+/* Stadium visual overhaul: open battlefield, natural grass, stands and stadium architecture */
+body.arena-battle-active .arena-duel-stage{
+ background:
+  linear-gradient(180deg,#101d31 0%,#1b3043 16%,transparent 31%),
+  radial-gradient(ellipse at 50% 70%,#76a85a 0%,#477b43 34%,#28583e 68%,#183b36 100%)!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+body.arena-battle-active .arena-duel-stage:before{
+ inset:0!important;z-index:0!important;
+ background:
+  linear-gradient(180deg,#0b1725 0 12%,#253b4b 12% 18%,transparent 33%),
+  repeating-linear-gradient(90deg,transparent 0 48px,#e6e2b51c 49px 51px),
+  repeating-linear-gradient(0deg,transparent 0 42px,#e6e2b512 43px 45px),
+  radial-gradient(ellipse at 50% 54%,#9ecb6a55,transparent 55%),
+  linear-gradient(180deg,#284a45,#4c8246 50%,#234b39)!important;
+ animation:arenaFieldLight 7s ease-in-out infinite alternate!important;
+}
+body.arena-battle-active .arena-duel-stage:after{
+ inset:18% 5% 7%!important;z-index:1!important;left:5%!important;right:5%!important;top:24%!important;bottom:7%!important;
+ border:3px solid #e8dfb4aa!important;border-radius:8px!important;
+ background:
+  linear-gradient(90deg,transparent 49.6%,#f2e7c8aa 49.8% 50.2%,transparent 50.4%),
+  radial-gradient(ellipse at center,transparent 0 23%,#f2e7c888 23.3% 23.8%,transparent 24.2%),
+  linear-gradient(180deg,#75a65a22,#315e3c33)!important;
+ box-shadow:inset 0 0 0 5px #1e493b55,0 0 0 1px #0a251e!important;
+ transform:none!important;border-radius:18px!important;pointer-events:none!important;
+}
+body.arena-battle-active .arena-stadium-lights{z-index:0!important;inset:0!important;background:radial-gradient(ellipse at 7% 8%,#fff5cf88,transparent 20%),radial-gradient(ellipse at 93% 8%,#fff5cf88,transparent 20%),linear-gradient(180deg,#142438aa,transparent 42%)!important}
+body.arena-battle-active .arena-stadium-crowd{z-index:1!important;top:9%!important;height:22%!important;opacity:.8!important;background:repeating-linear-gradient(90deg,#d9e2e522 0 3px,transparent 3px 8px),linear-gradient(180deg,#15283b,#253d48 65%,transparent)!important;clip-path:polygon(0 0,100% 0,100% 65%,50% 100%,0 65%)!important}
+body.arena-battle-active .arena-duel-platform{z-index:3!important;border:0!important;border-radius:12px!important;background:linear-gradient(145deg,#132b34dd,#1d392fdd)!important;box-shadow:0 10px 24px #071a16aa!important}
+body.arena-battle-active .arena-duel-platform:before{display:none!important}
+body.arena-battle-active .arena-duel-platform .arena-fighter-card{border:2px solid #e5d7a8!important;box-shadow:0 8px 20px #06170f99!important}
+body.arena-battle-active .arena-platform-hp>i{background:#17261d!important}
+body.arena-battle-active .arena-platform-hp>i em{background:linear-gradient(90deg,#8fc65b,#d8ee8b)!important;box-shadow:0 0 10px #a5e66c!important}
+body.arena-battle-active .arena-stage-ribbon{z-index:4!important;color:#f7e9bf!important;text-shadow:0 2px 4px #071a20!important}
+body.arena-battle-active .arena-fighter-card.arena-lunge{animation:arenaImpactLunge .72s cubic-bezier(.2,.8,.2,1) both!important;z-index:8!important}
+body.arena-battle-active .enemy-platform .arena-fighter-card.arena-lunge{animation:arenaEnemyImpactLunge .72s cubic-bezier(.2,.8,.2,1) both!important}
+body.arena-battle-active .arena-fighter-card.arena-hit{animation:arenaHitReaction .55s ease!important}
+@keyframes arenaFieldLight{from{filter:brightness(.92)}to{filter:brightness(1.12)}}
+@keyframes arenaImpactLunge{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-28px) scale(1.09);filter:drop-shadow(0 0 18px #fff0a8)}65%{transform:translateY(-15px) scale(1.04)}100%{transform:translateY(0) scale(1)}}
+@keyframes arenaEnemyImpactLunge{0%{transform:translateY(0) scale(1)}40%{transform:translateY(28px) scale(1.09);filter:drop-shadow(0 0 18px #ffbd83)}65%{transform:translateY(15px) scale(1.04)}100%{transform:translateY(0) scale(1)}}
+@keyframes arenaHitReaction{0%,100%{translate:0 0;filter:none}20%{translate:-9px 0;filter:brightness(2.2)}45%{translate:8px 0;filter:brightness(.7)}70%{translate:-3px 0;filter:brightness(1.4)}}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button><button data-view="arena"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.2 7l4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.3 2.2.8-4.7-3.4-3.3L9.8 7z"/><path d="M4 17.5c2.1 2.1 4.8 3.2 8 3.2s5.9-1.1 8-3.2M6.5 18.5l-2.8 2M17.5 18.5l2.8 2"/></svg></span><span>Arena</span></button><button data-view="store"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 12h-15zM5 9l2-6h10l2 6M9 13v4M15 13v4"/></svg></span><span>Tienda</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -2974,7 +3017,7 @@ function arenaPower(c){const tier=c?.rarityTier||cardRevealTier(c||{});return ({
 function arenaTypeWins(a,b){const wins={fire:['grass','metal'],water:['fire'],grass:['water'],electric:['water'],psychic:['fighting'],fighting:['dark','normal'],dark:['psychic'],metal:['ice','normal'],dragon:['dragon'],normal:[]};return (wins[a]||[]).includes(b)}
 function arenaTypeIcon(type){return ({fire:'🔥',water:'💧',grass:'🌿',electric:'⚡',psychic:'🔮',fighting:'🥊',dark:'🌑',metal:'⚙️',dragon:'🐉',normal:'👊',ice:'❄️'})[type]||'👊'}
 function arenaTypeEffect(attacker,defender){if(arenaTypeWins(attacker,defender))return 1.5;if(arenaTypeWins(defender,attacker))return .65;return 1}
-function arenaCardHp(c){const raw=c?.hp??c?.hitPoints??c?.health??c?.stats?.hp;const n=Number(String(raw??'').match(/\d+/)?.[0]);return Number.isFinite(n)&&n>0?Math.min(400,n):100+arenaPower(c)*5}
+function arenaCardHp(c){try{const raw=c?.hp??c?.hitPoints??c?.health??c?.stats?.hp;const n=Number(String(raw??'').match(/\d+/)?.[0]);if(Number.isFinite(n)&&n>0)return Math.min(400,n)}catch(e){}return 120}
 async function arenaLoadPrintedHp(cards){await Promise.all((cards||[]).map(async c=>{if(!c||Number(arenaCardHp(c))>0&&c.hp)return;try{const detail=await apiCard(c.cardId||c.id);const hp=detail?.hp??detail?.hitPoints;if(hp)c.hp=hp}catch(_){} }));}
 function arenaCurrentLeague(){const wins=Number(read('cw_arena_total_wins',0))||0;let idx=0;for(let i=0;i<arenaLeagues.length;i++)if(wins>=arenaLeagues[i].wins)idx=i;return idx}
 function arenaDailyCount(){return read('cw_arena_reward_day','')===localDay()?Number(read('cw_arena_reward_count',0))||0:0}
@@ -3012,7 +3055,7 @@ function renderDailyTicketChallenge(){
  const round=Math.min(2,arenaState.round),ally=arenaState.team[round],enemy=arenaState.opponents[round],league=arenaLeagues[arenaState.difficulty]||arenaLeagues[0];
  if(!ally||!enemy){arenaState.phase='result';renderDailyTicketChallenge();return}
  const pMax=arenaCardHp(ally),eMax=arenaCardHp(enemy);
- const moves=arenaMoves[arenaTypeForCard(ally)]||arenaMoves.normal;
+ const moves=(arenaMoves[arenaTypeForCard(ally)]||arenaMoves.normal).filter(m=>Array.isArray(m)&&m.length>=2&&Number.isFinite(Number(m[1])));
  const allyType=arenaTypeForCard(ally),enemyType=arenaTypeForCard(enemy),allyTypeIcon=arenaTypeIcon(allyType);
  const logMarkup=(arenaState.turnLog||[]).slice(-4).map(entry=>'<div class="arena-log-entry '+entry.side+'"><span>'+entry.icon+'</span><div><b>'+entry.label+'</b><small>'+entry.text+'</small></div></div>').join('');
  if(!arenaState.enemyIntent){const pool=arenaMoves[enemyType]||arenaMoves.normal;const ranked=pool.map(m=>({move:m,effect:arenaTypeEffect(enemyType,allyType)})).sort((a,b)=>b.move[1]*b.effect-a.move[1]*a.effect);const pick=arenaState.difficulty>=2&&Math.random()<.72?ranked[0]:pool[Math.floor(Math.random()*pool.length)];arenaState.enemyIntent=Array.isArray(pick)?pick:pick.move;}
@@ -3022,8 +3065,11 @@ function renderDailyTicketChallenge(){
   if(arenaState.busy||arenaState.phase!=='battle')return;
   arenaState.busy=true;
   root.querySelectorAll('[data-arena-move],[data-arena-action]').forEach(b=>b.disabled=true);
-  const move=action==='attack'?moves[index]:null;
-  const enemyMove=arenaState.enemyIntent||((arenaMoves[enemyType]||arenaMoves.normal)[0]);
+  const safeMoves=Array.isArray(moves)&&moves.length?moves:arenaMoves.normal;
+  const move=action==='attack'?safeMoves[index]:null;
+  if(action==='attack'&&(!move||!Number.isFinite(Number(move[1])))){arenaState.busy=false;root.querySelectorAll('[data-arena-move],[data-arena-action]').forEach(b=>b.disabled=false);toast('No se pudo cargar ese movimiento. Prueba otro ataque.');return}
+  const enemyPool=arenaMoves[enemyType]||arenaMoves.normal;
+  const enemyMove=Array.isArray(arenaState.enemyIntent)?arenaState.enemyIntent:(enemyPool[0]||arenaMoves.normal[0]);
   const playerEffect=arenaTypeEffect(allyType,enemyType),enemyEffect=arenaTypeEffect(enemyType,allyType);
   let damage=0,retaliation=Math.max(8,Math.round(enemyMove[1]*(.78+arenaState.difficulty*.075)*enemyEffect));
   if(action==='attack'){
