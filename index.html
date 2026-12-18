@@ -3246,8 +3246,8 @@ function cardwiseHeadliner(card){
  const setId=String(card.setId||card.__set?.id||card.set?.id||'').toLowerCase();
  const number=String(card.number||card.localId||'').replace(/^0+/,'');
  const id=String(card.id||card.cardId||'').toLowerCase();
- const setName=normalizeCardRarity(localName(card.setName||card.set?.name||card.expansion||''));
- const isBaseSet=/base set|base1/.test(setName+' '+setId+' '+id);
+ const headlinerSetName=normalizeCardRarity(localName(card.setName||card.set?.name||card.expansion||''));
+ const isBaseSet=/base set|base1/.test(headlinerSetName+' '+setId+' '+id);
  if(isBaseSet&&number==='4'&&name.includes('charizard'))return 'apex';
  if(isBaseSet&&number==='2'&&name.includes('blastoise'))return 'apex';
  if(isBaseSet&&number==='15'&&name.includes('venusaur'))return 'apex';
