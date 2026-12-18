@@ -2048,6 +2048,81 @@ body.arena-battle-active .arena-retreat{flex:0 0 auto;align-self:center;padding:
  .arena-stage-ribbon{font-size:8px!important}
 }
 
+
+/* ARENA REDESIGN — vertical stadium board inspired by the generated CARDWISE concept */
+.arena-duel-stage{
+ position:relative;isolation:isolate;display:flex!important;flex-direction:column;justify-content:space-between;align-items:center;
+ gap:0!important;height:clamp(570px,calc(100svh - 350px),720px);min-height:570px;margin:8px 0 15px;padding:17px 12px 19px;
+ overflow:hidden;border:1px solid #d6ad62;border-radius:25px;
+ background:
+  radial-gradient(ellipse at 50% 49%,#ffe4a51c 0,transparent 23%),
+  radial-gradient(ellipse at 10% 47%,#ff7b262d 0,transparent 34%),
+  radial-gradient(ellipse at 90% 47%,#238bff32 0,transparent 34%),
+  linear-gradient(180deg,#071a38 0%,#102b50 28%,#09182e 50%,#102b50 72%,#071a38 100%);
+ box-shadow:inset 0 0 65px #020817d9,0 16px 42px #0008;
+}
+.arena-duel-stage:before{
+ content:"";position:absolute;z-index:-2;inset:0;
+ background:
+  repeating-linear-gradient(90deg,transparent 0 24px,#9bbbe00b 25px 26px),
+  linear-gradient(180deg,transparent 0 8%,#d9b66d17 8.3%,transparent 9%,transparent 90%,#d9b66d1c 91%,transparent 92%);
+}
+.arena-duel-stage:after{
+ content:"";position:absolute;z-index:-1;left:-15%;right:-15%;top:43%;height:15%;
+ background:linear-gradient(90deg,transparent,#ff8b38a6 18%,#ffe5a4 43%,#e6f4ff 53%,#4bbcff 82%,transparent);
+ filter:blur(19px);opacity:.65;animation:arenaEnergyFlow 3.8s ease-in-out infinite alternate;
+}
+@keyframes arenaEnergyFlow{0%{transform:translateX(-4%) scaleX(.9);opacity:.35}100%{transform:translateX(4%) scaleX(1.08);opacity:.8}}
+.arena-stadium-lights{z-index:-1;inset:0;background:
+ radial-gradient(ellipse at 2% 12%,#fff5ceaa 0,transparent 15%),
+ radial-gradient(ellipse at 98% 12%,#fff5ceaa 0,transparent 15%),
+ radial-gradient(ellipse at 2% 90%,#65bfff66 0,transparent 17%),
+ radial-gradient(ellipse at 98% 90%,#ff994866 0,transparent 17%),
+ linear-gradient(110deg,transparent 12%,#ffe3a51c 15%,transparent 20%,transparent 80%,#ffe3a51c 85%,transparent 89%);
+ animation:arenaLights 3.6s ease-in-out infinite alternate;
+}
+.arena-stadium-crowd{top:0;height:100%;opacity:.42;clip-path:none;background:
+ repeating-linear-gradient(90deg,transparent 0 7px,#e6d9bd22 8px 9px,transparent 10px 15px),
+ linear-gradient(180deg,#a4c6ec2b,transparent 22%,transparent 76%,#a4c6ec20);}
+.arena-stage-ribbon{width:100%;position:relative;z-index:3;font-size:9px}
+.arena-duel-platform{width:min(84%,330px);min-height:0;padding:9px 12px 12px;gap:6px;border-radius:19px;
+ background:linear-gradient(145deg,#173b62f2,#09182df5);border:1px solid #e6c77e;
+ box-shadow:0 12px 28px #0009,inset 0 0 24px #65bfff1c;transform:none!important;
+}
+.arena-duel-platform:before{left:-8%;right:-8%;bottom:-12px;height:20px;border-color:#e8c879;
+ background:linear-gradient(90deg,#0b2542,#e6c879 50%,#0b2542);box-shadow:0 0 22px #55bfff66,0 10px 15px #000a}
+.enemy-platform{border-color:#f1a36f;background:linear-gradient(145deg,#4a2d42ed,#111b31f5);box-shadow:0 12px 28px #0009,inset 0 0 24px #ff8a551c}
+.enemy-platform:before{border-color:#f3a06f;box-shadow:0 0 24px #ff854d77,0 10px 15px #000a}
+.arena-platform-label{font-size:9px;letter-spacing:1.9px}
+.arena-duel-platform .arena-fighter-card{width:min(100%,240px);padding:5px;border-radius:12px;transform:none!important;animation:arenaCardHover 3.2s ease-in-out infinite}
+.arena-duel-platform .arena-fighter-image{height:clamp(115px,23svh,175px);border-radius:8px;background:#e8edf3}
+.arena-duel-platform .arena-fighter-image img{object-fit:contain}
+.arena-duel-platform .arena-fighter-info b{font-size:12px}
+.arena-platform-hp{max-width:245px}
+.arena-duel-vs{width:58px;height:58px;flex:0 0 58px;margin:0 auto;border:2px solid #ffe2a1;
+ background:radial-gradient(circle,#fff4c4 0,#e9a43c 19%,#172c49 68%);box-shadow:0 0 0 7px #f4c76d20,0 0 38px #f4b94eaa;
+ font-size:22px;animation:arenaVsPulse 1.8s ease-in-out infinite}
+.arena-duel-vs i{inset:-10px;border-color:#fff0bd99}
+.arena-stage-sparks{z-index:2}
+.arena-stage-sparks i{animation-duration:2.4s}
+.arena-match-top{padding:7px 3px 8px}
+.arena-match-top h3{font-size:clamp(19px,4vw,25px)}
+.arena-move-grid{gap:7px}
+.arena-move-card{min-height:92px;border-radius:13px;background:linear-gradient(155deg,#233e5d,#101c30)}
+.arena-move-card>span{font-size:25px;color:inherit;filter:drop-shadow(0 0 7px #fff5)}
+.arena-move-card>small{font-size:8px}
+.arena-battle-log{background:linear-gradient(110deg,#0b192c,#172a42);border-color:#526987}
+.arena-lunge{animation:arenaLunge .55s cubic-bezier(.2,.8,.2,1)}
+.arena-hit{animation:arenaHit .55s ease}
+@media(max-width:520px){
+ .arena-duel-stage{height:clamp(535px,calc(100svh - 355px),650px);min-height:535px;padding:14px 9px 17px;margin:6px 0 12px}
+ .arena-duel-platform{width:88%;padding:8px 9px 10px}
+ .arena-duel-platform .arena-fighter-image{height:clamp(105px,19svh,145px)}
+ .arena-duel-vs{width:50px;height:50px;flex-basis:50px;font-size:19px}
+ .arena-platform-hp{font-size:8px}
+ .arena-move-card{min-height:82px;padding:9px 4px}
+}
+@media(prefers-reduced-motion:reduce){.arena-duel-stage:after,.arena-stadium-lights,.arena-duel-vs,.arena-stage-sparks i,.arena-duel-platform .arena-fighter-card{animation:none!important}}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button><button data-view="arena"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 7 6-4 6 4-6 4zM9 11v9M3 7v10l6 4 6-4V7M15 8l2-2 4 2v8l-4 2-2-2M17 10v4"/></svg></span><span>Arena</span></button><button data-view="store"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 12h-15zM5 9l2-6h10l2 6M9 13v4M15 13v4"/></svg></span><span>Tienda</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -2163,7 +2238,7 @@ async function api(path){
  for(const url of urls){try{return await fetchJsonWithTimeout(url,4500)}catch(error){errors.push(error?.message||'error')}}
  throw Error('El catálogo Pokémon no ha respondido a tiempo. '+errors.join(' / '));
 }
-async function apiCard(id){const [es,en]=await Promise.all([fetchJsonWithTimeout(API+'/cards/'+encodeURIComponent(id),10000).catch(()=>null),fetchJsonWithTimeout('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(id),10000).catch(()=>null)]);if(!es&&!en)throw Error('Carta no encontrada en TCGdex');const merged={...(en||{}),...(es||{})};merged.nameEn=en?.name||es?.name||'';merged.image=es?.image||en?.image||null;merged.name=es?.name||en?.name||'';merged.types=Array.isArray(es?.types)&&es.types.length?es.types:(Array.isArray(en?.types)?en.types:[]);merged.category=es?.category||en?.category||'';merged.set={...(en?.set||{}),...(es?.set||{})};merged.pricing={...(en?.pricing||{}),...(es?.pricing||{}),cardmarket:es?.pricing?.cardmarket||en?.pricing?.cardmarket||null,tcgplayer:es?.pricing?.tcgplayer||en?.pricing?.tcgplayer||null};const ev=es?.variants_detailed||[],nv=en?.variants_detailed||[];const vm=new Map(nv.map(v=>[v.variantId||v.type,v]));ev.forEach(v=>vm.set(v.variantId||v.type,{...(vm.get(v.variantId||v.type)||{}),...v,pricing:{...(vm.get(v.variantId||v.type)?.pricing||{}),...(v.pricing||{}),cardmarket:v.pricing?.cardmarket||vm.get(v.variantId||v.type)?.pricing?.cardmarket||null}}));merged.variants_detailed=[...vm.values()];return merged}
+async function apiCard(id){const [es,en]=await Promise.all([fetchJsonWithTimeout(API+'/cards/'+encodeURIComponent(id),10000).catch(()=>null),fetchJsonWithTimeout('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(id),10000).catch(()=>null)]);if(!es&&!en)throw Error('Carta no encontrada en TCGdex');const merged={...(en||{}),...(es||{})};merged.nameEn=en?.name||es?.name||'';merged.hp=es?.hp||en?.hp||null;merged.image=es?.image||en?.image||null;merged.name=es?.name||en?.name||'';merged.types=Array.isArray(es?.types)&&es.types.length?es.types:(Array.isArray(en?.types)?en.types:[]);merged.category=es?.category||en?.category||'';merged.set={...(en?.set||{}),...(es?.set||{})};merged.pricing={...(en?.pricing||{}),...(es?.pricing||{}),cardmarket:es?.pricing?.cardmarket||en?.pricing?.cardmarket||null,tcgplayer:es?.pricing?.tcgplayer||en?.pricing?.tcgplayer||null};const ev=es?.variants_detailed||[],nv=en?.variants_detailed||[];const vm=new Map(nv.map(v=>[v.variantId||v.type,v]));ev.forEach(v=>vm.set(v.variantId||v.type,{...(vm.get(v.variantId||v.type)||{}),...v,pricing:{...(vm.get(v.variantId||v.type)?.pricing||{}),...(v.pricing||{}),cardmarket:v.pricing?.cardmarket||vm.get(v.variantId||v.type)?.pricing?.cardmarket||null}}));merged.variants_detailed=[...vm.values()];return merged}
 async function resolvePokemonTypes(card){
  if(!card)return [];
  let detail=card;
@@ -2457,7 +2532,8 @@ function arenaPower(c){const tier=c?.rarityTier||cardRevealTier(c||{});return ({
 function arenaTypeWins(a,b){const wins={fire:['grass','metal'],water:['fire'],grass:['water'],electric:['water'],psychic:['fighting'],fighting:['dark','normal'],dark:['psychic'],metal:['ice','normal'],dragon:['dragon'],normal:[]};return (wins[a]||[]).includes(b)}
 function arenaTypeIcon(type){return ({fire:'🔥',water:'💧',grass:'🌿',electric:'⚡',psychic:'🔮',fighting:'🥊',dark:'🌑',metal:'⚙️',dragon:'🐉',normal:'👊',ice:'❄️'})[type]||'👊'}
 function arenaTypeEffect(attacker,defender){if(arenaTypeWins(attacker,defender))return 1.5;if(arenaTypeWins(defender,attacker))return .65;return 1}
-function arenaCardHp(c){const raw=c?.hp??c?.hitPoints??c?.health??c?.stats?.hp;const n=Number(String(raw??'').match(/\d+/)?.[0]);return Number.isFinite(n)&&n>0?Math.min(300,n):100+arenaPower(c)*5}
+function arenaCardHp(c){const raw=c?.hp??c?.hitPoints??c?.health??c?.stats?.hp;const n=Number(String(raw??'').match(/\d+/)?.[0]);return Number.isFinite(n)&&n>0?Math.min(400,n):100+arenaPower(c)*5}
+async function arenaLoadPrintedHp(cards){await Promise.all((cards||[]).map(async c=>{if(!c||Number(arenaCardHp(c))>0&&c.hp)return;try{const detail=await apiCard(c.cardId||c.id);const hp=detail?.hp??detail?.hitPoints;if(hp)c.hp=hp}catch(_){} }));}
 function arenaCurrentLeague(){const wins=Number(read('cw_arena_total_wins',0))||0;let idx=0;for(let i=0;i<arenaLeagues.length;i++)if(wins>=arenaLeagues[i].wins)idx=i;return idx}
 function arenaDailyCount(){return read('cw_arena_reward_day','')===localDay()?Number(read('cw_arena_reward_count',0))||0:0}
 function arenaCardMarkup(c,side,index){const type=arenaTypeForCard(c),meta=arenaTypes.find(t=>t.id===type)||arenaTypes[9];return '<article class="arena-fighter-card '+side+'"><div class="arena-fighter-image">'+(c.image?'<img src="'+esc(imgUrl(c))+'" alt="'+esc(c.name)+'" loading="lazy">':'<span>'+meta.emoji+'</span>')+'</div><div class="arena-fighter-info"><b>'+esc(c.name||'Pokémon')+'</b><small>'+meta.emoji+' '+meta.name+' · PODER '+arenaPower(c)+'</small></div></article>'}
@@ -2478,7 +2554,7 @@ function renderDailyTicketChallenge(){
   root.innerHTML='<div class="arena-prep-head"><div><span class="arena-kicker">PREPARA TU ESCUADRÓN</span><h3>Elige tus 3 cartas</h3><p>Cada Pokémon luchará en un duelo. Gana dos de los tres para llevarte la victoria.</p></div><span class="arena-team-count">'+selected.length+'<small>/ 3</small></span></div><div class="arena-board-preview"><div class="arena-board-side"><span>🛡️</span><b>Tu equipo</b><small>3 espacios</small></div><div class="arena-board-vs">VS</div><div class="arena-board-side"><span>⚔️</span><b>Rival BOT</b><small>'+esc(league.foe)+'</small></div></div><div class="arena-team-slots">'+[0,1,2].map((n)=>{const c=selected[n];return c?'<div class="arena-slot filled">'+arenaCardMarkup(c,'player',n)+'<button type="button" data-arena-remove="'+esc(c.copyId)+'" aria-label="Quitar carta">×</button></div>':'<div class="arena-slot empty"><span>'+(n+1)+'</span><small>Selecciona una carta</small></div>'}).join('')+'</div><div class="arena-picker-head"><b>Tu álbum</b><small>'+owned.length+' cartas disponibles</small></div><div class="arena-owned-grid">'+(owned.length?owned.map(c=>'<button type="button" class="arena-pick '+(arenaTeamIds.includes(c.copyId)?'selected':'')+'" data-arena-pick="'+esc(c.copyId)+'" '+(!arenaTeamIds.includes(c.copyId)&&arenaTeamIds.length>=3?'disabled':'')+'>'+(c.image?'<img src="'+esc(imgUrl(c))+'" alt="" loading="lazy">':'<span class="arena-pick-placeholder">✦</span>')+'<b>'+esc(c.name)+'</b><small>'+esc((c.types||[])[0]||c.rarity||'Pokémon')+'</small><i>'+(arenaTeamIds.includes(c.copyId)?'✓':'＋')+'</i></button>').join(''):'<div class="arena-empty">Abre sobres para conseguir cartas y formar tu equipo.</div>')+'</div><div class="arena-start-row"><div><b>'+remaining+'/3</b><small>recompensas de hoy disponibles</small></div><button type="button" class="arena-start" id="arenaStartBattle" '+(selected.length!==3?'disabled':'')+'>¡Combatir! <span>→</span></button></div><small class="arena-footnote">Puedes jugar todos los combates que quieras. Las recompensas en tickets se limitan a las tres primeras victorias del día.</small>';
   root.querySelectorAll('[data-arena-pick]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.arenaPick;if(arenaTeamIds.includes(id))arenaTeamIds=arenaTeamIds.filter(v=>v!==id);else if(arenaTeamIds.length<3)arenaTeamIds.push(id);safeStorageSet('cw_arena_team',JSON.stringify(arenaTeamIds));renderDailyTicketChallenge()});
   root.querySelectorAll('[data-arena-remove]').forEach(btn=>btn.onclick=()=>{arenaTeamIds=arenaTeamIds.filter(v=>v!==btn.dataset.arenaRemove);safeStorageSet('cw_arena_team',JSON.stringify(arenaTeamIds));renderDailyTicketChallenge()});
-  root.querySelector('#arenaStartBattle')?.addEventListener('click',()=>{if(selected.length!==3)return;const pool=owned.filter(c=>!arenaTeamIds.includes(c.copyId));const shuffled=[...pool].sort(()=>Math.random()-.5);const opponents=shuffled.length>=3?shuffled.slice(0,3):[...owned].sort(()=>Math.random()-.5).slice(0,3);if(opponents.length<3){toast('Necesitas al menos tres cartas en tu álbum para combatir.');return}const leagueIdx=arenaCurrentLeague();const names=['Rival de la Liga','Mara','Dante','Iris','Kai','Vera','Nox','Ariadna'];arenaState={phase:'battle',round:0,playerWins:0,enemyWins:0,team:selected.slice(0,3),opponents,rival:names[Math.min(names.length-1,leagueIdx+Math.floor(Math.random()*2))],difficulty:leagueIdx,playerHp:arenaCardHp(selected[0]),enemyHp:arenaCardHp(opponents[0]),turnLog:[],turn:0};renderDailyTicketChallenge()});
+  root.querySelector('#arenaStartBattle')?.addEventListener('click',async()=>{if(selected.length!==3)return;const pool=owned.filter(c=>!arenaTeamIds.includes(c.copyId));const shuffled=[...pool].sort(()=>Math.random()-.5);const opponents=shuffled.length>=3?shuffled.slice(0,3):[...owned].sort(()=>Math.random()-.5).slice(0,3);if(opponents.length<3){toast('Necesitas al menos tres cartas en tu álbum para combatir.');return}const hpStatus=toast('Preparando los PS oficiales de las cartas…');await arenaLoadPrintedHp([...selected,...opponents]);const leagueIdx=arenaCurrentLeague();const names=['Rival de la Liga','Mara','Dante','Iris','Kai','Vera','Nox','Ariadna'];arenaState={phase:'battle',round:0,playerWins:0,enemyWins:0,team:selected.slice(0,3),opponents,rival:names[Math.min(names.length-1,leagueIdx+Math.floor(Math.random()*2))],difficulty:leagueIdx,playerHp:arenaCardHp(selected[0]),enemyHp:arenaCardHp(opponents[0]),turnLog:[],turn:0};renderDailyTicketChallenge()});
   return;
  }
  if(arenaState.phase==='result'){
@@ -2660,7 +2736,7 @@ async function openDigitalPackContents(setId,isFree){
   const seen=new Set(digitalAlbum.map(card=>card.cardId));
   const pulls=valid.map(card=>{
    const st=card.__set||card.set||set,id=card.id||st.id+'-'+card.localId,isNew=!seen.has(id);seen.add(id);
-   return {copyId:'digital_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),cardId:id,isNew,setTotal:st.cardCount?.total||st.cardCount?.official||0,name:localName(card.name)||'Carta Pokémon',number:card.localId||'',setName:localName(st.name||set.name),setId:st.id||set.id,image:card.image?imgUrl(card):'',types:Array.isArray(card.types)?card.types.map(localName):(card.types?[localName(card.types)]:[]),typeSource:Array.isArray(card.types)&&card.types.length?'tcgdex':'unresolved',category:card.category||'',nameEn:card.nameEn||'',rarity:localName(card.rarity)||'Rareza no indicada',rarityRaw:card.rarity||'',rarityTier:cardRevealTier({...card,setId:st.id||set.id,setName:localName(st.name||set.name),number:card.localId||'',nameEn:card.nameEn||card.name}),isHolo:!!(card.variants?.holo||(Array.isArray(card.variants_detailed)&&card.variants_detailed.some(v=>normalizeCardRarity(v.type)==='holo'))),grade:'',obtained:new Date().toISOString()};
+   return {copyId:'digital_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),cardId:id,isNew,setTotal:st.cardCount?.total||st.cardCount?.official||0,name:localName(card.name)||'Carta Pokémon',number:card.localId||'',setName:localName(st.name||set.name),setId:st.id||set.id,image:card.image?imgUrl(card):'',hp:card.hp||card.hitPoints||null,types:Array.isArray(card.types)?card.types.map(localName):(card.types?[localName(card.types)]:[]),typeSource:Array.isArray(card.types)&&card.types.length?'tcgdex':'unresolved',category:card.category||'',nameEn:card.nameEn||'',rarity:localName(card.rarity)||'Rareza no indicada',rarityRaw:card.rarity||'',rarityTier:cardRevealTier({...card,setId:st.id||set.id,setName:localName(st.name||set.name),number:card.localId||'',nameEn:card.nameEn||card.name}),isHolo:!!(card.variants?.holo||(Array.isArray(card.variants_detailed)&&card.variants_detailed.some(v=>normalizeCardRarity(v.type)==='holo'))),grade:'',obtained:new Date().toISOString()};
   }).sort((x,y)=>{const rank=card=>({common:0,rare:1,ultra:2,legendary:3,mythic:4}[card.rarityTier||cardRevealTier(card)]??0);return rank(x)-rank(y)});
   digitalAlbum.unshift(...pulls);lastPackPulls=pulls;if(isFree)registerFreePackOpening();saveDigitalGame();
   showPackReveal(set.name,pulls,{random,set,setId:set.id});
