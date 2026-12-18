@@ -4416,6 +4416,77 @@ body.arena-battle-active .arena-battle-controls{display:flex!important;justify-c
  #grader .graded-slab-mini-wrap .grade-slab-mini{max-width:74px!important}
  #grader .graded-slab-tile-actions{display:grid!important;grid-template-columns:1fr 1fr}
 }
+
+/* CARDWISE POKEDEX · bright collector experience */
+#digitalAlbum{--pokedex-ink:#27334a;--pokedex-muted:#64738a;--pokedex-line:#e4eaf3;color:var(--pokedex-ink);background:linear-gradient(180deg,#f8fbff 0%,#f2f6ff 58%,#fff8f0 100%);border-radius:24px;padding:clamp(14px,2.4vw,28px);min-height:75vh}
+#digitalAlbum .digital-head{margin:0 0 15px}
+#digitalAlbum .digital-head .eyebrow{color:#7183a3}
+#digitalAlbum .digital-head h2{color:#26354d;font-size:26px;letter-spacing:-.7px}
+#digitalAlbum .album-pokedex-hero{position:relative;overflow:hidden;margin:0 0 20px;padding:20px 22px 15px;border-radius:22px;color:white;background:linear-gradient(115deg,#647eea 0%,#8d71df 48%,#ed8cb4 100%);box-shadow:0 12px 30px #687edc30}
+#digitalAlbum .album-pokedex-hero:after{content:"";position:absolute;width:190px;height:190px;right:-36px;top:-78px;border:24px solid #ffffff16;border-radius:50%;box-shadow:0 0 0 18px #ffffff0d,0 0 0 40px #ffffff09;pointer-events:none}
+#digitalAlbum .pokedex-hero-copy{position:relative;z-index:1}
+#digitalAlbum .pokedex-hero-copy>span{font-size:9px;letter-spacing:2px;font-weight:900;color:#f5eaff}
+#digitalAlbum .pokedex-hero-copy h2{margin:5px 0 2px;color:#fff;font-size:25px;letter-spacing:-.7px}
+#digitalAlbum .pokedex-hero-copy p{margin:0;color:#f7f1ff;font-size:11px}
+#digitalAlbum .pokedex-total{position:absolute;z-index:1;right:22px;top:20px;display:grid;justify-items:end}
+#digitalAlbum .pokedex-total strong{font-size:32px;line-height:1;font-weight:900}
+#digitalAlbum .pokedex-total small{font-size:8px;letter-spacing:1.5px;color:#fff}
+#digitalAlbum .pokedex-progress{position:relative;z-index:1;height:8px;margin:17px 0 11px;background:#ffffff45;border-radius:20px;overflow:hidden}
+#digitalAlbum .pokedex-progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#fff3b0,#fff);box-shadow:0 0 12px #fff8}
+#digitalAlbum .pokedex-stats{position:relative;z-index:1;display:flex;gap:18px;flex-wrap:wrap;color:#fff;font-size:9px}
+#digitalAlbum .pokedex-stats b{font-size:12px;margin-right:3px}
+#digitalAlbum .album-filter-row{gap:7px;margin:0 0 15px;padding:0;overflow:visible}
+#digitalAlbum .album-filter{border:1px solid #e0e7f2;background:#fff;color:#5a6880;border-radius:30px;padding:9px 14px;font-size:10px;font-weight:800;box-shadow:0 2px 8px #344c7010}
+#digitalAlbum .album-filter.active{border-color:#788ce8;background:#e9edff;color:#4e60c5}
+#digitalAlbum .album-collection-shelf{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:0 0 18px;overflow:visible!important}
+#digitalAlbum .album-collection-cover{height:170px;border:2px solid #fff;border-radius:18px;background:#dbe5ff;box-shadow:0 5px 16px #314c7518;transition:transform .18s,box-shadow .18s}
+#digitalAlbum .album-collection-cover:active{transform:scale(.98)}
+#digitalAlbum .album-collection-cover.active{border-color:#7589ed;box-shadow:0 0 0 2px #7589ed35,0 8px 20px #657fe32a}
+#digitalAlbum .album-collection-cover>img{opacity:.9;object-fit:cover}
+#digitalAlbum .album-cover-shade{background:linear-gradient(180deg,#192b4400 10%,#18294328 45%,#15243bed 100%)}
+#digitalAlbum .album-cover-copy{left:12px;right:12px;bottom:11px;gap:4px}
+#digitalAlbum .album-cover-copy>small:first-child{font-size:7px;letter-spacing:1.4px;color:#dce7ff;font-weight:900}
+#digitalAlbum .album-cover-copy b{font-size:12px;color:white}
+#digitalAlbum .album-cover-copy strong{font-size:10px;color:#fff}
+#digitalAlbum .album-cover-copy small{font-size:8px;color:#e3eaff}
+#digitalAlbum .album-cover-copy i{height:5px;background:#ffffff60}
+#digitalAlbum .album-cover-copy i em{background:linear-gradient(90deg,#9ef0d0,#f8e8a4)}
+#digitalAlbum .album-complete-mark{background:#c9f8df;color:#176344;font-size:7px}
+#digitalAlbum .album-expansion{margin:12px 0 22px;padding:0!important}
+#digitalAlbum .album-expansion-head{align-items:end;border:0;padding:0 0 8px;margin-bottom:8px}
+#digitalAlbum .album-expansion-head span{font-size:8px;letter-spacing:1.5px;color:#8794ad}
+#digitalAlbum .album-expansion-head h3{font-size:21px!important;color:#293951;margin:2px 0}
+#digitalAlbum .album-expansion-head strong{color:#596bd0;font-size:13px}
+#digitalAlbum .album-progress-label{font-size:10px;color:#718099}
+#digitalAlbum .album-progress{height:7px;background:#e2e8f2;margin-bottom:13px}
+#digitalAlbum .album-progress i{background:linear-gradient(90deg,#6b83ed,#a98bea,#ef9cc3)}
+#digitalAlbum .album-page-grid,#digitalAlbum .digital-grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;gap:11px!important}
+#digitalAlbum .digital-card{padding:7px;border:1px solid #e4eaf3;border-radius:15px;background:#fff;box-shadow:0 4px 12px #354a6810;color:#2c3a51;transition:transform .18s,box-shadow .18s}
+#digitalAlbum .digital-card:active{transform:scale(.98)}
+#digitalAlbum .digital-card img{background:#f0f4fb;border-radius:10px;object-fit:contain}
+#digitalAlbum .digital-card b{font-size:10px;color:#293951;margin:7px 2px 3px}
+#digitalAlbum .digital-card small{font-size:8px;color:#8390a4;margin:0 2px 3px}
+#digitalAlbum .digital-type-pill{display:inline-flex;margin:2px 2px 3px;padding:3px 7px;border-radius:20px;background:#edf0ff;color:#6371c8;font-size:8px;font-weight:800}
+#digitalAlbum .type-heading{grid-column:1/-1;color:#73829a;font-size:9px;font-weight:900;letter-spacing:1.5px;padding:7px 2px 0}
+#digitalAlbum .album-pager{color:#65738a}
+#digitalAlbum .album-pager button{border:1px solid #dce4f1;background:#fff;color:#5869c8;border-radius:10px}
+#digitalAlbum .empty{color:#718099;background:#fff;border:1px dashed #d7e0ef;border-radius:16px;padding:24px}
+#digitalAlbum .digital-grade{background:linear-gradient(120deg,#ffe6a4,#f2b85f);color:#67431c}
+@media(max-width:680px){
+ #digitalAlbum{padding:12px;border-radius:18px}
+ #digitalAlbum .album-pokedex-hero{padding:16px 15px 13px;border-radius:17px}
+ #digitalAlbum .pokedex-hero-copy h2{font-size:22px}
+ #digitalAlbum .pokedex-total{right:15px;top:17px}
+ #digitalAlbum .pokedex-total strong{font-size:27px}
+ #digitalAlbum .pokedex-stats{gap:10px}
+ #digitalAlbum .album-collection-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #digitalAlbum .album-collection-cover{height:145px;border-radius:14px}
+ #digitalAlbum .album-page-grid,#digitalAlbum .digital-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+}
+@media(min-width:681px) and (max-width:1024px){
+ #digitalAlbum .album-collection-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #digitalAlbum .album-page-grid,#digitalAlbum .digital-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button><button data-view="arena"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.2 7l4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.3 2.2.8-4.7-3.4-3.3L9.8 7z"/><path d="M4 17.5c2.1 2.1 4.8 3.2 8 3.2s5.9-1.1 8-3.2M6.5 18.5l-2.8 2M17.5 18.5l2.8 2"/></svg></span><span>Arena</span></button><button data-view="store"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 12h-15zM5 9l2-6h10l2 6M9 13v4M15 13v4"/></svg></span><span>Tienda</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -5189,7 +5260,7 @@ function showRevealCard(index){
  const cardWrap=$('singleCardWrap'),card=$('singleCard');
  cardWrap.classList.add('card-resetting');card.classList.remove('flipped','logo-hidden');card.style.transition='none';void card.offsetWidth;
  const revealImageMarkup=imgTag(c,'reveal-card-art').replace('loading="lazy"','loading="eager"').replace('decoding="async"','decoding="async" fetchpriority="high"');
- $('singleCardFront').innerHTML=(revealImageMarkup||'<div class="noart">Imagen no disponible</div>')+(c.isNew?'<span class="digital-new">NUEVO</span>':'')+(c.grade?'<span class="reveal-grade">'+esc(c.grade)+'</span>':'');
+ $('singleCardFront').innerHTML=(revealImageMarkup||'<div class="noart">Imagen no disponible</div>')+''+(c.grade?'<span class="reveal-grade">'+esc(c.grade)+'</span>':'');
  $('singleCardName').textContent=c.name;$('singleCardRarity').textContent=(c.rarity||'Rareza no indicada')+' · #'+(c.number||'—');
  $('revealProgress').textContent=(index+1)+' / '+revealPulls.length;$('nextRevealBtn').textContent=index===revealPulls.length-1?'Ver resumen':'Siguiente';$('nextRevealBtn').classList.remove('hidden');$('tearOpenBtn').classList.toggle('hidden',index===revealPulls.length-1||revealAllUsed);
  card.style.transform='none';void card.offsetWidth;card.style.transform='';card.style.transition='';cardWrap.classList.remove('card-resetting','card-arrive','card-swipe-left','card-swipe-right');void cardWrap.offsetWidth;cardWrap.classList.add('card-arrive');
@@ -5361,9 +5432,9 @@ function renderDigitalAlbum(){
    return '<section class="album-expansion"><div class="album-expansion-head"><div><span>COLECCIÓN</span><h3>'+esc(g.name)+'</h3></div><strong>'+cards.length+' / '+(g.total||'?')+'</strong></div><div class="album-progress-label"><span>Progreso de la expansión</span><b>'+pct+'%</b></div><div class="album-progress"><i style="width:'+pct+'%"></i></div><div class="digital-grid album-page-grid">'+slice.map((c,i)=>((i===0||digitalTypeRank(c)!==digitalTypeRank(slice[i-1]))?'<div class="type-heading">'+esc(digitalTypeName(c))+'</div>':'')+'<article class="digital-card digital-card-clickable" role="button" tabindex="0" data-digital-detail="'+esc(c.copyId)+'">'+(c.isNew?'<span class="digital-new">NUEVO</span>':'')+(c.grade?'<span class="digital-grade">'+esc(c.grade)+'</span>':'')+(c.image?'<img loading="lazy" decoding="async" src="'+esc(imgUrl(c))+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+'<b>'+esc(c.name)+'</b><span class="digital-type-pill">'+esc(digitalTypeName(c))+'</span><small>#'+esc(c.number||'—')+' · '+esc(c.rarity)+'</small></article>').join('')+'</div>'+albumPager(page,pages)+'</section>';
   }).join('')||'<div class="empty">Todavía no has abierto ningún sobre. ¡Abre uno gratis para empezar tu álbum!</div>';
  }
- grid.innerHTML='<div class="album-overview"><div><span>PROGRESO GLOBAL</span><strong>'+overallPct+'%</strong><small>'+totalUnique+' cartas únicas de '+(overallTotal||'—')+'</small></div><div class="album-progress"><i style="width:'+overallPct+'%"></i></div></div>'+chips+(digitalAlbumMode==='sets'&&sorted.length>1?'<div class="album-collection-shelf">'+sorted.map(([sid,g])=>{const count=g.cards.length,pct=g.total?Math.min(100,Math.round(count/g.total*100)):0,cover=g.cards.find(c=>c.image);return '<button class="album-collection-cover '+(digitalSetFilter===sid?'active':'')+'" data-set-filter="'+esc(sid)+'">'+(cover?'<img src="'+esc(imgUrl(cover))+'" alt="" loading="lazy">':'<span class="album-cover-placeholder">✦</span>')+'<span class="album-cover-shade"></span><span class="album-cover-copy"><b>'+esc(g.name)+'</b><small>'+count+' / '+(g.total||'?')+' cartas · '+pct+'%</small><i><em style="width:'+pct+'%"></em></i></span>'+(pct===100?'<span class="album-complete-mark">✓ COMPLETA</span>':'')+'</button>'}).join('')+'</div>':'')+content;
+ grid.innerHTML='<div class="album-pokedex-hero"><div class="pokedex-hero-copy"><span>POKÉDEX CARDWISE</span><h2>Tu colección</h2><p>'+totalUnique+' cartas descubiertas</p></div><div class="pokedex-total"><strong>'+overallPct+'%</strong><small>COMPLETADO</small></div><div class="pokedex-progress"><i style="width:'+overallPct+'%"></i></div><div class="pokedex-stats"><span><b>'+sorted.length+'</b> colecciones</span><span><b>'+totalUnique+'</b> cartas únicas</span><span><b>'+repeats.length+'</b> repetidas</span></div></div>'+chips+(digitalAlbumMode==='sets'&&sorted.length>1?'<div class="album-collection-shelf">'+sorted.map(([sid,g],index)=>{const count=g.cards.length,pct=g.total?Math.min(100,Math.round(count/g.total*100)):0,cover=g.cards.find(c=>c.image);return '<button class="album-collection-cover '+(digitalSetFilter===sid?'active':'')+'" data-set-filter="'+esc(sid)+'">'+(cover?'<img src="'+esc(imgUrl(cover))+'" alt="" loading="lazy">':'<span class="album-cover-placeholder">✦</span>')+'<span class="album-cover-shade"></span><span class="album-cover-copy"><small>EXPANSIÓN '+String(index+1).padStart(2,'0')+'</small><b>'+esc(g.name)+'</b><strong>'+count+' / '+(g.total||'?')+'</strong><i><em style="width:'+pct+'%"></em></i><small>'+pct+'% completado</small></span>'+(pct===100?'<span class="album-complete-mark">✓ COMPLETA</span>':'')+'</button>'}).join('')+'</div>':'')+content;
  document.querySelectorAll('[data-album-mode]').forEach(b=>b.onclick=()=>{digitalAlbumMode=b.dataset.albumMode;digitalPage=1;renderDigitalAlbum()});
- document.querySelectorAll('[data-set-filter]').forEach(b=>b.onclick=()=>{digitalSetFilter=b.dataset.setFilter;digitalPage=1;renderDigitalAlbum()});
+ document.querySelectorAll('[data-set-filter]').forEach(b=>b.onclick=()=>{const y=window.scrollY||document.documentElement.scrollTop;digitalSetFilter=b.dataset.setFilter;digitalPage=1;renderDigitalAlbum();window.scrollTo(0,y)});
  document.querySelectorAll('[data-album-page]').forEach(b=>b.onclick=()=>{digitalPage=Number(b.dataset.albumPage)||1;renderDigitalAlbum()});
  document.querySelectorAll('[data-sell-digital]').forEach(b=>b.onclick=()=>sellDigitalDuplicate(b.dataset.sellDigital));
  document.querySelectorAll('[data-sell-all-repeats]').forEach(b=>b.onclick=()=>sellAllDigitalDuplicates());
@@ -5385,7 +5456,7 @@ function showDigitalCardDetail(copyId){
  const c=digitalAlbum.find(card=>card.copyId===copyId);if(!c)return;
  $('modalTitle').textContent=c.name||'Carta Pokémon';
  $('modalSub').textContent=c.grade?'Ficha de carta certificada CARDWISE':'Ficha de tu álbum digital';
- const fields=[['Pokémon',c.name],['Colección',c.setName],['Expansión',c.setName],['Número',c.number?('#'+c.number):'—'],['Tipo',digitalTypeName(c)],['Rareza',c.rarity],['Idioma','Español'],['Estado',c.isNew?'Nueva':'Repetida'],['Calificación',c.grade?'CARDWISE '+c.grade:'Sin calificación'],['Valor estimado',c.grade?(digitalGradedValue(c).toLocaleString('es-ES')+' tickets'):'Sin gradear'],['Fecha obtenida',c.obtained?new Date(c.obtained).toLocaleDateString('es-ES'):'—']];
+ const fields=[['N.º Pokédex',c.number?('#'+c.number):'—'],['Colección',c.setName],['Tipo',digitalTypeName(c)],['Rareza',c.rarity],['Idioma','Español'],['Calificación',c.grade?'CARDWISE '+c.grade:'Sin gradear'],['Valor estimado',c.grade?(digitalGradedValue(c).toLocaleString('es-ES')+' tickets'):'—']];
  const art=c.grade?'<div class="detail-slab-stage detail-slab-static">'+gradedSlabMarkup(c)+'</div>':'<div class="detailart">'+(c.image?'<img src="'+esc(imgUrl(c))+'" alt="'+esc(c.name)+'">':'<span>Imagen no disponible</span>')+'</div>';
  $('modalBody').innerHTML='<div class="detailgrid '+(c.grade?'detailgrid-graded':'')+'">'+art+'<div class="detaildata">'+fields.map(([label,value])=>'<div class="datum"><small>'+esc(label)+'</small><b>'+esc(String(value||'—'))+'</b></div>').join('')+'</div></div>';
  document.querySelector('.app')?.classList.add('card-detail-open');$('modal').classList.add('open');
