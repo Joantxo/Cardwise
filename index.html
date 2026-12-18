@@ -4651,10 +4651,43 @@ html,body{background:#f4f6ff!important;color:#293650!important}
 .arena-team-close{display:block;margin:0 auto 14px;padding:9px 13px;border:1px solid #dedcf5;border-radius:10px;background:#fff;color:#625fc1;font-weight:800}
 @media(max-width:600px){.arena-home-card{grid-template-columns:48px minmax(0,1fr);padding:14px}.arena-home-emblem{width:44px;height:44px}.payment-choice-panel{padding:24px 18px 18px}.reveal-box{padding:14px}}
 
+
+/* CARDWISE · ajuste de saldos y superficies claras */
+.packs-wallet-stack{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:0 0 16px}
+.packs-wallet-stack .wallet-chip{min-width:145px;justify-content:flex-start;gap:9px;margin:0;padding:8px 13px;border:1px solid #e0e3f3;border-radius:13px;background:#fff;color:#4e5681;box-shadow:none}
+.packs-wallet-stack .wallet-chip strong{font-size:16px;color:#303b5a}
+.packs-wallet-stack .wallet-chip small{font-size:10px;color:#828ba5}
+.packs-wallet-stack .coin-chip,.packs-wallet-stack .ticket-chip{border-color:#e0e3f3;background:#fff;color:#6664b2}
+.packs-wallet-stack .coin-chip>span{color:#8a75c9}.packs-wallet-stack .ticket-chip>span{color:#c17cae}
+@media(max-width:600px){.packs-wallet-stack{gap:6px;margin-bottom:12px}.packs-wallet-stack .wallet-chip{min-width:132px;padding:7px 10px}.packs-wallet-stack .wallet-chip strong{font-size:15px}}
+/* Apertura: un único lienzo lavanda, sin halos ni sombras de controles sobre el fondo */
+.pack-reveal.open{background:#f1f0fb!important;backdrop-filter:none!important}
+.pack-opening-box,.pack-reveal .reveal-box{background:#f1f0fb!important;border:0!important;box-shadow:none!important}
+.pack-opening-box{background-color:#f1f0fb!important}
+.pack-opening-box button,.pack-opening-box .btn,.pack-opening-box .reveal-close{box-shadow:none!important;text-shadow:none!important}
+.pack-opening-box .tear-hint{color:#7770bd!important;text-shadow:none!important}
+.pack-opening-box .reveal-top,.pack-opening-box .reveal-foot,.pack-opening-box .reveal-summary{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+.pack-opening-box .single-card-wrap{filter:drop-shadow(0 16px 25px rgba(67,66,111,.16))!important}
+.pack-opening-box .tear-pack{box-shadow:0 18px 38px rgba(67,66,111,.16)!important}
+/* Ruleta y premio diario: misma paleta que el resto de CARDWISE */
+.wheel-overlay{background:rgba(232,232,248,.82)!important;backdrop-filter:blur(10px)!important}
+.wheel-panel{background:linear-gradient(145deg,#fff 0%,#f2f3ff 64%,#fff5fb 100%)!important;border:1px solid #dfe3f3!important;box-shadow:0 22px 65px rgba(58,65,108,.16)!important;color:#303b5a!important}
+.wheel-panel h2{color:#303b5a!important}.wheel-panel>p{color:#78839c!important}
+.wheel-close{border:1px solid #e1e3f2!important;background:#fff!important;color:#737ba0!important}
+.wheel-pointer{color:#8a79c8!important;text-shadow:none!important}
+.wheel-disc{border-color:#fff!important;box-shadow:0 0 0 5px #e6e5f7,0 14px 35px rgba(64,68,112,.16)!important}
+.wheel-disc:before{background:#fff!important;border-color:#d8d9f0!important;box-shadow:0 2px 9px rgba(64,68,112,.12)!important}
+.wheel-label{color:#fff!important;text-shadow:0 1px 3px rgba(43,48,83,.45)!important}
+.wheel-spin{background:linear-gradient(110deg,#7774d4,#a58bdc 55%,#d99ac8)!important;color:#fff!important;box-shadow:none!important}
+.wheel-result{color:#7770bd!important}
+.wheel-reward-popup{background:rgba(235,234,249,.78)!important;backdrop-filter:blur(8px)!important}
+.wheel-reward-card{background:linear-gradient(145deg,#fff 0%,#f3f3ff 65%,#fff5fb 100%)!important;border:1px solid #e0e2f2!important;box-shadow:0 18px 48px rgba(58,65,108,.18)!important;color:#303b5a!important}
+.wheel-reward-card>span{color:#8b78c8!important}.wheel-reward-card strong{color:#4e548e!important}.wheel-reward-card p{color:#77819a!important}
+.wheel-reward-card button{background:linear-gradient(110deg,#7774d4,#a58bdc 55%,#d99ac8)!important;color:#fff!important;box-shadow:none!important}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button><button data-view="arena"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.2 7l4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.3 2.2.8-4.7-3.4-3.3L9.8 7z"/><path d="M4 17.5c2.1 2.1 4.8 3.2 8 3.2s5.9-1.1 8-3.2M6.5 18.5l-2.8 2M17.5 18.5l2.8 2"/></svg></span><span>Arena</span></button><button data-view="store"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 12h-15zM5 9l2-6h10l2 6M9 13v4M15 13v4"/></svg></span><span>Tienda</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
-<main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
-<section class="view active" id="packs">
+<main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><span id="packTicketsLarge" hidden></span></header>
+<section class="view active" id="packs"><div class="packs-wallet-stack" aria-label="Saldo disponible"><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div></div>
  <section class="daily-rewards">
   <div class="daily-rewards-title"><div><span class="eyebrow">CARDWISE · CADA DÍA</span><h2>Recompensas diarias</h2><p>Un pequeño regalo para seguir completando tu álbum.</p></div><span class="daily-rewards-mark">✦ REWARDS</span></div>
   <div class="daily-rewards-grid">
