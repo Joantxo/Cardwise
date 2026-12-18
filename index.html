@@ -2207,10 +2207,10 @@ function arenaOpponentForToday(){const seed=localDay().replace(/-/g,'').split(''
 function renderDailyTicketChallenge(){
  const root=$('dailyTicketChallenge');if(!root)return;
  const claimed=read('cw_arena_day','')===localDay();
- if(!arenaState)arenaState={round:0,wins:0,losses:0,finished:false,opponent:arenaOpponentForToday()};
+ if(!arenaState)arenaState={round:0,wins:0,losses:0,results:[],finished:false,opponent:arenaOpponentForToday()};
  if(claimed||arenaState.finished){root.innerHTML='<div class="arena-finished"><span class="arena-kicker">CARDWISE ARENA · COMPLETADO</span><b>¡Buen combate!</b><small>Has conseguido '+(Number(read('cw_arena_reward',0))||0)+' tickets. Mañana habrá un nuevo rival.</small></div>';return}
  const opponent=arenaState.opponent;
- const history=Array.from({length:3},(_,i)=>i<arenaState.round?(i<arenaState.wins?'✓':'×'):'·').join('  ');
+ const history=Array.from({length:3},(_,i)=>arenaState.results[i]?(arenaState.results[i]?'✓':'×'):'·').join('  ');
  root.innerHTML='<div class="arena-head"><div class="arena-emblem">⚔️</div><div class="arena-heading"><span class="arena-kicker">MODO DE JUEGO · 1 COMBATE DIARIO</span><b>CARDWISE ARENA</b><small>Lee el tipo rival y elige el ataque que lo vence.</small></div><div class="arena-reward">Hasta<br><strong>450</strong><small>tickets</small></div></div><div class="arena-battle"><div class="arena-fighter"><span class="arena-fighter-emoji">'+opponent.emoji+'</span><b>'+opponent.name+'</b><small>Rival · tipo '+opponent.type+'</small></div><div class="arena-vs">VS</div><div class="arena-fighter player"><span class="arena-fighter-emoji">🛡️</span><b>Tu equipo</b><small>Entrenador CARDWISE</small></div></div><div class="arena-round"><span>RONDA '+(arenaState.round+1)+' / 3</span><b>'+history+'</b></div><p class="arena-prompt">El rival prepara un ataque de tipo <strong>'+opponent.type.toUpperCase()+'</strong>. ¿Con qué contraatacas?</p><div class="arena-moves">'+arenaMoves.map(m=>'<button type="button" class="arena-move" data-arena-move="'+m.id+'"><span>'+m.emoji+'</span><b>'+m.name+'</b><small>'+m.name+'</small></button>').join('')+'</div><small class="arena-rules">Ventaja de tipo: Fuego vence Planta · Agua vence Fuego · Planta vence Agua. Los demás tipos tienen sus propios enfrentamientos.</small>';
  root.querySelectorAll('[data-arena-move]').forEach(btn=>btn.onclick=()=>playArenaRound(btn.dataset.arenaMove));
 }
@@ -2218,11 +2218,10 @@ function playArenaRound(move){
  if(!arenaState||arenaState.finished||read('cw_arena_day','')===localDay())return;
  const won=move===arenaState.opponent.weak;
  if(won)arenaState.wins++;else arenaState.losses++;
+ arenaState.results.push(won);
  arenaState.round++;
  if(arenaState.round>=3){const reward=arenaState.wins===3?450:arenaState.wins===2?300:arenaState.wins===1?120:40;arenaState.finished=true;safeStorageSet('cw_arena_day',localDay());safeStorageSet('cw_arena_reward',String(reward));walletTickets+=reward;saveDigitalGame();updateWallet();renderDailyTicketChallenge();toast('CARDWISE Arena: +'+reward+' tickets');return}
- const feedback=won?'¡Ataque eficaz! Has ganado la ronda.':'El rival ha resistido. ¡Sigue luchando!';
- const root=$('dailyTicketChallenge');const note=document.createElement('p');note.className='arena-feedback';note.textContent=feedback;root.querySelector('.arena-battle')?.after(note);
- arenaState.opponent=arenaOpponentForToday();arenaState.opponent={...arenaState.opponent,weak:arenaState.opponent.weak};
+ arenaState.opponent=arenaOpponents[(localDay().replace(/-/g,'').split('').reduce((n,d)=>n*17+Number(d),13)+arenaState.round)%arenaOpponents.length];
  renderDailyTicketChallenge();
 }
 function renderPacks(){
