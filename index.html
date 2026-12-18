@@ -4838,6 +4838,38 @@ html,body{background:#f4f6ff!important;color:#293650!important}
 .grade-slab-scene .grade-slab-back .grade-slab-footer{background:transparent!important;color:#626b8a!important;border-color:#d8d8e9!important}
 .grade-slab-scene .grade-back-qr{background:#fff!important;border-color:#d5d4e9!important}
 
+
+/* CARDWISE · refinamiento visual */
+.packs-wallet-stack{flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:8px!important}
+.packs-wallet-stack .wallet-chip{min-width:0!important;flex:1 1 0!important;white-space:nowrap!important}
+@media(max-width:600px){.packs-wallet-stack{flex-direction:row!important;gap:6px!important}.packs-wallet-stack .wallet-chip{min-width:0!important;flex:1 1 0!important}}
+.wheel-reward-popup{background:rgba(222,218,250,.985)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+.wheel-reward-card{background:linear-gradient(145deg,#fff 0%,#f0edff 68%,#fff2fa 100%)!important;border:1px solid #d8d1f5!important;box-shadow:0 18px 48px rgba(90,78,160,.18)!important}
+.wheel-reward-card>span,.wheel-reward-card strong{color:#665fc0!important}.wheel-reward-card p{color:#727895!important}
+.reveal-summary .reveal-card,.reveal-summary .summary-card,.pack-summary-card,.pack-result-card{background:linear-gradient(145deg,#fff,#f2f0ff)!important;border-color:#e2def6!important;color:#414b70!important;box-shadow:0 5px 16px rgba(78,73,137,.08)!important}
+.reveal-summary .new-badge,.reveal-summary .repeat-badge,.pack-summary-card .new,.pack-summary-card .repeat{background:#eeeaff!important;color:#746bc7!important;border-color:#dcd6f7!important}
+#arena .arena-page-hero,#arena .arena-league-panel,#arena .arena-league-top,#arena .arena-league-progress,#arena .arena-league-foot,#arena .arena-mode-row{background:linear-gradient(145deg,#fff 0%,#f2f0ff 75%,#fff5fb)!important;border:1px solid #e2def5!important;color:#485174!important;box-shadow:0 6px 20px rgba(83,78,145,.08)!important}
+#arena .arena-page-hero:after{border-color:#b9afe8!important}
+#arena .arenaGame,#arenaGame{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+#arenaGame:has(.arena-team-close){background:linear-gradient(145deg,#fff 0%,#f6f4ff 70%,#fff7fb)!important;border:0!important;outline:0!important;box-shadow:none!important}
+#arenaGame:has(.arena-team-close) .arena-team-slots{background:linear-gradient(145deg,#f1edff,#e9e4fb)!important;border:1px solid #d9d2f3!important;border-radius:18px!important;padding:10px!important}
+#arenaGame:has(.arena-team-close) .arena-team-slots .arena-slot{background:rgba(255,255,255,.82)!important;border-color:#d9d4ed!important}
+#arenaGame:has(.arena-team-close) .arena-owned-grid{background:linear-gradient(145deg,#f1edff,#e9e6fa)!important;border:1px solid #ddd7f3!important;border-radius:16px!important;padding:9px!important}
+#arenaGame:has(.arena-team-close) .arena-pick{background:linear-gradient(145deg,#fff,#f4f1ff)!important;border-color:#ded9f3!important;color:#465174!important;box-shadow:0 3px 10px rgba(80,73,143,.07)!important}
+#arenaGame:has(.arena-team-close) .arena-pick>small{color:#8588a8!important}
+#arenaGame:has(.arena-team-close) .arena-pick>i{background:#eeeaff!important;color:#7168c5!important;border-color:#d5cef2!important}
+#arenaGame:has(.arena-team-close) .arena-picker-head,#arenaGame:has(.arena-team-close) .arena-team-title{color:#485174!important}
+#arenaGame:has(.arena-team-close) .arena-team-title small,#arenaGame:has(.arena-team-close) .arena-picker-head small{color:#8588a8!important}
+#arenaGame:has(.arena-team-close) .arena-league-strip{background:#f0edff!important;border-color:#ddd7f4!important;color:#6862b3!important}
+.grade-scan-card-large{box-sizing:border-box!important;overflow:hidden!important;border-width:3px!important;border-radius:13px!important;aspect-ratio:3/4!important}
+.grade-scan-card-large img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:9px!important}
+.grade-flow-back{display:inline-flex!important;align-items:center;justify-content:center;margin:14px auto 0;padding:10px 20px;border:1px solid #dcd7f2;border-radius:12px;background:#fff;color:#6861b8;font-weight:800}
+.cardwise-confirm-overlay{position:fixed;inset:0;z-index:15000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(31,28,58,.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.cardwise-confirm-overlay.open{display:flex}
+.cardwise-confirm-card{width:min(100%,380px);padding:24px;border:1px solid #e0dcf4;border-radius:22px;background:linear-gradient(145deg,#fff,#f2efff 75%,#fff5fb);box-shadow:0 24px 70px rgba(35,29,76,.25);text-align:center;color:#414b70}
+.cardwise-confirm-card h3{margin:0 0 10px;font-size:20px}.cardwise-confirm-card p{font-size:13px;line-height:1.55;color:#747b98;margin:0 0 20px}
+.cardwise-confirm-actions{display:flex;gap:10px}.cardwise-confirm-actions button{flex:1;padding:12px;border:0;border-radius:12px;font-weight:850}.cardwise-confirm-cancel{background:#eeecf8;color:#656b89}.cardwise-confirm-accept{background:linear-gradient(110deg,#7774d4,#a58bdc 55%,#d99ac8);color:#fff}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button><button data-view="arena"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.2 7l4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.3 2.2.8-4.7-3.4-3.3L9.8 7z"/><path d="M4 17.5c2.1 2.1 4.8 3.2 8 3.2s5.9-1.1 8-3.2M6.5 18.5l-2.8 2M17.5 18.5l2.8 2"/></svg></span><span>Arena</span></button><button data-view="store"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 12h-15zM5 9l2-6h10l2 6M9 13v4M15 13v4"/></svg></span><span>Tienda</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><span id="packTicketsLarge" hidden></span></header>
@@ -5120,7 +5152,8 @@ function openGradeConfirmation(copyId,isRegrade){
 function startGradingAnimation(id,isRegrade=false){
  const c=digitalAlbum.find(x=>x.copyId===id);if(!c||(!isRegrade&&c.grade)||(isRegrade&&!c.grade))return;
  const cost=gradingCostFor(c);
- $('gradeFlowContent').innerHTML='<div class="grade-flow-kicker">CARDWISE LAB · '+(isRegrade?'RECALIBRANDO':'INSPECCIÓN')+'</div><h2 class="grade-flow-title">'+(isRegrade?'Nueva evaluación en curso':'Analizando tu carta')+'</h2><p class="grade-flow-sub">Comprobando superficie, centrado y acabado.</p><div class="grade-scan-stage grade-scan-stage-large"><div class="grade-scan-ring"></div><div class="grade-scan-card grade-scan-card-large">'+(c.image?'<img src="'+esc(imgUrl(c))+'" alt="'+esc(c.name)+'" loading="eager" decoding="async">':'')+'</div></div><div class="grade-scan-status" id="gradeScanStatus">ANALIZANDO CARTA · 01/04</div>';
+ $('gradeFlowContent').innerHTML='<div class="grade-flow-kicker">CARDWISE LAB · '+(isRegrade?'RECALIBRANDO':'INSPECCIÓN')+'</div><h2 class="grade-flow-title">'+(isRegrade?'Nueva evaluación en curso':'Analizando tu carta')+'</h2><p class="grade-flow-sub">Comprobando superficie, centrado y acabado.</p><div class="grade-scan-stage grade-scan-stage-large"><div class="grade-scan-ring"></div><div class="grade-scan-card grade-scan-card-large">'+(c.image?'<img src="'+esc(imgUrl(c))+'" alt="'+esc(c.name)+'" loading="eager" decoding="async">':'')+'</div></div><div class="grade-scan-status" id="gradeScanStatus">ANALIZANDO CARTA · 01/04</div><button type="button" class="grade-flow-back" id="gradeAnimationBack">← Volver atrás</button>';
+ $('gradeAnimationBack')?.addEventListener('click',()=>{if(gradeAnimationTimer){clearInterval(gradeAnimationTimer);gradeAnimationTimer=null}closeGradeFlow()});
  const stages=['ANALIZANDO CARTA · 01/04','COMPROBANDO SUPERFICIE · 02/04','VERIFICANDO CENTRADO · 03/04','SELLANDO EN SLAB · 04/04'];let n=0;
  if(gradeAnimationTimer)clearInterval(gradeAnimationTimer);
  gradeAnimationTimer=setInterval(()=>{n++;if($('gradeScanStatus'))$('gradeScanStatus').textContent=stages[Math.min(n,3)];if(n>=4){clearInterval(gradeAnimationTimer);gradeAnimationTimer=null;completeGrading(id,isRegrade)}},850);
@@ -5156,9 +5189,9 @@ function showGradedSlab(c,celebrate=false){
 function closeGradeFlow(){if(gradeAnimationTimer){clearInterval(gradeAnimationTimer);gradeAnimationTimer=null}$('gradeFlowOverlay').classList.remove('open');document.body.classList.remove('grade-flow-active')}
 $('gradeFlowClose').onclick=closeGradeFlow;
 
-function sellGradedDigitalCard(copyId){
+async function sellGradedDigitalCard(copyId){
  const card=digitalAlbum.find(c=>c.copyId===copyId);if(!card?.grade)return;const value=digitalGradedValue(card);
- if(!window.confirm('VENDER CARTA GRADEADA\\n\\n'+card.name+' · CARDWISE '+card.grade+'\\nRecibirás '+value.toLocaleString('es-ES')+' tickets.\\n\\nLa carta y su certificado se eliminarán del álbum.'))return;
+ if(!await cardwiseConfirm('Vender carta gradeada',card.name+' · CARDWISE '+card.grade+'. Recibirás '+value.toLocaleString('es-ES')+' tickets. La carta y su certificado se eliminarán del álbum.','Vender'))return;
  try{const index=digitalAlbum.findIndex(c=>c.copyId===copyId);if(index<0)return;digitalAlbum.splice(index,1);walletTickets+=value;saveDigitalGame();renderDigitalAlbum();renderGrader();renderPacks();toast('Carta vendida: +'+value.toLocaleString('es-ES')+' tickets.')}
  catch(error){console.error('CARDWISE sell graded',error);toast('No se pudo completar la venta.')}
 }
@@ -5177,7 +5210,7 @@ function renderGrader(){
 function saveDigitalGame(){safeStorageSet('cw_digital_album',JSON.stringify(digitalAlbum));safeStorageSet('cw_digital_wallet',String(walletCoins));safeStorageSet('cw_digital_coins',String(walletCoins));safeStorageSet('cw_digital_tickets',String(walletTickets));safeStorageSet('cw_wheel_pack_credits',String(wheelPackCredits));updateWallet()}
 function updateWallet(){if($('walletDisplay'))$('walletDisplay').textContent=walletCoins.toLocaleString('es-ES');if($('ticketDisplay'))$('ticketDisplay').textContent=TEST_INFINITE_TICKETS?'∞':walletTickets.toLocaleString('es-ES');if($('packTicketsLarge'))$('packTicketsLarge').textContent=TEST_INFINITE_TICKETS?'∞':walletTickets.toLocaleString('es-ES')}
 function packPriceFor(set){const n=normalizeCardRarity(localName(set?.name||'')),id=String(set?.id||'').toLowerCase();if(/base set|base set 2|jungle|fossil|team rocket/.test(n)||/^base[1-5]$/.test(id))return{coins:1500,tickets:7500,tier:'LEGENDARIO'};if(/prismatic evolutions/.test(n)||id==='sv8pt5')return{coins:1200,tickets:6000,tier:'PREMIUM'};if(/evolving skies|cielos evolutivos/.test(n)||id==='swsh7')return{coins:1100,tickets:5500,tier:'PREMIUM'};if(/151/.test(n)||id==='sv3pt5')return{coins:850,tickets:4250,tier:'ESPECIAL'};if(/hidden fates|shining fates|celebrations|team up/.test(n))return{coins:950,tickets:4750,tier:'ESPECIAL'};if(/crown zenith|lost origin|fusion strike/.test(n))return{coins:650,tickets:3250,tier:'ÉLITE'};return{coins:300,tickets:1500,tier:'ESTÁNDAR'}}
-function gradingCostFor(card){const base=digitalCardBaseValue(card);return base>=20000?2400:base>=10000?1800:base>=5000?1200:base>=2000?850:base>=800?550:350}
+function gradingCostFor(card){const base=digitalCardBaseValue(card);return base>=20000?6000:base>=10000?4500:base>=5000?3000:base>=2000?2125:base>=800?1375:875}
 let pendingPaymentAction=null;
 function openPaymentChoice(kind,id,isRegrade=false){let price;if(kind==='pack'){const set=allSets.find(x=>x.id===id);price=packPriceFor(set)}else{const c=digitalAlbum.find(x=>x.copyId===id);price={coins:gradingCostFor(c),tickets:gradingCostFor(c)*5,tier:'CARDWISE LAB'}}pendingPaymentAction=()=>{if(kind==='pack')openDigitalPackContents(id,false);else startGradingAnimation(id,isRegrade)};$('paymentChoiceTitle').textContent=kind==='pack'?'Desbloquear sobre':'Pagar grading';$('paymentChoiceSub').textContent=kind==='pack'?'Elige cómo quieres pagar este sobre de 5 cartas.':'Servicio premium de inspección y encapsulado CARDWISE.';$('paymentCoinBtn').innerHTML='<span class="payment-currency-name">◈ Monedas</span><strong>'+price.coins.toLocaleString('es-ES')+'</strong>';$('paymentTicketBtn').innerHTML='<span class="payment-currency-name">🎟 Tickets</span><strong>'+price.tickets.toLocaleString('es-ES')+'</strong>'+(TEST_INFINITE_TICKETS?'<small>INFINITOS EN PRUEBAS</small>':'');$('paymentTier').textContent=price.tier;$('paymentChoice').classList.add('open');$('paymentChoice').setAttribute('aria-hidden','false');$('paymentCoinBtn').onclick=()=>completeGamePayment('coins',price.coins);$('paymentTicketBtn').onclick=()=>completeGamePayment('tickets',price.tickets)}
 function completeGamePayment(currency,amount){if(currency==='coins'){if(walletCoins<amount){toast('No tienes monedas suficientes. Visita la tienda.');return}walletCoins-=amount}else if(!TEST_INFINITE_TICKETS){if(walletTickets<amount){toast('No tienes tickets suficientes.');return}walletTickets-=amount}saveDigitalGame();$('paymentChoice').classList.remove('open');$('paymentChoice').setAttribute('aria-hidden','true');const action=pendingPaymentAction;pendingPaymentAction=null;if(action)action()}
@@ -5816,19 +5849,30 @@ function showDigitalCardDetail(copyId){
 }
 function albumPager(page,pages){if(pages<=1)return '';return '<div class="album-pager"><button data-album-page="'+Math.max(1,page-1)+'" '+(page<=1?'disabled':'')+'>← Anterior</button><span>Página '+page+' de '+pages+'</span><button data-album-page="'+Math.min(pages,page+1)+'" '+(page>=pages?'disabled':'')+'>Siguiente →</button></div>'}
 function digitalSellPrice(c){const r=String(c.rarity||'').toLowerCase();let n=/illustration|hyper|special|secret|ultra|double rare/.test(r)?45:/rare|holo/.test(r)?25:12;if(c.grade)n*=3;return n}
-function sellDigitalDuplicate(copyId){
+
+function cardwiseConfirm(title,message,accept='Confirmar'){
+ return new Promise(resolve=>{
+  let overlay=document.getElementById('cardwiseConfirm');
+  if(!overlay){overlay=document.createElement('div');overlay.id='cardwiseConfirm';overlay.className='cardwise-confirm-overlay';overlay.innerHTML='<div class="cardwise-confirm-card" role="dialog" aria-modal="true"><h3 id="cardwiseConfirmTitle"></h3><p id="cardwiseConfirmMessage"></p><div class="cardwise-confirm-actions"><button type="button" class="cardwise-confirm-cancel" id="cardwiseConfirmCancel">Cancelar</button><button type="button" class="cardwise-confirm-accept" id="cardwiseConfirmAccept">Confirmar</button></div></div>';document.body.appendChild(overlay)}
+  overlay.querySelector('#cardwiseConfirmTitle').textContent=title;overlay.querySelector('#cardwiseConfirmMessage').textContent=message;overlay.querySelector('#cardwiseConfirmAccept').textContent=accept;
+  const finish=value=>{overlay.classList.remove('open');overlay.querySelector('#cardwiseConfirmCancel').onclick=null;overlay.querySelector('#cardwiseConfirmAccept').onclick=null;resolve(value)};
+  overlay.querySelector('#cardwiseConfirmCancel').onclick=()=>finish(false);overlay.querySelector('#cardwiseConfirmAccept').onclick=()=>finish(true);overlay.onclick=e=>{if(e.target===overlay)finish(false)};overlay.classList.add('open');
+ });
+}
+
+async function sellDigitalDuplicate(copyId){
  const c=digitalAlbum.find(x=>x.copyId===copyId);if(!c)return;
  if(digitalAlbum.filter(x=>x.cardId===c.cardId).length<2){toast('Conserva al menos una copia de cada carta.');return}
  const earned=digitalSellPrice(c);
- if(!window.confirm('Vender la repetida «'+c.name+'» por '+earned.toLocaleString('es-ES')+' tickets?\\n\\nConservarás al menos una copia de esta carta.'))return;
+ if(!await cardwiseConfirm('Vender carta repetida','Vender «'+c.name+'» por '+earned.toLocaleString('es-ES')+' tickets? Conservarás al menos una copia.','Vender'))return;
  try{const index=digitalAlbum.findIndex(x=>x.copyId===copyId);if(index<0)return;digitalAlbum.splice(index,1);walletTickets+=earned;saveDigitalGame();renderDigitalAlbum();renderPacks();toast('Repetida vendida: +'+earned.toLocaleString('es-ES')+' tickets.')}
  catch(error){console.error('CARDWISE sell duplicate',error);toast('No se pudo completar la venta.')}
 }
-function sellAllDigitalDuplicates(){
+async function sellAllDigitalDuplicates(){
  const seen=new Set(),duplicates=[];digitalAlbum.forEach(c=>{const key=String(c.cardId||c.copyId);if(seen.has(key))duplicates.push(c);else seen.add(key)});
  if(!duplicates.length){toast('No tienes cartas repetidas para vender.');return}
  const total=duplicates.reduce((sum,c)=>sum+digitalSellPrice(c),0);
- if(!window.confirm('VENDER TODAS LAS REPETIDAS\\n\\n'+duplicates.length+' cartas\\nRecibirás '+total.toLocaleString('es-ES')+' tickets.\\n\\nSe conservará una copia de cada carta. Esta acción no se puede deshacer.'))return;
+ if(!await cardwiseConfirm('Vender todas las repetidas','Vas a vender '+duplicates.length+' cartas y recibir '+total.toLocaleString('es-ES')+' tickets. Se conservará una copia de cada carta. Esta acción no se puede deshacer.','Vender todas'))return;
  try{const ids=new Set(duplicates.map(c=>c.copyId));digitalAlbum=digitalAlbum.filter(c=>!ids.has(c.copyId));walletTickets+=total;saveDigitalGame();renderDigitalAlbum();renderPacks();toast('Vendidas '+duplicates.length+' repetidas: +'+total.toLocaleString('es-ES')+' tickets.')}
  catch(error){console.error('CARDWISE sell all duplicates',error);toast('No se pudo completar la venta.')}
 }
