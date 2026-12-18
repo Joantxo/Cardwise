@@ -2735,6 +2735,69 @@ body.pack-scroll-locked{touch-action:pan-x pan-y}
  body.arena-battle-active .arena-move-card{min-height:42px!important}
  body.arena-battle-active .arena-battle-log{max-height:48px!important}
 }
+
+/* CARDWISE slab v2: PSA-style compact holder, card-sized and with true upright reverse */
+.grade-slab-scene,.detail-slab-stage{perspective:1100px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
+.grade-slab-scene>.grade-slab,.detail-slab-stage>.grade-slab{
+ box-sizing:border-box!important;width:min(252px,68vw)!important;max-width:252px!important;
+ aspect-ratio:0.625!important;height:auto!important;max-height:none!important;
+ position:relative!important;padding:5px!important;border:2px solid #c5ced8!important;border-radius:13px!important;
+ background:linear-gradient(115deg,#f9fcff 0%,#b9c5d0 18%,#f7fafc 48%,#aebbc8 78%,#f8fafc 100%)!important;
+ box-shadow:0 18px 42px #0009,inset 0 0 0 1px #fff,inset 0 0 0 3px #aab6c2!important;
+ transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;
+}
+.grade-slab-scene>.grade-slab:before,.detail-slab-stage>.grade-slab:before{content:"";position:absolute;inset:2px;border:1px solid #8797a7;border-radius:9px;pointer-events:none;z-index:5}
+.grade-slab-scene>.grade-slab .grade-slab-front,.grade-slab-scene>.grade-slab .grade-slab-back,
+.detail-slab-stage>.grade-slab .grade-slab-front,.detail-slab-stage>.grade-slab .grade-slab-back{
+ position:absolute!important;inset:5px!important;width:auto!important;height:auto!important;min-height:0!important;
+ border-radius:7px!important;overflow:hidden!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
+}
+.grade-slab-scene>.grade-slab .grade-slab-front,.detail-slab-stage>.grade-slab .grade-slab-front{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:5px!important;
+ background:linear-gradient(145deg,#fff,#e5ebf0 55%,#f8fafc)!important;
+ transform:rotateY(0deg) translateZ(.5px)!important;
+}
+.grade-slab-scene>.grade-slab .grade-slab-back,.detail-slab-stage>.grade-slab .grade-slab-back{
+ display:flex!important;flex-direction:column!important;gap:6px!important;justify-content:flex-start!important;
+ padding:7px!important;background:linear-gradient(145deg,#172b42,#0b1727)!important;
+ transform:rotateY(180deg) translateZ(.5px)!important;
+}
+.grade-slab-scene>.grade-slab .grade-slab-top,.detail-slab-stage>.grade-slab .grade-slab-top{
+ flex:0 0 39px!important;height:39px!important;min-height:39px!important;padding:3px 6px!important;
+ border-bottom:2px solid #c92c35!important;
+}
+.grade-slab-scene>.grade-slab .grade-slab-brand,.detail-slab-stage>.grade-slab .grade-slab-brand{font-size:8px!important;gap:4px!important;letter-spacing:.7px!important}
+.grade-slab-scene>.grade-slab .grade-brand-mark,.detail-slab-stage>.grade-slab .grade-brand-mark{width:21px!important;height:21px!important;font-size:11px!important}
+.grade-slab-scene>.grade-slab .grade-slab-brand small,.detail-slab-stage>.grade-slab .grade-slab-brand small{font-size:4.5px!important}
+.grade-slab-scene>.grade-slab .grade-slab-label-grade b,.detail-slab-stage>.grade-slab .grade-slab-label-grade b{font-size:21px!important}
+.grade-slab-scene>.grade-slab .grade-slab-label-grade small,.detail-slab-stage>.grade-slab .grade-slab-label-grade small{font-size:5px!important}
+.grade-slab-scene>.grade-slab .grade-slab-id,.detail-slab-stage>.grade-slab .grade-slab-id{flex:0 0 auto!important;display:flex!important;justify-content:space-between!important;gap:4px!important;padding:4px 2px 2px!important;font-size:7px!important;line-height:1.15!important}
+.grade-slab-scene>.grade-slab .grade-slab-meta,.detail-slab-stage>.grade-slab .grade-slab-meta{flex:0 0 auto!important;padding:0 2px 3px!important;font-size:6px!important;line-height:1.1!important}
+.grade-slab-scene>.grade-slab .grade-slab-window,.detail-slab-stage>.grade-slab .grade-slab-window{
+ flex:1 1 auto!important;min-height:0!important;height:auto!important;width:100%!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;padding:3px!important;
+ overflow:hidden!important;border:1px solid #a6b3c0!important;border-radius:4px!important;
+ background:linear-gradient(145deg,#d4dee8,#fff)!important;
+}
+.grade-slab-scene>.grade-slab .grade-slab-window img,.detail-slab-stage>.grade-slab .grade-slab-window img{
+ display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+}
+.grade-slab-scene>.grade-slab .grade-slab-footer,.detail-slab-stage>.grade-slab .grade-slab-footer{
+ flex:0 0 17px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+ padding:2px 2px 0!important;font-size:5px!important;line-height:1!important;letter-spacing:.2px!important;
+}
+.grade-slab-scene>.grade-slab .grade-slab-footer b,.detail-slab-stage>.grade-slab .grade-slab-footer b{font-size:6px!important}
+.grade-slab-scene>.grade-slab .grade-slab-footer span,.detail-slab-stage>.grade-slab .grade-slab-footer span{font-size:5px!important}
+.grade-slab-scene>.grade-slab .grade-slab-seal,.detail-slab-stage>.grade-slab .grade-slab-seal{display:none!important}
+.grade-slab-scene>.grade-slab .grade-slab-back .grade-back-qrbar,.detail-slab-stage>.grade-slab .grade-slab-back .grade-back-qrbar{height:42px!important;min-height:42px!important;flex:0 0 42px!important}
+.grade-slab-scene>.grade-slab .grade-slab-back .grade-cardback-frame,.detail-slab-stage>.grade-slab .grade-slab-back .grade-cardback-frame{width:100%!important;max-width:100%!important;min-height:0!important;flex:1 1 auto!important;aspect-ratio:2/3!important}
+.grade-slab-scene>.grade-slab .grade-slab-back .grade-back-foot,.detail-slab-stage>.grade-slab .grade-slab-back .grade-back-foot{flex:0 0 auto!important;font-size:5px!important}
+.grade-slab-scene{height:auto!important;min-height:0!important;max-height:none!important;padding:8px 0!important}
+.detail-slab-stage{height:auto!important;min-height:0!important;padding:8px 0!important}
+.grade-slab-scene>.grade-slab,.detail-slab-stage>.grade-slab{transition:transform .28s ease!important}
+.grade-slab-mini{aspect-ratio:auto!important}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button><button data-view="arena"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.2 7l4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.3 2.2.8-4.7-3.4-3.3L9.8 7z"/><path d="M4 17.5c2.1 2.1 4.8 3.2 8 3.2s5.9-1.1 8-3.2M6.5 18.5l-2.8 2M17.5 18.5l2.8 2"/></svg></span><span>Arena</span></button><button data-view="store"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 12h-15zM5 9l2-6h10l2 6M9 13v4M15 13v4"/></svg></span><span>Tienda</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -3671,11 +3734,11 @@ function renderDigitalAlbum(){
 function bindSlab3D(scene){
  if(!scene)return;const slab=scene.querySelector('[data-grade-slab]');if(!slab)return;
  let dragging=false,lastX=0,lastY=0,rotY=0,rotX=0;
- const paint=()=>{slab.style.transform='rotateY('+rotY+'deg) rotateX('+rotX+'deg) translateZ(4px)'};
+ const paint=()=>{slab.style.transform='rotateY('+rotY+'deg) rotateX('+rotX+'deg) translateZ(2px)'};
  scene.style.touchAction='none';
- scene.onpointerdown=e=>{if(e.target.closest('button'))return;e.preventDefault();dragging=true;lastX=e.clientX;lastY=e.clientY;scene.classList.add('is-dragging');try{scene.setPointerCapture(e.pointerId)}catch(_){}};
- scene.onpointermove=e=>{if(!dragging)return;e.preventDefault();rotY+=(e.clientX-lastX)*.85;rotX=Math.max(-28,Math.min(28,rotX-(e.clientY-lastY)*.65));lastX=e.clientX;lastY=e.clientY;paint()};
- const end=()=>{dragging=false;scene.classList.remove('is-dragging')};scene.onpointerup=end;scene.onpointercancel=end;scene.onlostpointercapture=end;
+ scene.onpointerdown=e=>{if(e.target.closest('button'))return;e.preventDefault();dragging=true;lastX=e.clientX;lastY=e.clientY;slab.style.transition='none';scene.classList.add('is-dragging');try{scene.setPointerCapture(e.pointerId)}catch(_){}};
+ scene.onpointermove=e=>{if(!dragging)return;e.preventDefault();rotY+=(e.clientX-lastX)*.85;rotX=Math.max(-18,Math.min(18,rotX-(e.clientY-lastY)*.55));lastX=e.clientX;lastY=e.clientY;paint()};
+ const end=()=>{if(!dragging)return;dragging=false;rotY=Math.round(rotY/180)*180;rotX=0;slab.style.transition='transform .28s ease';paint();scene.classList.remove('is-dragging')};scene.onpointerup=end;scene.onpointercancel=end;scene.onlostpointercapture=end;
 }
 function showDigitalCardDetail(copyId){
  const c=digitalAlbum.find(card=>card.copyId===copyId);if(!c)return;
