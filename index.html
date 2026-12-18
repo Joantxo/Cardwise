@@ -2245,7 +2245,7 @@ $('wheelSpinBtn').onclick=()=>{
 async function preloadCardArtwork(cards){
  const jobs=(cards||[]).map(async card=>{
   const original=card?.image?imgUrl(card):'';if(!original)return;
-  const base=original.replace(/\\/(high|low)\\.(png|webp|jpe?g)(?=([?#]|$))/i,'');
+  const base=original.replace(/\/(high|low)\.(png|webp|jpe?g)(?=([?#]|$))/i,'');
   const candidates=[original,base+'/high.webp',base+'/low.png',base+'/low.webp'];
   for(const url of candidates){
    try{
