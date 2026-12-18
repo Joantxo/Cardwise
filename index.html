@@ -4352,6 +4352,70 @@ body.arena-battle-active .arena-battle-controls{display:flex!important;justify-c
 }
 @media(prefers-reduced-motion:reduce){body.arena-battle-active .arena-duel-line .arena-fighter-card,body.arena-battle-active .arena-duel-stage:before{animation:none!important}}
 
+
+/* CARDWISE · collector UI polish, compact slabs and collection shelf */
+#grader .digital-head{margin-bottom:14px}
+#grader .grading-intro{margin:12px 0 15px}
+#grader .grading-stats{margin:12px 0 16px}
+#grader .grading-collection-head{margin-top:24px;padding-top:17px}
+#grader .graded-slab-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:12px!important;align-items:stretch}
+#grader .graded-slab-tile{grid-template-columns:96px minmax(0,1fr)!important;gap:10px!important;padding:10px!important;min-width:0!important;border-radius:14px!important}
+#grader .graded-slab-mini-wrap .grade-slab-mini{width:100%!important;max-width:88px!important}
+#grader .graded-slab-tile-info>b{font-size:12px!important}
+#grader .graded-slab-tile-info>small{font-size:8px!important;margin:3px 0 6px!important}
+#grader .graded-slab-tile-grade strong{font-size:21px!important}
+#grader .graded-slab-tile-value{font-size:10px!important;margin:4px 0 6px!important}
+#grader .graded-slab-tile-actions{gap:5px!important}
+#grader .graded-slab-tile-actions .btn{font-size:9px!important;padding:6px 7px!important;min-height:28px!important}
+#grader .graded-slab-pager{margin:12px 0 4px}
+.album-collection-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:11px;margin:6px 0 18px}
+.album-collection-cover{position:relative;display:block;min-width:0;height:148px;padding:0;overflow:hidden;text-align:left;border:1px solid #35465b;border-radius:15px;background:linear-gradient(145deg,#24364c,#111b29);color:#fff;isolation:isolate}
+.album-collection-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;transition:transform .35s,opacity .25s}
+.album-collection-cover:hover>img{transform:scale(1.06);opacity:.88}
+.album-collection-cover.active{border-color:#e4c17e;box-shadow:0 0 0 1px #e4c17e55,0 8px 24px #0005}
+.album-cover-placeholder{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;color:#d7b575}
+.album-cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,#07101a05 5%,#07101a35 42%,#07101af2 100%);z-index:1}
+.album-cover-copy{position:absolute;z-index:2;left:11px;right:11px;bottom:10px;display:grid;gap:4px}
+.album-cover-copy b{font-size:12px;line-height:1.2;text-shadow:0 2px 6px #000;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.album-cover-copy small{font-size:9px;color:#d3dbe6}
+.album-cover-copy i{display:block;height:4px;border-radius:9px;background:#ffffff45;overflow:hidden}
+.album-cover-copy i em{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#c59b58,#ffe1a0)}
+.album-complete-mark{position:absolute;z-index:3;top:8px;right:8px;padding:4px 7px;border-radius:20px;background:#183c2c;color:#b8f1ce;font-size:7px;font-weight:900;letter-spacing:.5px}
+.album-overview{border:0!important;border-radius:14px!important;background:linear-gradient(110deg,#1b2b3d,#17202d)!important;box-shadow:none!important}
+.album-expansion{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:4px 0!important}
+.album-expansion-head{padding-bottom:10px;border-bottom:1px solid #ffffff14}
+.album-expansion-head h3{font-size:20px!important}
+.album-expansion .digital-grid{gap:10px!important}
+#digitalAlbum .digital-head p{display:none}
+#digitalAlbum .digital-head h2{margin-bottom:13px}
+#digitalAlbum .album-filter-row{margin:8px 0 4px}
+@media(max-width:680px){
+ #grader .graded-slab-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #grader .graded-slab-tile{grid-template-columns:1fr!important;align-content:start;justify-items:center;gap:6px!important;padding:8px!important}
+ #grader .graded-slab-mini-wrap .grade-slab-mini{max-width:92px!important;width:100%!important}
+ #grader .graded-slab-tile-info{width:100%;text-align:center}
+ #grader .graded-slab-tile-info>b{font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #grader .graded-slab-tile-info>small{font-size:7px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #grader .graded-slab-tile-grade{justify-content:center;gap:6px}
+ #grader .graded-slab-tile-grade strong{font-size:19px!important}
+ #grader .graded-slab-tile-value{font-size:9px!important}
+ #grader .graded-slab-tile-actions{display:grid!important;grid-template-columns:1fr 1fr;width:100%}
+ #grader .graded-slab-tile-actions .btn{min-width:0!important;font-size:8px!important;padding:6px 3px!important}
+ .album-collection-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .album-collection-cover{height:128px;border-radius:12px}
+ .album-cover-copy{left:8px;right:8px;bottom:8px}
+ .album-cover-copy b{font-size:10px}
+ .album-cover-copy small{font-size:8px}
+ .album-overview{align-items:center!important;gap:9px!important;padding:12px!important}
+ .album-overview>div:first-child{min-width:104px!important}
+ .album-expansion-head h3{font-size:17px!important}
+}
+@media(min-width:681px) and (max-width:1050px){
+ #grader .graded-slab-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #grader .graded-slab-tile{grid-template-columns:78px minmax(0,1fr)!important;padding:8px!important}
+ #grader .graded-slab-mini-wrap .grade-slab-mini{max-width:74px!important}
+ #grader .graded-slab-tile-actions{display:grid!important;grid-template-columns:1fr 1fr}
+}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button><button data-view="arena"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.2 7l4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.3 2.2.8-4.7-3.4-3.3L9.8 7z"/><path d="M4 17.5c2.1 2.1 4.8 3.2 8 3.2s5.9-1.1 8-3.2M6.5 18.5l-2.8 2M17.5 18.5l2.8 2"/></svg></span><span>Arena</span></button><button data-view="store"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 12h-15zM5 9l2-6h10l2 6M9 13v4M15 13v4"/></svg></span><span>Tienda</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><span id="packTicketsLarge" hidden></span><div class="top-actions"><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div></div></header>
@@ -4378,7 +4442,7 @@ body.arena-battle-active .arena-battle-controls{display:flex!important;justify-c
  <div class="sectionhead"><h3>Preparadas para gradear</h3><small>Cartas sin calificación</small></div>
  <div id="graderGrid" class="digital-grid grading-grid"></div><div id="graderPager" class="album-pager grading-pager"></div>
  <div class="grading-collection-head"><div><span class="eyebrow">TU VITRINA</span><h3>Cartas gradeadas</h3><p>Abre cada slab, vuelve a intentarlo o véndelo por tickets.</p></div><strong id="gradedCountBadge">0 SLABS</strong></div>
- <div id="gradedSlabGrid" class="graded-slab-grid"></div>
+ <div id="gradedSlabGrid" class="graded-slab-grid"></div><div id="gradedSlabPager" class="album-pager graded-slab-pager"></div>
 </section>
 
 <section class="view" id="discover">
@@ -4616,7 +4680,7 @@ function randomPSAGrade(){
  return 1;
 }
 
-let gradeAnimationTimer=null,gradingPage=1;const GRADING_PAGE_SIZE=9;
+let gradeAnimationTimer=null,gradingPage=1,gradedSlabPage=1;const GRADING_PAGE_SIZE=9,GRADED_SLAB_PAGE_SIZE=8;
 function gradeDigitalCard(copyId){
  const c=digitalAlbum.find(x=>x.copyId===copyId);if(!c||c.grade)return;
  openGradeConfirmation(copyId,false);
@@ -4687,7 +4751,7 @@ function renderGrader(){
  $('gradingStats').innerHTML='<div><b>'+graded.length+'</b><small>Slabs en vitrina</small></div><div><b>'+ungraded.length+'</b><small>Por gradear</small></div><div><b>'+graded.reduce((n,c)=>n+digitalGradedValue(c),0).toLocaleString('es-ES')+'</b><small>Valor de venta · tickets</small></div>';
  grid.innerHTML=ungraded.length?visibleUngraded.map(c=>'<article class="digital-card grading-card">'+(c.image?'<img loading="lazy" decoding="async" src="'+esc(imgUrl(c))+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+'<b>'+esc(c.name)+'</b><small>'+esc(c.setName||'Colección')+' · '+esc(c.rarity||'')+'</small><span class="grading-cost">'+(GRADING_TEST_MODE?'GRATIS · MODO TEST':gradingCostFor(c)+' tickets')+'</span><button class="btn gold" data-grade-card="'+esc(c.copyId)+'">Gradear carta</button></article>').join(''):'<div class="empty">No tienes cartas pendientes. Abre sobres para conseguir más.</div>';
  const pager=$('graderPager');if(pager){pager.innerHTML=ungraded.length>GRADING_PAGE_SIZE?albumPager(gradingPage,pages):'';pager.querySelectorAll('[data-album-page]').forEach(b=>b.onclick=()=>{gradingPage=Number(b.dataset.albumPage)||1;renderGrader();document.getElementById('graderGrid')?.scrollIntoView({behavior:'smooth',block:'start'})})}
- const slabGrid=$('gradedSlabGrid');if(slabGrid){$('gradedCountBadge').textContent=graded.length+' SLABS';slabGrid.innerHTML=graded.length?graded.slice().sort((a,b)=>Number(b.grade)-Number(a.grade)).map(c=>'<article class="graded-slab-tile" data-graded-view="'+esc(c.copyId)+'"><div class="graded-slab-mini-wrap">'+gradedSlabMarkup(c,true)+'</div><div class="graded-slab-tile-info"><b>'+esc(c.name)+'</b><small>'+esc(c.setName||'Colección')+' · '+esc(c.rarity||'')+'</small><div class="graded-slab-tile-grade"><span>GRADE</span><strong>'+esc(c.grade)+'</strong></div><div class="graded-slab-tile-value">≈ '+digitalGradedValue(c).toLocaleString('es-ES')+' tickets</div><div class="graded-slab-tile-actions"><button class="btn" data-regrade-card="'+esc(c.copyId)+'">Reintentar</button><button class="btn gold" data-sell-graded="'+esc(c.copyId)+'">Vender</button></div></div></article>').join(''):'<div class="empty graded-empty">Tu vitrina está vacía. Gradúa tu primera carta para inaugurarla.</div>'}
+ const slabGrid=$('gradedSlabGrid');if(slabGrid){$('gradedCountBadge').textContent=graded.length+' SLABS';const sortedSlabs=graded.slice().sort((a,b)=>Number(b.grade)-Number(a.grade));const slabPages=Math.max(1,Math.ceil(sortedSlabs.length/GRADED_SLAB_PAGE_SIZE));gradedSlabPage=Math.min(Math.max(1,gradedSlabPage),slabPages);const visibleSlabs=sortedSlabs.slice((gradedSlabPage-1)*GRADED_SLAB_PAGE_SIZE,gradedSlabPage*GRADED_SLAB_PAGE_SIZE);slabGrid.innerHTML=graded.length?visibleSlabs.map(c=>'<article class="graded-slab-tile" data-graded-view="'+esc(c.copyId)+'"><div class="graded-slab-mini-wrap">'+gradedSlabMarkup(c,true)+'</div><div class="graded-slab-tile-info"><b>'+esc(c.name)+'</b><small>'+esc(c.setName||'Colección')+' · '+esc(c.rarity||'')+'</small><div class="graded-slab-tile-grade"><span>GRADE</span><strong>'+esc(c.grade)+'</strong></div><div class="graded-slab-tile-value">≈ '+digitalGradedValue(c).toLocaleString('es-ES')+' tickets</div><div class="graded-slab-tile-actions"><button class="btn" data-regrade-card="'+esc(c.copyId)+'">Reintentar</button><button class="btn gold" data-sell-graded="'+esc(c.copyId)+'">Vender</button></div></div></article>').join(''):'<div class="empty graded-empty">Tu vitrina está vacía. Gradúa tu primera carta para inaugurarla.</div>';const slabPager=$('gradedSlabPager');if(slabPager){slabPager.innerHTML=graded.length>GRADED_SLAB_PAGE_SIZE?albumPager(gradedSlabPage,slabPages):'';slabPager.querySelectorAll('[data-album-page]').forEach(b=>b.onclick=()=>{gradedSlabPage=Number(b.dataset.albumPage)||1;renderGrader();document.getElementById('gradedSlabGrid')?.scrollIntoView({behavior:'smooth',block:'start'})})}}
  document.querySelectorAll('[data-grade-card]').forEach(button=>button.onclick=()=>gradeDigitalCard(button.dataset.gradeCard));
  document.querySelectorAll('[data-regrade-card]').forEach(button=>button.onclick=e=>{e.stopPropagation();regradeDigitalCard(button.dataset.regradeCard)});
  document.querySelectorAll('[data-graded-view]').forEach(card=>{card.onclick=e=>{e.preventDefault();e.stopPropagation()};card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation()}}});
@@ -5292,12 +5356,12 @@ function renderDigitalAlbum(){
  }else{
   content=selected.map(([sid,g])=>{
    const cards=g.cards.sort((a,b)=>digitalTypeRank(a)-digitalTypeRank(b)||digitalRarityRank(a)-digitalRarityRank(b)||String(a.number).localeCompare(String(b.number),undefined,{numeric:true}));
-   const pct=g.total?Math.min(100,Math.round(cards.length/g.total*100)):0;const rewardKey='cw_album_reward_'+sid;let rewardClaimed=read(rewardKey,'')==='claimed';if(pct===100&&!rewardClaimed){walletCoins+=2500;walletTickets+=25000;safeStorageSet(rewardKey,'claimed');saveDigitalGame();rewardClaimed=true;toast('¡Colección completada! +2.500 monedas y +25.000 tickets.');}
+   const pct=g.total?Math.min(100,Math.round(cards.length/g.total*100)):0;const legacyRewardKey='cw_album_reward_'+sid;const legacyClaimed=read(legacyRewardKey,'')==='claimed';const milestoneRewards=[{at:25,tickets:250},{at:50,tickets:500},{at:75,tickets:1000},{at:100,tickets:2500}];let earnedNow=0;milestoneRewards.forEach(m=>{const key='cw_album_reward_'+sid+'_'+m.at;if(legacyClaimed){safeStorageSet(key,'claimed');return}if(pct>=m.at&&read(key,'')!=='claimed'){walletTickets+=m.tickets;earnedNow+=m.tickets;safeStorageSet(key,'claimed')}});if(earnedNow){saveDigitalGame();toast('¡Progreso de '+g.name+'! +'+earnedNow.toLocaleString('es-ES')+' tickets.');}
    const pages=Math.max(1,Math.ceil(cards.length/12)),page=Math.min(digitalPage,pages),slice=cards.slice((page-1)*12,page*12);
    return '<section class="album-expansion"><div class="album-expansion-head"><div><span>COLECCIÓN</span><h3>'+esc(g.name)+'</h3></div><strong>'+cards.length+' / '+(g.total||'?')+'</strong></div><div class="album-progress-label"><span>Progreso de la expansión</span><b>'+pct+'%</b></div><div class="album-progress"><i style="width:'+pct+'%"></i></div><div class="digital-grid album-page-grid">'+slice.map((c,i)=>((i===0||digitalTypeRank(c)!==digitalTypeRank(slice[i-1]))?'<div class="type-heading">'+esc(digitalTypeName(c))+'</div>':'')+'<article class="digital-card digital-card-clickable" role="button" tabindex="0" data-digital-detail="'+esc(c.copyId)+'">'+(c.isNew?'<span class="digital-new">NUEVO</span>':'')+(c.grade?'<span class="digital-grade">'+esc(c.grade)+'</span>':'')+(c.image?'<img loading="lazy" decoding="async" src="'+esc(imgUrl(c))+'" alt="'+esc(c.name)+'">':'<div class="noart">▧</div>')+'<b>'+esc(c.name)+'</b><span class="digital-type-pill">'+esc(digitalTypeName(c))+'</span><small>#'+esc(c.number||'—')+' · '+esc(c.rarity)+'</small></article>').join('')+'</div>'+albumPager(page,pages)+'</section>';
   }).join('')||'<div class="empty">Todavía no has abierto ningún sobre. ¡Abre uno gratis para empezar tu álbum!</div>';
  }
- grid.innerHTML='<div class="album-overview"><div><span>PROGRESO GLOBAL</span><strong>'+overallPct+'%</strong><small>'+totalUnique+' cartas únicas de '+(overallTotal||'—')+'</small></div><div class="album-progress"><i style="width:'+overallPct+'%"></i></div></div>'+chips+(digitalAlbumMode==='sets'&&sorted.length>1?'<div class="album-set-tabs">'+sorted.map(([sid,g])=>'<button class="album-set-tab '+(digitalSetFilter===sid?'active':'')+'" data-set-filter="'+esc(sid)+'">'+esc(g.name)+'</button>').join('')+'</div>':'')+content;
+ grid.innerHTML='<div class="album-overview"><div><span>PROGRESO GLOBAL</span><strong>'+overallPct+'%</strong><small>'+totalUnique+' cartas únicas de '+(overallTotal||'—')+'</small></div><div class="album-progress"><i style="width:'+overallPct+'%"></i></div></div>'+chips+(digitalAlbumMode==='sets'&&sorted.length>1?'<div class="album-collection-shelf">'+sorted.map(([sid,g])=>{const count=g.cards.length,pct=g.total?Math.min(100,Math.round(count/g.total*100)):0,cover=g.cards.find(c=>c.image);return '<button class="album-collection-cover '+(digitalSetFilter===sid?'active':'')+'" data-set-filter="'+esc(sid)+'">'+(cover?'<img src="'+esc(imgUrl(cover))+'" alt="" loading="lazy">':'<span class="album-cover-placeholder">✦</span>')+'<span class="album-cover-shade"></span><span class="album-cover-copy"><b>'+esc(g.name)+'</b><small>'+count+' / '+(g.total||'?')+' cartas · '+pct+'%</small><i><em style="width:'+pct+'%"></em></i></span>'+(pct===100?'<span class="album-complete-mark">✓ COMPLETA</span>':'')+'</button>'}).join('')+'</div>':'')+content;
  document.querySelectorAll('[data-album-mode]').forEach(b=>b.onclick=()=>{digitalAlbumMode=b.dataset.albumMode;digitalPage=1;renderDigitalAlbum()});
  document.querySelectorAll('[data-set-filter]').forEach(b=>b.onclick=()=>{digitalSetFilter=b.dataset.setFilter;digitalPage=1;renderDigitalAlbum()});
  document.querySelectorAll('[data-album-page]').forEach(b=>b.onclick=()=>{digitalPage=Number(b.dataset.albumPage)||1;renderDigitalAlbum()});
