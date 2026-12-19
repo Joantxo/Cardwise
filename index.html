@@ -1099,7 +1099,7 @@ html,body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}body{overs
 .pack-product:hover{transform:translateY(-4px);border-color:#e4c27e;box-shadow:0 18px 38px #0008,0 0 22px #d8b36b20}
 .pack-product-art.set-pack-art{height:178px;margin-bottom:12px;position:relative;overflow:hidden;border:1px solid #e6c982a6;border-radius:14px;background:radial-gradient(ellipse at 50% 25%,hsl(var(--pack-hue,38) 50% 48% / .65),#142238 67%,#0b1422);box-shadow:inset 0 0 28px #ffffff12,0 9px 18px #0005}
 .pack-product-art.set-pack-art:before{inset:7px;border:1px solid #f3d99b88;border-radius:10px;box-shadow:inset 0 0 18px #ffffff0b}
-.pack-product-art.set-pack-art:after{content:"CARDWISE  •  OFFICIAL SET";position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#f1d8a0;font-size:8px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 6px #000;opacity:.9}
+.pack-product-art.set-pack-art:after{content:none!important;display:none!important}
 .pack-product-art.set-pack-art img{max-width:84%;max-height:105px;filter:drop-shadow(0 8px 10px #000b);animation:boosterFloat 4s ease-in-out infinite}
 .pack-product-art .pack-art-shine{position:absolute;inset:-60% -30%;z-index:2;background:linear-gradient(105deg,transparent 43%,#ffffff16 49%,#ffffff55 51%,#ffffff12 56%,transparent 62%);transform:translateX(-65%) rotate(12deg);animation:boosterShine 5.5s ease-in-out infinite;pointer-events:none}
 .pack-product>b{font-size:12px;line-height:1.35;min-height:34px;color:#f7f0e2}
@@ -4871,6 +4871,14 @@ html,body{background:#f4f6ff!important;color:#293650!important}
 .cardwise-confirm-actions{display:flex;gap:10px}.cardwise-confirm-actions button{flex:1;padding:12px;border:0;border-radius:12px;font-weight:850}.cardwise-confirm-cancel{background:#eeecf8;color:#656b89}.cardwise-confirm-accept{background:linear-gradient(110deg,#7774d4,#a58bdc 55%,#d99ac8);color:#fff}
 
 
+/* Ajustes finales solicitados: catálogo limpio y precios compactos */
+#packShop .pack-product-price{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important;row-gap:2px!important;margin:4px 0 7px!important;padding:0!important;min-height:0!important}
+#packShop .pack-product-price>*{display:block!important;line-height:1.15!important;margin:0!important;padding:0!important;font-size:10px!important}
+#packShop .pack-product-price>em{font-size:8px!important;opacity:.75}
+#revealSummary .summary-card,#revealSummary .summary-card-art,#revealSummary .summary-card img{border:0!important;outline:0!important;box-shadow:none!important}
+#revealSummary .summary-card{background:transparent!important;padding:3px!important}
+.packs-wallet-stack .wallet-chip{padding:5px 7px!important;gap:4px!important;min-height:0!important}
+.packs-wallet-stack .wallet-chip strong{font-size:12px!important}
 /* CARDWISE · saldo en cabecera y precios compactos */
 .packs-wallet-stack{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:8px!important}
 .packs-wallet-stack .wallet-chip{flex:0 1 auto!important;min-width:0!important;white-space:nowrap!important}
@@ -4911,12 +4919,8 @@ html,body{background:#f4f6ff!important;color:#293650!important}
 /* Resumen de sobre: superficies claras también en cartas nuevas y repetidas */
 #revealSummary.reveal-summary{color:#465071!important}
 #revealSummary .summary-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important}
-#revealSummary .summary-stat,
-#revealSummary .summary-card{
- background:linear-gradient(145deg,#fff 0%,#f0efff 72%,#fff5fb 100%)!important;
- border:1px solid #dedaf4!important;color:#465071!important;
- box-shadow:0 5px 16px rgba(78,73,137,.08)!important
-}
+#revealSummary .summary-stat{background:linear-gradient(145deg,#fff 0%,#f0efff 72%,#fff5fb 100%)!important;border:1px solid #dedaf4!important;color:#465071!important;box-shadow:0 5px 16px rgba(78,73,137,.08)!important}
+ #revealSummary .summary-card{background:transparent!important;border:0!important;color:#465071!important;box-shadow:none!important}
 #revealSummary .summary-stat strong{color:#625fc1!important}
 #revealSummary .summary-stat small{color:#777e9c!important}
 #revealSummary .summary-stat span{color:#a18bd8!important}
