@@ -5496,9 +5496,8 @@ async function initCatalog(){
   if(!allSets.length)throw Error('TCGdex no ha respondido con expansiones');
   seriesBySet=Object.create(null);allSets.forEach(set=>{const relation=set.serie||set.series||null;const sid=relation?.id||(typeof relation==='string'?relation:null)||set.id;seriesBySet[set.id]=sid});
   packSetValidation.clear();packSetValidationReady=false;renderPacks();
-  await validatePackCatalog();
-  packSetValidationReady=true;renderPacks();
-  console.info('CARDWISE catalogue loaded for boosters',allSets.length,'sets available; verified expansions', [...packSetValidation.values()].filter(Boolean).length);
+  validatePackCatalog().then(()=>{packSetValidationReady=true;renderPacks();console.info('CARDWISE catalogue loaded for boosters',allSets.length,'sets available; verified expansions',[...packSetValidation.values()].filter(Boolean).length)}).catch(error=>{console.warn('CARDWISE pack validation failed',error);packSetValidationReady=true;renderPacks()});
+  console.info('CARDWISE catalogue loaded for boosters',allSets.length,'sets available');
  }catch(e){const msg='No se ha podido conectar con TCGdex. Tus cartas guardadas siguen a salvo.';const box=$('packShop');if(box)box.innerHTML='<div class="empty">'+msg+'<br><button class="btn" id="retryCatalogPacks">Reintentar</button></div>';const button=document.getElementById('retryCatalogPacks');if(button)button.onclick=()=>{button.disabled=true;button.textContent='Conectando…';initCatalog()};console.error('CARDWISE catalogue load failed',e)}
 }
 
@@ -5655,10 +5654,11 @@ function customSetPackMarkup(set,opening=false){
 }
 function packArtworkMarkup(set,opening=false){
  const candidates=packArtworkCandidates(set);
- if(!candidates.length)return '';
+ if(!candidates.length)return customSetPackMarkup(set,opening);
  const title=esc(localName(set?.name||'Sobre Pokémon'));
- const img=(cls)=>'<img class="'+cls+'" loading="'+(opening?'eager':'lazy')+'" decoding="async" src="'+esc(candidates[0])+'" alt="'+title+'" onerror="this.closest(\'.pack-product\')?.remove();this.closest(\'.tear-pack-art\')?.classList.add(\'pack-art-unavailable\')">';
- return opening?'<div class="tear-pack-art">'+img('tear-pack-real-art')+img('tear-pack-fragment fragment-top')+img('tear-pack-fragment fragment-bottom')+'</div>':'<div class="pack-art-frame">'+img('pack-real-art')+'</div>';
+ const fallback=customSetPackMarkup(set,opening);
+ const img=(cls)=>'<img class="'+cls+'" loading="'+(opening?'eager':'lazy')+'" decoding="async" src="'+esc(candidates[0])+'" alt="'+title+'" onerror="this.remove();const p=this.closest(\'.tear-pack-art\')?.querySelector(\'.pack-open-fallback\')||this.closest(\'.pack-product-art\')?.querySelector(\'.pack-art-fallback\');if(p)p.hidden=false">';
+ return opening?'<div class="tear-pack-art">'+img('tear-pack-real-art')+img('tear-pack-fragment fragment-top')+img('tear-pack-fragment fragment-bottom')+'<div class="pack-open-fallback" hidden>'+fallback+'</div></div>':'<div class="pack-art-frame">'+img('pack-real-art')+'<div class="pack-art-fallback" hidden>'+fallback+'</div></div>';
 }
 const arenaTypes=[{id:'fire',name:'Fuego',emoji:'🔥'},{id:'water',name:'Agua',emoji:'💧'},{id:'grass',name:'Planta',emoji:'🌿'},{id:'electric',name:'Eléctrico',emoji:'⚡'},{id:'psychic',name:'Psíquico',emoji:'🔮'},{id:'fighting',name:'Lucha',emoji:'🥊'},{id:'dark',name:'Siniestro',emoji:'🌑'},{id:'metal',name:'Acero',emoji:'⚙️'},{id:'dragon',name:'Dragón',emoji:'🐉'},{id:'normal',name:'Normal',emoji:'⭐'}];
 const arenaRivals=[{name:'Lía',rank:'Aprendiz',team:['Growlithe','Oddish','Psyduck']},{name:'Bruno',rank:'Entrenador',team:['Machop','Gastly','Kabutops']},{name:'Nara',rank:'Élite',team:['Charmeleon','Ivysaur','Kadabra']}];
@@ -5870,7 +5870,7 @@ function renderPacks(){
  const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const popularOrder=[/prismatic evolutions/i,/151/i,/base set/i,/evolving skies/i,/crown zenith/i,/mega evolution/i,/celebrations/i,/destined rivals/i,/surging sparks/i,/paldean fates/i,/hidden fates/i,/shining fates/i,/team rocket/i,/jungle/i,/fossil/i,/evolutions/i,/lost origin/i,/fusion strike/i,/brilliant stars/i,/pokemon go/i,/fuegos fantasmales|phantasmal flames/i];
  const rankSet=set=>{const name=localName(set.name||'');const i=popularOrder.findIndex(rx=>rx.test(name));return i<0?999:i};
- const allSorted=allSets.filter(set=>Number(set.cardCount?.official??set.cardCount?.total??0)>0&&packSetValidation.get(set.id)===true).sort((a,b)=>rankSet(a)-rankSet(b)||String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
+ const allSorted=allSets.filter(set=>Number(set.cardCount?.official??set.cardCount?.total??0)>0&&(!packSetValidationReady||packSetValidation.get(set.id)===true)).sort((a,b)=>rankSet(a)-rankSet(b)||String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
  const sets=allSorted.filter(set=>normalize(localName(set.name||'')).includes(normalize(packSearchQuery)));
  const pages=Math.max(1,Math.ceil(sets.length/PACKS_PER_PAGE));packPage=Math.min(packPage,pages);
  const visible=sets.slice((packPage-1)*PACKS_PER_PAGE,(packPage)*PACKS_PER_PAGE);
