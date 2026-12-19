@@ -5495,7 +5495,10 @@ async function initCatalog(){
   allSets=[...merged.values()];
   if(!allSets.length)throw Error('TCGdex no ha respondido con expansiones');
   seriesBySet=Object.create(null);allSets.forEach(set=>{const relation=set.serie||set.series||null;const sid=relation?.id||(typeof relation==='string'?relation:null)||set.id;seriesBySet[set.id]=sid});
-  packSetValidationReady=true;packSetValidation.clear();renderPacks();console.info('CARDWISE catalogue loaded for boosters',allSets.length,'sets available');
+  packSetValidation.clear();packSetValidationReady=false;renderPacks();
+  await validatePackCatalog();
+  packSetValidationReady=true;renderPacks();
+  console.info('CARDWISE catalogue loaded for boosters',allSets.length,'sets available; verified expansions', [...packSetValidation.values()].filter(Boolean).length);
  }catch(e){const msg='No se ha podido conectar con TCGdex. Tus cartas guardadas siguen a salvo.';const box=$('packShop');if(box)box.innerHTML='<div class="empty">'+msg+'<br><button class="btn" id="retryCatalogPacks">Reintentar</button></div>';const button=document.getElementById('retryCatalogPacks');if(button)button.onclick=()=>{button.disabled=true;button.textContent='Conectando…';initCatalog()};console.error('CARDWISE catalogue load failed',e)}
 }
 
@@ -5636,9 +5639,14 @@ function dailyWheelUsed(){return dailyQuotaRead().wheelUsed}
 function registerDailyWheelUse(){const state=dailyQuotaRead();if(state.wheelUsed)return false;state.wheelUsed=true;dailyQuotaWrite(state);return true}
 let packPage=1;const PACKS_PER_PAGE=10;
 function packArtworkCandidates(set){
- // Evita artes promocionales externos con rótulos incrustados como «expansión/cartas».
- // El sobre se compone con la identidad real de TCGdex y la plantilla CARDWISE.
- return [];
+ const rawId=String(set?.id||'').toLowerCase().trim(),id=rawId.replace(/^([a-z]+)0+(\d)/,'$1$2').replace(/\./g,'pt').replace(/[^a-z0-9]/g,'');
+ const name=String(localName(set?.name||'')||set?.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+ const known={'base set':'base1','base':'base1','base set 2':'base4','jungle':'base2','fossil':'base3','team rocket':'base5','151':'sv3pt5','pokemon 151':'sv3pt5','pokemon tcg 151':'sv3pt5','scarlet violet':'sv1','scarlet and violet':'sv1','paldea evolved':'sv2','obsidian flames':'sv3','paradox rift':'sv4','paldean fates':'sv4pt5','temporal forces':'sv5','twilight masquerade':'sv6','shrouded fable':'sv6pt5','stellar crown':'sv7','surging sparks':'sv8','prismatic evolutions':'sv8pt5','journey together':'sv9','destined rivals':'sv10','white flare':'sv10pt5w','black bolt':'sv10pt5b','mega evolution':'me1','phantasmal flames':'me2','ascended heroes':'me2pt5','perfect order':'me3','chaos rising':'me4','pitch black':'me5','delta reign':'me6','30th celebration':'me6pt5','sword shield':'swsh1','rebel clash':'swsh2','darkness ablaze':'swsh3','champions path':'swsh3pt5','vivid voltage':'swsh4','shining fates':'swsh4pt5','battle styles':'swsh5','chilling reign':'swsh6','evolving skies':'swsh7','fusion strike':'swsh8','brilliant stars':'swsh9','astral radiance':'swsh10','pokemon go':'swsh10pt5','lost origin':'swsh11','silver tempest':'swsh12','crown zenith':'swsh12pt5','sun moon':'sm1','guardians rising':'sm2','burning shadows':'sm3','shining legends':'sm3pt5','crimson invasion':'sm4','ultra prism':'sm5','forbidden light':'sm6','celestial storm':'sm7','dragon majesty':'sm7pt5','lost thunder':'sm8','team up':'sm9','unbroken bonds':'sm10','unified minds':'sm11','cosmic eclipse':'sm12','hidden fates':'sm115','xy':'xy1','flashfire':'xy2','furious fists':'xy3','phantom forces':'xy4','primal clash':'xy5','roaring skies':'xy6','ancient origins':'xy7','breakthrough':'xy8','breakpoint':'xy9','fates collide':'xy10','steam siege':'xy11','evolutions':'xy12','black white':'bw1','black and white':'bw1','emerging powers':'bw2','noble victories':'bw3','next destinies':'bw4','dark explorers':'bw5','dragons exalted':'bw6','boundaries crossed':'bw7','plasma storm':'bw8','plasma freeze':'bw9','plasma blast':'bw10','legendary treasures':'bw11','ruby sapphire':'ex1','sandstorm':'ex2','dragon':'ex3','team magma vs team aqua':'ex4','hidden legends':'ex5','firered leafgreen':'ex6','team rocket returns':'ex7','deoxys':'ex8','emerald':'ex9','unseen forces':'ex10','delta species':'ex11','legend maker':'ex12','holon phantoms':'ex13','crystal guardians':'ex14','dragon frontiers':'ex15','power keepers':'ex16','diamond pearl':'dp1','mysterious treasures':'dp2','secret wonders':'dp3','great encounters':'dp4','majestic dawn':'dp5','legends awakened':'dp6','stormfront':'dp7','platinum':'pl1','rising rivals':'pl2','supreme victors':'pl3','arceus':'pl4','heartgold soulsilver':'hgss1','unleashed':'hgss2','undaunted':'hgss3','triumphant':'hgss4','call of legends':'col1','generations':'g1','double crisis':'dc1','detective pikachu':'det1','expedition base set':'ecard1','aquapolis':'ecard2','skyridge':'ecard3','legendary collection':'lc','neo genesis':'neo1','neo discovery':'neo2','neo revelation':'neo3','neo destiny':'neo4','gym heroes':'gym1','gym challenge':'gym2'};
+ const aliases=[],direct=new Set(Object.values(known));if(direct.has(id))aliases.push(id);
+ for(const [label,code] of Object.entries(known))if(name===label||name.includes(label))aliases.push(code);
+ if(/(^| )151( |$)/.test(name)||/^sv0?3\.?5$/.test(rawId))aliases.unshift('sv3pt5');
+ if(/^sv0?8\.?5$/.test(rawId))aliases.unshift('sv8pt5');
+ return [...new Set(aliases)].map(code=>'https://holobrook.com/assets/packs/'+encodeURIComponent(code)+'.v2.webp');
 }
 function customSetPackMarkup(set,opening=false){
  const title=localName(set?.name||'Expansión Pokémon'),logo=setArtCandidates(set);
@@ -5820,9 +5828,13 @@ function advanceArenaRound(){
 let packSetValidation=new Map(),packSetValidationReady=false,packValidationPromise=null;
 async function validatePackSet(set){
  if(!set?.id||!hasSetIdentityArtwork(set))return false;
- const logoOk=await Promise.any(setArtCandidates(set).map(url=>cardwiseImageLoads(url,5000).then(ok=>{if(!ok)throw Error('logo');return true}))).catch(()=>false);
- if(!logoOk)return false;
  try{
+  const logoOk=await Promise.any(setArtCandidates(set).map(url=>cardwiseImageLoads(url,5000).then(ok=>{if(!ok)throw Error('logo');return true}))).catch(()=>false);
+  if(!logoOk)return false;
+  const packArt=packArtworkCandidates(set);
+  if(!packArt.length)return false;
+  const packOk=await Promise.any(packArt.map(url=>cardwiseImageLoads(url,6500).then(ok=>{if(!ok)throw Error('sobre');return true}))).catch(()=>false);
+  if(!packOk)return false;
   const data=await api('/sets/'+encodeURIComponent(set.id));
   const refs=Array.isArray(data?.cards)?data.cards:[];
   if(refs.length<2)return false;
@@ -5835,7 +5847,7 @@ async function validatePackSet(set){
    return Promise.any([...new Set(candidates)].map(src=>cardwiseImageLoads(src,5000).then(ok=>{if(!ok)throw Error('image');return true}))).catch(()=>false);
   }));
   return checks.filter(Boolean).length>=2;
- }catch(error){console.warn('CARDWISE: expansión omitida por falta de imágenes verificables',set.id,error);return false}
+ }catch(error){console.warn('CARDWISE: expansión omitida por falta de sobre/logo/cartas verificables',set.id,error);return false}
 }
 async function validatePackCatalog(){
  if(packValidationPromise)return packValidationPromise;
@@ -5859,7 +5871,7 @@ function renderPacks(){
  const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const popularOrder=[/prismatic evolutions/i,/151/i,/base set/i,/evolving skies/i,/crown zenith/i,/mega evolution/i,/celebrations/i,/destined rivals/i,/surging sparks/i,/paldean fates/i,/hidden fates/i,/shining fates/i,/team rocket/i,/jungle/i,/fossil/i,/evolutions/i,/lost origin/i,/fusion strike/i,/brilliant stars/i,/pokemon go/i,/fuegos fantasmales|phantasmal flames/i];
  const rankSet=set=>{const name=localName(set.name||'');const i=popularOrder.findIndex(rx=>rx.test(name));return i<0?999:i};
- const allSorted=allSets.filter(set=>Number(set.cardCount?.official??set.cardCount?.total??0)>0).sort((a,b)=>rankSet(a)-rankSet(b)||String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
+ const allSorted=allSets.filter(set=>Number(set.cardCount?.official??set.cardCount?.total??0)>0&&packSetValidation.get(set.id)===true).sort((a,b)=>rankSet(a)-rankSet(b)||String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
  const sets=allSorted.filter(set=>normalize(localName(set.name||'')).includes(normalize(packSearchQuery)));
  const pages=Math.max(1,Math.ceil(sets.length/PACKS_PER_PAGE));packPage=Math.min(packPage,pages);
  const visible=sets.slice((packPage-1)*PACKS_PER_PAGE,(packPage)*PACKS_PER_PAGE);
