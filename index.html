@@ -5495,7 +5495,7 @@ async function initCatalog(){
   allSets=[...merged.values()];
   if(!allSets.length)throw Error('TCGdex no ha respondido con expansiones');
   seriesBySet=Object.create(null);allSets.forEach(set=>{const relation=set.serie||set.series||null;const sid=relation?.id||(typeof relation==='string'?relation:null)||set.id;seriesBySet[set.id]=sid});
-  packSetValidationReady=false;renderPacks();await validatePackCatalog();packSetValidationReady=true;renderPacks();console.info('CARDWISE catalogue loaded for boosters',allSets.length,'sets validated');
+  packSetValidationReady=true;packSetValidation.clear();renderPacks();console.info('CARDWISE catalogue loaded for boosters',allSets.length,'sets available');
  }catch(e){const msg='No se ha podido conectar con TCGdex. Tus cartas guardadas siguen a salvo.';const box=$('packShop');if(box)box.innerHTML='<div class="empty">'+msg+'<br><button class="btn" id="retryCatalogPacks">Reintentar</button></div>';const button=document.getElementById('retryCatalogPacks');if(button)button.onclick=()=>{button.disabled=true;button.textContent='Conectando…';initCatalog()};console.error('CARDWISE catalogue load failed',e)}
 }
 
@@ -5859,7 +5859,7 @@ function renderPacks(){
  const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const popularOrder=[/prismatic evolutions/i,/151/i,/base set/i,/evolving skies/i,/crown zenith/i,/mega evolution/i,/celebrations/i,/destined rivals/i,/surging sparks/i,/paldean fates/i,/hidden fates/i,/shining fates/i,/team rocket/i,/jungle/i,/fossil/i,/evolutions/i,/lost origin/i,/fusion strike/i,/brilliant stars/i,/pokemon go/i,/fuegos fantasmales|phantasmal flames/i];
  const rankSet=set=>{const name=localName(set.name||'');const i=popularOrder.findIndex(rx=>rx.test(name));return i<0?999:i};
- const allSorted=allSets.filter(set=>packSetValidationReady&&packSetValidation.get(set.id)===true&&(Number(set.cardCount?.official??set.cardCount?.total??0)>0)).sort((a,b)=>rankSet(a)-rankSet(b)||String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
+ const allSorted=allSets.filter(set=>Number(set.cardCount?.official??set.cardCount?.total??0)>0).sort((a,b)=>rankSet(a)-rankSet(b)||String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
  const sets=allSorted.filter(set=>normalize(localName(set.name||'')).includes(normalize(packSearchQuery)));
  const pages=Math.max(1,Math.ceil(sets.length/PACKS_PER_PAGE));packPage=Math.min(packPage,pages);
  const visible=sets.slice((packPage-1)*PACKS_PER_PAGE,(packPage)*PACKS_PER_PAGE);
@@ -6004,15 +6004,18 @@ async function openDigitalPackContents(setId,isFree){
   let loaded=[];
   if(random){
    if(!allSets.length)throw Error('El catálogo todavía se está cargando. Pulsa Reintentar en unos segundos.');
-   const candidates=shuffled(allSets).slice(0,18);
-   for(let i=0;i<candidates.length&&loaded.length<5;i+=3){
-    const batch=candidates.slice(i,i+3);
-    const results=await Promise.all(batch.map(async st=>{
-     try{return await buildCard(shuffled(await loadSetCards(st))[0],st,false)}
-     catch(error){console.warn('CARDWISE: expansión omitida',st.id,error);return null}
-    }));
-    loaded.push(...await withWorkingImage(results.filter(Boolean)));
-   }
+   const candidates=shuffled(allSets.filter(st=>Number(st.cardCount?.official??st.cardCount?.total??0)>0)).slice(0,12);
+   const results=await Promise.all(candidates.map(async st=>{
+    try{
+     const refs=shuffled(await loadSetCards(st)).filter(ref=>ref?.id||ref?.localId).slice(0,4);
+     for(const brief of refs){
+      const card=await buildCard(brief,st,true);
+      if(card?.image&&card?.name&&await cardwiseImageLoads(imgUrl(card),4500))return card;
+     }
+    }catch(error){console.warn('CARDWISE: expansión omitida',st.id,error)}
+    return null;
+   }));
+   loaded=results.filter(Boolean);
   }else{
    const refs=shuffled(await loadSetCards(set));
    for(let i=0;i<refs.length&&loaded.length<5;i+=5){
