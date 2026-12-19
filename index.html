@@ -7505,6 +7505,167 @@ body.arena-battle-active #arenaGame .arena-battle-controls button{font-size:7px!
  body.arena-battle-active #arenaGame .arena-move-card>b{font-size:7px!important}
 }
 
+
+/* CARDWISE · Arena lilac redesign + responsive viewport composition */
+:root{--cw-arena-lilac:#a78bfa;--cw-arena-purple:#7654c8;--cw-arena-ink:#211b35;--cw-arena-soft:#f5f0ff;--cw-arena-line:#ded3f7}
+#arenaGame:has(.arena-prep-head){
+ display:flex!important;flex-direction:column!important;gap:clamp(7px,1.3vh,13px)!important;
+ width:100%!important;height:calc(100dvh - var(--cw-header-h,76px) - var(--cw-nav-h,68px) - env(safe-area-inset-bottom) - 24px)!important;
+ min-height:0!important;max-height:none!important;overflow:hidden!important;box-sizing:border-box!important;
+ padding:clamp(10px,1.7vw,18px)!important;border:1px solid #e4dafa!important;border-radius:20px!important;
+ background:linear-gradient(155deg,#fff 0%,#faf7ff 58%,#f0eaff 100%)!important;
+ box-shadow:0 12px 34px #50358b12!important;color:var(--cw-arena-ink)!important;
+}
+#arenaGame:has(.arena-prep-head) .arena-prep-head{flex:0 0 auto!important}
+#arenaGame:has(.arena-prep-head) .arena-prep-head h3{color:#302348!important;font-size:clamp(18px,2.4vw,24px)!important}
+#arenaGame:has(.arena-prep-head) .arena-kicker{color:#8a68cb!important}
+#arenaGame:has(.arena-prep-head) .arena-team-count{color:#7654c8!important}
+#arenaGame:has(.arena-prep-head) .arena-board-preview{flex:0 0 auto!important;margin:4px 0!important;padding:clamp(7px,1.2vh,12px)!important;border-color:#e2d7f6!important;background:linear-gradient(120deg,#f5efff,#fff)!important;color:#392a55!important}
+#arenaGame:has(.arena-prep-head) .arena-board-vs{color:#9b7bd7!important}
+#arenaGame:has(.arena-prep-head) .arena-team-slots{flex:0 0 auto!important;margin:3px 0!important;gap:clamp(5px,1vw,10px)!important}
+#arenaGame:has(.arena-prep-head) .arena-slot.empty{min-height:clamp(88px,16vh,160px)!important;border:1px dashed #c9b8eb!important;background:#f8f4ff!important;color:#8c75b7!important}
+#arenaGame:has(.arena-prep-head) .arena-slot.filled{min-height:0!important}
+#arenaGame:has(.arena-prep-head) .arena-slot.filled .arena-fighter-card{min-height:0!important;border:1px solid #d9cef0!important;border-radius:12px!important;background:#fff!important;box-shadow:0 4px 14px #523b7a12!important;overflow:hidden!important}
+#arenaGame:has(.arena-prep-head) .arena-slot.filled .arena-fighter-image{height:clamp(82px,14vh,138px)!important;background:#f8f5ff!important}
+#arenaGame:has(.arena-prep-head) .arena-slot.filled .arena-fighter-info{padding:4px!important;color:#35264e!important}
+#arenaGame:has(.arena-prep-head) .arena-picker-head{flex:0 0 auto!important;margin:4px 0!important;color:#35264e!important}
+#arenaGame:has(.arena-prep-head) .arena-picker-head small{color:#897ba1!important}
+#arenaGame:has(.arena-prep-head) .arena-owned-grid{flex:1 1 0!important;min-height:70px!important;max-height:none!important;overflow-y:auto!important;grid-template-columns:repeat(auto-fill,minmax(clamp(66px,8vw,100px),1fr))!important;align-content:start!important;gap:clamp(5px,.8vw,9px)!important;padding:3px 3px 12px!important}
+#arenaGame:has(.arena-prep-head) .arena-pick{background:#fff!important;color:#34264c!important;border:1px solid #e2d9f1!important;border-radius:11px!important;box-shadow:0 2px 7px #44305d0c!important}
+#arenaGame:has(.arena-prep-head) .arena-pick.selected{border:2px solid #9a79df!important;background:#f6f0ff!important;box-shadow:0 0 0 2px #a78bfa25!important}
+#arenaGame:has(.arena-prep-head) .arena-pick img{background:#f5f0ff!important}
+#arenaGame:has(.arena-prep-head) .arena-pick>b{color:#34264c!important}
+#arenaGame:has(.arena-prep-head) .arena-team-ready{
+ flex:1 1 auto!important;display:flex!important;visibility:visible!important;opacity:1!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:clamp(5px,1vh,10px)!important;
+ min-height:125px!important;width:100%!important;padding:12px!important;margin:2px 0 0!important;
+ border:1px solid #e1d5f8!important;border-radius:16px!important;background:linear-gradient(145deg,#fff,#f4eeff)!important;
+ color:#35264c!important;text-align:center!important;box-sizing:border-box!important;
+}
+#arenaGame:has(.arena-prep-head) .arena-team-ready>span{color:#8b69ce!important;font-size:10px!important;font-weight:900!important;letter-spacing:1.2px!important}
+#arenaGame:has(.arena-prep-head) .arena-team-ready>b{font-size:clamp(15px,2vw,19px)!important}
+#arenaGame:has(.arena-prep-head) .arena-team-ready>small{color:#897ba1!important}
+#arenaGame:has(.arena-prep-head) .arena-start{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;gap:14px!important;min-height:46px!important;min-width:min(100%,240px)!important;padding:12px 25px!important;border:0!important;border-radius:13px!important;background:linear-gradient(120deg,#a78bfa,#7955ca)!important;color:white!important;font-size:14px!important;font-weight:900!important;box-shadow:0 7px 18px #7854c744!important}
+#arenaGame:has(.arena-prep-head) .arena-footnote{color:#8c7ca7!important;text-align:center!important}
+#arenaGame:has(.arena-prep-head) .arena-slot>button{background:#7654c8!important;border-color:#fff!important;color:#fff!important}
+body.arena-battle-active{overflow:hidden!important;background:#f6f2ff!important}
+body.arena-battle-active #arena.view.active{position:fixed!important;inset:var(--cw-header-h,76px) 0 var(--cw-nav-h,68px)!important;overflow:hidden!important;padding:5px clamp(7px,1.5vw,18px)!important;box-sizing:border-box!important}
+body.arena-battle-active #arenaGame.arena-game-panel{
+ display:flex!important;flex-direction:column!important;gap:clamp(4px,.75vh,8px)!important;
+ width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;overflow:hidden!important;
+ margin:0!important;padding:clamp(6px,1vw,12px)!important;box-sizing:border-box!important;
+ border:1px solid #e4daf6!important;border-radius:18px!important;
+ background:linear-gradient(155deg,#fff,#f8f4ff 65%,#f0eaff)!important;box-shadow:0 8px 26px #49316d13!important;
+}
+body.arena-battle-active #arenaGame .arena-match-top{flex:0 0 auto!important;padding:0 2px 4px!important;margin:0!important;border-bottom:1px solid #e9e1f5!important}
+body.arena-battle-active #arenaGame .arena-match-top h3{font-size:clamp(14px,2vw,19px)!important;color:#302348!important;margin:1px 0!important}
+body.arena-battle-active #arenaGame .arena-match-top>div:first-child small{display:block!important;color:#9386a8!important;font-size:8px!important}
+body.arena-battle-active #arenaGame .arena-kicker{color:#8a68cb!important;font-size:8px!important}
+body.arena-battle-active #arenaGame .arena-score-badge{min-width:60px!important;padding:4px 9px!important;border:1px solid #ded2f4!important;border-radius:10px!important;background:#f4efff!important;color:#7654c8!important;box-shadow:none!important}
+body.arena-battle-active #arenaGame .arena-score-badge b{font-size:17px!important}
+body.arena-battle-active #arenaGame .arena-duel-stage{
+ flex:1 1 auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr) auto auto!important;grid-template-areas:"enemy player" "movehead movehead" "moves moves"!important;
+ gap:clamp(4px,.8vh,9px) clamp(5px,1vw,12px)!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0!important;padding:clamp(6px,1vw,12px)!important;box-sizing:border-box!important;overflow:hidden!important;
+ border:1px solid #ded3f7!important;border-radius:16px!important;
+ background:radial-gradient(ellipse at 50% 40%,#eee5ff 0,#e5dafb 50%,#d9c9f3 100%)!important;box-shadow:inset 0 1px 8px #fff9!important;
+}
+body.arena-battle-active #arenaGame .arena-duel-stage:before,body.arena-battle-active #arenaGame .arena-duel-stage:after,
+body.arena-battle-active #arenaGame .arena-stadium-lights,body.arena-battle-active #arenaGame .arena-stadium-crowd,
+body.arena-battle-active #arenaGame .arena-stage-ribbon,body.arena-battle-active #arenaGame .arena-stage-sparks{display:none!important}
+body.arena-battle-active #arenaGame .arena-duel-line{display:contents!important}
+body.arena-battle-active #arenaGame .enemy-platform{grid-area:enemy!important}
+body.arena-battle-active #arenaGame .player-platform{grid-area:player!important}
+body.arena-battle-active #arenaGame .arena-duel-vs{display:none!important}
+body.arena-battle-active #arenaGame .arena-duel-platform{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;
+ gap:4px!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+ padding:clamp(4px,.8vw,9px)!important;box-sizing:border-box!important;overflow:hidden!important;
+ border:1px solid #d9ccef!important;border-radius:13px!important;background:linear-gradient(155deg,#fff,#f8f5ff)!important;
+ box-shadow:0 3px 10px #48336512!important;transform:none!important;
+}
+body.arena-battle-active #arenaGame .arena-platform-label{color:#8b78ae!important;font-size:clamp(7px,.8vw,9px)!important;letter-spacing:.7px!important;text-align:center!important}
+body.arena-battle-active #arenaGame .arena-duel-platform .arena-fighter-card{
+ display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;overflow:hidden!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+body.arena-battle-active #arenaGame .arena-duel-platform .arena-fighter-image{
+ flex:1 1 auto!important;width:100%!important;height:0!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:auto!important;background:transparent!important;border-radius:8px!important;
+}
+body.arena-battle-active #arenaGame .arena-duel-platform .arena-fighter-image img{width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 5px 8px #48336522)!important}
+body.arena-battle-active #arenaGame .arena-fighter-info{flex:0 0 auto!important;padding:1px!important;text-align:center!important;color:#34264c!important}
+body.arena-battle-active #arenaGame .arena-fighter-info b{font-size:clamp(9px,1.1vw,12px)!important}
+body.arena-battle-active #arenaGame .arena-fighter-info small{font-size:7px!important;color:#9788ad!important}
+body.arena-battle-active #arenaGame .arena-platform-hp{display:grid!important;grid-template-columns:1fr auto!important;gap:2px 5px!important;width:100%!important;min-width:0!important;margin:0!important}
+body.arena-battle-active #arenaGame .arena-platform-hp>b{font-size:clamp(8px,.9vw,10px)!important;color:#4b3b65!important}
+body.arena-battle-active #arenaGame .arena-platform-hp>span{font-size:clamp(7px,.8vw,9px)!important;color:#88799f!important;text-align:right!important}
+body.arena-battle-active #arenaGame .arena-platform-hp>i{grid-column:1/-1!important;height:4px!important;margin:0!important;background:#e8e0f3!important}
+body.arena-battle-active #arenaGame .arena-platform-hp>i em{background:linear-gradient(90deg,#a78bfa,#7654c8)!important}
+body.arena-battle-active #arenaGame .arena-enemy-attacks{display:none!important}
+body.arena-battle-active #arenaGame .arena-move-heading{grid-area:movehead!important;display:block!important;margin:0!important;padding:1px 2px 0!important;color:#7654a5!important;font-size:clamp(8px,.9vw,10px)!important;letter-spacing:.8px!important}
+body.arena-battle-active #arenaGame .arena-move-grid-instadium{
+ grid-area:moves!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;
+ gap:clamp(3px,.6vw,7px)!important;width:100%!important;height:clamp(58px,10vh,90px)!important;min-height:54px!important;max-height:90px!important;margin:0!important;padding:0!important;
+}
+body.arena-battle-active #arenaGame .arena-move-card{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;
+ min-width:0!important;min-height:0!important;height:100%!important;padding:4px clamp(5px,.8vw,9px)!important;overflow:hidden!important;
+ border:1px solid #ded4f0!important;border-radius:9px!important;background:#fff!important;color:#392b53!important;
+ box-shadow:0 2px 6px #49336a0b!important;text-align:left!important;
+}
+body.arena-battle-active #arenaGame .arena-move-card>span{flex:0 0 auto!important;font-size:clamp(11px,1.4vw,15px)!important}
+body.arena-battle-active #arenaGame .arena-move-card>b{min-width:0!important;font-size:clamp(8px,.95vw,11px)!important;line-height:1.1!important;white-space:normal!important;overflow:hidden!important}
+body.arena-battle-active #arenaGame .arena-move-card>small{display:none!important}
+body.arena-battle-active #arenaGame .arena-turn-prompt{flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0!important;padding:5px 8px!important;border:1px solid #e2d8f4!important;border-radius:9px!important;background:#f5f0ff!important;color:#49356c!important}
+body.arena-battle-active #arenaGame .arena-turn-prompt b{font-size:9px!important;white-space:nowrap!important}
+body.arena-battle-active #arenaGame .arena-turn-prompt small{font-size:8px!important;color:#8a7ba3!important;text-align:right!important}
+body.arena-battle-active #arenaGame .arena-tactics-row{flex:0 0 auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin:0!important}
+body.arena-battle-active #arenaGame .arena-tactic-btn{display:grid!important;grid-template-columns:22px 1fr!important;grid-template-rows:auto auto!important;gap:1px 5px!important;align-items:center!important;min-height:39px!important;height:auto!important;padding:5px 7px!important;border:1px solid #ded3f5!important;border-radius:10px!important;background:#f7f3ff!important;color:#4a356e!important;box-shadow:none!important}
+body.arena-battle-active #arenaGame .arena-tactic-btn>span{grid-row:span 2!important;font-size:16px!important}
+body.arena-battle-active #arenaGame .arena-tactic-btn>b{font-size:9px!important}
+body.arena-battle-active #arenaGame .arena-tactic-btn>small{font-size:7px!important;color:#9585ad!important}
+body.arena-battle-active #arenaGame .arena-battle-log{flex:0 0 auto!important;max-height:clamp(27px,4.5vh,42px)!important;min-height:0!important;overflow:hidden!important;margin:0!important;padding:3px 7px!important;border:1px solid #e7dff2!important;border-radius:8px!important;background:#fff!important;color:#4b3b65!important}
+body.arena-battle-active #arenaGame .arena-log-entry{display:flex!important;align-items:center!important;gap:6px!important;padding:1px!important}
+body.arena-battle-active #arenaGame .arena-log-entry>div{display:flex!important;gap:5px!important;align-items:center!important;min-width:0!important}
+body.arena-battle-active #arenaGame .arena-log-entry b{font-size:8px!important;color:#7654a5!important}
+body.arena-battle-active #arenaGame .arena-log-entry small{font-size:7px!important;color:#88799f!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body.arena-battle-active #arenaGame .arena-log-empty{font-size:8px!important;color:#88799f!important}
+body.arena-battle-active #arenaGame .arena-battle-controls{flex:0 0 auto!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;margin:0!important}
+body.arena-battle-active #arenaGame .arena-battle-controls button{display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:36px!important;padding:7px 8px!important;border-radius:10px!important;font-size:9px!important;font-weight:850!important;white-space:normal!important;text-align:center!important}
+body.arena-battle-active #arenaGame .arena-switch-pokemon{border:1px solid #cfc0ef!important;background:linear-gradient(120deg,#eee7ff,#e2d7fa)!important;color:#6746a3!important;box-shadow:none!important}
+body.arena-battle-active #arenaGame .arena-retreat{border:1px solid #e5c9d4!important;background:#fff2f5!important;color:#a04d69!important;box-shadow:none!important}
+@media(max-width:680px){
+ #arenaGame:has(.arena-prep-head){height:calc(100dvh - var(--cw-header-h,70px) - var(--cw-nav-h,64px) - env(safe-area-inset-bottom) - 18px)!important;padding:8px!important}
+ #arenaGame:has(.arena-prep-head) .arena-board-preview{margin:2px 0!important}
+ #arenaGame:has(.arena-prep-head) .arena-team-slots{gap:4px!important}
+ #arenaGame:has(.arena-prep-head) .arena-slot.empty{min-height:clamp(75px,13vh,112px)!important}
+ #arenaGame:has(.arena-prep-head) .arena-slot.filled .arena-fighter-image{height:clamp(68px,11vh,96px)!important}
+ #arenaGame:has(.arena-prep-head) .arena-owned-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ body.arena-battle-active #arena.view.active{inset:var(--cw-header-h,70px) 0 var(--cw-nav-h,64px)!important;padding:4px!important}
+ body.arena-battle-active #arenaGame.arena-game-panel{padding:5px!important;gap:4px!important;border-radius:13px!important}
+ body.arena-battle-active #arenaGame .arena-duel-stage{padding:4px!important;gap:4px 5px!important}
+ body.arena-battle-active #arenaGame .arena-duel-platform{padding:3px!important;gap:2px!important}
+ body.arena-battle-active #arenaGame .arena-move-grid-instadium{height:clamp(54px,9vh,70px)!important;min-height:50px!important}
+ body.arena-battle-active #arenaGame .arena-move-card{gap:3px!important;padding:3px 4px!important}
+ body.arena-battle-active #arenaGame .arena-tactic-btn{min-height:34px!important;padding:3px 5px!important}
+ body.arena-battle-active #arenaGame .arena-tactic-btn>small{display:none!important}
+ body.arena-battle-active #arenaGame .arena-battle-log{max-height:26px!important}
+ body.arena-battle-active #arenaGame .arena-battle-controls button{min-height:33px!important;font-size:8px!important}
+}
+@media(max-height:700px){
+ body.arena-battle-active #arenaGame .arena-match-top>div:first-child small{display:none!important}
+ body.arena-battle-active #arenaGame .arena-duel-stage{padding:3px!important}
+ body.arena-battle-active #arenaGame .arena-move-grid-instadium{height:clamp(48px,8vh,62px)!important;min-height:46px!important}
+ body.arena-battle-active #arenaGame .arena-turn-prompt{padding:3px 6px!important}
+ body.arena-battle-active #arenaGame .arena-tactic-btn{min-height:30px!important}
+}
+@media(min-width:681px) and (min-height:850px){
+ body.arena-battle-active #arenaGame .arena-move-grid-instadium{height:clamp(76px,10vh,100px)!important}
+}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><div class="loader-spinner" role="status" aria-label="Cargando"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button><button data-view="arena"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.2 7l4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.3 2.2.8-4.7-3.4-3.3L9.8 7z"/><path d="M4 17.5c2.1 2.1 4.8 3.2 8 3.2s5.9-1.1 8-3.2M6.5 18.5l-2.8 2M17.5 18.5l2.8 2"/></svg></span><span>Arena</span></button><button data-view="store"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 12h-15zM5 9l2-6h10l2 6M9 13v4M15 13v4"/></svg></span><span>Tienda</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><div class="packs-wallet-stack" aria-label="Saldo disponible"><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div></div><span id="packTicketsLarge" hidden></span></header>
