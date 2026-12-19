@@ -5163,10 +5163,46 @@ body.arena-battle-active .arena-result-emblem{filter:none!important}
 .tear-pack.random-pack .random-booster-shell .tear-pack-logo{width:78px!important;height:78px!important;filter:drop-shadow(0 5px 12px #07111f)!important}
 .tear-pack.random-pack .random-booster-shell .random-booster-seal{right:13px!important;bottom:15px!important;width:31px!important;height:31px!important;border-color:#e5cf9c!important;background:linear-gradient(145deg,#425c7c,#17263d)!important}
 @media(max-width:600px){.tear-pack.random-pack .random-booster-shell{border-radius:13px!important}.tear-pack.random-pack .random-booster-shell:after{inset:12px 7px!important}}
+
+/* CARDWISE · cabecera estable: marca y saldos comparten la misma fila */ 
+.main:has(#packs.active)>.top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:0!important;min-height:48px!important;margin-bottom:24px!important}
+.main:has(#packs.active)>.top .top-brand{flex:0 1 auto!important;max-width:none!important;min-width:0!important;display:flex!important;align-items:center!important;gap:9px!important}
+.main:has(#packs.active)>.top .top-brand-logo{width:42px!important;height:42px!important;object-fit:contain!important;flex:0 0 auto!important}
+.main:has(#packs.active)>.top .packs-wallet-stack{position:static!important;inset:auto!important;transform:none!important;width:auto!important;max-width:none!important;flex:0 0 auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:7px!important;margin:0!important;z-index:1!important}
+.main:has(#packs.active)>.top .packs-wallet-stack .wallet-chip{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;flex:0 0 auto!important;padding:7px 9px!important;white-space:nowrap!important;border:1px solid #dedcf3!important;border-radius:12px!important;background:#fff!important;color:#535b85!important;box-shadow:0 3px 12px rgba(80,76,145,.07)!important}
+.main:has(#packs.active)>.top .packs-wallet-stack .wallet-chip strong{font-size:13px!important;line-height:1!important;color:#343d61!important}
+.main:has(#packs.active)>.top .packs-wallet-stack .wallet-chip small{font-size:8px!important;line-height:1!important;color:#7e86a5!important}
+.main:has(#packs.active)>.top .packs-wallet-stack .wallet-chip>span{font-size:13px!important;line-height:1!important}
+.main:has(#packs.active) #packs>.packs-wallet-stack{display:none!important}
+@media(max-width:600px){
+ .main:has(#packs.active)>.top{gap:7px!important;min-height:42px!important;margin-bottom:20px!important}
+ .main:has(#packs.active)>.top .top-brand{gap:6px!important}
+ .main:has(#packs.active)>.top .top-brand-logo{width:32px!important;height:32px!important}
+ .main:has(#packs.active)>.top .top-brand .eyebrow{display:none!important}
+ .main:has(#packs.active)>.top .top-brand h1{font-size:20px!important;margin:0!important;white-space:nowrap!important}
+ .main:has(#packs.active)>.top .packs-wallet-stack{gap:5px!important}
+ .main:has(#packs.active)>.top .packs-wallet-stack .wallet-chip{gap:3px!important;padding:6px 6px!important;border-radius:10px!important}
+ .main:has(#packs.active)>.top .packs-wallet-stack .wallet-chip strong{font-size:11px!important}
+ .main:has(#packs.active)>.top .packs-wallet-stack .wallet-chip small{font-size:7px!important}
+ .main:has(#packs.active)>.top .packs-wallet-stack .wallet-chip>span{font-size:11px!important}
+}
+@media(max-width:360px){
+ .main:has(#packs.active)>.top .top-brand h1{font-size:18px!important}
+ .main:has(#packs.active)>.top .packs-wallet-stack{gap:3px!important}
+ .main:has(#packs.active)>.top .packs-wallet-stack .wallet-chip{padding:5px 4px!important}
+}
+/* El sobre gratuito de inicio conserva su arte original; solo cambia el gesto de apertura */
+.tear-pack.random-pack .random-booster-shell{transform-origin:50% 50%;backface-visibility:hidden}
+.tear-pack.random-pack.torn .random-booster-shell{animation:cwRandomFoilTear .62s cubic-bezier(.18,.72,.24,1) forwards}
+.tear-pack.random-pack.torn .random-booster-shell:before{animation:cwSealSplit .62s ease-in forwards}
+.tear-pack.random-pack.torn .random-booster-shell:after{animation:cwFoilFlash .22s ease-out forwards}
+@keyframes cwRandomFoilTear{0%{transform:perspective(900px) rotateX(0) scale(1);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1}24%{transform:perspective(900px) rotateX(8deg) scale(1.02);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}55%{transform:perspective(900px) rotateX(-13deg) scale(1.04,.94);clip-path:polygon(0 0,100% 0,100% 47%,92% 51%,100% 56%,100% 100%,0 100%,0 56%,8% 51%,0 47%)}100%{transform:perspective(900px) rotateX(-18deg) scale(1.08,.82) translateY(-14px);clip-path:polygon(0 0,100% 0,100% 43%,88% 49%,100% 56%,100% 100%,0 100%,0 56%,12% 49%,0 43%);opacity:0}}
+@keyframes cwSealSplit{0%,35%{opacity:1}100%{opacity:0;transform:scaleY(1.18)}}
+@keyframes cwFoilFlash{0%{opacity:1}100%{opacity:0}}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button><button data-view="arena"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.2 7l4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.3 2.2.8-4.7-3.4-3.3L9.8 7z"/><path d="M4 17.5c2.1 2.1 4.8 3.2 8 3.2s5.9-1.1 8-3.2M6.5 18.5l-2.8 2M17.5 18.5l2.8 2"/></svg></span><span>Arena</span></button><button data-view="store"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 12h-15zM5 9l2-6h10l2 6M9 13v4M15 13v4"/></svg></span><span>Tienda</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
-<main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><span id="packTicketsLarge" hidden></span></header>
-<section class="view active" id="packs"><div class="packs-wallet-stack" aria-label="Saldo disponible"><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div></div>
+<main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><div class="packs-wallet-stack" aria-label="Saldo disponible"><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div></div><span id="packTicketsLarge" hidden></span></header>
+<section class="view active" id="packs">
  <section class="daily-rewards">
   <div class="daily-rewards-title"><div><span class="eyebrow">CARDWISE · CADA DÍA</span><h2>Recompensas diarias</h2><p>Un pequeño regalo para seguir completando tu álbum.</p></div><span class="daily-rewards-mark">✦ REWARDS</span></div>
   <div class="daily-rewards-grid">
@@ -5392,7 +5428,7 @@ async function initCatalog(){
   allSets=[...merged.values()];
   if(!allSets.length)throw Error('TCGdex no ha respondido con expansiones');
   seriesBySet=Object.create(null);allSets.forEach(set=>{const relation=set.serie||set.series||null;const sid=relation?.id||(typeof relation==='string'?relation:null)||set.id;seriesBySet[set.id]=sid});
-  renderPacks();console.info('CARDWISE catalogue loaded for boosters',allSets.length,'sets');
+  packSetValidationReady=false;renderPacks();await validatePackCatalog();packSetValidationReady=true;renderPacks();console.info('CARDWISE catalogue loaded for boosters',allSets.length,'sets validated');
  }catch(e){const msg='No se ha podido conectar con TCGdex. Tus cartas guardadas siguen a salvo.';const box=$('packShop');if(box)box.innerHTML='<div class="empty">'+msg+'<br><button class="btn" id="retryCatalogPacks">Reintentar</button></div>';const button=document.getElementById('retryCatalogPacks');if(button)button.onclick=()=>{button.disabled=true;button.textContent='Conectando…';initCatalog()};console.error('CARDWISE catalogue load failed',e)}
 }
 
@@ -5719,6 +5755,36 @@ function advanceArenaRound(){
  if(playerWasDefeated){const nextIndex=Math.max(Number(arenaState.playerActiveIndex||0)+1,arenaState.round);if(nextIndex>=arenaState.team.length){arenaState.busy=false;arenaState.phase='result';renderDailyTicketChallenge();return}arenaState.playerActiveIndex=nextIndex;arenaState.playerActiveCard=arenaState.team[nextIndex];arenaState.playerHp=arenaCardHp(arenaState.playerActiveCard)}
  const enemy=arenaState.opponents[arenaState.round];arenaState.enemyHp=arenaCardHp(enemy);arenaState.turnLog=[];arenaState.turn=0;arenaState.busy=false;arenaState.enemyIntent=null;arenaState.focused=false;renderDailyTicketChallenge()
 }
+let packSetValidation=new Map(),packSetValidationReady=false,packValidationPromise=null;
+async function validatePackSet(set){
+ if(!set?.id||!hasSetIdentityArtwork(set))return false;
+ const logoOk=await Promise.any(setArtCandidates(set).map(url=>cardwiseImageLoads(url,5000).then(ok=>{if(!ok)throw Error('logo');return true}))).catch(()=>false);
+ if(!logoOk)return false;
+ try{
+  const data=await api('/sets/'+encodeURIComponent(set.id));
+  const refs=Array.isArray(data?.cards)?data.cards:[];
+  if(refs.length<2)return false;
+  const samples=refs.slice(0,5);
+  const checks=await Promise.all(samples.map(async ref=>{
+   let card=ref;
+   if(!card.image&&card.id){try{card=await apiCard(card.id)}catch(_){return false}}
+   const url=imgUrl(card);if(!url)return false;
+   const candidates=[url,url.replace('high.png','high.webp'),url.replace('high.png','low.png'),url.replace('high.png','low.webp')];
+   return Promise.any([...new Set(candidates)].map(src=>cardwiseImageLoads(src,5000).then(ok=>{if(!ok)throw Error('image');return true}))).catch(()=>false);
+  }));
+  return checks.filter(Boolean).length>=2;
+ }catch(error){console.warn('CARDWISE: expansión omitida por falta de imágenes verificables',set.id,error);return false}
+}
+async function validatePackCatalog(){
+ if(packValidationPromise)return packValidationPromise;
+ packValidationPromise=(async()=>{
+  const queue=allSets.filter(set=>Number(set.cardCount?.official??set.cardCount?.total??0)>0);
+  let cursor=0;
+  const worker=async()=>{while(cursor<queue.length){const set=queue[cursor++];try{packSetValidation.set(set.id,await validatePackSet(set))}catch(_){packSetValidation.set(set.id,false)}}};
+  await Promise.all(Array.from({length:3},worker));
+ })();
+ try{await packValidationPromise}finally{packValidationPromise=null}
+}
 function renderPacks(){
  const box=$('packShop'),free=$('freePackShop');if(!box||!free)return;updateWallet();
  const status=$('dailyPacksStatus');if(status)status.textContent=dailyFreeRemaining()+' de 3 sobres gratuitos disponibles hoy · consigue tickets jugando y en la ruleta';
@@ -5727,11 +5793,11 @@ function renderPacks(){
  free.innerHTML='<article class="free-pack-card reward-free-action"><div class="free-pack-visual booster-illustration"><span class="free-pack-orbit"></span><div class="booster-shine"></div><img src="logo.png" alt="CARDWISE"><i>CARDWISE</i><b>SOBRE DIARIO</b><em>5 CARTAS</em><span class="booster-bottom">EDICIÓN ESPECIAL</span></div><div class="free-pack-copy"><small>REGALO DIARIO</small><strong>Sobre gratuito · '+freeRemaining+'/3</strong><span>'+(freeRemaining?'Cinco cartas para descubrir y añadir a tu álbum.':'Has utilizado tus tres sobres gratuitos de hoy. Vuelve mañana.')+'</span><button class="reward-pill" data-open-pack="__cardwise_random__" '+(freeRemaining?'':'disabled')+'>'+(freeRemaining?'Abrir sobre':'Límite diario alcanzado')+' <span>✦</span></button></div></article>'+(wheelPackCredits?'<article class="free-pack-card wheel-prize-pack"><div class="free-pack-visual prize-visual"><span class="free-pack-orbit"></span><img src="logo.png" alt="CARDWISE"><i>CARDWISE</i><b>SOBRE PREMIO</b><em>5 CARTAS</em></div><div class="free-pack-copy"><small>PREMIO DE RULETA · ×'+wheelPackCredits+'</small><strong>Sobre especial</strong><span>Un sobre extra para tu colección.</span><button class="reward-pill" data-open-wheel-pack="1">Abrir sobre <span>✦</span></button></div></article>':'');
  free.querySelector('[data-open-pack]').onclick=()=>{if(!canOpenFreePack()){toast('Has abierto los tres sobres gratuitos de hoy. Vuelve mañana.');return}openDigitalPackContents('__cardwise_random__',true)};
  free.querySelector('[data-open-wheel-pack]')?.addEventListener('click',()=>{if(wheelPackCredits<1)return;if(!canOpenFreePack()){toast('Has alcanzado el límite de tres sobres gratuitos de hoy. Vuelve mañana.');return}wheelPackCredits--;saveDigitalGame();openDigitalPackContents('__cardwise_random__',true);renderPacks()});
- if(!allSets.length){box.innerHTML='<div class="loading">Cargando expansiones Pokémon…</div>';return}
+ if(!allSets.length||!packSetValidationReady){box.innerHTML='<div class="loading">'+(allSets.length?'Comprobando imágenes de expansiones y cartas…':'Cargando expansiones Pokémon…')+'</div>';return}
  const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const popularOrder=[/prismatic evolutions/i,/151/i,/base set/i,/evolving skies/i,/crown zenith/i,/mega evolution/i,/celebrations/i,/destined rivals/i,/surging sparks/i,/paldean fates/i,/hidden fates/i,/shining fates/i,/team rocket/i,/jungle/i,/fossil/i,/evolutions/i,/lost origin/i,/fusion strike/i,/brilliant stars/i,/pokemon go/i,/fuegos fantasmales|phantasmal flames/i];
  const rankSet=set=>{const name=localName(set.name||'');const i=popularOrder.findIndex(rx=>rx.test(name));return i<0?999:i};
- const allSorted=allSets.filter(set=>hasSetIdentityArtwork(set)&&(Number(set.cardCount?.official??set.cardCount?.total??0)>0)).sort((a,b)=>rankSet(a)-rankSet(b)||String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
+ const allSorted=allSets.filter(set=>packSetValidationReady&&packSetValidation.get(set.id)===true&&(Number(set.cardCount?.official??set.cardCount?.total??0)>0)).sort((a,b)=>rankSet(a)-rankSet(b)||String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
  const sets=allSorted.filter(set=>normalize(localName(set.name||'')).includes(normalize(packSearchQuery)));
  const pages=Math.max(1,Math.ceil(sets.length/PACKS_PER_PAGE));packPage=Math.min(packPage,pages);
  const visible=sets.slice((packPage-1)*PACKS_PER_PAGE,(packPage)*PACKS_PER_PAGE);
