@@ -5647,18 +5647,13 @@ function packArtworkCandidates(set){
  if(/^sv0?8\.?5$/.test(rawId))aliases.unshift('sv8pt5');
  return [...new Set(aliases)].map(code=>'https://holobrook.com/assets/packs/'+encodeURIComponent(code)+'.v2.webp');
 }
-function customSetPackMarkup(set,opening=false){
- const title=localName(set?.name||'Expansión Pokémon'),logo=setArtCandidates(set);
- const logoMarkup='<img class="custom-pack-set-logo" src="'+esc(logo[0]||'logo.png')+'" alt="'+esc(title)+'" onerror="this.onerror=null;this.src=&quot;logo.png&quot;">';
- return '<div class="custom-expansion-pack'+(opening?' opening-custom-pack':'')+'"><span class="custom-pack-crimp crimp-top"></span><span class="custom-pack-brand">POKÉMON TCG</span><div class="custom-pack-emblem">'+logoMarkup+'</div><div class="custom-pack-nameplate"><strong>'+esc(title)+'</strong></div><span class="custom-pack-art-glow"></span><div class="custom-pack-feature"><span class="custom-pack-star">✦</span><span>EXPANSIÓN OFICIAL</span></div><span class="custom-pack-count">5 CARTAS</span><span class="custom-pack-crimp crimp-bottom"></span></div>';
-}
+function customSetPackMarkup(set,opening=false){return '';}
 function packArtworkMarkup(set,opening=false){
  const candidates=packArtworkCandidates(set);
- if(!candidates.length)return customSetPackMarkup(set,opening);
+ if(!candidates.length)return '';
  const title=esc(localName(set?.name||'Sobre Pokémon'));
- const fallback=customSetPackMarkup(set,opening);
- const img=(cls)=>'<img class="'+cls+'" loading="'+(opening?'eager':'lazy')+'" decoding="async" src="'+esc(candidates[0])+'" alt="'+title+'" onerror="this.remove();const p=this.closest(\'.tear-pack-art\')?.querySelector(\'.pack-open-fallback\')||this.closest(\'.pack-product-art\')?.querySelector(\'.pack-art-fallback\');if(p)p.hidden=false">';
- return opening?'<div class="tear-pack-art">'+img('tear-pack-real-art')+img('tear-pack-fragment fragment-top')+img('tear-pack-fragment fragment-bottom')+'<div class="pack-open-fallback" hidden>'+fallback+'</div></div>':'<div class="pack-art-frame">'+img('pack-real-art')+'<div class="pack-art-fallback" hidden>'+fallback+'</div></div>';
+ const img=(cls)=>'<img class="'+cls+'" loading="'+(opening?'eager':'lazy')+'" decoding="async" src="'+esc(candidates[0])+'" alt="'+title+'" onerror="this.closest(\'.pack-product\')?.remove();this.closest(\'.tear-pack-art\')?.remove()">';
+ return opening?'<div class="tear-pack-art">'+img('tear-pack-real-art')+img('tear-pack-fragment fragment-top')+img('tear-pack-fragment fragment-bottom')+'</div>':'<div class="pack-art-frame">'+img('pack-real-art')+'</div>';
 }
 const arenaTypes=[{id:'fire',name:'Fuego',emoji:'🔥'},{id:'water',name:'Agua',emoji:'💧'},{id:'grass',name:'Planta',emoji:'🌿'},{id:'electric',name:'Eléctrico',emoji:'⚡'},{id:'psychic',name:'Psíquico',emoji:'🔮'},{id:'fighting',name:'Lucha',emoji:'🥊'},{id:'dark',name:'Siniestro',emoji:'🌑'},{id:'metal',name:'Acero',emoji:'⚙️'},{id:'dragon',name:'Dragón',emoji:'🐉'},{id:'normal',name:'Normal',emoji:'⭐'}];
 const arenaRivals=[{name:'Lía',rank:'Aprendiz',team:['Growlithe','Oddish','Psyduck']},{name:'Bruno',rank:'Entrenador',team:['Machop','Gastly','Kabutops']},{name:'Nara',rank:'Élite',team:['Charmeleon','Ivysaur','Kadabra']}];
@@ -5826,14 +5821,12 @@ function advanceArenaRound(){
 }
 let packSetValidation=new Map(),packSetValidationReady=false,packValidationPromise=null;
 async function validatePackSet(set){
- if(!set?.id||!hasSetIdentityArtwork(set))return false;
+ if(!set?.id)return false;
+ const packArt=packArtworkCandidates(set);
+ if(!packArt.length)return false;
+ const packOk=await Promise.any(packArt.map(url=>cardwiseImageLoads(url,6500).then(ok=>{if(!ok)throw Error('sobre');return true}))).catch(()=>false);
+ if(!packOk)return false;
  try{
-  const logoOk=await Promise.any(setArtCandidates(set).map(url=>cardwiseImageLoads(url,5000).then(ok=>{if(!ok)throw Error('logo');return true}))).catch(()=>false);
-  if(!logoOk)return false;
-  const packArt=packArtworkCandidates(set);
-  if(!packArt.length)return false;
-  const packOk=await Promise.any(packArt.map(url=>cardwiseImageLoads(url,6500).then(ok=>{if(!ok)throw Error('sobre');return true}))).catch(()=>false);
-  if(!packOk)return false;
   const data=await api('/sets/'+encodeURIComponent(set.id));
   const refs=Array.isArray(data?.cards)?data.cards:[];
   if(refs.length<2)return false;
@@ -5846,7 +5839,7 @@ async function validatePackSet(set){
    return Promise.any([...new Set(candidates)].map(src=>cardwiseImageLoads(src,5000).then(ok=>{if(!ok)throw Error('image');return true}))).catch(()=>false);
   }));
   return checks.filter(Boolean).length>=2;
- }catch(error){console.warn('CARDWISE: expansión omitida por falta de sobre/logo/cartas verificables',set.id,error);return false}
+ }catch(error){console.warn('CARDWISE: expansión omitida por falta de sobre/cartas verificables',set.id,error);return false}
 }
 async function validatePackCatalog(){
  if(packValidationPromise)return packValidationPromise;
