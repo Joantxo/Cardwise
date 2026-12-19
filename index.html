@@ -5655,11 +5655,10 @@ function customSetPackMarkup(set,opening=false){
 }
 function packArtworkMarkup(set,opening=false){
  const candidates=packArtworkCandidates(set);
- if(!candidates.length)return customSetPackMarkup(set,opening);
+ if(!candidates.length)return '';
  const title=esc(localName(set?.name||'Sobre Pokémon'));
- const fallback=customSetPackMarkup(set,opening);
- const img=(cls)=>'<img class="'+cls+'" loading="'+(opening?'eager':'lazy')+'" decoding="async" src="'+esc(candidates[0])+'" alt="'+title+'" onerror="this.remove();const p=this.closest(\'.tear-pack-art\')?.querySelector(\'.pack-open-fallback\')||this.closest(\'.pack-product-art\')?.querySelector(\'.pack-art-fallback\');if(p)p.hidden=false">';
- return opening?'<div class="tear-pack-art">'+img('tear-pack-real-art')+img('tear-pack-fragment fragment-top')+img('tear-pack-fragment fragment-bottom')+'<div class="pack-open-fallback" hidden>'+fallback+'</div></div>':'<div class="pack-art-frame">'+img('pack-real-art')+'<div class="pack-art-fallback" hidden>'+fallback+'</div></div>';
+ const img=(cls)=>'<img class="'+cls+'" loading="'+(opening?'eager':'lazy')+'" decoding="async" src="'+esc(candidates[0])+'" alt="'+title+'" onerror="this.closest(\'.pack-product\')?.remove();this.closest(\'.tear-pack-art\')?.classList.add(\'pack-art-unavailable\')">';
+ return opening?'<div class="tear-pack-art">'+img('tear-pack-real-art')+img('tear-pack-fragment fragment-top')+img('tear-pack-fragment fragment-bottom')+'</div>':'<div class="pack-art-frame">'+img('pack-real-art')+'</div>';
 }
 const arenaTypes=[{id:'fire',name:'Fuego',emoji:'🔥'},{id:'water',name:'Agua',emoji:'💧'},{id:'grass',name:'Planta',emoji:'🌿'},{id:'electric',name:'Eléctrico',emoji:'⚡'},{id:'psychic',name:'Psíquico',emoji:'🔮'},{id:'fighting',name:'Lucha',emoji:'🥊'},{id:'dark',name:'Siniestro',emoji:'🌑'},{id:'metal',name:'Acero',emoji:'⚙️'},{id:'dragon',name:'Dragón',emoji:'🐉'},{id:'normal',name:'Normal',emoji:'⭐'}];
 const arenaRivals=[{name:'Lía',rank:'Aprendiz',team:['Growlithe','Oddish','Psyduck']},{name:'Bruno',rank:'Entrenador',team:['Machop','Gastly','Kabutops']},{name:'Nara',rank:'Élite',team:['Charmeleon','Ivysaur','Kadabra']}];
