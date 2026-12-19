@@ -6168,6 +6168,43 @@ body.arena-battle-active .arena-retreat{color:#8274b8!important}
 #arenaGame .arena-footnote{margin:0!important;color:#888da3!important}
 @media(max-width:520px){#arenaGame:has(.arena-owned-grid){padding:12px!important;gap:11px!important}#arenaGame .arena-owned-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-height:38vh!important;min-height:170px!important;gap:7px!important}#arenaGame .arena-team-slots{gap:6px!important;padding:8px!important}#arenaGame .arena-start-row{gap:8px!important;padding-top:10px!important}#arenaGame .arena-start-row>div{max-width:92px!important}#arenaGame .arena-start-row .arena-start{padding:12px 10px!important;font-size:12px!important}}
 
+
+/* CARDWISE FIX — picker layout, shared header and Arena home cleanup */
+.main{box-sizing:border-box!important;padding-top:16px!important}
+.main>.top{height:76px!important;min-height:76px!important;max-height:76px!important;box-sizing:border-box!important;padding:0 2px!important;margin:0 0 18px!important;align-items:center!important}
+.main>.top>.top-brand{height:100%!important;align-items:center!important}
+.main>.top .top-brand-logo{width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important}
+.main>.top>.packs-wallet-stack{height:100%!important;align-items:center!important}
+.main>.top>.packs-wallet-stack>.wallet-chip{height:42px!important;min-height:42px!important;max-height:42px!important;box-sizing:border-box!important}
+#arenaGame:has(.arena-owned-grid){box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;padding:clamp(14px,3vw,26px)!important;overflow:visible!important}
+#arenaGame .arena-picker-head{width:100%!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important}
+#arenaGame .arena-picker-head>div{width:100%!important;min-width:0!important}
+#arenaGame .arena-picker-search{box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:9px!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:0 0 auto!important;margin:0!important;padding:0 12px!important;border:1px solid #e1dcef!important;border-radius:12px!important;background:#fff!important;overflow:hidden!important}
+#arenaGame .arena-picker-search>span{flex:0 0 auto!important;color:#8578c4!important}
+#arenaGame .arena-picker-search input{display:block!important;box-sizing:border-box!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;height:42px!important;margin:0!important;padding:0!important;border:0!important;outline:0!important;background:transparent!important;color:#414965!important;font:inherit!important;font-size:13px!important}
+#arenaGame .arena-owned-grid{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;max-height:clamp(190px,32vh,330px)!important;min-height:150px!important;flex:0 1 auto!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;padding:9px!important}
+#arenaGame .arena-start-row{position:relative!important;display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;min-width:0!important;margin:0!important;padding:12px 0 0!important;background:transparent!important;border-top:1px solid #ebe7f2!important}
+#arenaGame .arena-start-row>div{min-width:0!important;flex:0 0 auto!important}
+#arenaGame .arena-start-row .arena-start{min-width:0!important;flex:1 1 auto!important;white-space:nowrap!important}
+#arenaGame .arena-footnote{display:block!important;width:100%!important;margin:0!important}
+@media(max-width:520px){
+ .main{padding-top:10px!important}
+ .main>.top{height:64px!important;min-height:64px!important;max-height:64px!important;margin-bottom:14px!important}
+ .main>.top .top-brand-logo{width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important}
+ .main>.top>.packs-wallet-stack>.wallet-chip{height:38px!important;min-height:38px!important;max-height:38px!important;padding:5px 8px!important;gap:4px!important}
+ .main>.top>.packs-wallet-stack>.wallet-chip>span{font-size:13px!important}
+ .main>.top>.packs-wallet-stack>.wallet-chip>strong{font-size:13px!important}
+ .main>.top>.packs-wallet-stack>.wallet-chip>small{font-size:10px!important}
+ #arenaGame:has(.arena-owned-grid){padding:12px!important;gap:10px!important}
+ #arenaGame .arena-picker-search{width:100%!important}
+ #arenaGame .arena-owned-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-height:30vh!important;min-height:145px!important;gap:7px!important}
+ #arenaGame .arena-start-row{gap:8px!important;padding-top:10px!important}
+ #arenaGame .arena-start-row>div{max-width:88px!important}
+ #arenaGame .arena-start-row>div b{font-size:13px!important}
+ #arenaGame .arena-start-row>div small{font-size:9px!important}
+ #arenaGame .arena-start-row .arena-start{padding:12px 8px!important;font-size:12px!important}
+}
+
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><div class="loader-spinner" role="status" aria-label="Cargando"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button><button data-view="arena"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.2 7l4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.3 2.2.8-4.7-3.4-3.3L9.8 7z"/><path d="M4 17.5c2.1 2.1 4.8 3.2 8 3.2s5.9-1.1 8-3.2M6.5 18.5l-2.8 2M17.5 18.5l2.8 2"/></svg></span><span>Arena</span></button><button data-view="store"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 12h-15zM5 9l2-6h10l2 6M9 13v4M15 13v4"/></svg></span><span>Tienda</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
 <main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><div class="packs-wallet-stack" aria-label="Saldo disponible"><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div></div><span id="packTicketsLarge" hidden></span></header>
@@ -6634,7 +6671,7 @@ function renderDailyTicketChallenge(){
  document.body.classList.toggle('arena-battle-active',arenaState.phase==='battle'||arenaState.phase==='result');
  const openTeamPicker=()=>{arenaState.phase='team';document.body.classList.remove('arena-battle-active');renderDailyTicketChallenge();root.scrollIntoView({block:'start',behavior:'smooth'})};
  const leagueFight=$('arenaLeagueFight');if(leagueFight)leagueFight.onclick=openTeamPicker;
- if(arenaState.phase==='home'){root.innerHTML='<div class="arena-home-card"><div class="arena-home-emblem">⚔️</div><div><span class="arena-kicker">PREPARADO PARA EL COMBATE</span><h3>Tu próxima batalla empieza aquí</h3><p>Elige tres Pokémon de tu álbum y lucha por subir de liga.</p></div><button type="button" class="arena-start" id="arenaHomeFight">Luchar por la liga <span>→</span></button></div>';root.querySelector('#arenaHomeFight')?.addEventListener('click',openTeamPicker);return;}
+ if(arenaState.phase==='home'){root.innerHTML='';root.style.display='none';return;}
  root.style.display='grid';
  if(arenaState.phase==='team'){
   const idx=arenaCurrentLeague(),league=arenaLeagues[idx],remaining=Math.max(0,3-arenaDailyCount());
