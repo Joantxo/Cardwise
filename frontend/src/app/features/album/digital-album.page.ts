@@ -37,6 +37,11 @@ export class DigitalAlbumPage {
   }
 
   selectedCopyId: string | null = null;
+  slabDragging = false;
+  slabPointerX = 0;
+  slabPointerY = 0;
+  slabRotationY = 0;
+  slabRotationX = 0;
 
   get selectedCard(): DigitalAlbumCard | null {
     return this.cards.find(card => card.copyId === this.selectedCopyId) ?? null;
@@ -52,6 +57,9 @@ export class DigitalAlbumPage {
 
   openCardDetail(card: DigitalAlbumCard): void {
     this.selectedCopyId = card.copyId;
+    this.slabDragging = false;
+    this.slabRotationY = 0;
+    this.slabRotationX = 0;
     if (card['isNew']) {
       card['isNew'] = false;
       this.album.saveCards(this.cards);
@@ -60,6 +68,31 @@ export class DigitalAlbumPage {
 
   closeCardDetail(): void {
     this.selectedCopyId = null;
+    this.slabDragging = false;
+  }
+
+  startSlabDrag(event: PointerEvent): void {
+    if (!this.selectedCard?.grade) return;
+    event.preventDefault();
+    this.slabDragging = true;
+    this.slabPointerX = event.clientX;
+    this.slabPointerY = event.clientY;
+    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+  }
+
+  moveSlabDrag(event: PointerEvent): void {
+    if (!this.slabDragging) return;
+    this.slabRotationY += (event.clientX - this.slabPointerX) * 0.85;
+    this.slabRotationX = Math.max(-18, Math.min(18, this.slabRotationX - (event.clientY - this.slabPointerY) * 0.55));
+    this.slabPointerX = event.clientX;
+    this.slabPointerY = event.clientY;
+  }
+
+  endSlabDrag(): void {
+    if (!this.slabDragging) return;
+    this.slabDragging = false;
+    this.slabRotationY = Math.round(this.slabRotationY / 180) * 180;
+    this.slabRotationX = 0;
   }
 
   sellSelectedDuplicate(): void {
