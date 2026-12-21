@@ -36,7 +36,7 @@ export class CurrencyRateService {
 
   private async fetchRate(): Promise<number> {
     try {
-      const primary = await fetch('https://api.frankfurter.dev/v2/rate/usd/eur');
+      const primary = await this.request('https://api.frankfurter.dev/v2/rate/usd/eur');
       if (primary.ok) {
         const payload = await primary.json() as { rate?: number; date?: string };
         const rate = Number(payload.rate);
@@ -45,7 +45,7 @@ export class CurrencyRateService {
     } catch { /* Try the secondary source. */ }
 
     try {
-      const fallback = await fetch('https://open.er-api.com/v6/latest/USD');
+      const fallback = await this.request('https://open.er-api.com/v6/latest/USD');
       if (fallback.ok) {
         const payload = await fallback.json() as { rates?: { EUR?: number }; time_last_update_utc?: string };
         const rate = Number(payload.rates?.EUR);
@@ -53,6 +53,16 @@ export class CurrencyRateService {
       }
     } catch { /* Keep the last saved rate when both providers are unavailable. */ }
     return this.getRate();
+  }
+
+  private async request(url: string): Promise<Response> {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6500);
+    try {
+      return await fetch(url, { signal: controller.signal });
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   private save(rate: number, date: string): number {
