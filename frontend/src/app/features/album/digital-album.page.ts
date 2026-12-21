@@ -2,25 +2,148 @@ import { Component, inject } from '@angular/core';
 import { DigitalAlbumCard, DigitalAlbumSummary } from './digital-album.model';
 import { DigitalAlbumService } from './digital-album.service';
 
-@Component({ selector: 'cw-digital-album-page', standalone: true, templateUrl: './digital-album.page.html', styleUrl: './digital-album.page.css' })
+type AlbumMode = 'sets' | 'repeats' | 'graded';
+type AlbumMilestone = 25 | 50 | 75 | 100;
+
+@Component({
+  selector: 'cw-digital-album-page',
+  standalone: true,
+  templateUrl: './digital-album.page.html',
+  styleUrl: './digital-album.page.css',
+})
 export class DigitalAlbumPage {
   private readonly album = inject(DigitalAlbumService);
   cards: DigitalAlbumCard[] = [];
   summary: DigitalAlbumSummary = this.album.getSummary([]);
+  mode: AlbumMode = 'sets';
+  selectedSetId = 'all';
   searchTerm = '';
+  sortMode: 'default' | 'price-desc' | 'price-asc' | 'name' = 'default';
+  page = 1;
+  readonly pageSize = 12;
   message = '';
+
   constructor() { this.refresh(); }
-  get visibleCards(): DigitalAlbumCard[] {
-    const query = this.searchTerm.trim().toLocaleLowerCase('es');
-    return query ? this.cards.filter(card => [card.name, card.setName, card.number, card.rarity].join(' ').toLocaleLowerCase('es').includes(query)) : this.cards;
+
+  get uniqueCards(): DigitalAlbumCard[] {
+    const seen = new Set<string>();
+    return this.cards.filter(card => {
+      if (!card.image) return false;
+      const key = card.cardId || card.copyId;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
   }
-  getCopies(card: DigitalAlbumCard): DigitalAlbumCard[] { return this.cards.filter(item => item.cardId === card.cardId); }
-  get duplicateCount(): number { return this.summary.duplicates; }
+
+  get duplicateCards(): DigitalAlbumCard[] {
+    const groups = new Map<string, DigitalAlbumCard[]>();
+    for (const card of this.cards.filter(item => Boolean(item.image))) {
+      const key = card.cardId || card.copyId;
+      const copies = groups.get(key) ?? [];
+      copies.push(card);
+      groups.set(key, copies);
+    }
+    return [...groups.values()].flatMap(copies => copies.slice(1));
+  }
+
+  get gradedCards(): DigitalAlbumCard[] {
+    return this.cards.filter(card => Boolean(card.grade));
+  }
+
+  get cardsForMode(): DigitalAlbumCard[] {
+    if (this.mode === 'repeats') return this.duplicateCards;
+    if (this.mode === 'graded') return this.gradedCards;
+    const cards = this.uniqueCards;
+    return this.selectedSetId === 'all' ? cards : cards.filter(card => card.setId === this.selectedSetId);
+  }
+
+  get filteredCards(): DigitalAlbumCard[] {
+    const query = this.searchTerm.trim().toLocaleLowerCase('es');
+    let cards = this.cardsForMode.filter(card =>
+      !query || [card.name, card.setName, card.number, card.rarity].join(' ').toLocaleLowerCase('es').includes(query),
+    );
+    if (this.sortMode === 'name') cards = [...cards].sort((a, b) => a.name.localeCompare(b.name, 'es'));
+    else if (this.sortMode === 'price-desc') cards = [...cards].sort((a, b) => Number(b.gradedValue ?? 0) - Number(a.gradedValue ?? 0));
+    else if (this.sortMode === 'price-asc') cards = [...cards].sort((a, b) => Number(a.gradedValue ?? 0) - Number(b.gradedValue ?? 0));
+    return cards;
+  }
+
+  get visibleCards(): DigitalAlbumCard[] {
+    const start = (this.page - 1) * this.pageSize;
+    return this.filteredCards.slice(start, start + this.pageSize);
+  }
+
+  get pageCount(): number {
+    return Math.max(1, Math.ceil(this.filteredCards.length / this.pageSize));
+  }
+
+  get totalDuplicateValue(): number {
+    return this.duplicateCards.reduce((sum, card) => sum + this.album.getDuplicateSalePrice(card), 0);
+  }
+
+  refresh(): void {
+    this.cards = this.album.getCards();
+    this.summary = this.album.getSummary(this.cards);
+    this.page = Math.min(this.page, this.pageCount);
+  }
+
+  setMode(mode: AlbumMode): void {
+    this.mode = mode;
+    this.selectedSetId = 'all';
+    this.searchTerm = '';
+    this.page = 1;
+    this.message = '';
+  }
+
+  selectSet(setId: string): void {
+    this.mode = 'sets';
+    this.selectedSetId = setId;
+    this.searchTerm = '';
+    this.page = 1;
+  }
+
+  backToSets(): void {
+    this.selectedSetId = 'all';
+    this.page = 1;
+    this.searchTerm = '';
+  }
+
+  updateSearch(event: Event): void {
+    this.searchTerm = (event.target as HTMLInputElement).value;
+    this.page = 1;
+  }
+
+  updateSort(event: Event): void {
+    this.sortMode = (event.target as HTMLSelectElement).value as typeof this.sortMode;
+    this.page = 1;
+  }
+
+  previousPage(): void { this.page = Math.max(1, this.page - 1); }
+  nextPage(): void { this.page = Math.min(this.pageCount, this.page + 1); }
+
+  claimableMilestones(setId: string): AlbumMilestone[] {
+    const set = this.summary.sets.find(item => item.id === setId);
+    if (!set) return [];
+    return ([25, 50, 75, 100] as AlbumMilestone[])
+      .filter(milestone => set.percentage >= milestone && !this.album.isMilestoneClaimed(setId, milestone));
+  }
+
+  claimMilestone(setId: string, milestone: AlbumMilestone): void {
+    const earned = this.album.claimSetMilestone(setId, milestone);
+    this.message = earned
+      ? `¡Recompensa de colección! Has conseguido ${earned.toLocaleString('es-ES')} tickets.`
+      : 'No se ha podido canjear esta recompensa.';
+    this.refresh();
+  }
+
+  getCopies(card: DigitalAlbumCard): DigitalAlbumCard[] {
+    return this.cards.filter(item => item.cardId === card.cardId);
+  }
 
   sellAllDuplicates(): void {
-    if (!this.duplicateCount) return;
-    const confirmed = window.confirm(`Vas a vender ${this.duplicateCount} cartas repetidas y conservarás una copia de cada carta. ¿Continuar?`);
-    if (!confirmed) return;
+    if (!this.duplicateCards.length) return;
+    if (!window.confirm(`Vas a vender ${this.duplicateCards.length} cartas repetidas y conservarás una copia de cada carta. ¿Continuar?`)) return;
     const result = this.album.sellAllDuplicates();
     this.message = result.success
       ? `Venta completada: ${result.earned.toLocaleString('es-ES')} tickets.`
@@ -28,20 +151,22 @@ export class DigitalAlbumPage {
     this.refresh();
   }
 
-  refresh(): void { this.cards = this.album.getCards(); this.summary = this.album.getSummary(this.cards); }
   sellDuplicate(card: DigitalAlbumCard): void {
     if (!window.confirm(`Vender «${card.name}» por ${this.album.getDuplicateSalePrice(card).toLocaleString('es-ES')} tickets? Conservarás al menos una copia.`)) return;
     const result = this.album.sellDuplicate(card.copyId);
     this.message = result.success ? `Copia vendida por ${result.earned.toLocaleString('es-ES')} tickets.` : result.reason === 'last-copy' ? 'No puedes vender la última copia de una carta.' : 'No se ha podido vender esta copia.';
     this.refresh();
   }
+
   sellGraded(card: DigitalAlbumCard): void {
     const result = this.album.sellGradedCard(card.copyId);
     this.message = result.success ? `Carta gradeada vendida por ${result.earned.toLocaleString('es-ES')} tickets.` : 'No se ha podido vender la carta gradeada.';
     this.refresh();
   }
+
   duplicatePrice(card: DigitalAlbumCard): number { return this.album.getDuplicateSalePrice(card); }
   gradedValueLabel(card: DigitalAlbumCard): string { return Number(card['gradedValue'] ?? 0).toLocaleString('es-ES'); }
+
   imageUrl(value?: string): string {
     if (!value) return '';
     return /\.(png|jpe?g|webp)(?:[?#]|$)/i.test(value) ? value : value.replace(/\/$/, '') + '/high.png';
