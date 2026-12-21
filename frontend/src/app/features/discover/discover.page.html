@@ -1,0 +1,34 @@
+<section class="feature-page discover-page">
+  <span class="eyebrow">CATÁLOGO OFICIAL</span><h1>Explora Pokémon TCG</h1>
+  <p class="lead">Busca expansiones, consulta sus cartas y añade ejemplares a tu álbum digital.</p>
+  <label class="catalog-search"><span>BUSCAR EXPANSIÓN</span><input type="search" placeholder="Nombre de carta, expansión o serie…" [value]="searchTerm" (input)="searchTerm = $any($event.target).value"></label>
+  @if (message) { <p class="discover-message" role="status">{{ message }}</p> }
+  @if (selectedSet) {
+    <button type="button" class="discover-back" (click)="backToSets()">← Volver a expansiones</button>
+    <div class="discover-heading"><h2>{{ selectedSet.name }}</h2><span>{{ cards.length }} cartas cargadas</span></div>
+    @if (loadingCards) { <div class="catalog-state">Cargando cartas de la expansión…</div> }
+    @else {
+      <div class="discover-card-grid">
+        @for (card of cards; track card.id) {
+          <article class="discover-card">
+            @if (imageUrl(card)) { <img [src]="imageUrl(card)" [alt]="card.name" loading="lazy"> }
+            <strong>{{ card.name }}</strong><small>#{{ card.localId || '—' }} · {{ card.category || 'Carta' }}</small>
+            <button type="button" [disabled]="addedIds.has(card.id)" (click)="addToAlbum(card)">{{ addedIds.has(card.id) ? 'Añadida' : 'Añadir al álbum' }}</button>
+          </article>
+        } @empty { <p class="empty-state">No se han encontrado cartas en esta expansión.</p> }
+      </div>
+    }
+  } @else if (loading) {
+    <div class="catalog-state">Conectando con el catálogo Pokémon…</div>
+  } @else {
+    <div class="catalog-heading"><strong>{{ visibleSets.length }} expansiones</strong><span>TCGdex · Español</span></div>
+    <div class="discover-set-grid">
+      @for (set of visibleSets; track set.id) {
+        <button type="button" class="discover-set-card" (click)="openSet(set)">
+          <span>{{ set.serie?.name || 'Pokémon TCG' }}</span><strong>{{ set.name }}</strong>
+          <small>{{ set.cardCount?.official ?? set.cardCount?.total ?? '—' }} cartas · {{ set.releaseDate || 'Fecha desconocida' }}</small>
+        </button>
+      } @empty { <p class="empty-state">No hay expansiones que coincidan con la búsqueda.</p> }
+    </div>
+  }
+</section>
