@@ -21,24 +21,24 @@
   @if (editingId) {
     <section class="physical-edit-panel">
       <h2>Editar carta</h2>
-      <label>Nombre<input [(ngModel)]="editDraft.name" required></label>
-      <label>Expansión<input [(ngModel)]="editDraft.set"></label>
+      <label>Nombre<input [value]="editDraft.name || ''" (input)="editDraft.name = $any($event.target).value" required></label>
+      <label>Expansión<input [value]="editDraft.set || ''" (input)="editDraft.set = $any($event.target).value"></label>
       <div class="physical-edit-row">
-        <label>Número<input [(ngModel)]="editDraft.number"></label>
-        <label>Idioma<input [(ngModel)]="editDraft.language"></label>
+        <label>Número<input [value]="editDraft.number || ''" (input)="editDraft.number = $any($event.target).value"></label>
+        <label>Idioma<input [value]="editDraft.language || ''" (input)="editDraft.language = $any($event.target).value"></label>
       </div>
       <div class="physical-edit-row">
-        <label>Variante<input [(ngModel)]="editDraft.variant"></label>
-        <label>Estado<input [(ngModel)]="editDraft.condition"></label>
+        <label>Variante<input [value]="editDraft.variant || ''" (input)="editDraft.variant = $any($event.target).value"></label>
+        <label>Estado<input [value]="editDraft.condition || ''" (input)="editDraft.condition = $any($event.target).value"></label>
       </div>
       <div class="physical-edit-row">
-        <label>Precio de mercado<input type="number" min="0" step="0.01" [(ngModel)]="editDraft.marketPrice"></label>
-        <label>Moneda<select [(ngModel)]="editDraft.marketCurrency"><option value="EUR">EUR</option><option value="USD">USD</option></select></label>
+        <label>Precio de mercado<input type="number" min="0" step="0.01" [value]="editDraft.marketPrice ?? ''" (input)="editDraft.marketPrice = $any($event.target).value === '' ? '' : Number($any($event.target).value)"></label>
+        <label>Moneda<select [value]="editDraft.marketCurrency || 'EUR'" (change)="editDraft.marketCurrency = $any($event.target).value"><option value="EUR">EUR</option><option value="USD">USD</option></select></label>
       </div>
-      <label>Notas<textarea rows="3" [(ngModel)]="editDraft.notes"></textarea></label>
+      <label>Notas<textarea rows="3" [value]="editDraft.notes || ''" (input)="editDraft.notes = $any($event.target).value"></textarea></label>
       <div class="physical-edit-actions"><button type="button" (click)="cancelEdit()">Cancelar</button><button type="button" (click)="saveEdit()">Guardar cambios</button></div>
     </section>
-  } @else {
+  } @else if (!visibleCards.length) {
     <p class="empty-state">{{ cards.length ? 'No hay cartas que coincidan con la búsqueda.' : 'Tu álbum está vacío. Explora el catálogo o utiliza el escáner para añadir cartas.' }}</p>
   }
 </section>
