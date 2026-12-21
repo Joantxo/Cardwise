@@ -48,7 +48,7 @@ export class DigitalEconomyService {
     return this.storage.set(this.coinsKey, this.getCoins() + Math.floor(amount));
   }
 
-  getDailyPackQuota(now = new Date()): DailyPackQuota {
+  getWheelPackCredits(): number {\n    return Math.max(0, Number(this.storage.get<unknown>('cw_wheel_pack_credits', 0)) || 0);\n  }\n\n  addWheelPackCredits(amount: number): boolean {\n    if (!Number.isInteger(amount) || amount <= 0) return false;\n    return this.storage.set('cw_wheel_pack_credits', this.getWheelPackCredits() + amount);\n  }\n\n  consumeWheelPackCredit(): boolean {\n    const credits = this.getWheelPackCredits();\n    return credits > 0 && this.storage.set('cw_wheel_pack_credits', credits - 1);\n  }\n\n  getDailyPackQuota(now = new Date()): DailyPackQuota {
     const day = this.localDay(now);
     const saved = this.storage.get<Partial<DailyPackQuota> | null>(this.quotaKey, null);
     if (saved?.day === day) {
