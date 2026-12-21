@@ -1,6 +1,6 @@
 <section class="feature-page discover-page">
   <span class="eyebrow">CATÁLOGO OFICIAL</span><h1>Explora Pokémon TCG</h1>
-  <p class="lead">Busca expansiones, consulta sus cartas y añade ejemplares a tu álbum digital.</p>
+  <p class="lead">Busca expansiones, consulta sus cartas y añade ejemplares a Mi álbum.</p>
   <label class="catalog-search"><span>BUSCAR EXPANSIÓN</span><input type="search" placeholder="Nombre de carta, expansión o serie…" [value]="searchTerm" (input)="searchTerm = $any($event.target).value"></label>
   @if (message) { <p class="discover-message" role="status">{{ message }}</p> }
   @if (selectedSet) {
