@@ -91,6 +91,8 @@ export class AlbumPage {
       notes: String(this.editDraft.notes ?? '').trim(),
       marketPrice: numericPrice,
       marketCurrency: String(this.editDraft.marketCurrency ?? 'EUR').toUpperCase(),
+      marketSource: 'Edición manual',
+      marketUpdated: new Date().toISOString(),
     };
     if (this.collection.saveCards(cards)) {
       this.cancelEdit();
