@@ -15,17 +15,6 @@ interface ResolvedAttack {
   description?: string;
 }
 
-interface ResolvedPokemonAttack {
-  name?: string;
-  attackName?: string;
-  title?: string;
-  damage?: string | number;
-  power?: string | number;
-  effect?: string;
-  text?: string;
-  description?: string;
-}
-
 interface ResolvedPokemonType {
   types: string[];
   typeSource: 'pokedex' | 'tcg-fallback' | 'category' | 'unresolved';
