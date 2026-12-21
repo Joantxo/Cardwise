@@ -256,7 +256,10 @@ export class ArenaBattleService {
       const nextRank = LEAGUES.findIndex(league => league.name === newLeague.name);
       if (nextRank > rewardedRank) {
         packReward = this.economy.addWheelPackCredits(1);
-        if (packReward) this.storage.set('cw_arena_pack_rewarded_rank', nextRank);
+        if (packReward) {
+          this.storage.set('cw_arena_pack_rewarded_rank', nextRank);
+          this.storage.set('cw_arena_bonus_pack_pending_rank', nextRank);
+        }
       }
     }
     this.settlement = { won, reward, league: oldLeague, promoted, packReward, newLeague };
