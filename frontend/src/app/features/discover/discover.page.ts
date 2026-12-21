@@ -33,6 +33,8 @@ export class DiscoverPage implements OnInit, OnDestroy {
   loadingMoreCards = false;
   searchMode = false;
   searching = false;
+  searchSuggestions: TcgCardSummary[] = [];
+  private searchTimer: ReturnType<typeof setTimeout> | null = null;
   hasMoreCards = false;
   suggestions: TcgCardSummary[] = [];
   loadingSuggestions = false;
@@ -145,6 +147,8 @@ export class DiscoverPage implements OnInit, OnDestroy {
     if (this.suggestionTimer !== null) clearTimeout(this.suggestionTimer);
     this.suggestions = [];
     this.searching = true;
+    this.searchSuggestions = [];
+    if (this.searchTimer !== null) clearTimeout(this.searchTimer);
     this.message = '';
     this.selectedSeriesId = null;
     this.selectedSet = null;
