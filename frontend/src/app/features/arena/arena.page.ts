@@ -215,7 +215,7 @@ export class ArenaPage implements OnDestroy {
         return;
       }
       this.storage.remove('cw_arena_bonus_pack_pending_rank');
-      const candidates = sets.filter(set => Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5);
+      const candidates = sets.filter(set => Math.max(Number(set.cardCount?.official ?? 0), Number(set.cardCount?.total ?? 0)) >= 5);
       if (!candidates.length) { this.rewardSetName = chosen.name; return; }
       let index = 0;
       this.rewardDisplayName = candidates[0].name;
