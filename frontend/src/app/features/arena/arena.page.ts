@@ -164,7 +164,7 @@ export class ArenaPage implements OnDestroy {
       ]);
       const rivalCards = await Promise.all(generatedRivals.map(async card => {
         const resolved = await this.typeResolver.resolveCard(card as unknown as Record<string, unknown>);
-        return { ...card, name: card.name || resolved.name, image: card.image || resolved.image, hp: card.hp ?? resolved.hp, attacks: Array.isArray(card.attacks) && card.attacks.length ? card.attacks : resolved.attacks, types: resolved.types, typeSource: resolved.typeSource, nameEn: resolved.nameEn, category: card.category || resolved.category };
+        return { ...card, name: String(card.name ?? resolved.name ?? 'Pokémon rival'), image: card.image || resolved.image, hp: card.hp ?? resolved.hp, attacks: Array.isArray(card.attacks) && card.attacks.length ? card.attacks : resolved.attacks, types: resolved.types, typeSource: resolved.typeSource, nameEn: resolved.nameEn, category: card.category || resolved.category };
       }));
       this.match = this.battle.start(team, rivalCards);
     } catch (error) {
