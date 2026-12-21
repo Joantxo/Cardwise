@@ -99,6 +99,12 @@ export class DigitalEconomyService {
     return this.writeDailyQuota({ ...quota, freePacks: quota.freePacks + 1 }, now);
   }
 
+  rollbackFreePackOpening(now = new Date()): boolean {
+    const quota = this.getDailyPackQuota(now);
+    if (quota.freePacks <= 0) return false;
+    return this.writeDailyQuota({ ...quota, freePacks: quota.freePacks - 1 }, now);
+  }
+
   registerDailyWheelUse(now = new Date()): boolean {
     const quota = this.getDailyPackQuota(now);
     if (quota.wheelUsed) return false;
