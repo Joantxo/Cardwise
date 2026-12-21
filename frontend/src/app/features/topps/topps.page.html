@@ -1,0 +1,34 @@
+<section class="feature-page topps-page">
+  <span class="eyebrow">CARDWISE · CATÁLOGO TOPPS</span><h1>Topps Collections</h1>
+  <p class="lead">Explora colecciones de fútbol, NBA y Disney. Consulta sus cartas y guárdalas en tu colección física.</p>
+  @if (!selectedCollection) {
+    <div class="topps-controls">
+      <label class="catalog-search"><span>BUSCAR COLECCIÓN</span><input type="search" [value]="searchTerm" (input)="searchTerm = $any($event.target).value" placeholder="Topps Chrome, Barça…"></label>
+      <label class="topps-filter"><span>CATEGORÍA</span><select [value]="selectedCategory" (change)="selectedCategory = $any($event.target).value"><option value="all">Todas</option><option value="football">Fútbol</option><option value="nba">NBA</option><option value="disney">Disney</option></select></label>
+    </div>
+    <div class="topps-collection-grid">
+      @for (item of visibleCollections; track item.id) {
+        <button type="button" class="topps-collection-card" (click)="openCollection(item)">
+          @if (item.image) { <img [src]="item.image" [alt]="item.name" loading="lazy"> } @else { <span class="topps-placeholder">TOPPS</span> }
+          <strong>{{ item.name }}</strong><small>{{ item.year }} · {{ item.category === 'football' ? 'Fútbol' : item.category === 'nba' ? 'NBA' : 'Disney' }}</small>
+        </button>
+      }
+    </div>
+  } @else {
+    <button type="button" class="topps-back" (click)="back()">← Colecciones</button>
+    <div class="topps-set-heading"><div><h2>{{ selectedCollection.name }}</h2><p>{{ selectedCollection.year }}</p></div><div class="topps-external-links"><a [href]="productUrl()" target="_blank" rel="noopener">Producto Topps ↗</a><a [href]="checklistUrl()" target="_blank" rel="noopener">Checklist ↗</a></div></div>
+    <label class="catalog-search"><span>BUSCAR CARTAS</span><input type="search" [value]="cardSearch" (input)="cardSearch = $any($event.target).value" (keydown.enter)="searchCards()" placeholder="Jugador, número, equipo…"></label>
+    <button type="button" class="topps-search-button" [disabled]="loading" (click)="searchCards()">Buscar cartas</button>
+    @if (loading) { <div class="catalog-state">Consultando Cardboard Checklist…</div> }
+    @if (message) { <p class="topps-message" role="status">{{ message }}</p> }
+    <div class="topps-card-grid">
+      @for (card of visibleCards; track card.id || card.name) {
+        <article class="topps-card">
+          @if (card.image) { <img [src]="card.image" [alt]="card.name" loading="lazy"> } @else { <div class="topps-card-placeholder">TOPPS</div> }
+          <strong>{{ card.name }}</strong><small>#{{ card.number || '—' }} · {{ card.team || card.subset || selectedCollection.name }}</small>
+          <button type="button" [disabled]="card.id && addedIds.has(card.id)" (click)="add(card)">{{ card.id && addedIds.has(card.id) ? 'Añadida' : 'Añadir a Mi álbum' }}</button>
+        </article>
+      } @empty { @if (!loading) { <p class="empty-state">No hay cartas para mostrar. Prueba otra búsqueda o consulta el checklist externo.</p> } }
+    </div>
+  }
+</section>
