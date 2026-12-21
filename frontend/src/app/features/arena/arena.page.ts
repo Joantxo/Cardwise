@@ -194,7 +194,11 @@ export class ArenaPage implements OnDestroy {
     if (this.settlement.packReward && !this.rewardAssignmentStarted) void this.assignPromotionReward();
   }
 
-  private async assignPromotionReward(): Promise<void> {
+  get hasPendingPromotionReward(): boolean {
+    return (Number(this.storage.get<unknown>('cw_arena_bonus_pack_pending_rank', 0)) || 0) > 0 && !this.reward.getPendingSet();
+  }
+
+  async assignPromotionReward(): Promise<void> {
     this.rewardAssignmentStarted = true;
     this.clearRewardTimers();
     this.rewardRolling = true;
