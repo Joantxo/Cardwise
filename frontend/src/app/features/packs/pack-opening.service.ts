@@ -83,7 +83,7 @@ export class PackOpeningService {
     const detail = await firstValueFrom(this.catalog.getSet(set.id));
     const uniqueRefs = [...new Map(
       this.shuffle([...(detail.cards ?? [])]).filter(ref => Boolean(ref.id)).map(ref => [ref.id, ref]),
-    ).values()].slice(0, 20);
+    ).values()];
     const cards: DigitalAlbumCard[] = [];
 
     for (let cursor = 0; cursor < uniqueRefs.length && cards.length < 5; cursor += 8) {
@@ -102,7 +102,7 @@ export class PackOpeningService {
             image,
             setId: set.id,
             setName: set.name,
-            setTotal: Number(set.cardCount?.official ?? set.cardCount?.total ?? 0),
+            setTotal: Math.max(Number(set.cardCount?.official ?? 0), Number(set.cardCount?.total ?? 0)),
             number: card.localId || ref.localId || '',
             hp: card.hp || raw['hitPoints'] || null,
             types: Array.isArray(card.types) ? card.types.map(String) : card.types ? [String(card.types)] : [],
@@ -146,7 +146,7 @@ export class PackOpeningService {
         // Continue with another expansion when the current one cannot provide five valid cards.
       }
     }
-    throw new Error('No hay ninguna expansión disponible con cinco cartas e imágenes verificables.');
+    throw new Error('No se han podido obtener cinco cartas con imagen de ninguna expansión disponible. No se ha consumido ningún saldo.');
   }
 
   resolveImage(value?: string): string {
