@@ -6,6 +6,7 @@ export const routes: Routes = [
   { path: 'arena', loadComponent: () => import('./features/arena/arena.page').then(module => module.ArenaPage) },
   { path: 'packs', loadComponent: () => import('./features/packs/packs.page').then(module => module.PacksPage) },
   { path: 'discover', loadComponent: () => import('./features/discover/discover.page').then(module => module.DiscoverPage) },
+  { path: 'scanner', loadComponent: () => import('./features/scanner/scanner.page').then(module => module.ScannerPage) },
   { path: 'wishlist', loadComponent: () => import('./features/wishlist/wishlist.page').then(module => module.WishlistPage) },
   { path: '', pathMatch: 'full', redirectTo: 'packs' },
   { path: '**', redirectTo: 'packs' },
