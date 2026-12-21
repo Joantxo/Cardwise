@@ -1,0 +1,43 @@
+<section class="feature-page studio-page">
+  <span class="eyebrow">CARDWISE · INTELIGENCIA DE COLECCIÓN</span>
+  <h1>Studio</h1>
+  <p class="lead">Una lectura global de tu colección física y digital: volumen, valor de referencia y próximos pasos.</p>
+  <div class="studio-metrics">
+    <article><span>COPIAS FÍSICAS</span><strong>{{ summary.totalCopies.toLocaleString('es-ES') }}</strong><small>{{ summary.uniqueCards }} referencias distintas</small></article>
+    <article><span>UNIVERSOS</span><strong>{{ gameCount }}</strong><small>{{ cards.length ? 'Colecciones representadas' : 'Aún no has añadido cartas' }}</small></article>
+    <article><span>DUPLICADOS</span><strong>{{ duplicateCopies.toLocaleString('es-ES') }}</strong><small>Copias extra sobre una de cada referencia</small></article>
+    <article><span>VALOR ESTIMADO</span><strong>{{ valueLabel }}</strong><small>{{ summary.pricedCopies }} con precio · {{ summary.missingPriceCopies }} sin cotización</small></article>
+  </div>
+
+  <div class="studio-section-grid">
+    <section class="studio-panel">
+      <span class="eyebrow">RESUMEN</span><h2>Tu colección</h2>
+      <div class="studio-stat-row"><span>Cartas digitales únicas</span><strong>{{ digitalSummary.uniqueCards }}</strong></div>
+      <div class="studio-stat-row"><span>Copias digitales</span><strong>{{ digitalSummary.totalCopies }}</strong></div>
+      <div class="studio-stat-row"><span>Cartas gradeadas</span><strong>{{ digitalSummary.graded }}</strong></div>
+      <div class="studio-stat-row"><span>Objetivos en Wishboard</span><strong>{{ wishlistCount }}</strong></div>
+      @if (topGroup) { <div class="studio-highlight"><small>COLECCIÓN MÁS REPRESENTADA</small><strong>{{ topGroup.label }}</strong><span>{{ topGroup.count }} unidades</span></div> }
+      @if (topLanguage) { <div class="studio-highlight"><small>IDIOMA PREDOMINANTE</small><strong>{{ topLanguage.label }}</strong><span>{{ topLanguage.count }} referencias</span></div> }
+    </section>
+    <section class="studio-panel">
+      <span class="eyebrow">INSIGHTS</span><h2>Lecturas de tu colección</h2>
+      @if (!cards.length) {
+        <div class="studio-insight"><span>✦</span><div><strong>Tu historia empieza aquí</strong><p>Añade tu primera carta y CARDWISE empezará a construir una lectura de tu colección.</p></div></div>
+      } @else {
+        @if (topGroup) { <div class="studio-insight"><span>◈</span><div><strong>Tu colección tiene un foco</strong><p>{{ topGroup.label }} es tu grupo más representado, con {{ topGroup.count }} unidades.</p></div></div> }
+        @if (duplicateCopies) { <div class="studio-insight"><span>⧉</span><div><strong>Tienes copias para intercambiar</strong><p>Hay {{ duplicateCopies }} unidades duplicadas por encima de una copia de cada referencia.</p></div></div> }
+        @if (topLanguage) { <div class="studio-insight"><span>文</span><div><strong>Tu idioma predominante</strong><p>{{ topLanguage.label }} aparece en {{ topLanguage.count }} referencias guardadas.</p></div></div> }
+        @if (missingPurchaseCost) { <div class="studio-insight"><span>＋</span><div><strong>Completa tu historial de compra</strong><p>{{ missingPurchaseCost }} referencias no tienen coste de adquisición registrado.</p></div></div> }
+      }
+    </section>
+  </div>
+
+  <section class="studio-panel studio-next">
+    <span class="eyebrow">PRÓXIMOS PASOS</span><h2>Mejora tu colección</h2>
+    @if (!cards.length) { <a routerLink="/discover" class="studio-next-row"><span>01</span><div><strong>Añade tus primeras cartas</strong><small>Construye tu inventario desde Explorar.</small></div><b>↗</b></a> }
+    @if (duplicateCopies) { <a routerLink="/album" class="studio-next-row"><span>02</span><div><strong>Revisa tus duplicados</strong><small>Identifica qué cartas podrías intercambiar o vender.</small></div><b>↗</b></a> }
+    @if (unreviewed) { <a routerLink="/album" class="studio-next-row"><span>03</span><div><strong>Revisa el estado de tus cartas</strong><small>{{ unreviewed }} referencias pendientes de revisar.</small></div><b>↗</b></a> }
+    @if (!wishlistCount) { <a routerLink="/wishlist" class="studio-next-row"><span>04</span><div><strong>Crea tu lista de objetivos</strong><small>Guarda las cartas que quieres conseguir.</small></div><b>↗</b></a> }
+    @if (cards.length && !duplicateCopies && !unreviewed && wishlistCount) { <a routerLink="/discover" class="studio-next-row"><span>✦</span><div><strong>Buen trabajo, coleccionista</strong><small>Tu álbum está al día. Explora nuevas colecciones para seguir creciendo.</small></div><b>↗</b></a> }
+  </section>
+</section>
