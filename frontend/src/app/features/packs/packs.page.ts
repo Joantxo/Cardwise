@@ -173,10 +173,6 @@ export class PacksPage implements OnInit, OnDestroy {
 
   async openSpecialPack(): Promise<void> {
     if (this.openingPack || this.wheelPackCredits <= 0) return;
-    if (this.freePacksRemaining <= 0) {
-      this.statusMessage = 'Has alcanzado el límite de tres sobres gratuitos de hoy. El sobre especial se conserva para mañana.';
-      return;
-    }
     this.openingPack = true;
     this.revealState.setLocked(true);
     this.statusMessage = '';
