@@ -24,7 +24,6 @@ export class PacksPage implements OnInit {
   private readonly album = inject(DigitalAlbumService);
   private readonly wheel = inject(DailyWheelService);
   private readonly arenaReward = inject(ArenaRewardService);
-  private readonly arenaReward = inject(ArenaRewardService);
 
   sets: TcgSetSummary[] = [];
   loading = true;
