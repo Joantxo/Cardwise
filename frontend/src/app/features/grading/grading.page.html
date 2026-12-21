@@ -27,7 +27,12 @@
       <div class="grading-selected">
         @if (selected.image) { <img [src]="selected.image" [alt]="selected.name"> }
         <div><h2>{{ selected.name }}</h2><p>{{ selected.setName || 'Colección' }} · {{ selected.rarity || 'Rareza desconocida' }}</p>
-          @if (selected.grade) { <span class="current-grade">Nota actual: CARDWISE {{ selected.grade }}</span> }
+          @if (selected.grade) {
+            <span class="current-grade">Nota actual: CARDWISE {{ selected.grade }}</span>
+            <small>Certificado: {{ selected.gradeCert || 'No disponible' }}</small>
+            <small>Última evaluación: {{ formatDate(selected.gradeDate) }}</small>
+            <small>Intentos de grading: {{ selected.gradeAttempts || 1 }}</small>
+          }
         </div>
       </div>
       <div class="grading-cost-row"><span>Servicio de grading</span><strong>{{ cost.toLocaleString('es-ES') }} monedas</strong></div>
