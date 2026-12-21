@@ -38,7 +38,9 @@ export class PacksPage implements OnInit, OnDestroy {
   page = 1;
   readonly pageSize = 18;
   statusMessage = '';
-  openedCards: Array<{ name: string; image?: string; rarity?: string; rarityTier?: string }> = [];
+  openedCards: DigitalAlbumCard[] = [];
+  openedSetName = 'CARDWISE';
+  openedPackArtwork = '';
   packTearPending = false;
   revealIndex = 0;
   revealFlipped = false;
@@ -242,9 +244,12 @@ export class PacksPage implements OnInit, OnDestroy {
     }
   }
 
-  private startReveal(cards: Array<{ name: string; image?: string; rarity?: string; rarityTier?: string }>): void {
+  private startReveal(cards: DigitalAlbumCard[]): void {
     this.revealState.setLocked(true);
     this.openedCards = cards;
+    const set = this.sets.find(item => item.id === cards[0]?.setId);
+    this.openedSetName = cards[0]?.setName || set?.name || 'CARDWISE';
+    this.openedPackArtwork = set ? this.opening.getPackArtwork(set) : '';
     this.packTearPending = true;
     this.revealIndex = 0;
     this.revealFlipped = false;
