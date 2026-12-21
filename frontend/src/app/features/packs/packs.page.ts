@@ -138,12 +138,18 @@ export class PacksPage implements OnInit {
       if (kind === 'special') {
         const pending = this.arenaReward.getPendingSet();
         const selected = pending ? this.sets.find(set => set.id === pending.id) : undefined;
-        if (selected) {
-          try {
-            pulls = await this.opening.openSet(selected);
-          } catch {
-            const sameTier = this.arenaReward.getFallbackSets(this.sets, selected.id);
-            if (!sameTier.length) throw new Error('El sobre de ascenso todavía no tiene una expansión válida de su misma categoría. Tu recompensa se conserva para volver a intentarlo.');
+        if (pending) {
+          if (selected) {
+            try {
+              pulls = await this.opening.openSet(selected);
+            } catch {
+              const sameTier = this.arenaReward.getFallbackSets(this.sets, selected.id);
+              if (!sameTier.length) throw new Error('El sobre de ascenso todavía no tiene una expansión válida de su misma categoría. Tu recompensa se conserva para volver a intentarlo.');
+              pulls = await this.opening.openRandom(sameTier);
+            }
+          } else {
+            const sameTier = this.arenaReward.getFallbackSets(this.sets);
+            if (!sameTier.length) throw new Error('No hay expansiones verificadas de la categoría de tu recompensa. El sobre se conserva para volver a intentarlo.');
             pulls = await this.opening.openRandom(sameTier);
           }
         } else {
