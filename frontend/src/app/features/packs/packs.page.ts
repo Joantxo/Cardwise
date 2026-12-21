@@ -26,6 +26,10 @@ export class PacksPage implements OnInit {
   openingPack = false;
   errorMessage = '';
   searchTerm = '';
+  selectedSetId = 'all';
+  sortMode: 'popular' | 'newest' | 'oldest' | 'name' = 'popular';
+  page = 1;
+  readonly pageSize = 18;
   statusMessage = '';
   openedCards: Array<{ name: string; image?: string; rarity?: string }> = [];
   wheelOpen = false;
@@ -34,12 +38,27 @@ export class PacksPage implements OnInit {
   wheelPrize: WheelPrize | null = null;
   wheelMessage = '';
 
-  get visibleSets(): TcgSetSummary[] {
+  get filteredSets(): TcgSetSummary[] {
     const query = this.searchTerm.trim().toLocaleLowerCase('es');
-    return query ? this.sets.filter(set =>
-      set.name.toLocaleLowerCase('es').includes(query) ||
-      (set.serie?.name ?? '').toLocaleLowerCase('es').includes(query),
-    ) : this.sets;
+    let result = this.sets.filter(set =>
+      (!query || set.name.toLocaleLowerCase('es').includes(query) ||
+        (set.serie?.name ?? '').toLocaleLowerCase('es').includes(query)) &&
+      (this.selectedSetId === 'all' || set.id === this.selectedSetId),
+    );
+    if (this.sortMode === 'name') result = [...result].sort((a, b) => a.name.localeCompare(b.name, 'es'));
+    else if (this.sortMode === 'oldest') result = [...result].sort((a, b) => (a.releaseDate ?? '').localeCompare(b.releaseDate ?? ''));
+    else if (this.sortMode === 'newest') result = [...result].sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
+    else result = [...result].sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
+    return result;
+  }
+
+  get visibleSets(): TcgSetSummary[] {
+    const start = (this.page - 1) * this.pageSize;
+    return this.filteredSets.slice(start, start + this.pageSize);
+  }
+
+  get pageCount(): number {
+    return Math.max(1, Math.ceil(this.filteredSets.length / this.pageSize));
   }
 
   get freePacksRemaining(): number { return this.economy.getFreePacksRemaining(); }
@@ -64,6 +83,7 @@ export class PacksPage implements OnInit {
 
   updateSearch(event: Event): void {
     this.searchTerm = (event.target as HTMLInputElement).value;
+    this.page = 1;
   }
 
   async openFreePack(): Promise<void> {
@@ -129,6 +149,19 @@ export class PacksPage implements OnInit {
       this.openingPack = false;
     }
   }
+
+  updateSetFilter(event: Event): void {
+    this.selectedSetId = (event.target as HTMLSelectElement).value;
+    this.page = 1;
+  }
+
+  updateSort(event: Event): void {
+    this.sortMode = (event.target as HTMLSelectElement).value as typeof this.sortMode;
+    this.page = 1;
+  }
+
+  previousPage(): void { this.page = Math.max(1, this.page - 1); }
+  nextPage(): void { this.page = Math.min(this.pageCount, this.page + 1); }
 
   openWheel(): void {
     this.wheelOpen = true;
