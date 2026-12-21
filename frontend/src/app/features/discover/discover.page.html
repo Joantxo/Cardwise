@@ -83,7 +83,7 @@
     <div class="discover-series-grid">
       @for (series of visibleSeries; track series.id) {
         <button type="button" class="discover-series-card" (click)="openSeries(series.id)">
-          @if (series.cover) { <img [src]="series.cover" [alt]="series.name" loading="lazy"> }
+          @if (series.coverSet && setArtworkCandidates(series.coverSet).length) { <img [src]="setArtworkCandidates(series.coverSet)[0]" (error)="fallbackSetArtwork($event, series.coverSet)" [alt]="series.name" loading="lazy"> }
           @else { <span class="discover-series-placeholder">✦</span> }
           <strong>{{ series.name }}</strong><small>{{ series.sets.length }} expansiones</small>
         </button>
