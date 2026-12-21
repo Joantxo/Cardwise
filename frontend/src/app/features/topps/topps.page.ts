@@ -30,7 +30,6 @@ export class ToppsPage {
   cardSearch = '';
   loading = false;
   message = '';
-  addedIds = new Set<string>();
 
   get visibleCollections(): ToppsCollection[] {
     const query = this.searchTerm.trim().toLowerCase();
@@ -75,7 +74,6 @@ export class ToppsPage {
     if (!this.selectedCollection) return;
     const saved = this.collection.addToppsCard(card, this.selectedCollection, this.selectedCollection.category);
     this.message = saved ? `${card.name} añadida a Mi álbum.` : 'No se ha podido guardar la carta.';
-    if (saved && card.id) this.addedIds.add(card.id);
   }
 
   back(): void { this.selectedCollection = null; this.cards = []; this.message = ''; }
