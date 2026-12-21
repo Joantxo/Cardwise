@@ -36,20 +36,50 @@
             </select>
           </label>
           <div class="discover-add-actions"><button type="button" (click)="cancelAddToAlbum()">Cancelar</button><button type="button" (click)="confirmAddToAlbum()">Guardar en Mi álbum</button></div>
-        </section>
+          @if (detailCard) {
+    <div class="discover-detail-overlay" role="dialog" aria-modal="true" aria-label="Ficha de carta Pokémon">
+      <section class="discover-detail-panel">
+        <button type="button" class="discover-detail-close" (click)="detailCard = null" aria-label="Cerrar ficha">×</button>
+        <span class="eyebrow">CATÁLOGO TCGDEX</span><h2>{{ detailCard.name }}</h2>
+        <p>{{ selectedSet?.name || 'Pokémon TCG' }} · #{{ detailCard.localId || '—' }}</p>
+        <div class="discover-detail-layout">
+          @if (imageUrl(detailCard)) { <img [src]="imageUrl(detailCard)" [alt]="detailCard.name"> }
+          <div class="discover-detail-data">
+            <div><span>CATEGORÍA</span><strong>{{ detailCard.category || 'No indicada' }}</strong></div>
+            <div><span>TIPOS</span><strong>{{ (detailCard.types || []).join(' · ') || 'No indicados' }}</strong></div>
+            <div><span>RAREZA</span><strong>{{ detailCard.rarity || 'No indicada' }}</strong></div>
+            <div><span>PRECIO DE REFERENCIA</span><strong>{{ cardPrice(detailCard) }}</strong></div>
+          </div>
+        </div>
+        <button type="button" class="discover-detail-add" (click)="addDetailCardToAlbum()">Añadir a Mi álbum</button>
+      </section>
+    </div>
+  }
+</section>
       </div>
     }
   } @else if (loading) {
     <div class="catalog-state">Conectando con el catálogo Pokémon…</div>
-  } @else {
-    <div class="catalog-heading"><strong>{{ visibleSets.length }} expansiones</strong><span>TCGdex · Español</span></div>
+  } @else if (selectedSeriesId) {
+    <button type="button" class="discover-back" (click)="backToSeries()">← Todas las series</button>
+    <div class="discover-heading"><h2>{{ selectedSeriesName }}</h2><span>{{ seriesSets.length }} expansiones</span></div>
     <div class="discover-set-grid">
-      @for (set of visibleSets; track set.id) {
+      @for (set of seriesSets; track set.id) {
         <button type="button" class="discover-set-card" (click)="openSet(set)">
-          <span>{{ set.serie?.name || 'Pokémon TCG' }}</span><strong>{{ set.name }}</strong>
-          <small>{{ set.cardCount?.official ?? set.cardCount?.total ?? '—' }} cartas · {{ set.releaseDate || 'Fecha desconocida' }}</small>
+          @if (set.logo || set.symbol) { <img class="discover-set-art" [src]="set.logo || set.symbol" [alt]="set.name" loading="lazy"> }
+          <strong>{{ set.name }}</strong><small>{{ set.cardCount?.official ?? set.cardCount?.total ?? '—' }} cartas · {{ set.releaseDate || 'Fecha desconocida' }}</small>
         </button>
-      } @empty { <p class="empty-state">No hay expansiones que coincidan con la búsqueda.</p> }
+      } @empty { <p class="empty-state">Esta serie no tiene expansiones listadas.</p> }
+    </div>
+  } @else {
+    <div class="catalog-heading"><strong>{{ visibleSeries.length }} series oficiales</strong><span>TCGdex · Español</span></div>
+    <div class="discover-series-grid">
+      @for (series of visibleSeries; track series.id) {
+        <button type="button" class="discover-series-card" (click)="openSeries(series.id)">
+          @if (series.cover) { <img [src]="series.cover" [alt]="series.name" loading="lazy"> } @else { <span class="discover-series-placeholder">✦</span> }
+          <strong>{{ series.name }}</strong><small>{{ series.sets.length }} expansiones</small>
+        </button>
+      } @empty { <p class="empty-state">No hay series que coincidan con la búsqueda.</p> }
     </div>
   }
 </section>
