@@ -27,6 +27,7 @@ export class DigitalAlbumPage {
     this.refresh();
   }
   duplicatePrice(card: DigitalAlbumCard): number { return this.album.getDuplicateSalePrice(card); }
+  gradedValueLabel(card: DigitalAlbumCard): string { return Number(card['gradedValue'] ?? 0).toLocaleString('es-ES'); }
   imageUrl(value?: string): string {
     if (!value) return '';
     return /\.(png|jpe?g|webp)(?:[?#]|$)/i.test(value) ? value : value.replace(/\/$/, '') + '/high.png';
