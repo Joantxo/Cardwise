@@ -59,7 +59,7 @@
         <div class="reveal-progress">@for (card of openedCards; track $index; let i = $index) { <span [class.active]="i === revealIndex" [class.done]="i < revealIndex || revealFlipped"></span> }</div>
         <button type="button" class="reveal-next" (click)="nextRevealCard()">{{ !revealFlipped ? 'Girar carta' : revealIndex === openedCards.length - 1 ? 'Ver resumen' : 'Siguiente carta →' }}</button>
       } @else {
-        <div class="reveal-summary"><span class="card-label">SOBRE COMPLETADO</span><h2>¡Estas son tus cinco cartas!</h2><div class="pull-grid">@for (card of openedCards; track card.name + $index) { <article class="pull-card">@if (card.image) { <img [src]="card.image" [alt]="card.name"> }<strong>{{ card.name }}</strong><small>{{ card.rarity || 'Carta Pokémon' }}</small></article> }</div><button type="button" class="reveal-next" (click)="closeReveal()">Continuar</button></div>
+        <div class="reveal-summary"><span class="card-label">SOBRE COMPLETADO</span><h2>¡Estas son tus cinco cartas!</h2><div class="pull-grid">@for (card of openedCards; track card.name + $index) { <article class="pull-card">@if (card.image) { <img [src]="card.image" [alt]="card.name"> }<strong>{{ card.name }}</strong><small>{{ card.rarity || 'Carta Pokémon' }}</small></article> }</div><div class="reveal-summary-actions"><button type="button" class="reveal-next secondary" (click)="closeReveal()">Continuar</button><button type="button" class="reveal-next" (click)="openAnotherPack()">Abrir otro sobre</button></div></div>
       }
     </section>
   }
