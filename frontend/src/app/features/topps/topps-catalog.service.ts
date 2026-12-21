@@ -55,16 +55,26 @@ export class ToppsCatalogService {
       'MCP-Protocol-Version': '2025-03-26',
     };
     if (this.sessionId) headers['Mcp-Session-Id'] = this.sessionId;
-    const response = await fetch('https://www.cardboardchecklist.com/api/mcp', {
-      method: 'POST', headers,
-      body: JSON.stringify({ jsonrpc: '2.0', id, method, params }),
-    });
-    this.sessionId = response.headers.get('Mcp-Session-Id') ?? this.sessionId;
-    const raw = await response.text();
-    if (!response.ok) throw new Error(`El catálogo Topps ha respondido HTTP ${response.status}.`);
-    const payload = this.parsePayload(raw);
-    if (payload['error']) throw new Error(String(payload['error']['message'] ?? 'Error del catálogo Topps.'));
-    return (payload['result'] ?? payload) as Record<string, any>;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15_000);
+    try {
+      const response = await fetch('https://www.cardboardchecklist.com/api/mcp', {
+        method: 'POST', headers,
+        body: JSON.stringify({ jsonrpc: '2.0', id, method, params }),
+        signal: controller.signal,
+      });
+      this.sessionId = response.headers.get('Mcp-Session-Id') ?? this.sessionId;
+      const raw = await response.text();
+      if (!response.ok) throw new Error(`El catálogo Topps ha respondido HTTP ${response.status}.`);
+      const payload = this.parsePayload(raw);
+      if (payload['error']) throw new Error(String(payload['error']['message'] ?? 'Error del catálogo Topps.'));
+      return (payload['result'] ?? payload) as Record<string, any>;
+    } catch (error) {
+      if (controller.signal.aborted) throw new Error('La consulta al catálogo Topps ha tardado demasiado. Inténtalo de nuevo.');
+      throw error;
+    } finally {
+      window.clearTimeout(timeout);
+    }
   }
 
   private parsePayload(raw: string): Record<string, any> {
