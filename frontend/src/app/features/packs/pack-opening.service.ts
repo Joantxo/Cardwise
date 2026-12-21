@@ -11,17 +11,20 @@ export class PackOpeningService {
   private readonly catalog = inject(PackCatalogService);
   private readonly artworkCache = new Map<string, string>();
 
-  async validateCatalog(sets: TcgSetSummary[]): Promise<TcgSetSummary[]> {
+  async validateCatalog(sets: TcgSetSummary[], onProgress?: (completed: number, total: number) => void): Promise<TcgSetSummary[]> {
     const queue = sets.filter(set =>
       Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5 && packArtworkCandidates(set).length > 0,
     );
     const valid: TcgSetSummary[] = [];
     let cursor = 0;
+    let completed = 0;
+    const total = queue.length;
+    const reportProgress = () => { completed += 1; onProgress?.(completed, total); };
     const worker = async (): Promise<void> => {
       while (cursor < queue.length) {
         const set = queue[cursor++];
         const cachedArtwork = this.artworkCache.get(set.id);
-        if (cachedArtwork) { valid.push(set); continue; }
+        if (cachedArtwork) { valid.push(set); reportProgress(); continue; }
         let artwork = '';
         for (const candidate of packArtworkCandidates(set)) {
           const loaded = await this.findWorkingImage(candidate);
@@ -34,6 +37,8 @@ export class PackOpeningService {
           valid.push(set);
         } catch {
           // Exclude expansions that cannot provide five cards with verified artwork.
+        } finally {
+          reportProgress();
         }
       }
     };
