@@ -47,6 +47,7 @@ export class PacksPage implements OnInit, OnDestroy {
   revealComplete = false;
   wheelOpen = false;
   wheelSpinning = false;
+  private wheelTimer: number | null = null;
   wheelRotation = 0;
   wheelPrize: WheelPrize | null = null;
   wheelMessage = '';
@@ -257,6 +258,8 @@ export class PacksPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (this.wheelTimer !== null) window.clearTimeout(this.wheelTimer);
+    this.wheelTimer = null;
     this.revealState.setLocked(false);
   }
 
@@ -348,7 +351,8 @@ export class PacksPage implements OnInit, OnDestroy {
     this.wheelSpinning = true;
     this.wheelPrize = null;
     this.wheelRotation = 360 * 7 - (360 / this.wheelPrizes.length) * draw.index - (360 / this.wheelPrizes.length / 2);
-    window.setTimeout(() => {
+    this.wheelTimer = window.setTimeout(() => {
+      this.wheelTimer = null;
       if (this.wheel.claim(draw.prize)) {
         this.wheelPrize = draw.prize;
         this.wheelMessage = draw.prize.packs
