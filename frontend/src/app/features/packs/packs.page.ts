@@ -36,32 +36,23 @@ export class PacksPage implements OnInit {
 
   get visibleSets(): TcgSetSummary[] {
     const query = this.searchTerm.trim().toLocaleLowerCase('es');
-    return query
-      ? this.sets.filter(set =>
-          set.name.toLocaleLowerCase('es').includes(query) ||
-          (set.serie?.name ?? '').toLocaleLowerCase('es').includes(query),
-        )
-      : this.sets;
+    return query ? this.sets.filter(set =>
+      set.name.toLocaleLowerCase('es').includes(query) ||
+      (set.serie?.name ?? '').toLocaleLowerCase('es').includes(query),
+    ) : this.sets;
   }
 
-  get freePacksRemaining(): number {
-    return this.economy.getFreePacksRemaining();
-  }
-
-  get tickets(): number {
-    return this.economy.getTickets();
-  }
-
-  get coins(): number {
-    return this.economy.getCoins();
-  }
+  get freePacksRemaining(): number { return this.economy.getFreePacksRemaining(); }
+  get tickets(): number { return this.economy.getTickets(); }
+  get coins(): number { return this.economy.getCoins(); }
+  get wheelPrizes(): readonly WheelPrize[] { return this.wheel.getPrizes(); }
+  get wheelPackCredits(): number { return this.wheel.getPackCredits(); }
+  get wheelAvailable(): boolean { return this.wheel.canSpin(); }
 
   ngOnInit(): void {
     this.catalog.getSets().subscribe({
       next: sets => {
-        this.sets = [...sets].sort((a, b) =>
-          (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''),
-        );
+        this.sets = [...sets].sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
         this.loading = false;
       },
       error: () => {
@@ -79,39 +70,35 @@ export class PacksPage implements OnInit {
     if (this.openingPack || this.freePacksRemaining <= 0) return;
     this.openingPack = true;
     this.statusMessage = '';
-    try {
-      const pulls = await this.opening.openRandom(this.sets);
-      const current = this.album.getCards();
-      if (!this.album.saveCards([...current, ...pulls])) throw new Error('No se pudo guardar el contenido en el álbum.');
-      if (!this.economy.registerFreePackOpening()) {
-        this.album.saveCards(current);
-        throw new Error('No se pudo registrar el sobre gratuito. Inténtalo de nuevo.');
-      }
-      this.openedCards = pulls;
-      this.statusMessage = '¡Sobre abierto! Las cinco cartas se han añadido a tu álbum.';
-    } catch (error) {
-      this.statusMessage = error instanceof Error ? error.message : 'No se ha podido abrir el sobre.';
-    } finally {
-      this.openingPack = false;
-    }
+    await this.openAndSaveRandomPack('free');
   }
 
   async openSpecialPack(): Promise<void> {
-    if (this.openingPack || this.specialPackCredits <= 0) return;
+    if (this.openingPack || this.wheelPackCredits <= 0 || this.freePacksRemaining <= 0) return;
     this.openingPack = true;
     this.statusMessage = '';
+    await this.openAndSaveRandomPack('special');
+  }
+
+  private async openAndSaveRandomPack(kind: 'free' | 'special'): Promise<void> {
+    const current = this.album.getCards();
     try {
       const pulls = await this.opening.openRandom(this.sets);
-      const current = this.album.getCards();
       if (!this.album.saveCards([...current, ...pulls])) throw new Error('No se pudo guardar el contenido en el álbum.');
-      if (!this.economy.consumeWheelPackCredit()) {
+      if (!this.economy.registerFreePackOpening()) {
+        this.album.saveCards(current);
+        throw new Error('No se pudo registrar el sobre gratuito.');
+      }
+      if (kind === 'special' && !this.wheel.consumePackCredit()) {
         this.album.saveCards(current);
         throw new Error('No se pudo consumir el crédito del sobre especial.');
       }
       this.openedCards = pulls;
-      this.statusMessage = '¡Sobre especial abierto! Las cinco cartas se han añadido a tu álbum.';
+      this.statusMessage = kind === 'special'
+        ? '¡Sobre especial abierto! Las cinco cartas se han añadido a tu álbum.'
+        : '¡Sobre abierto! Las cinco cartas se han añadido a tu álbum.';
     } catch (error) {
-      this.statusMessage = error instanceof Error ? error.message : 'No se ha podido abrir el sobre especial.';
+      this.statusMessage = error instanceof Error ? error.message : 'No se ha podido abrir el sobre.';
     } finally {
       this.openingPack = false;
     }
@@ -121,9 +108,7 @@ export class PacksPage implements OnInit {
     if (this.openingPack) return;
     const price = this.packEconomy.getPrice(set);
     const amount = currency === 'coins' ? price.coins : price.tickets;
-    const paid = currency === 'coins'
-      ? this.economy.spendCoins(amount)
-      : this.economy.spendTickets(amount);
+    const paid = currency === 'coins' ? this.economy.spendCoins(amount) : this.economy.spendTickets(amount);
     if (!paid) {
       this.statusMessage = currency === 'coins' ? 'No tienes monedas suficientes.' : 'No tienes tickets suficientes.';
       return;
@@ -145,15 +130,42 @@ export class PacksPage implements OnInit {
     }
   }
 
-  openWheel(): void {\n    this.wheelOpen = true;\n    this.wheelPrize = null;\n    this.wheelMessage = this.wheelAvailable ? 'Tu premio te espera.' : 'Ya has girado hoy. Vuelve mañana.';\n    this.wheelRotation = 0;\n  }\n\n  closeWheel(): void {\n    if (!this.wheelSpinning) this.wheelOpen = false;\n  }\n\n  spinWheel(): void {\n    if (this.wheelSpinning || !this.wheelAvailable) return;\n    const draw = this.wheel.draw();\n    if (!draw) return;\n    this.wheelSpinning = true;\n    this.wheelPrize = null;\n    this.wheelRotation = 360 * 7 - (360 / this.wheelPrizes.length) * draw.index - (360 / this.wheelPrizes.length / 2);\n    window.setTimeout(() => {\n      if (this.wheel.claim(draw.prize)) {\n        this.wheelPrize = draw.prize;\n        this.wheelMessage = draw.prize.packs ? 'Has ganado un sobre especial.' : `Has conseguido ${draw.prize.tickets?.toLocaleString('es-ES')} tickets.`;\n      } else {\n        this.wheelMessage = 'No se ha podido guardar el premio. Inténtalo de nuevo.';\n      }\n      this.wheelSpinning = false;\n    }, 5300);\n  }\n\n  async openWheelPack(): Promise<void> {\n    if (this.openingPack || this.wheelPackCredits <= 0 || this.freePacksRemaining <= 0) return;\n    this.openingPack = true;\n    this.statusMessage = '';\n    const current = this.album.getCards();\n    try {\n      const pulls = await this.opening.openRandom(this.sets);\n      if (!this.album.saveCards([...current, ...pulls])) throw new Error('No se pudo guardar el contenido en el álbum.');\n      if (!this.economy.registerFreePackOpening()) { this.album.saveCards(current); throw new Error('No se pudo registrar el sobre de premio.'); }\n      if (!this.wheel.consumePackCredit()) { this.album.saveCards(current); throw new Error('No se pudo consumir el crédito de sobre.'); }\n      this.openedCards = pulls;\n      this.statusMessage = '¡Sobre de la ruleta abierto! Las cinco cartas se han añadido a tu álbum.';\n    } catch (error) {\n      this.statusMessage = error instanceof Error ? error.message : 'No se ha podido abrir el sobre de premio.';\n    } finally { this.openingPack = false; }\n  }\n\n  packPrice(set: TcgSetSummary): string {
+  openWheel(): void {
+    this.wheelOpen = true;
+    this.wheelPrize = null;
+    this.wheelMessage = this.wheelAvailable ? 'Tu premio te espera.' : 'Ya has girado hoy. Vuelve mañana.';
+    this.wheelRotation = 0;
+  }
+
+  closeWheel(): void {
+    if (!this.wheelSpinning) this.wheelOpen = false;
+  }
+
+  spinWheel(): void {
+    if (this.wheelSpinning || !this.wheelAvailable) return;
+    const draw = this.wheel.draw();
+    if (!draw) return;
+    this.wheelSpinning = true;
+    this.wheelPrize = null;
+    this.wheelRotation = 360 * 7 - (360 / this.wheelPrizes.length) * draw.index - (360 / this.wheelPrizes.length / 2);
+    window.setTimeout(() => {
+      if (this.wheel.claim(draw.prize)) {
+        this.wheelPrize = draw.prize;
+        this.wheelMessage = draw.prize.packs
+          ? 'Has ganado un sobre especial.'
+          : `Has conseguido ${draw.prize.tickets?.toLocaleString('es-ES')} tickets.`;
+      } else {
+        this.wheelMessage = 'No se ha podido guardar el premio.';
+      }
+      this.wheelSpinning = false;
+    }, 5300);
+  }
+
+  packPrice(set: TcgSetSummary): string {
     return this.packEconomy.getPrice(set).coins.toLocaleString('es-ES');
   }
 
   packTicketPrice(set: TcgSetSummary): string {
     return this.packEconomy.getPrice(set).tickets.toLocaleString('es-ES');
-  }
-
-  trackBySet(_index: number, set: TcgSetSummary): string {
-    return set.id;
   }
 }
