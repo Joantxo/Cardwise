@@ -15,6 +15,18 @@ export interface PhysicalCollectionCard {
   marketCurrency?: string;
   marketSource?: string;
   marketUpdated?: string;
+  purchasePrice?: number | string;
+  estimatedValue?: number | string;
+  purchaseDate?: string;
+  location?: string;
+  referencePrice?: number | string;
+  referenceSource?: string;
+  referenceCurrency?: string;
+  referenceLanguage?: string;
+  referenceUpdated?: string;
+  priceCharting?: number | string;
+  priceCurrency?: string;
+  marketLanguage?: string;
   psa10Price?: number | string;
   psa10Currency?: string;
   notes?: string;
