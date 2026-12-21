@@ -184,12 +184,12 @@ export class PhysicalCollectionService {
   getPriceEur(card: PhysicalCollectionCard): number | null {
     const language = String(card.language ?? 'Español');
     const references: Array<[unknown, unknown, unknown]> = [
-      [card.referencePrice, card.referenceCurrency, card.referenceLanguage || language],
-      [card.marketPrice, card.marketCurrency, card.marketLanguage || language],
-      [card.priceCharting, card.priceCurrency, card['priceLanguage'] || language],
+      [card.referencePrice, card.referenceCurrency, card.referenceLanguage],
+      [card.marketPrice, card.marketCurrency, card.marketLanguage],
+      [card.priceCharting, card.priceCurrency, card['priceLanguage']],
     ];
     for (const [rawAmount, rawCurrency, rawLanguage] of references) {
-      if (String(rawLanguage ?? language) !== language) continue;
+      if (String(rawLanguage ?? '') !== language) continue;
       const amount = Number(rawAmount);
       if (!Number.isFinite(amount) || amount <= 0) continue;
       const currency = String(rawCurrency ?? 'EUR').toUpperCase();
