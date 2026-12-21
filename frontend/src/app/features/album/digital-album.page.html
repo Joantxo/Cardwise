@@ -78,7 +78,6 @@
                 <button type="button" class="sell-duplicate" (click)="sellDuplicate(card)">Vender copia · {{ duplicatePrice(card) }} tickets</button>
               }
               <button type="button" class="digital-card-details" (click)="openCardDetail(card)">Ver ficha</button>
-              <button type="button" class="digital-card-detail" (click)="openDetails(card)">Ver detalles</button>
             </div>
           </article>
         }
@@ -123,38 +122,6 @@
         @if (selectedCard.grade) {
           <button type="button" class="sell-graded" (click)="sellSelectedGraded()">Vender carta certificada · {{ gradedValueLabel(selectedCard) }} tickets</button>
         }
-      </section>
-    </div>
-  }
-  @if (selectedCard) {
-    <div class="album-detail-overlay" role="dialog" aria-modal="true" [attr.aria-label]="'Detalles de ' + selectedCard.name" (click)="closeDetails()">
-      <section class="album-detail-modal" (click)="$event.stopPropagation()">
-        <button type="button" class="album-detail-close" (click)="closeDetails()" aria-label="Cerrar detalles">×</button>
-        <span class="eyebrow">FICHA DE CARTA · ÁLBUM DIGITAL</span>
-        <h2>{{ selectedCard.name }}</h2>
-        @if (selectedCard.grade) {
-          <div class="album-detail-slab">
-            <div class="slab-brand">CARDWISE <span>GRADED</span></div>
-            @if (selectedCard.image) { <img [src]="imageUrl(selectedCard.image)" [alt]="selectedCard.name"> }
-            <div class="slab-grade"><strong>{{ selectedCard.grade }}</strong><span>OFFICIAL DIGITAL CERTIFICATE</span></div>
-          </div>
-        } @else if (selectedCard.image) {
-          <img class="album-detail-art" [src]="imageUrl(selectedCard.image)" [alt]="selectedCard.name">
-        }
-        <div class="album-detail-fields">
-          <div><small>NÚMERO</small><strong>{{ selectedCard.number || '—' }}</strong></div>
-          <div><small>COLECCIÓN</small><strong>{{ selectedCard.setName || '—' }}</strong></div>
-          <div><small>TIPO</small><strong>{{ typeNames(selectedCard).join(' · ') }}</strong></div>
-          <div><small>RAREZA</small><strong>{{ selectedCard.rarity || '—' }}</strong></div>
-          <div><small>IDIOMA</small><strong>{{ selectedCard.language || 'Español' }}</strong></div>
-          <div><small>COPIAS</small><strong>{{ getCopies(selectedCard).length }}</strong></div>
-          @if (selectedCard.grade) {
-            <div><small>CALIFICACIÓN</small><strong>CARDWISE {{ selectedCard.grade }}</strong></div>
-            <div><small>CERTIFICADO</small><strong>{{ selectedCard.gradeCert || '—' }}</strong></div>
-            <div><small>VALOR ESTIMADO</small><strong>{{ gradedValueLabel(selectedCard) }} tickets</strong></div>
-          }
-        </div>
-        <button type="button" class="digital-detail-done" (click)="closeDetails()">Cerrar ficha</button>
       </section>
     </div>
   }
