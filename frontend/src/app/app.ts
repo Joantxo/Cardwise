@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { WalletBalanceComponent } from './core/components/wallet-balance/wallet-balance.component';
+import { CurrencyRateService } from './core/services/currency-rate.service';
 
 @Component({
   selector: 'cw-root',
@@ -9,7 +10,13 @@ import { WalletBalanceComponent } from './core/components/wallet-balance/wallet-
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
+  private readonly currency = inject(CurrencyRateService);
+
+  ngOnInit(): void {
+    void this.currency.refreshIfStale();
+  }
+
   readonly navigation = [
     { label: 'Sobres', path: '/packs', icon: '◇' },
     { label: 'Álbum digital', path: '/digital-album', icon: '▦' },
