@@ -8,7 +8,6 @@ import { PackOpeningService } from './pack-opening.service';
 import { DailyWheelService, WheelPrize } from './daily-wheel.service';
 import { ArenaRewardService } from '../arena/arena-reward.service';
 import { TcgSetSummary } from './pack.model';
-import { ArenaRewardService } from '../arena/arena-reward.service';
 
 @Component({
   selector: 'cw-packs-page',
