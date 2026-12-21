@@ -33,6 +33,7 @@ export class ArenaPage {
   settlement: ArenaSettlement | null = null;
   loading = false;
   message = '';
+  searchTerm = '';
   rewardSetName = '';
   rewardDisplayName = '';
   rewardRolling = false;
@@ -57,6 +58,11 @@ export class ArenaPage {
 
   get dailyRewardsRemaining(): number {
     return this.battle.getDailyRewardsRemaining();
+  }
+
+  get visibleCards(): ArenaCard[] {
+    const query = this.searchTerm.trim().toLocaleLowerCase('es');
+    return query ? this.availableCards.filter(card => [card.name, card.setName, card.rarity, ...(card.types ?? [])].join(' ').toLocaleLowerCase('es').includes(query)) : this.availableCards;
   }
 
   get selectedCards(): ArenaCard[] {
@@ -133,6 +139,7 @@ export class ArenaPage {
     this.rewardDisplayName = '';
     this.rewardRolling = false;
     this.switchPickerOpen = false;
+    this.searchTerm = '';
     this.rewardAssignmentStarted = false;
     try {
       const leagueIndex = this.battle.getLeagueIndex();
