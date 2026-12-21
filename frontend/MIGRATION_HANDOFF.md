@@ -64,7 +64,7 @@ No renombrar, limpiar ni reinterpretar estas claves sin comparar el formato lega
 - **Cardboard Checklist:** `https://www.cardboardchecklist.com/api/mcp`. El catálogo Topps depende del endpoint MCP externo y de su contrato.
 - **Tienda:** solo demostración; los botones no realizan cobros.
 - **Precios y grading:** las valoraciones son referencias o simulaciones, no precios garantizados ni certificaciones PSA.
-- **Validación actual:** CI ejecuta chequeo estricto de TypeScript y build de producción. No sustituye pruebas funcionales reales, pruebas de API ni revisión visual en dispositivos.
+- **Validación actual:** CI ejecuta chequeo estricto de TypeScript y build de producción. La lista de sobres valida la portada para no bloquear el catálogo; la verificación de las cinco cartas se realiza en la apertura y el pago se devuelve si no se completa. No sustituye pruebas funcionales reales, pruebas de API ni revisión visual en dispositivos.
 - No se ha realizado todavía un smoke test completo de todos los flujos en iPhone/tablet ni un despliegue de preview de la nueva aplicación. Los ajustes responsive de ruleta y Arena están implementados en CSS, pero necesitan revisión visual real en dispositivos.
 
 ## Antes de cambiar producción
