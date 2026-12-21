@@ -7,7 +7,7 @@ export class ArenaRewardService {
   private readonly storage = inject(CardwiseStorageService);
   private readonly setKey = 'cw_arena_bonus_pack_set';
 
-  chooseSet(sets: TcgSetSummary[], random = Math.random()): TcgSetSummary | null {
+  chooseSet(sets: TcgSetSummary[], random = Math.random(), selectionRandom = Math.random()): TcgSetSummary | null {
     const eligible = sets.filter(set =>
       set.id && Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5,
     );
@@ -29,7 +29,7 @@ export class ArenaRewardService {
       roll -= weights[key];
       if (roll < 0) { selected = values; break; }
     }
-    const selectionRoll = Math.max(0, Math.min(0.999999, random));
+    const selectionRoll = Math.max(0, Math.min(0.999999, selectionRandom));
     const index = Math.min(selected.length - 1, Math.floor(selectionRoll * selected.length));
     return selected[index] ?? null;
   }
