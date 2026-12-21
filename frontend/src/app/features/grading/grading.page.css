@@ -11,3 +11,25 @@
 .grading-section{margin-top:30px}.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.section-title h2{margin:0;color:#514d82}.section-title span{padding:5px 10px;border-radius:20px;background:#eee9fb;color:#6557a6;font-weight:800;font-size:12px}.grading-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.grading-card{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:12px;border:1px solid #e6e1f0;border-radius:15px;background:#fff;color:#514d82;text-align:center;cursor:pointer}.grading-card img{width:100%;height:150px;object-fit:contain}.grading-card strong{font-size:12px}.grading-card small{font-size:10px;color:#89849d}.grading-card span{margin-top:4px;color:#7968bd;font-size:10px;font-weight:800}.grading-card.graded{border-color:#d6c98c;background:#fffdf5}.grading-message{margin:15px 0;padding:12px;border-radius:10px;background:#fff4e5;color:#8b5a16;font-size:13px}.grading-confirm,.grading-result{margin-top:22px;padding:22px;border:1px solid #e4def3;border-radius:18px;background:#fff}.text-action{border:0;background:transparent;color:#7669bc;font-weight:800;cursor:pointer}.grading-selected{display:flex;align-items:center;gap:16px;margin:18px 0}.grading-selected img{width:95px;height:130px;object-fit:contain}.grading-selected h2{margin:0 0 6px;color:#514d82}.grading-selected p,.grading-disclaimer{color:#85819d;font-size:12px;line-height:1.6}.current-grade{display:inline-block;margin-top:8px;color:#8b742c;font-size:12px;font-weight:900}.grading-cost-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #eeeaf4;color:#77738e;font-size:13px}.grading-cost-row strong{color:#514d82}.grading-payment-actions{display:flex;gap:10px;margin-top:18px}.primary-action,.secondary-action{flex:1;padding:12px;border:0;border-radius:10px;background:#7767b8;color:#fff;font-weight:800;cursor:pointer}.secondary-action{background:#eee9fb;color:#6557a6}.grade-result-number{display:grid;place-items:center;width:92px;height:92px;margin:18px 0;border:5px solid #d5c88c;border-radius:50%;background:#fffdf4;color:#8b742c;font-size:48px;font-weight:900}.grading-result>strong{color:#8b742c}@media(max-width:520px){.grading-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grading-payment-actions{flex-direction:column}.grading-selected{align-items:flex-start}}
 
 .grading-history{display:grid;gap:6px;margin-top:12px;padding:10px;border-radius:9px;background:#f8f6fc}.grading-history strong{color:#655b91;font-size:11px}.grading-history span{color:#89839f;font-size:10px;line-height:1.5}
+
+
+/* Certificate preview and graded-card management. */
+.grading-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.grading-card-actions button{flex:1;min-width:130px}
+.sell-grade-action{padding:11px 12px;border:1px solid #d8c98c;border-radius:10px;background:#fff9e8;color:#806b34;font-size:12px;font-weight:850;cursor:pointer}
+.grade-slab-preview{display:grid;justify-items:center;gap:9px;max-width:330px;margin:16px auto;padding:16px;border:8px solid #d9dce3;border-radius:20px;background:linear-gradient(145deg,#fff,#edf0f5);box-shadow:0 12px 28px #242b3a24,inset 0 0 0 2px #fff}
+.grade-slab-preview>img{width:100%;height:280px;object-fit:contain;padding:7px;border:1px solid #d9dce3;border-radius:10px;background:#fff}
+.grade-slab-preview>strong{color:#343b50;text-align:center}
+.grade-slab-preview>small{color:#72798b;text-align:center}
+.grade-slab-brand{display:flex;align-items:center;gap:9px;width:100%;padding-bottom:10px;border-bottom:1px solid #cbd0da;color:#30384c;font-size:13px;font-weight:950;letter-spacing:.08em}
+.grade-slab-brand>span:nth-child(2){display:grid;gap:2px;flex:1}
+.grade-slab-brand small{font-size:7px;letter-spacing:.12em;color:#81899b}
+.grade-slab-brand>b{display:grid;place-items:center;width:42px;height:42px;border:2px solid #b89a50;border-radius:50%;color:#91722d;font-size:23px}
+.grade-brand-mark{display:grid;place-items:center;width:29px;height:29px;border:2px solid #b89a50;border-radius:8px;color:#92732f;font-size:18px}
+.grade-slab-cert{width:100%;padding:8px;border-radius:7px;background:#e8ebf1;color:#414b61;font-size:9px;font-weight:900;letter-spacing:.08em;text-align:center}
+.grade-slab-qr{display:grid;grid-template-columns:repeat(9,12px);grid-template-rows:repeat(9,12px);gap:2px;padding:8px;margin:12px 0;border:1px solid #cdd2dc;background:#fff}
+.grade-slab-qr i{background:#283347}
+.grade-slab-qr i:nth-child(2n),.grade-slab-qr i:nth-child(5n){background:#fff}
+.grade-slab-preview.back{background:linear-gradient(145deg,#f6f7fa,#e3e7ef)}
+.slab-flip-action{margin-top:5px;padding:9px 13px;border:1px solid #c9cfda;border-radius:9px;background:#fff;color:#4f5870;font-size:11px;font-weight:850;cursor:pointer}
+@media(max-width:520px){.grade-slab-preview{max-width:min(330px,100%);padding:11px}.grade-slab-preview>img{height:235px}.grading-card-actions{flex-direction:column}}
