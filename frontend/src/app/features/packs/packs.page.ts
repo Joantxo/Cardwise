@@ -404,6 +404,7 @@ export class PacksPage implements OnInit, OnDestroy {
     this.wheelSpinning = true;
     this.wheelPrize = null;
     if (this.wheelTickTimer !== null) window.clearInterval(this.wheelTickTimer);
+    this.sound.play('tick');
     this.wheelTickTimer = window.setInterval(() => this.sound.play('tick'), 220);
     this.wheelRotation = 360 * 7 - (360 / this.wheelPrizes.length) * draw.index - (360 / this.wheelPrizes.length / 2);
     this.wheelTimer = window.setTimeout(() => {
