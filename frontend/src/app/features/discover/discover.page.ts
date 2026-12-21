@@ -129,6 +129,60 @@ export class DiscoverPage implements OnInit {
       : null;
   }
 
+  private languagePriceData(card: TcgCardDetail, language: string): { value: number; currency: string; source: string; updated: string } | null {
+    const raw = card as unknown as Record<string, unknown>;
+    const pricing = raw['pricing'] as Record<string, unknown> | undefined;
+    const languageCode: Record<string, string> = {
+      Español: 'es', Inglés: 'en', Japonés: 'ja', Francés: 'fr', Alemán: 'de',
+      Italiano: 'it', Portugués: 'pt', Chino: 'zh', Coreano: 'ko',
+    };
+    const code = languageCode[language] ?? '';
+    const variants = raw['variants_detailed'];
+    const explicit = (pricing?.['byLanguage'] as Record<string, unknown> | undefined)?.[language]
+      ?? (pricing?.['byLanguage'] as Record<string, unknown> | undefined)?.[code]
+      ?? (raw['languagePricing'] as Record<string, unknown> | undefined)?.[language]
+      ?? (raw['languagePricing'] as Record<string, unknown> | undefined)?.[code]
+      ?? (Array.isArray(variants) ? variants.find(item => {
+        if (!item || typeof item !== 'object') return false;
+        const variant = item as Record<string, unknown>;
+        const value = String(variant['language'] ?? variant['lang'] ?? variant['languageCode'] ?? '').toLowerCase();
+        return value === language.toLowerCase() || (!!code && value === code);
+      }) : undefined);
+    if (explicit && typeof explicit === 'object') {
+      const row = explicit as Record<string, unknown>;
+      const nested = row['pricing'] as Record<string, unknown> | undefined;
+      const cm = (nested?.['cardmarket'] ?? row['cardmarket']) as Record<string, unknown> | undefined;
+      const cmPrices = (cm?.['prices'] ?? cm) as Record<string, unknown> | undefined;
+      for (const key of ['trend', 'avg', 'low', 'avg30', 'avg7', 'avg1']) {
+        const value = Number(cmPrices?.[key]);
+        if (Number.isFinite(value) && value > 0) return { value, currency: String(cm?.['unit'] ?? 'EUR').toUpperCase(), source: 'Cardmarket', updated: String(cm?.['updated'] ?? '') };
+      }
+      const tcg = (nested?.['tcgplayer'] ?? row['tcgplayer']) as Record<string, unknown> | undefined;
+      for (const key of ['normal', 'holofoil', 'reverse-holofoil']) {
+        const variant = tcg?.[key] as Record<string, unknown> | undefined;
+        const value = Number(variant?.['marketPrice'] ?? variant?.['midPrice'] ?? variant?.['lowPrice']);
+        if (Number.isFinite(value) && value > 0) return { value, currency: 'USD', source: 'TCGplayer', updated: String(tcg?.['updated'] ?? '') };
+      }
+    }
+    if (language === 'Inglés' && pricing?.['tcgplayer']) {
+      const tcg = pricing['tcgplayer'] as Record<string, unknown>;
+      for (const key of ['normal', 'holofoil', 'reverse-holofoil']) {
+        const variant = tcg[key] as Record<string, unknown> | undefined;
+        const value = Number(variant?.['marketPrice'] ?? variant?.['midPrice'] ?? variant?.['lowPrice']);
+        if (Number.isFinite(value) && value > 0) return { value, currency: 'USD', source: 'TCGplayer', updated: String(tcg['updated'] ?? '') };
+      }
+    }
+    return null;
+  }
+
+  languagePriceLabel(card: TcgCardDetail, language: string): string {
+    const price = this.languagePriceData(card, language);
+    if (!price) return 'Sin cotización específica para ' + language;
+    try {
+      return new Intl.NumberFormat('es-ES', { style: 'currency', currency: price.currency }).format(price.value) + ' · ' + price.source;
+    } catch { return price.value.toFixed(2) + ' ' + price.currency + ' · ' + price.source; }
+  }
+
   cardPrice(card: TcgCardDetail): string {
     const price = this.priceData(card);
     if (!price) return 'Precio no disponible';
@@ -140,7 +194,7 @@ export class DiscoverPage implements OnInit {
   confirmAddToAlbum(): void {
     if (!this.selectedCard || !this.selectedSet) return;
     const raw = this.selectedCard as unknown as Record<string, unknown>;
-    const price = this.priceData(this.selectedCard);
+    const price = this.languagePriceData(this.selectedCard, this.selectedLanguage);
     const added = this.collection.addFromCatalog({
       id: this.selectedCard.id,
       name: this.selectedCard.name,
