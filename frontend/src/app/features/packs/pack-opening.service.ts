@@ -20,8 +20,8 @@ export class PackOpeningService {
       seen.add(ref.id);
       try {
         const card = await firstValueFrom(this.catalog.getCard(ref.id));
-        const image = this.resolveImage(card.image || ref.image);
-        if (!card.name || !image || !await this.imageLoads(image)) continue;
+        const image = await this.findWorkingImage(card.image || ref.image);
+        if (!card.name || !image) continue;
         cards.push({
           ...card,
           copyId: this.createCopyId(ref.id),
@@ -66,18 +66,28 @@ export class PackOpeningService {
     return url.replace(/\/$/, '') + '/high.png';
   }
 
-  private imageLoads(url: string): Promise<boolean> {
-    return new Promise(resolve => {
-      const image = new Image();
-      const finish = (loaded: boolean) => {
-        image.onload = null;
-        image.onerror = null;
-        resolve(loaded);
-      };
-      image.onload = () => finish(true);
-      image.onerror = () => finish(false);
-      image.src = url;
-    });
+  private async findWorkingImage(value?: string): Promise<string | null> {
+    if (!value) return null;
+    const original = this.resolveImage(value);
+    const base = original.replace(/\/(high|low)\.(png|webp|jpe?g)(?=([?#]|$))/i, '');
+    const candidates = [...new Set([original, base + '/high.webp', base + '/low.png', base + '/low.webp'])];
+    for (const url of candidates) {
+      const loaded = await new Promise<boolean>(resolve => {
+        const image = new Image();
+        const timer = window.setTimeout(() => finish(false), 5000);
+        const finish = (ok: boolean) => {
+          window.clearTimeout(timer);
+          image.onload = null;
+          image.onerror = null;
+          resolve(ok && image.naturalWidth > 0 && image.naturalHeight > 0);
+        };
+        image.onload = () => finish(true);
+        image.onerror = () => finish(false);
+        image.src = url;
+      });
+      if (loaded) return url;
+    }
+    return null;
   }
 
   private shuffle<T>(values: T[]): T[] {
