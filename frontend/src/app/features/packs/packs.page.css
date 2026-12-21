@@ -7,10 +7,10 @@
 .pack-payment-cost{display:flex;justify-content:space-between;gap:12px;margin:18px 0;padding:13px;border:1px solid #e6e1f0;border-radius:10px;background:#faf9fd;color:#77718f;font-size:12px}
 .pack-payment-cost strong{color:#514d82}
 .pack-payment-note{font-size:10px!important}
-.pack-payment-actions{display:flex;gap:9px;margin-top:18px}
-.pack-payment-actions button{flex:1;padding:11px;border:1px solid #ded8eb;border-radius:9px;background:#fff;color:#665a9d;font-size:11px;font-weight:850}
-.pack-payment-actions .primary-action{border:0;background:#7767b8;color:#fff}
-@media(max-width:480px){.pack-payment-panel{padding:21px 17px}.pack-payment-actions{flex-direction:column}}
+
+
+
+@media(max-width:480px){.pack-payment-panel{padding:21px 17px}}
 
 .pack-payment-option{width:100%;padding:11px;border:0;border-radius:9px;background:#7767b8;color:#fff;font-size:11px;font-weight:850;cursor:pointer}
 .pack-payment-option:disabled{opacity:.5;cursor:wait}
