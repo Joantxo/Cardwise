@@ -1,0 +1,28 @@
+<section class="feature-page scanner-page">
+  <span class="eyebrow">CARDWISE / AI LAB</span><h1>Analiza tu carta</h1>
+  <p class="lead">Sube una fotografía frontal para intentar identificar la carta y consultar referencias de mercado. La estimación visual no equivale a una nota oficial PSA.</p>
+  <article class="scanner-panel">
+    <div class="scanner-preview">
+      @if (previewUrl) { <img [src]="previewUrl" alt="Vista previa de la carta seleccionada"> }
+      @else { <span>📷</span><small>Haz una foto o selecciónala de tu galería</small> }
+    </div>
+    <div class="scanner-actions">
+      <label class="scanner-file-button">📷 Hacer foto<input type="file" accept="image/*" capture="environment" (change)="onFile($event)"></label>
+      <label class="scanner-file-button secondary">▧ Elegir de galería<input type="file" accept="image/*" (change)="onFile($event)"></label>
+    </div>
+    <button type="button" class="scanner-analyze" [disabled]="!file || loading" (click)="analyze()">{{ loading ? 'Analizando carta…' : 'Analizar carta' }}</button>
+    @if (loading) { <p class="scanner-progress" role="status">Identificación, impresión y estado. Puede tardar unos segundos.</p> }
+    @if (message) { <p class="scanner-message" role="status">{{ message }}</p> }
+    @if (result) {
+      <div class="scanner-result">
+        <span class="eyebrow">CARTA IDENTIFICADA</span>
+        @if (imageUrl(result.image)) { <img [src]="imageUrl(result.image)" [alt]="result.name"> }
+        <h2>{{ result.name }}</h2><p>{{ result.set || 'Colección no identificada' }} · Coincidencia: {{ result.confidence || 'Sin nivel indicado' }}</p>
+        <div class="scanner-values"><div><small>Precio sin graduar · referencia</small><strong>{{ price(result.ungraded_usd) }}</strong></div><div><small>PSA 10 · referencia</small><strong>{{ price(result.psa_10_usd) }}</strong></div></div>
+        <small>Fuente: PokeInvest · referencias de ventas completadas, no precio garantizado.</small>
+        <button type="button" class="scanner-analyze" [disabled]="saved" (click)="save()">{{ saved ? 'Guardada en Mi álbum' : '＋ Guardar en mi colección' }}</button>
+      </div>
+    }
+  </article>
+  <p class="scanner-disclaimer">Utiliza una fotografía nítida, con la carta completa dentro del encuadre y sin reflejos. CARDWISE no inventará una identidad ni una nota cuando el proveedor no pueda verificarla.</p>
+</section>

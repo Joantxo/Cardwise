@@ -1,0 +1,94 @@
+<section class="feature-page physical-album-page">
+  <span class="eyebrow">CARDWISE · COLECCIÓN</span><h1>Mi álbum</h1>
+  <p class="lead">Tus cartas físicas guardadas, cantidades y referencias de valor disponibles.</p>
+  <div class="physical-album-overview">
+    <article><span>CARTAS DIFERENTES</span><strong>{{ summary.uniqueCards }}</strong></article>
+    <article><span>COPIAS TOTALES</span><strong>{{ summary.totalCopies }}</strong></article>
+    <article><span>VALOR ESTIMADO</span><strong>{{ summary.pricedCopies ? summary.estimatedValueEur.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' }) : '—' }}</strong><small>{{ summary.pricedCopies }} con precio · {{ summary.missingPriceCopies }} sin cotización</small></article>
+  </div>
+  <label class="catalog-search"><span>BUSCAR EN MI ÁLBUM</span><input type="search" placeholder="Nombre, expansión, número…" [value]="searchTerm" (input)="searchTerm = $any($event.target).value"></label>
+  @if (visibleCards.length) {
+    <div class="physical-card-grid">
+      @for (card of visibleCards; track card.id) {
+        <article class="physical-card">
+          @if (card.image) { <img [src]="imageUrl(card.image)" [alt]="card.name" loading="lazy"> }
+          <div><strong>{{ card.name }}</strong><small>{{ card.set || card.game || 'Pokémon TCG' }} · #{{ card.number || '—' }}</small><small>{{ card.language || 'Español' }} · {{ card.variant || 'Normal' }}</small><div class="physical-price"><b>{{ price(card) }}</b><span>×{{ quantity(card) }}</span></div>
+            <div class="physical-card-actions"><button type="button" [disabled]="quantity(card) <= 1" (click)="adjustQuantity(card, -1)" aria-label="Restar una copia">−</button><button type="button" (click)="adjustQuantity(card, 1)" aria-label="Añadir una copia">+</button><button type="button" (click)="openDetails(card)">Detalles</button><button type="button" (click)="edit(card)">Editar</button><button type="button" class="physical-remove" (click)="remove(card)">Eliminar</button></div></div>
+        </article>
+      }
+    </div>
+  }
+  @if (selectedCard) {
+    <section class="physical-detail-panel">
+      <div class="physical-detail-heading"><div><span class="eyebrow">FICHA DE COLECCIÓN</span><h2>{{ selectedCard.name }}</h2><p>{{ selectedCard.game || 'Pokémon TCG' }} · {{ selectedCard.set || 'Sin expansión' }} · #{{ selectedCard.number || '—' }}</p></div><button type="button" (click)="closeDetails()" aria-label="Cerrar ficha">×</button></div>
+      <div class="physical-detail-grid">
+        <div><span>IDIOMA / VARIANTE</span><strong>{{ selectedCard.language || 'Sin indicar' }} · {{ selectedCard.variant || 'Normal' }}</strong></div>
+        <div><span>ESTADO</span><strong>{{ selectedCard.condition || 'Sin revisar' }}</strong></div>
+        <div><span>CANTIDAD</span><strong>{{ quantity(selectedCard) }} copias</strong></div>
+        <div><span>PRECIO DE MERCADO</span><strong>{{ price(selectedCard) }}</strong><small>{{ selectedCard.marketSource || selectedCard.referenceSource || 'Sin fuente' }}</small></div>
+        <div><span>COSTE MEDIO DE COMPRA</span><strong>{{ formatEuro(selectedCard.purchasePrice) }}</strong></div>
+        <div><span>VALOR ESTIMADO PROPIO</span><strong>{{ formatEuro(selectedCard.estimatedValue) }}</strong></div>
+        <div><span>PREGRADING</span><strong>{{ pregradingLabel(selectedCard['psaGrade']) }}</strong></div>
+        <div><span>REFERENCIA PSA 10</span><strong>{{ psa10Label(selectedCard) }}</strong></div>
+        <div><span>UBICACIÓN</span><strong>{{ selectedCard.location || 'Sin indicar' }}</strong></div>
+      </div>
+      @if (selectedCard.notes) { <p class="physical-detail-notes">{{ selectedCard.notes }}</p> }
+      <div class="physical-detail-actions"><button type="button" (click)="edit(selectedCard)">Editar ficha</button><button type="button" (click)="startTransaction('purchase')">Registrar compra</button><button type="button" (click)="startTransaction('sale')">Registrar venta</button><button type="button" class="physical-remove" (click)="remove(selectedCard)">Eliminar carta</button></div>
+      @if (transactionType) {
+        <div class="physical-transaction-form">
+          <h3>{{ transactionType === 'purchase' ? 'Registrar compra' : 'Registrar venta' }}</h3>
+          <div class="physical-edit-row"><label>Importe total (€)<input type="number" min="0.01" step="0.01" [value]="transactionAmount" (input)="transactionAmount = $any($event.target).value"></label><label>Unidades<input type="number" min="1" step="1" [max]="transactionType === 'sale' ? quantity(selectedCard) : null" [value]="transactionQuantity" (input)="transactionQuantity = $any($event.target).value"></label></div>
+          <label>Fecha<input type="date" [value]="transactionDate" (input)="transactionDate = $any($event.target).value"></label>
+          @if (transactionMessage) { <p role="status">{{ transactionMessage }}</p> }
+          <div class="physical-edit-actions"><button type="button" (click)="transactionType = null">Cancelar</button><button type="button" (click)="saveTransaction()">Guardar movimiento</button></div>
+        </div>
+      }
+      <div class="physical-history"><h3>Historial de movimientos</h3>
+        @if (selectedTransactions.length) {
+          @for (movement of selectedTransactions; track movement.id) {
+            <div><span>{{ movement.type === 'purchase' ? 'Compra' : 'Venta' }} · {{ movement.quantity }} ud. · {{ formatTransactionDate(movement.date) }}</span><strong>{{ movement.amount.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' }) }}</strong></div>
+          }
+        } @else { <p>No hay compras o ventas registradas para esta carta.</p> }
+      </div>
+    </section>
+  }
+  @if (editingId) {
+    <section class="physical-edit-panel">
+      <h2>Editar carta</h2>
+      <label>Nombre<input [value]="editDraft.name || ''" (input)="editDraft.name = $any($event.target).value" required></label>
+      <label>Expansión<input [value]="editDraft.set || ''" (input)="editDraft.set = $any($event.target).value"></label>
+      <div class="physical-edit-row">
+        <label>Número<input [value]="editDraft.number || ''" (input)="editDraft.number = $any($event.target).value"></label>
+        <label>Idioma<input [value]="editDraft.language || ''" (input)="editDraft.language = $any($event.target).value"></label>
+      </div>
+      <div class="physical-edit-row">
+        <label>Variante<input [value]="editDraft.variant || ''" (input)="editDraft.variant = $any($event.target).value"></label>
+        <label>Estado<input [value]="editDraft.condition || ''" (input)="editDraft.condition = $any($event.target).value"></label>
+      </div>
+      <div class="physical-edit-row">
+        <label>Precio de mercado<input type="number" min="0" step="0.01" [value]="editDraft.marketPrice ?? ''" (input)="setMarketPrice($any($event.target).value)"></label>
+        <label>Moneda<select [value]="editDraft.marketCurrency || 'EUR'" (change)="editDraft.marketCurrency = $any($event.target).value"><option value="EUR">EUR</option><option value="USD">USD</option></select></label>
+      </div>
+      <div class="physical-edit-row">
+        <label>Precio de compra<input type="number" min="0" step="0.01" [value]="editDraft.purchasePrice ?? ''" (input)="editDraft.purchasePrice = $any($event.target).value"></label>
+        <label>Valor estimado<input type="number" min="0" step="0.01" [value]="editDraft.estimatedValue ?? ''" (input)="editDraft.estimatedValue = $any($event.target).value"></label>
+      </div>
+      <div class="physical-edit-row">
+        <label>Fecha de compra<input type="date" [value]="editDraft.purchaseDate || ''" (input)="editDraft.purchaseDate = $any($event.target).value"></label>
+        <label>Ubicación<input [value]="editDraft.location || ''" (input)="editDraft.location = $any($event.target).value" placeholder="Carpeta, caja…"></label>
+      </div>
+      <div class="physical-edit-row">
+        <label>Precio de referencia<input type="number" min="0" step="0.01" [value]="editDraft.referencePrice ?? ''" (input)="editDraft.referencePrice = $any($event.target).value"></label>
+        <label>Moneda de referencia<select [value]="editDraft.referenceCurrency || 'EUR'" (change)="editDraft.referenceCurrency = $any($event.target).value"><option value="EUR">EUR</option><option value="USD">USD</option></select></label>
+      </div>
+      <div class="physical-edit-row">
+        <label>Fuente de referencia<input [value]="editDraft.referenceSource || ''" (input)="editDraft.referenceSource = $any($event.target).value"></label>
+        <label>Idioma de referencia<input [value]="editDraft.referenceLanguage || ''" (input)="editDraft.referenceLanguage = $any($event.target).value"></label>
+      </div>
+      <label>Notas<textarea rows="3" [value]="editDraft.notes || ''" (input)="editDraft.notes = $any($event.target).value"></textarea></label>
+      <div class="physical-edit-actions"><button type="button" (click)="cancelEdit()">Cancelar</button><button type="button" (click)="saveEdit()">Guardar cambios</button></div>
+    </section>
+  } @else if (!visibleCards.length) {
+    <p class="empty-state">{{ cards.length ? 'No hay cartas que coincidan con la búsqueda.' : 'Tu álbum está vacío. Explora el catálogo o utiliza el escáner para añadir cartas.' }}</p>
+  }
+</section>

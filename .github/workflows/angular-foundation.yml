@@ -1,5 +1,11 @@
 name: Cardwise Angular foundation
 on:
+  push:
+    branches: [refactor/angular-foundation]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/angular-foundation.yml"
+      - ".github/workflows/pages-deploy.yml"
   pull_request:
     paths:
       - "frontend/**"
@@ -25,3 +31,11 @@ jobs:
         run: npm run typecheck
       - name: Production build
         run: npm run build
+      - name: Verify GitHub Pages artifact
+        run: test -s dist/cardwise/browser/index.html
+      - name: Verify deployable output
+        run: |
+          test -f dist/cardwise/browser/index.html
+          cp dist/cardwise/browser/index.html dist/cardwise/browser/404.html
+          test -f dist/cardwise/browser/404.html
+          find dist/cardwise/browser -maxdepth 1 -type f | sort | head -40
