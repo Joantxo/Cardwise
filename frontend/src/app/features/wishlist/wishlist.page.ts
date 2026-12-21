@@ -30,6 +30,10 @@ export class WishlistPage {
     this.message = 'Objetivo añadido a tu Wishboard.';
   }
 
+  collectionLabel(item: WishlistItem): string {
+    return [item.game, item.set].filter(value => Boolean(value?.trim())).join(' · ') || 'Objetivo personal';
+  }
+
   remove(item: WishlistItem): void {
     if (!this.wishlist.remove(item.id)) {
       this.message = 'No se ha podido eliminar el objetivo.';
