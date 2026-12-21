@@ -170,6 +170,10 @@ export class PacksPage implements OnInit, OnDestroy {
 
   async openSpecialPack(): Promise<void> {
     if (this.openingPack || this.wheelPackCredits <= 0) return;
+    if (this.freePacksRemaining <= 0) {
+      this.statusMessage = 'Has alcanzado el límite de tres sobres gratuitos de hoy. El sobre especial se conserva para mañana.';
+      return;
+    }
     this.openingPack = true;
     this.statusMessage = '';
     await this.openAndSaveRandomPack('special');
@@ -208,9 +212,16 @@ export class PacksPage implements OnInit, OnDestroy {
         this.album.saveCards(current);
         throw new Error('No se pudo registrar el sobre gratuito.');
       }
-      if (kind === 'special' && !this.wheel.consumePackCredit()) {
-        this.album.saveCards(current);
-        throw new Error('No se pudo consumir el crédito del sobre especial.');
+      if (kind === 'special') {
+        if (!this.economy.registerFreePackOpening()) {
+          this.album.saveCards(current);
+          throw new Error('Has alcanzado el límite de tres sobres gratuitos de hoy. El sobre especial se conserva para mañana.');
+        }
+        if (!this.wheel.consumePackCredit()) {
+          this.economy.rollbackFreePackOpening();
+          this.album.saveCards(current);
+          throw new Error('No se pudo consumir el crédito del sobre especial.');
+        }
       }
       if (kind === 'special') this.arenaReward.clearPendingSet();
       this.startReveal(pulls);
