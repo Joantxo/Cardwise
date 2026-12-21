@@ -14,38 +14,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Node
+      - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: "22.22.3"
-      - name: Install dependencies
+      - name: Install Angular dependencies
+        working-directory: frontend
         run: npm install --no-audit --no-fund
       - name: TypeScript strict check
+        working-directory: frontend
         run: npm run typecheck
-      - name: Build Angular for GitHub Pages
+      - name: Build Angular application
+        working-directory: frontend
         run: npm run build
+      - name: Prepare GitHub Pages SPA fallback
+        run: cp frontend/dist/cardwise/browser/index.html frontend/dist/cardwise/browser/404.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Angular site artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist/cardwise/browser
-
-  deploy:
-    needs: build
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
