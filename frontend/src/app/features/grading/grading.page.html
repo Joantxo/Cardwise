@@ -32,6 +32,13 @@
             <small>Certificado: {{ selected.gradeCert || 'No disponible' }}</small>
             <small>Última evaluación: {{ formatDate(selected.gradeDate) }}</small>
             <small>Intentos de grading: {{ selected.gradeAttempts || 1 }}</small>
+            @if (selected.gradeHistory?.length) {
+              <div class="grading-history"><strong>Evaluaciones anteriores</strong>
+                @for (entry of selected.gradeHistory; track $index) {
+                  <span>CARDWISE {{ entry.grade }} · {{ formatDate(entry.date) }} · {{ entry.cert || 'Sin certificado' }}</span>
+                }
+              </div>
+            }
           }
         </div>
       </div>
