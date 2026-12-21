@@ -29,16 +29,16 @@ const TYPE_ADVANTAGES: Readonly<Partial<Record<ArenaElement, readonly ArenaEleme
 };
 
 const TYPE_MOVES: Readonly<Record<ArenaElement, readonly ArenaMove[]>> = {
-  fire: [{ name: 'Llama rápida', damage: 13 }, { name: 'Rueda fuego', damage: 17 }, { name: 'Llamarada', damage: 22 }],
-  water: [{ name: 'Chorro', damage: 13 }, { name: 'Acua cola', damage: 17 }, { name: 'Hidrobomba', damage: 22 }],
-  grass: [{ name: 'Látigo', damage: 13 }, { name: 'Hoja afilada', damage: 17 }, { name: 'Rayo solar', damage: 22 }],
-  electric: [{ name: 'Chispa', damage: 13 }, { name: 'Chispa', damage: 17 }, { name: 'Rayo', damage: 22 }],
+  fire: [{ name: 'Ascuas', damage: 13 }, { name: 'Rueda fuego', damage: 17 }, { name: 'Llamarada', damage: 22 }],
+  water: [{ name: 'Burbuja', damage: 13 }, { name: 'Acua cola', damage: 17 }, { name: 'Hidrobomba', damage: 22 }],
+  grass: [{ name: 'Látigo cepa', damage: 13 }, { name: 'Hoja afilada', damage: 17 }, { name: 'Rayo solar', damage: 22 }],
+  electric: [{ name: 'Impactrueno', damage: 13 }, { name: 'Chispa', damage: 17 }, { name: 'Rayo', damage: 22 }],
   psychic: [{ name: 'Confusión', damage: 13 }, { name: 'Psicorrayo', damage: 17 }, { name: 'Premonición', damage: 22 }],
-  fighting: [{ name: 'Golpe', damage: 13 }, { name: 'Puño dinámico', damage: 17 }, { name: 'A bocajarro', damage: 22 }],
-  dark: [{ name: 'Sombra', damage: 13 }, { name: 'Pulso umbrío', damage: 17 }, { name: 'Tajo umbrío', damage: 22 }],
+  fighting: [{ name: 'Golpe roca', damage: 13 }, { name: 'Puño dinámico', damage: 17 }, { name: 'A bocajarro', damage: 22 }],
+  dark: [{ name: 'Mordisco', damage: 13 }, { name: 'Pulso umbrío', damage: 17 }, { name: 'Tajo umbrío', damage: 22 }],
   metal: [{ name: 'Garra metal', damage: 13 }, { name: 'Cabeza hierro', damage: 17 }, { name: 'Foco resplandor', damage: 22 }],
-  dragon: [{ name: 'Garra dragón', damage: 13 }, { name: 'Garra dragón', damage: 17 }, { name: 'Cometa draco', damage: 22 }],
-  normal: [{ name: 'Ataque rápido', damage: 13 }, { name: 'Golpe cuerpo', damage: 17 }, { name: 'Doble filo', damage: 22 }],
+  dragon: [{ name: 'Dragoaliento', damage: 13 }, { name: 'Garra dragón', damage: 17 }, { name: 'Cometa draco', damage: 22 }],
+  normal: [{ name: 'Placaje', damage: 13 }, { name: 'Golpe cuerpo', damage: 17 }, { name: 'Doble filo', damage: 22 }],
   ice: [{ name: 'Vaho frío', damage: 13 }, { name: 'Rayo hielo', damage: 17 }, { name: 'Ventisca', damage: 22 }],
 };
 
