@@ -101,13 +101,13 @@ export class PackOpeningService {
     const number = String(card.localId ?? '').replace(/^0+/, '');
     if (/secret|hyper|special illustration|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|trainer gallery|character rare/.test(rarity)) return 'legendary';
     if (setId.toLowerCase() === 'base1' && number === '4' && name.includes('charizard') && holo) return 'mythic';
-    if (/vmax|vstar|\\bgx\\b|\\bex\\b|alternate art|alt art|full art|double rare|triple rare|tag team|ultra rare/.test(rarity + ' ' + name)) return 'ultra';
+    if (/vmax|vstar|\bgx\b|\bex\b|alternate art|alt art|full art|double rare|triple rare|tag team|ultra rare/.test(rarity + ' ' + name)) return 'ultra';
     if (holo || /rare|uncommon|infrequent|holographic/.test(rarity)) return 'rare';
     return 'common';
   }
 
   private normalize(value: unknown): string {
-    return String(value ?? '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
+    return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   }
 
   private shuffle<T>(values: T[]): T[] {
