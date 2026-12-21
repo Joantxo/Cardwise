@@ -132,8 +132,8 @@ export class DiscoverPage implements OnInit, OnDestroy {
 
   async searchCatalog(): Promise<void> {
     const rawQuery = this.searchTerm.trim();
-    const years = [...rawQuery.matchAll(/\\b(19|20)\\d{2}\\b/g)].map(match => match[0]);
-    const query = rawQuery.replace(/\\b(19|20)\\d{2}\\b/g, ' ').replace(/\\s+/g, ' ').trim() || rawQuery;
+    const years = [...rawQuery.matchAll(/\b(19|20)\d{2}\b/g)].map(match => match[0]);
+    const query = rawQuery.replace(/\b(19|20)\d{2}\b/g, ' ').replace(/\s+/g, ' ').trim() || rawQuery;
     if (!rawQuery || this.searching) return;
     if (this.suggestionTimer !== null) clearTimeout(this.suggestionTimer);
     this.suggestions = [];
