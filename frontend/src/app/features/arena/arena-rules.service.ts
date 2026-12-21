@@ -105,12 +105,13 @@ export class ArenaRulesService {
     attacker: ArenaCard,
     defender: ArenaCard,
     move: ArenaMove,
-    options: { random?: number; criticalChance?: number } = {},
+    options: { random?: number; variance?: number; criticalChance?: number } = {},
   ): ArenaDamageResult {
     const effectiveness = this.getTypeEffectiveness(this.getType(attacker), this.getType(defender));
     const roll = Math.max(0, Math.min(0.999999, options.random ?? Math.random()));
     const critical = roll < (options.criticalChance ?? 0.08);
-    const variance = 0.9 + (roll * 0.1);
+    const varianceRoll = Math.max(0, Math.min(0.999999, options.variance ?? Math.random()));
+    const variance = 0.9 + (varianceRoll * 0.2);
     const rawDamage = Math.max(1, Math.round(move.damage * effectiveness * (critical ? 1.35 : 1) * variance));
     // Evita que un ataque impreso muy alto decida un duelo de un solo golpe.
     // El daño normal no supera el 32 % de los PS máximos del objetivo.
