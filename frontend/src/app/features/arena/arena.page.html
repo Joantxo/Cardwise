@@ -78,14 +78,15 @@
     <section class="arena-team-section">
       <div class="arena-section-heading"><div><h2>Tu equipo</h2><p>Selecciona tres Pokémon no gradeados de tu álbum.</p></div><strong>{{ selectedIds.length }}/3</strong></div>
       @if (availableCards.length) {
+        <label class="arena-team-search"><span>BUSCAR EN TU ÁLBUM</span><input type="search" placeholder="Nombre, tipo o expansión…" [value]="searchTerm" (input)="searchTerm = $any($event.target).value"></label>
         <div class="arena-team-grid">
-          @for (card of availableCards; track card.copyId) {
+          @for (card of visibleCards; track card.copyId) {
             <button type="button" class="arena-team-card" [class.selected]="selectedIds.includes(card.copyId || '')" [disabled]="!selectedIds.includes(card.copyId || '') && selectedIds.length >= 3" (click)="toggleCard(card)">
               @if (card.image) { <img [src]="card.image" [alt]="card.name" loading="lazy"> }
               <strong>{{ card.name }}</strong><small>{{ card.types?.join(' · ') || 'Tipo normal' }} · {{ rules.getHp(card) }} PS</small>
               @if (selectedIds.includes(card.copyId || '')) { <span>Seleccionado</span> }
             </button>
-          }
+          } @empty { <p class="empty-state">No hay Pokémon que coincidan con la búsqueda.</p> }
         </div>
       } @else { <p class="empty-state">Necesitas Pokémon en tu álbum. Abre sobres para conseguir cartas.</p> }
       <button type="button" class="arena-primary" [disabled]="selectedIds.length !== 3 || loading" (click)="start()">{{ loading ? 'Preparando rivales…' : 'Comenzar combate' }}</button>
