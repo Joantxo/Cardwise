@@ -1,4 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { DigitalAlbumService } from '../album/digital-album.service';
 import { PackCatalogService } from '../packs/pack-catalog.service';
 import { TcgCardDetail } from '../../core/models/card.model';
@@ -46,10 +47,10 @@ export class DiscoverPage implements OnInit {
     this.loadingCards = true;
     this.message = '';
     try {
-      const detail = await import('rxjs').then(({ firstValueFrom }) => firstValueFrom(this.catalog.getSet(set.id)));
+      const detail = await firstValueFrom(this.catalog.getSet(set.id));
       const refs = (detail.cards ?? []).slice(0, 30);
       const loaded = await Promise.all(refs.map(async ref => {
-        try { return await import('rxjs').then(({ firstValueFrom }) => firstValueFrom(this.catalog.getCard(ref.id))); }
+        try { return await firstValueFrom(this.catalog.getCard(ref.id)); }
         catch { return null; }
       }));
       this.cards = loaded.filter((card): card is TcgCardDetail => Boolean(card?.id && card.name));
@@ -73,6 +74,7 @@ export class DiscoverPage implements OnInit {
       : '';
     const raw = card as unknown as Record<string, unknown>;
     const added = this.album.addCard({
+      ...card,
       copyId: `cw-${card.id}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
       cardId: card.id,
       name: card.name,
@@ -82,7 +84,6 @@ export class DiscoverPage implements OnInit {
       setTotal: Number(this.selectedSet.cardCount?.official ?? this.selectedSet.cardCount?.total ?? 0),
       number: card.localId,
       rarity: String(raw['rarity'] ?? ''),
-      ...card,
     });
     if (added) {
       this.addedIds.add(card.id);
