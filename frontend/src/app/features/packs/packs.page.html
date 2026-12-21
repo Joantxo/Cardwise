@@ -36,7 +36,7 @@
           <div class="set-card-top"><span class="set-symbol">✦</span><small>{{ set.serie?.name || 'Pokémon TCG' }}</small></div>
           <h2>{{ set.name }}</h2>
           <div class="set-card-meta"><span>{{ set.cardCount?.total ?? '—' }} cartas</span><span>{{ set.releaseDate || 'Fecha no disponible' }}</span></div>
-          <div class="pack-price-row"><span>{{ packPrice(set) }} monedas</span><span>{{ (packPrice(set) as any) }}</span></div>
+          <div class="pack-price-row"><span>{{ packPrice(set) }} monedas</span><span>{{ packTicketPrice(set) }} tickets</span></div>
           <div class="pack-open-actions">
             <button type="button" [disabled]="openingPack" (click)="openPaidPack(set, 'coins')">Abrir con monedas</button>
             <button type="button" [disabled]="openingPack" (click)="openPaidPack(set, 'tickets')">Abrir con tickets</button>
