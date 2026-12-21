@@ -69,7 +69,7 @@ export class DiscoverPage implements OnInit, OnDestroy {
     const candidates: string[] = [];
     for (const value of [set.logo, set.symbol]) {
       if (!value) continue;
-      const match = value.match(/\\.(png|webp|jpe?g)(?=([?#]|$))/i);
+      const match = value.match(/\.(png|webp|jpe?g)(?=([?#]|$))/i);
       if (!match) candidates.push(...['.png', '.webp', '.jpg'].map(ext => value + ext));
       else {
         const base = value.slice(0, match.index);
