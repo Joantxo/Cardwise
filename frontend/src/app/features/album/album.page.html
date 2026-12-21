@@ -1,46 +1,22 @@
-<section class="feature-page">
-  <span class="eyebrow">CARDWISE · COLECCIÓN</span>
-  <h1>Álbum digital</h1>
-  <p class="lead">Tu inventario local, con progreso por expansión y gestión de copias repetidas.</p>
-
-  <div class="album-overview">
-    <article class="album-stat album-stat-main">
-      <span>PROGRESO GLOBAL</span>
-      <strong>{{ summary.completionPercentage }}%</strong>
-      <div class="progress-track"><i [style.width.%]="summary.completionPercentage"></i></div>
-      <small>{{ summary.uniqueCards }} cartas únicas · {{ summary.setCount }} colecciones</small>
-    </article>
-    <article class="album-stat"><span>CARTAS EN INVENTARIO</span><strong>{{ summary.totalCopies }}</strong><small>Copias guardadas</small></article>
-    <article class="album-stat"><span>REPETIDAS</span><strong>{{ summary.duplicates }}</strong><small>Copias adicionales</small></article>
-    <article class="album-stat"><span>GRADEADAS</span><strong>{{ summary.graded }}</strong><small>Cartas certificadas</small></article>
+<section class="feature-page physical-album-page">
+  <span class="eyebrow">CARDWISE · COLECCIÓN</span><h1>Mi álbum</h1>
+  <p class="lead">Tus cartas físicas guardadas, cantidades y referencias de valor disponibles.</p>
+  <div class="physical-album-overview">
+    <article><span>CARTAS DIFERENTES</span><strong>{{ summary.uniqueCards }}</strong></article>
+    <article><span>COPIAS TOTALES</span><strong>{{ summary.totalCopies }}</strong></article>
+    <article><span>VALOR ESTIMADO</span><strong>{{ summary.pricedCopies ? summary.estimatedValueEur.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' }) : '—' }}</strong><small>{{ summary.pricedCopies }} con precio · {{ summary.missingPriceCopies }} sin cotización</small></article>
   </div>
-
-  @if (summary.sets.length > 0) {
-    <section class="set-list">
-      <h2>Progreso por colección</h2>
-      @for (set of summary.sets; track set.id) {
-        <article class="set-row">
-          <div class="set-copy"><strong>{{ set.name }}</strong><small>{{ set.uniqueCards }}{{ set.total ? ' / ' + set.total : '' }} cartas</small></div>
-          <div class="set-progress"><div class="progress-track"><i [style.width.%]="set.percentage"></i></div><b>{{ set.percentage }}%</b></div>
+  <label class="catalog-search"><span>BUSCAR EN MI ÁLBUM</span><input type="search" placeholder="Nombre, expansión, número…" [value]="searchTerm" (input)="searchTerm = $any($event.target).value"></label>
+  @if (visibleCards.length) {
+    <div class="physical-card-grid">
+      @for (card of visibleCards; track card.id) {
+        <article class="physical-card">
+          @if (card.image) { <img [src]="imageUrl(card.image)" [alt]="card.name" loading="lazy"> }
+          <div><strong>{{ card.name }}</strong><small>{{ card.set || card.game || 'Pokémon TCG' }} · #{{ card.number || '—' }}</small><small>{{ card.language || 'Español' }} · {{ card.variant || 'Normal' }}</small><div class="physical-price"><b>{{ price(card) }}</b><span>×{{ quantity(card) }}</span></div></div>
         </article>
       }
-    </section>
+    </div>
   } @else {
-    <p class="empty-state">Todavía no hay cartas ilustradas guardadas en el álbum local.</p>
-  }
-
-  @if (duplicates.length > 0) {
-    <section class="album-duplicates">
-      <div class="section-heading"><div><h2>Copias repetidas</h2><p>Siempre conservarás al menos una copia de cada carta.</p></div><strong>{{ duplicates.length }} disponibles</strong></div>
-      <div class="duplicate-list">
-        @for (card of duplicates; track card.copyId) {
-          <article class="duplicate-card">
-            @if (card.image) { <img [src]="card.image" [alt]="card.name" loading="lazy"> }
-            <div class="duplicate-info"><strong>{{ card.name }}</strong><small>{{ card.setName || 'Colección' }} · {{ card.rarity || 'Rareza desconocida' }}</small></div>
-            <button type="button" (click)="sellDuplicate(card.copyId)">Vender · {{ albumPrice(card) }} tickets</button>
-          </article>
-        }
-      </div>
-    </section>
+    <p class="empty-state">{{ cards.length ? 'No hay cartas que coincidan con la búsqueda.' : 'Tu álbum está vacío. Explora el catálogo o utiliza el escáner para añadir cartas.' }}</p>
   }
 </section>
