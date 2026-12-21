@@ -31,8 +31,83 @@
         <button type="button" class="primary-action" [disabled]="wheelSpinning || !wheelAvailable" (click)="spinWheel()">{{ wheelSpinning ? 'Girando…' : wheelAvailable ? 'Girar ruleta' : 'Vuelve mañana' }}</button>
         <p class="wheel-result-angular" role="status">{{ wheelMessage }}</p>
         @if (wheelPrize) { <div class="wheel-prize-angular"><strong>¡Premio conseguido!</strong><span>{{ wheelPrize.label }}</span><small>{{ wheelPrize.packs ? 'Se ha añadido un sobre especial a tus premios.' : 'Los tickets ya están en tu saldo.' }}</small></div> }
+        @if (pendingPurchase) {
+    <div class="pack-payment-overlay" role="dialog" aria-modal="true" aria-label="Confirmar compra de sobre">
+      <section class="pack-payment-panel">
+        <button type="button" class="pack-payment-close" (click)="cancelPaidPack()" aria-label="Cancelar">×</button>
+        <span class="eyebrow">CARDWISE · CONFIRMAR APERTURA</span>
+        <h2>¿Abrir este sobre?</h2>
+        <p>{{ pendingPurchase.set.name }}</p>
+        <div class="pack-payment-cost"><span>Coste del sobre</span><strong>{{ (pendingPurchase.currency === 'coins' ? packPrice(pendingPurchase.set) + ' monedas' : packTicketPrice(pendingPurchase.set) + ' tickets') }}</strong></div>
+        <p class="pack-payment-note">El importe se descontará al confirmar. Si no se puede abrir el sobre, se devolverá automáticamente.</p>
+        <div class="pack-payment-actions"><button type="button" (click)="cancelPaidPack()">Cancelar</button><button type="button" class="primary-action" [disabled]="openingPack" (click)="confirmPaidPack()">Confirmar y abrir</button></div>
+      </section>
+    </div>
+  }
 </section>
     </div>
+  }
+
+  @if (openedCards.length) {
+    <section class="pack-reveal">
+      @if (packTearPending) {
+        <div class="pack-tear-stage">
+          <span class="card-label">SOBRE PREPARADO</span>
+          <div class="tear-pack-visual"><span>✦</span><strong>CARDWISE</strong><small>5 CARTAS · TCG</small><i>⇣</i></div>
+          <h2>¡Tu sobre está listo!</h2><p>Ábrelo para descubrir las cartas que contiene.</p>
+          <button type="button" class="reveal-next" (click)="tearPack()">Abrir sobre</button>
+        </div>
+      } @else if (!revealComplete) {
+        <div class="reveal-header"><div><span class="card-label">REVELACIÓN DE CARTAS</span><h2>Carta {{ revealIndex + 1 }} de {{ openedCards.length }}</h2></div><button type="button" class="reveal-skip" (click)="revealAll()">Revelar todas</button></div>
+        <button type="button" class="reveal-card-stage" [class.flipped]="revealFlipped" [class.rarity-ultra]="openedCards[revealIndex].rarityTier === 'ultra'" [class.rarity-legendary]="openedCards[revealIndex].rarityTier === 'legendary'" [class.rarity-mythic]="openedCards[revealIndex].rarityTier === 'mythic'" (click)="flipRevealCard()" [attr.aria-label]="revealFlipped ? 'Carta revelada' : 'Girar carta para revelar'">
+          @if (revealFlipped) {
+            @if (openedCards[revealIndex].image) { <img [src]="openedCards[revealIndex].image" [alt]="openedCards[revealIndex].name"> }
+            <strong>{{ openedCards[revealIndex].name }}</strong><small>{{ openedCards[revealIndex].rarity || 'Carta Pokémon' }}</small>
+          } @else { <span class="reveal-card-back"><b>CARDWISE</b><small>TRADING CARD COLLECTION</small><i>✦</i><em>Toca para revelar</em></span> }
+        </button>
+        <div class="reveal-progress">@for (card of openedCards; track $index; let i = $index) { <span [class.active]="i === revealIndex" [class.done]="i < revealIndex || revealFlipped"></span> }</div>
+        <button type="button" class="reveal-next" (click)="nextRevealCard()">{{ !revealFlipped ? 'Girar carta' : revealIndex === openedCards.length - 1 ? 'Ver resumen' : 'Siguiente carta →' }}</button>
+      } @else {
+        <div class="reveal-summary"><span class="card-label">SOBRE COMPLETADO</span><h2>¡Estas son tus cinco cartas!</h2><div class="pull-grid">@for (card of openedCards; track card.name + $index) { <article class="pull-card">@if (card.image) { <img [src]="card.image" [alt]="card.name"> }<strong>{{ card.name }}</strong><small>{{ card.rarity || 'Carta Pokémon' }}</small></article> }</div><button type="button" class="reveal-next" (click)="closeReveal()">Continuar</button></div>
+      }
+    </section>
+  }
+
+  <div class="pack-catalog-controls">
+    <label class="catalog-search"><span>BUSCAR EXPANSIÓN</span><input type="search" placeholder="Nombre de colección o serie…" [value]="searchTerm" (input)="updateSearch($event)"></label>
+    <label class="pack-filter"><span>EXPANSIÓN</span><select [value]="selectedSetId" (change)="updateSetFilter($event)"><option value="all">Todas las expansiones</option>@for (set of sets; track set.id) { <option [value]="set.id">{{ set.name }}</option> }</select></label>
+    <label class="pack-filter"><span>ORDENAR</span><select [value]="sortMode" (change)="updateSort($event)"><option value="popular">Más populares</option><option value="newest">Más recientes</option><option value="oldest">Más antiguas</option><option value="name">Nombre A–Z</option></select></label>
+  </div>
+
+  @if (loading) {
+    <div class="catalog-state">Cargando expansiones…</div>
+  } @else if (errorMessage) {
+    <div class="catalog-state error">{{ errorMessage }}</div>
+  } @else {
+    <div class="catalog-heading"><strong>{{ filteredSets.length }} expansiones</strong><span>Página {{ page }} de {{ pageCount }} · TCGdex</span></div>
+    <div class="pack-set-grid">
+      @for (set of visibleSets; track set.id) {
+        <article class="pack-set-card">
+          <div class="set-card-top"><span class="set-symbol">✦</span><small>{{ set.serie?.name || 'Pokémon TCG' }}</small></div>
+          @if (packArtworkUrl(set)) {
+            <div class="set-artwork"><img [src]="packArtworkUrl(set)" [alt]="'Sobre de ' + set.name" loading="lazy"></div>
+          }
+          <h2>{{ set.name }}</h2>
+          <div class="set-card-meta"><span>{{ set.cardCount?.total ?? '—' }} cartas</span><span>{{ set.releaseDate || 'Fecha no disponible' }}</span></div>
+          <div class="pack-price-row"><span>{{ packPrice(set) }} monedas</span><span>{{ packTicketPrice(set) }} tickets</span></div>
+          <div class="pack-open-actions">
+            <button type="button" [disabled]="openingPack" (click)="openPaidPack(set)">Desbloquear sobre</button>
+          </div>
+        </article>
+      } @empty { <p class="catalog-state">No hay expansiones que coincidan con la búsqueda.</p> }
+    </div>
+    @if (pageCount > 1) {
+      <nav class="pack-pagination" aria-label="Paginación del catálogo">
+        <button type="button" [disabled]="page <= 1" (click)="previousPage()">‹ Anterior</button>
+        <span>Página {{ page }} / {{ pageCount }}</span>
+        <button type="button" [disabled]="page >= pageCount" (click)="nextPage()">Siguiente ›</button>
+      </nav>
+    }
   }
   @if (pendingPurchase) {
     <div class="pack-payment-overlay" role="dialog" aria-modal="true" aria-label="Elegir pago de sobre">
