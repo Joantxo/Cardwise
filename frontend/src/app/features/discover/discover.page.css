@@ -52,3 +52,7 @@
 .discover-suggestions button>span{display:grid;gap:4px;min-width:0}
 .discover-suggestions strong{overflow:hidden;color:#514d82;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
 .discover-suggestions small{color:#8a84a1;font-size:9px}
+
+.discover-suggestions{display:grid;gap:4px;margin:-8px 0 16px;padding:6px;border:1px solid #e4def3;border-radius:11px;background:#fff;box-shadow:0 10px 24px #30254d12}
+.discover-suggestions button{display:grid;gap:3px;padding:9px 11px;border:0;border-radius:7px;background:transparent;color:#514d82;text-align:left;cursor:pointer}
+.discover-suggestions button:hover{background:#f6f3fc}.discover-suggestions strong{font-size:11px}.discover-suggestions small{color:#85819d;font-size:9px}
