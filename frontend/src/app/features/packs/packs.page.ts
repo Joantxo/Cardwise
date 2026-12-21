@@ -149,6 +149,11 @@ export class PacksPage implements OnInit, OnDestroy {
     return this.opening.getPackArtwork(set);
   }
 
+  clearSearch(): void {
+    this.searchTerm = '';
+    this.page = 1;
+  }
+
   updateSearch(event: Event): void {
     this.searchTerm = (event.target as HTMLInputElement).value;
     this.page = 1;
