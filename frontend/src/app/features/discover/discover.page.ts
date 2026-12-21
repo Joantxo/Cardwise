@@ -1,8 +1,8 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { PhysicalCollectionService } from '../album/physical-collection.service';
 import { PackCatalogService } from '../packs/pack-catalog.service';
-import { TcgCardDetail } from '../../core/models/card.model';
+import { TcgCardDetail, TcgCardSummary } from '../../core/models/card.model';
 import { TcgSetSummary } from '../packs/pack.model';
 
 type DiscoverSeries = { id: string; name: string; sets: TcgSetSummary[]; cover: string };
@@ -13,7 +13,7 @@ type DiscoverSeries = { id: string; name: string; sets: TcgSetSummary[]; cover: 
   templateUrl: './discover.page.html',
   styleUrl: './discover.page.css',
 })
-export class DiscoverPage implements OnInit {
+export class DiscoverPage implements OnInit, OnDestroy {
   private readonly catalog = inject(PackCatalogService);
   private readonly collection = inject(PhysicalCollectionService);
   sets: TcgSetSummary[] = [];
@@ -34,6 +34,9 @@ export class DiscoverPage implements OnInit {
   searchMode = false;
   searching = false;
   hasMoreCards = false;
+  suggestions: TcgCardSummary[] = [];
+  loadingSuggestions = false;
+  private suggestionTimer: ReturnType<typeof setTimeout> | null = null;
 
   get seriesGroups(): DiscoverSeries[] {
     const groups = new Map<string, DiscoverSeries>();
@@ -101,9 +104,39 @@ export class DiscoverPage implements OnInit {
     });
   }
 
+  onSearchInput(value: string): void {
+    this.searchTerm = value;
+    this.suggestions = [];
+    if (this.suggestionTimer !== null) clearTimeout(this.suggestionTimer);
+    const query = value.trim();
+    if (query.length < 2) return;
+    this.suggestionTimer = setTimeout(() => { void this.loadSuggestions(query); }, 280);
+  }
+
+  private async loadSuggestions(query: string): Promise<void> {
+    this.loadingSuggestions = true;
+    try {
+      const refs = await firstValueFrom(this.catalog.searchCards(query, 6));
+      if (this.searchTerm.trim() === query) this.suggestions = refs.slice(0, 6);
+    } catch { this.suggestions = []; }
+    finally { this.loadingSuggestions = false; }
+  }
+
+  async selectSuggestion(card: TcgCardSummary): Promise<void> {
+    this.suggestions = [];
+    try {
+      this.detailCard = await firstValueFrom(this.catalog.getCard(card.id));
+      this.searchTerm = card.name;
+    } catch { this.message = 'No se ha podido abrir la ficha de esta carta.'; }
+  }
+
   async searchCatalog(): Promise<void> {
-    const query = this.searchTerm.trim();
-    if (!query || this.searching) return;
+    const rawQuery = this.searchTerm.trim();
+    const years = [...rawQuery.matchAll(/\\b(19|20)\\d{2}\\b/g)].map(match => match[0]);
+    const query = rawQuery.replace(/\\b(19|20)\\d{2}\\b/g, ' ').replace(/\\s+/g, ' ').trim() || rawQuery;
+    if (!rawQuery || this.searching) return;
+    if (this.suggestionTimer !== null) clearTimeout(this.suggestionTimer);
+    this.suggestions = [];
     this.searching = true;
     this.message = '';
     this.selectedSeriesId = null;
@@ -112,11 +145,15 @@ export class DiscoverPage implements OnInit {
     this.detailCard = null;
     try {
       const refs = await firstValueFrom(this.catalog.searchCards(query, 100));
-      const details = await Promise.all(refs.slice(0, 60).map(async ref => {
+      const details = await Promise.all(refs.slice(0, 100).map(async ref => {
         try { return await firstValueFrom(this.catalog.getCard(ref.id)); }
         catch { return null; }
       }));
-      this.cards = details.filter((card): card is TcgCardDetail => Boolean(card?.id && card.name));
+      const loaded = details.filter((card): card is TcgCardDetail => Boolean(card?.id && card.name));
+      this.cards = loaded.map((card, index) => ({ card, index, yearMatch: years.some(year => {
+        const release = card.set?.releaseDate || this.sets.find(set => set.id === card.set?.id)?.releaseDate || '';
+        return release.startsWith(year);
+      }) })).sort((a, b) => Number(b.yearMatch) - Number(a.yearMatch) || a.index - b.index).slice(0, 60).map(item => item.card);
       this.searchMode = true;
       this.cardSearchTerm = '';
       this.hasMoreCards = false;
@@ -319,6 +356,10 @@ export class DiscoverPage implements OnInit {
 
   cancelAddToAlbum(): void {
     this.selectedCard = null;
+  }
+
+  ngOnDestroy(): void {
+    if (this.suggestionTimer !== null) clearTimeout(this.suggestionTimer);
   }
 
   imageUrl(card: TcgCardDetail): string {
