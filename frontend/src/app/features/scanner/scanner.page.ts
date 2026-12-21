@@ -62,7 +62,10 @@ export class ScannerPage implements OnDestroy {
 
   price(value?: number): string {
     if (!value || !Number.isFinite(value)) return 'Sin dato';
-    return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'USD' }).format(value);
+    const rate = this.currency.getRate();
+    const amount = rate > 0 ? value * rate : value;
+    const currency = rate > 0 ? 'EUR' : 'USD';
+    return new Intl.NumberFormat('es-ES', { style: 'currency', currency }).format(amount);
   }
 
   imageUrl(value?: string): string {
