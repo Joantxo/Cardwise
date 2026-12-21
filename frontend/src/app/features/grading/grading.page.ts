@@ -5,6 +5,7 @@ import { DigitalEconomyService } from '../../core/services/digital-economy.servi
 import { GradingCard, GradingResult } from './grading-card.model';
 import { GradingRulesService } from './grading-rules.service';
 import { GradingValuationService } from './grading-valuation.service';
+import { RewardPopupService } from '../../core/services/reward-popup.service';
 
 @Component({
   selector: 'cw-grading-page',
@@ -197,6 +198,7 @@ export class GradingPage implements OnDestroy {
       return;
     }
     this.message = `Carta vendida: has conseguido ${sold.earned.toLocaleString('es-ES')} tickets.`;
+    this.rewards.show('¡Carta vendida!', `Has conseguido ${sold.earned.toLocaleString('es-ES')} tickets.`);
     this.selected = null;
     this.result = null;
     this.sellConfirmation = false;
