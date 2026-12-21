@@ -9,6 +9,7 @@ import { ArenaOpponentService } from './arena-opponent.service';
 import { ArenaRulesService } from './arena-rules.service';
 import { ArenaRewardService } from './arena-reward.service';
 import { PackCatalogService } from '../packs/pack-catalog.service';
+import { PackOpeningService } from '../packs/pack-opening.service';
 
 @Component({
   selector: 'cw-arena-page',
@@ -22,6 +23,7 @@ export class ArenaPage {
   private readonly battle = inject(ArenaBattleService);
   private readonly opponents = inject(ArenaOpponentService);
   private readonly catalog = inject(PackCatalogService);
+  private readonly opening = inject(PackOpeningService);
   private readonly reward = inject(ArenaRewardService);
   readonly rules = inject(ArenaRulesService);
 
@@ -165,7 +167,8 @@ export class ArenaPage {
   private async assignPromotionReward(): Promise<void> {
     this.rewardAssignmentStarted = true;
     try {
-      const sets = await firstValueFrom(this.catalog.getSets());
+      const allSets = await firstValueFrom(this.catalog.getSets());
+      const sets = await this.opening.validateCatalog(allSets);
       const chosen = this.reward.chooseSet(sets);
       if (!chosen || !this.reward.savePendingSet(chosen)) return;
       const candidates = sets.filter(set => Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5);
