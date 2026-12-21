@@ -30,5 +30,7 @@ jobs:
         run: npm run typecheck
       - name: Production build
         run: npm run build
+      - name: Verify GitHub Pages artifact
+        run: test -s dist/cardwise/browser/index.html
       - name: Verify deployable output
         run: find dist/cardwise -maxdepth 2 -type f | sort | head -40
