@@ -23,6 +23,8 @@ export class GradingPage {
   selected: GradingCard | null = null;
   result: GradingResult | null = null;
   message = '';
+  slabVisible = false;
+  slabBack = false;
 
   constructor() {
     this.refresh();
@@ -55,6 +57,8 @@ export class GradingPage {
     this.selected = card;
     this.result = null;
     this.message = '';
+    this.slabVisible = false;
+    this.slabBack = false;
   }
 
   grade(currency: 'coins' | 'tickets'): void {
@@ -93,6 +97,8 @@ export class GradingPage {
     }
     this.result = graded;
     this.selected = graded.card;
+    this.slabVisible = true;
+    this.slabBack = false;
     this.message = '';
     this.refresh();
   }
@@ -105,9 +111,34 @@ export class GradingPage {
       : new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' }).format(date);
   }
 
+  toggleSlab(): void {
+    this.slabVisible = !this.slabVisible;
+    this.slabBack = false;
+  }
+
+  flipSlab(): void {
+    this.slabBack = !this.slabBack;
+  }
+
+  sellSelected(): void {
+    if (!this.selected?.grade) return;
+    const sold = this.album.sellGradedCard(this.selected.copyId);
+    if (!sold.success) {
+      this.message = 'No se ha podido vender la carta certificada.';
+      return;
+    }
+    this.message = `Carta vendida: has conseguido ${sold.earned.toLocaleString('es-ES')} tickets.`;
+    this.selected = null;
+    this.result = null;
+    this.slabVisible = false;
+    this.refresh();
+  }
+
   closeResult(): void {
     this.result = null;
     this.selected = null;
+    this.slabVisible = false;
+    this.slabBack = false;
     this.refresh();
   }
 }
