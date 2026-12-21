@@ -1,5 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { DigitalAlbumService } from '../album/digital-album.service';
+import { DigitalAlbumCard } from '../album/digital-album.model';
 import { DigitalEconomyService } from '../../core/services/digital-economy.service';
 import { PackCatalogService } from './pack-catalog.service';
 import { PackEconomyService } from './pack-economy.service';
@@ -121,7 +122,7 @@ export class PacksPage implements OnInit {
   private async openAndSaveRandomPack(kind: 'free' | 'special'): Promise<void> {
     const current = this.album.getCards();
     try {
-      let pulls;
+      let pulls: DigitalAlbumCard[];
       if (kind === 'special') {
         const pending = this.arenaReward.getPendingSet();
         const selected = pending ? this.sets.find(set => set.id === pending.id) : undefined;
