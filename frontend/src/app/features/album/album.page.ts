@@ -50,6 +50,27 @@ export class AlbumPage {
     this.summary = this.collection.getSummary(this.cards);
   }
 
+  formatEuro(value: unknown): string {
+    const amount = Number(value);
+    return Number.isFinite(amount) && amount > 0
+      ? new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(amount)
+      : 'Sin registrar';
+  }
+
+  pregradingLabel(value: unknown): string {
+    const grade = Number(value);
+    return value !== undefined && value !== null && value !== '' && Number.isFinite(grade)
+      ? `${grade.toFixed(1)}/10`
+      : 'Sin dato';
+  }
+
+  psa10Label(card: PhysicalCollectionCard): string {
+    const amount = Number(card.psa10Price);
+    return Number.isFinite(amount) && amount > 0
+      ? `${amount.toLocaleString('es-ES')} ${card.psa10Currency || 'USD'}`
+      : 'Sin dato';
+  }
+
   price(card: PhysicalCollectionCard): string {
     const value = this.collection.getPriceEur(card);
     return value === null
