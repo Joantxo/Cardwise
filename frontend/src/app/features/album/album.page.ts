@@ -34,7 +34,7 @@ export class AlbumPage {
     return value === null ? 'Precio no disponible' : new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(value);
   }
 
-  quantity(card: PhysicalCollectionCard): number {
+  imageUrl(value: string): string {\n    if (!value) return '';\n    return /\\.(png|jpe?g|webp)(?:[?#]|$)/i.test(value) ? value : value.replace(/\\/$/, '') + '/high.png';\n  }\n\n  quantity(card: PhysicalCollectionCard): number {
     return Math.max(1, Number(card.quantity) || 1);
   }
 }
