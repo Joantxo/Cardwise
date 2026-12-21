@@ -100,6 +100,7 @@ export class PacksPage implements OnInit, OnDestroy {
   }
 
   retryCatalog(): void {
+    this.opening.clearValidationCache();
     this.errorMessage = '';
     this.sets = [];
     this.loading = true;
