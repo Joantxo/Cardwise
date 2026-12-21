@@ -17,7 +17,9 @@
       <div class="arena-score"><strong>{{ match.playerWins }}</strong><span>—</span><strong>{{ match.enemyWins }}</strong></div>
       <p>{{ settlement.promoted ? 'Has ascendido a ' + settlement.newLeague.name + '.' : settlement.won ? 'Has ganado dos de los tres duelos.' : 'Sigue entrenando para mejorar tu equipo.' }}</p>
       <strong class="arena-reward">{{ settlement.reward ? '+' + settlement.reward + ' tickets' : settlement.won ? 'Recompensa diaria agotada' : 'Sin recompensa en esta ocasión' }}</strong>
-      @if (settlement.packReward) { <p class="arena-pack-reward">🎁 ¡Ascenso recompensado! Has conseguido un sobre especial. Puedes abrirlo desde Sobres.</p> }
+      @if (settlement.packReward) {
+        <p class="arena-pack-reward">🎁 ¡Ascenso recompensado! Has conseguido un sobre especial{{ rewardSetName ? ' de ' + rewardSetName : '' }}. Puedes abrirlo desde Sobres.</p>
+      }
       <button type="button" class="arena-primary" (click)="closeMatch()">Volver a Arena</button>
     </article>
   } @else if (match) {
