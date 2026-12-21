@@ -5,13 +5,6 @@
 
   <div class="pack-wallet"><span>◈ {{ coins.toLocaleString('es-ES') }} monedas</span><span>🎟 {{ tickets.toLocaleString('es-ES') }} tickets</span></div>
 
-  @if (specialPackCredits > 0) {
-    <article class="free-pack-panel special-pack-panel">
-      <div><span class="card-label">PREMIO DE RULETA</span><h2>Sobre especial · {{ specialPackCredits }} disponibles</h2><p>Abre una expansión aleatoria sin gastar monedas ni tickets.</p></div>
-      <button type="button" class="primary-action" [disabled]="openingPack || loading" (click)="openSpecialPack()">{{ openingPack ? 'Abriendo…' : 'Abrir sobre especial' }}</button>
-    </article>
-  }
-
   <div class="daily-actions">
     <button type="button" class="wheel-open-button" (click)="openWheel()">🎡 {{ wheelAvailable ? 'Girar ruleta diaria' : 'Ruleta disponible mañana' }}</button>
     <article class="free-pack-panel">
