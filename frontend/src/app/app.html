@@ -16,3 +16,13 @@
     <main class="content"><router-outlet /></main>
   </div>
 </div>
+@if (rewardPopup) {
+  <div class="reward-popup-overlay" role="presentation" (click)="closeRewardPopup()">
+    <section class="reward-popup-card" role="dialog" aria-modal="true" aria-labelledby="reward-popup-title" (click)="$event.stopPropagation()">
+      <div class="reward-popup-icon">✦</div>
+      <h2 id="reward-popup-title">{{ rewardPopup.title }}</h2>
+      <p>{{ rewardPopup.message }}</p>
+      <button type="button" (click)="closeRewardPopup()">Continuar</button>
+    </section>
+  </div>
+}
