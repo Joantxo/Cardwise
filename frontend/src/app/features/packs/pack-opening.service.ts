@@ -30,7 +30,7 @@ export class PackOpeningService {
           const loaded = await this.findWorkingImage(candidate);
           if (loaded) { artwork = loaded; break; }
         }
-        if (!artwork) continue;
+        if (!artwork) { reportProgress(); continue; }
         try {
           await this.openSet(set);
           this.artworkCache.set(set.id, artwork);
