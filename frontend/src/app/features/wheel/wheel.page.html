@@ -5,7 +5,7 @@
   <div class="wheel-balance"><span>🎟 {{ tickets.toLocaleString('es-ES') }} tickets</span><span>🎁 {{ credits }} sobres especiales</span></div>
   <div class="wheel-stage">
     <span class="wheel-pointer">▼</span>
-    <div class="wheel-disc" [style.transform]="'rotate(' + rotation + 'deg')">
+    <div class="wheel-disc" [style.transform]="'rotate(' + rotation + 'deg)'">
       @for (prize of prizes; track prize.label; let i = $index) {
         <span class="wheel-label" [style.transform]="'rotate(' + (i * 60 + 30) + 'deg) translateY(-112px) rotate(-' + (i * 60 + 30) + 'deg)'">{{ prize.label }}</span>
       }
