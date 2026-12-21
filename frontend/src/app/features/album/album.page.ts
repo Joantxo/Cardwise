@@ -36,6 +36,10 @@ export class AlbumPage {
     this.summary = this.album.getSummary(this.cards);
   }
 
+  albumPrice(card: DigitalAlbumCard): number {
+    return this.album.getDuplicateSalePrice(card);
+  }
+
   sellDuplicate(copyId: string): void {
     const result = this.album.sellDuplicate(copyId);
     if (result.success) this.refresh();
