@@ -111,7 +111,11 @@ export class ArenaRulesService {
     const roll = Math.max(0, Math.min(0.999999, options.random ?? Math.random()));
     const critical = roll < (options.criticalChance ?? 0.08);
     const variance = 0.9 + (roll * 0.1);
-    const damage = Math.max(1, Math.round(move.damage * effectiveness * (critical ? 1.35 : 1) * variance));
+    const rawDamage = Math.max(1, Math.round(move.damage * effectiveness * (critical ? 1.35 : 1) * variance));
+    // Evita que un ataque impreso muy alto decida un duelo de un solo golpe.
+    // El daño normal no supera el 32 % de los PS máximos del objetivo.
+    const damageCap = Math.max(1, Math.floor(this.getHp(defender) * 0.32));
+    const damage = Math.min(rawDamage, damageCap);
     return { damage, effectiveness, critical };
   }
 
