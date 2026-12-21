@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { PhysicalCollectionCard, PhysicalCollectionSummary } from './physical-collection.model';
 import { PhysicalCollectionService } from './physical-collection.service';
+import { CurrencyRateService } from '../../core/services/currency-rate.service';
 
 @Component({
   selector: 'cw-album-page',
@@ -10,13 +11,17 @@ import { PhysicalCollectionService } from './physical-collection.service';
 })
 export class AlbumPage {
   private readonly collection = inject(PhysicalCollectionService);
+  private readonly currency = inject(CurrencyRateService);
   cards: PhysicalCollectionCard[] = [];
   summary: PhysicalCollectionSummary = this.collection.getSummary([]);
   searchTerm = '';
   editingId: string | null = null;
   editDraft: Partial<PhysicalCollectionCard> = {};
 
-  constructor() { this.refresh(); }
+  constructor() {
+    this.refresh();
+    void this.currency.refreshIfStale().then(() => this.refresh());
+  }
 
   get visibleCards(): PhysicalCollectionCard[] {
     const query = this.searchTerm.trim().toLocaleLowerCase('es');
