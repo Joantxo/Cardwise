@@ -23,7 +23,10 @@ export class ArenaRankRewardService {
     const sets = (await firstValueFrom(this.catalog.getSets()))
       .filter(set => Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5);
     const chosenGroup = this.chooseWeightedGroup(sets);
-    const alternatives = this.shuffle([...chosenGroup, ...sets.filter(set => !chosenGroup.includes(set))]);
+    const alternatives = [
+      ...this.shuffle(chosenGroup),
+      ...this.shuffle(sets.filter(set => !chosenGroup.includes(set))),
+    ];
     let lastError: unknown = null;
 
     for (const set of alternatives.slice(0, 18)) {
