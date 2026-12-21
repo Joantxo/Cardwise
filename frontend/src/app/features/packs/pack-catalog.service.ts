@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, catchError, forkJoin, map, of, timeout } from 'rxjs';
+import { Observable, catchError, forkJoin, map, of, switchMap, timeout } from 'rxjs';
 import { TcgSetDetail, TcgSetSummary } from './pack.model';
 import { TcgCardDetail, TcgCardSummary } from '../../core/models/card.model';
 
@@ -11,7 +11,15 @@ export class PackCatalogService {
   private readonly fallbackUrl = 'https://api.tcgdex.net/v2/en';
 
   getSets(): Observable<TcgSetSummary[]> {
-    return this.request<TcgSetSummary[]>('/sets');
+    return this.request<TcgSetSummary[]>('/sets').pipe(
+      // A successful but empty Spanish response must not hide the English catalogue.
+      switchMap(sets => sets?.length
+        ? of(sets)
+        : this.http.get<TcgSetSummary[]>(this.fallbackUrl + '/sets').pipe(
+            timeout(12_000),
+            catchError(() => of([])),
+          )),
+    );
   }
 
   getCard(cardId: string): Observable<TcgCardDetail> {
