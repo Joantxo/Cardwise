@@ -16,7 +16,7 @@ export class ArenaPage {
   private readonly album = inject(DigitalAlbumService);
   private readonly battle = inject(ArenaBattleService);
   private readonly opponents = inject(ArenaOpponentService);
-  private readonly rules = inject(ArenaRulesService);
+  readonly rules = inject(ArenaRulesService);
 
   availableCards: ArenaCard[] = [];
   selectedIds: string[] = [];
@@ -87,7 +87,7 @@ export class ArenaPage {
     this.message = '';
     this.settlement = null;
     try {
-      const leagueIndex = this.leagueProgress.current.wins;
+      const leagueIndex = this.battle.getLeagueIndex();
       const rivalCards = await this.opponents.generate(leagueIndex);
       this.match = this.battle.start(this.selectedCards, rivalCards);
     } catch (error) {
