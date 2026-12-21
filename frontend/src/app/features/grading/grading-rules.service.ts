@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { CardwiseStorageService } from '../../core/services/cardwise-storage.service';
+import { GradingCard, GradingResult } from './grading-card.model';
 
 export interface GradingDailyQuota {
   day: string;
@@ -38,14 +39,12 @@ export class GradingRulesService {
     const used = saved?.day === day
       ? Math.max(0, Math.min(this.dailyLimit, Number(saved.count) || 0))
       : 0;
-
     return { day, used, limit: this.dailyLimit, remaining: this.dailyLimit - used };
   }
 
   consumeDailyQuota(now = new Date()): boolean {
     const quota = this.getDailyQuota(now);
     if (quota.remaining <= 0) return false;
-
     return this.storage.set<StoredGradingQuota>(this.quotaKey, {
       day: quota.day,
       count: quota.used + 1,
@@ -62,20 +61,64 @@ export class GradingRulesService {
   }
 
   getGradedValue(baseValue: number, grade: number): number {
-    const multiplier = this.gradeMultipliers[grade] ?? 1;
-    return Math.max(10, Math.round(baseValue * multiplier));
+    return Math.max(10, Math.round(baseValue * (this.gradeMultipliers[grade] ?? 1)));
   }
 
   rollGrade(random = Math.random()): number {
     const totalWeight = this.gradeOutcomes.reduce((sum, outcome) => sum + outcome.weight, 0);
     let roll = Math.max(0, Math.min(0.999999999, random)) * totalWeight;
-
     for (const outcome of this.gradeOutcomes) {
       roll -= outcome.weight;
       if (roll < 0) return outcome.grade;
     }
-
     return 1;
+  }
+
+  applyGrade(
+    card: GradingCard,
+    baseValue: number,
+    options: { now?: Date; random?: number; certificate?: string } = {},
+  ): GradingResult | null {
+    const previousGrade = Number(card.grade) || null;
+    if ((previousGrade !== null && (previousGrade < 1 || previousGrade > 10)) ||
+        (previousGrade === null && card.grade)) return null;
+    if (!this.consumeDailyQuota(options.now)) return null;
+
+    const grade = this.rollGrade(options.random);
+    const cost = this.getGradingCost(baseValue);
+    const gradedValue = this.getGradedValue(baseValue, grade);
+    const history = [...(card.gradeHistory ?? [])];
+    if (previousGrade !== null) {
+      history.push({
+        grade: String(previousGrade),
+        date: card.gradeDate ?? null,
+        cert: card.gradeCert ?? null,
+      });
+    }
+    const now = options.now ?? new Date();
+    const certificate = options.certificate ??
+      `CW-${now.getTime().toString(36).toUpperCase()}`;
+    const updatedCard: GradingCard = {
+      ...card,
+      grade: String(grade),
+      gradeLabel: `CARDWISE ${grade}`,
+      gradeDate: now.toISOString(),
+      gradingCost: cost,
+      gradedValue,
+      gradeCert: certificate,
+      gradeAttempts: (Number(card.gradeAttempts) || 0) + 1,
+      gradeHistory: history,
+    };
+
+    return {
+      card: updatedCard,
+      previousGrade,
+      grade,
+      improved: previousGrade !== null && grade > previousGrade,
+      unchanged: previousGrade !== null && grade === previousGrade,
+      cost,
+      gradedValue,
+    };
   }
 
   private localDay(date: Date): string {
