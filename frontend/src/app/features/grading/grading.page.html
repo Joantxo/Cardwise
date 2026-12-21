@@ -32,6 +32,28 @@
             <small>Certificado: {{ selected.gradeCert || 'No disponible' }}</small>
             <small>Última evaluación: {{ formatDate(selected.gradeDate) }}</small>
             <small>Intentos de grading: {{ selected.gradeAttempts || 1 }}</small>
+            <div class="grading-card-actions">
+              <button type="button" class="secondary-action" (click)="toggleSlab()">{{ slabVisible ? 'Ocultar certificado' : 'Ver certificado' }}</button>
+              <button type="button" class="sell-grade-action" (click)="sellSelected()">Vender por {{ (selected.gradedValue || 0).toLocaleString('es-ES') }} tickets</button>
+            </div>
+            @if (slabVisible) {
+              <div class="grade-slab-preview" [class.back]="slabBack">
+                @if (!slabBack) {
+                  <div class="grade-slab-brand"><span class="grade-brand-mark">C</span><span>CARDWISE<small>CERTIFIED COLLECTIBLES</small></span><b>{{ selected.grade }}</b></div>
+                  @if (selected.image) { <img [src]="selected.image" [alt]="selected.name"> }
+                  <strong>{{ selected.name }}</strong>
+                  <small>{{ selected.setName || 'Pokémon TCG' }} · #{{ selected.number || '—' }}</small>
+                  <div class="grade-slab-cert">CERTIFICADO {{ selected.gradeCert || 'CW-000000' }}</div>
+                } @else {
+                  <div class="grade-slab-brand"><span class="grade-brand-mark">C</span><span>CARDWISE<small>CERTIFIED COLLECTIBLES</small></span></div>
+                  <div class="grade-slab-qr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <strong>CERTIFICADO CARDWISE</strong>
+                  <small>{{ selected.gradeCert || 'CW-000000' }}</small>
+                  <small>Evaluación del {{ formatDate(selected.gradeDate) }}</small>
+                }
+                <button type="button" class="slab-flip-action" (click)="flipSlab()">Girar certificado</button>
+              </div>
+            }
             @if (selected.gradeHistory?.length) {
               <div class="grading-history"><strong>Evaluaciones anteriores</strong>
                 @for (entry of selected.gradeHistory; track $index) {
