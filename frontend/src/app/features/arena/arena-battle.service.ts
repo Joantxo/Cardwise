@@ -20,7 +20,6 @@ export interface ArenaMatch {
   playerWins: number;
   enemyWins: number;
   playerHp: number;
-  playerHpByIndex: number[];
   enemyHp: number;
   log: string;
   focused: boolean;
@@ -96,7 +95,7 @@ export class ArenaBattleService {
     this.match = {
       phase: 'battle', team: [...team], opponents: [...opponents],
       playerActiveIndex: 0, round: 0, playerWins: 0, enemyWins: 0,
-      playerHp: this.rules.getHp(team[0]), playerHpByIndex: team.map(card => this.rules.getHp(card)), enemyHp: this.rules.getHp(opponents[0]),
+      playerHp: this.rules.getHp(team[0]), enemyHp: this.rules.getHp(opponents[0]),
       log: '¡Comienza el combate! Elige uno de los movimientos de tu Pokémon.',
       focused: false,
       turn: 0,
