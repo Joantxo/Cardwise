@@ -5,7 +5,7 @@ import { PackCatalogService } from '../packs/pack-catalog.service';
 import { TcgCardDetail, TcgCardSummary } from '../../core/models/card.model';
 import { TcgSetSummary } from '../packs/pack.model';
 
-type DiscoverSeries = { id: string; name: string; sets: TcgSetSummary[]; cover: string };
+type DiscoverSeries = { id: string; name: string; sets: TcgSetSummary[]; coverSet: TcgSetSummary | null };
 
 @Component({
   selector: 'cw-discover-page',
@@ -42,9 +42,9 @@ export class DiscoverPage implements OnInit, OnDestroy {
     const groups = new Map<string, DiscoverSeries>();
     for (const set of this.sets) {
       const id = set.serie?.id || set.serie?.name || 'other';
-      const group = groups.get(id) ?? { id, name: set.serie?.name || 'Otras colecciones', sets: [], cover: '' };
+      const group = groups.get(id) ?? { id, name: set.serie?.name || 'Otras colecciones', sets: [], coverSet: null };
       group.sets.push(set);
-      if (!group.cover) group.cover = set.logo || set.symbol || '';
+      if (!group.coverSet && (set.logo || set.symbol)) group.coverSet = set;
       groups.set(id, group);
     }
     return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, 'es'));
