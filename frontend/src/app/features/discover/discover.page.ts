@@ -11,12 +11,16 @@ import { TcgSetSummary } from '../packs/pack.model';
   templateUrl: './discover.page.html',
   styleUrl: './discover.page.css',
 })
+type DiscoverSeries = { id: string; name: string; sets: TcgSetSummary[]; cover: string };
+
 export class DiscoverPage implements OnInit {
   private readonly catalog = inject(PackCatalogService);
   private readonly collection = inject(PhysicalCollectionService);
   sets: TcgSetSummary[] = [];
   cards: TcgCardDetail[] = [];
   selectedSet: TcgSetSummary | null = null;
+  selectedSeriesId: string | null = null;
+  detailCard: TcgCardDetail | null = null;
   selectedCard: TcgCardDetail | null = null;
   selectedLanguage = 'Español';
   searchTerm = '';
@@ -28,6 +32,46 @@ export class DiscoverPage implements OnInit {
   private cardCursor = 0;
   loadingMoreCards = false;
   hasMoreCards = false;
+
+  get seriesGroups(): DiscoverSeries[] {
+    const groups = new Map<string, DiscoverSeries>();
+    for (const set of this.sets) {
+      const id = set.serie?.id || set.serie?.name || 'other';
+      const group = groups.get(id) ?? { id, name: set.serie?.name || 'Otras colecciones', sets: [], cover: '' };
+      group.sets.push(set);
+      if (!group.cover) group.cover = set.logo || set.symbol || '';
+      groups.set(id, group);
+    }
+    return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  }
+
+  get visibleSeries(): DiscoverSeries[] {
+    const query = this.searchTerm.trim().toLocaleLowerCase('es');
+    return query ? this.seriesGroups.filter(group => group.name.toLocaleLowerCase('es').includes(query)) : this.seriesGroups;
+  }
+
+  get seriesSets(): TcgSetSummary[] {
+    return this.visibleSets.filter(set => (set.serie?.id || set.serie?.name || 'other') === this.selectedSeriesId);
+  }
+
+  get selectedSeriesName(): string {
+    return this.seriesGroups.find(group => group.id === this.selectedSeriesId)?.name ?? 'Colección';
+  }
+
+  openSeries(id: string): void {
+    this.selectedSeriesId = id;
+    this.selectedSet = null;
+    this.searchTerm = '';
+    this.message = '';
+  }
+
+  backToSeries(): void {
+    this.selectedSeriesId = null;
+    this.selectedSet = null;
+    this.cards = [];
+    this.searchTerm = '';
+    this.message = '';
+  }
 
   get visibleSets(): TcgSetSummary[] {
     const query = this.searchTerm.trim().toLocaleLowerCase('es');
@@ -93,12 +137,25 @@ export class DiscoverPage implements OnInit {
 
   backToSets(): void {
     this.selectedSet = null;
+    this.selectedSeriesId = null;
+    this.detailCard = null;
     this.selectedCard = null;
     this.cards = [];
     this.cardRefs = [];
     this.cardCursor = 0;
     this.hasMoreCards = false;
     this.message = '';
+  }
+
+  openCardDetail(card: TcgCardDetail): void {
+    this.detailCard = card;
+  }
+
+  addDetailCardToAlbum(): void {
+    if (!this.detailCard) return;
+    const card = this.detailCard;
+    this.detailCard = null;
+    this.addToAlbum(card);
   }
 
   addToAlbum(card: TcgCardDetail): void {
