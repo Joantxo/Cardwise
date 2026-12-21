@@ -8,6 +8,7 @@ export interface DigitalAlbumCard {
   setTotal?: number;
   number?: string;
   rarity?: string;
+  rarityTier?: string;
   grade?: string | number | null;
   gradeDate?: string | null;
   gradeCert?: string | null;
