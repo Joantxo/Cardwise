@@ -22,6 +22,9 @@ export class DigitalAlbumPage {
   page = 1;
   readonly pageSize = 12;
   message = '';
+  rewardOpen = false;
+  rewardTitle = '';
+  rewardMessage = '';
 
   constructor() { this.refresh(); }
 
@@ -282,6 +285,7 @@ export class DigitalAlbumPage {
     this.message = result.success
       ? `Venta completada: ${result.earned.toLocaleString('es-ES')} tickets.`
       : 'No se ha podido completar la venta de repetidas.';
+    if (result.success) this.showReward('¡Venta completada!', `Has conseguido ${result.earned.toLocaleString('es-ES')} tickets.`);
     this.refresh();
   }
 
@@ -289,6 +293,7 @@ export class DigitalAlbumPage {
     if (!window.confirm(`Vender «${card.name}» por ${this.album.getDuplicateSalePrice(card).toLocaleString('es-ES')} tickets? Conservarás al menos una copia.`)) return;
     const result = this.album.sellDuplicate(card.copyId);
     this.message = result.success ? `Copia vendida por ${result.earned.toLocaleString('es-ES')} tickets.` : result.reason === 'last-copy' ? 'No puedes vender la última copia de una carta.' : 'No se ha podido vender esta copia.';
+    if (result.success) this.showReward('¡Carta vendida!', `Has conseguido ${result.earned.toLocaleString('es-ES')} tickets.`);
     this.refresh();
   }
 
@@ -296,8 +301,17 @@ export class DigitalAlbumPage {
     if (!window.confirm(`Vender «${card.name}» con CARDWISE ${card.grade} por ${Number(card['gradedValue'] ?? 0).toLocaleString('es-ES')} tickets? Se eliminará su certificado.`)) return;
     const result = this.album.sellGradedCard(card.copyId);
     this.message = result.success ? `Carta gradeada vendida por ${result.earned.toLocaleString('es-ES')} tickets.` : 'No se ha podido vender la carta gradeada.';
+    if (result.success) this.showReward('¡Carta vendida!', `Has conseguido ${result.earned.toLocaleString('es-ES')} tickets.`);
     this.refresh();
   }
+
+  private showReward(title: string, message: string): void {
+    this.rewardTitle = title;
+    this.rewardMessage = message;
+    this.rewardOpen = true;
+  }
+
+  closeReward(): void { this.rewardOpen = false; }
 
   duplicatePrice(card: DigitalAlbumCard): number { return this.album.getDuplicateSalePrice(card); }
   gradedValueLabel(card: DigitalAlbumCard): string { return Number(card['gradedValue'] ?? 0).toLocaleString('es-ES'); }
