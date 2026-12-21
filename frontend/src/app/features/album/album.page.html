@@ -1,7 +1,7 @@
 <section class="feature-page">
   <span class="eyebrow">CARDWISE · COLECCIÓN</span>
   <h1>Álbum digital</h1>
-  <p class="lead">Datos leídos del inventario local de Cardwise, sin modificar ni reiniciar tu colección.</p>
+  <p class="lead">Tu inventario local, con progreso por expansión y gestión de copias repetidas.</p>
 
   <div class="album-overview">
     <article class="album-stat album-stat-main">
@@ -10,46 +10,37 @@
       <div class="progress-track"><i [style.width.%]="summary.completionPercentage"></i></div>
       <small>{{ summary.uniqueCards }} cartas únicas · {{ summary.setCount }} colecciones</small>
     </article>
-    <article class="album-stat">
-      <span>CARTAS EN INVENTARIO</span>
-      <strong>{{ summary.totalCopies }}</strong>
-      <small>Copias guardadas</small>
-    </article>
-    <article class="album-stat">
-      <span>REPETIDAS</span>
-      <strong>{{ summary.duplicates }}</strong>
-      <small>Copias adicionales</small>
-    </article>
-    <article class="album-stat">
-      <span>GRADEADAS</span>
-      <strong>{{ summary.graded }}</strong>
-      <small>Cartas certificadas</small>
-    </article>
+    <article class="album-stat"><span>CARTAS EN INVENTARIO</span><strong>{{ summary.totalCopies }}</strong><small>Copias guardadas</small></article>
+    <article class="album-stat"><span>REPETIDAS</span><strong>{{ summary.duplicates }}</strong><small>Copias adicionales</small></article>
+    <article class="album-stat"><span>GRADEADAS</span><strong>{{ summary.graded }}</strong><small>Cartas certificadas</small></article>
   </div>
-
-  <article class="migration-card">
-    <span class="status">MIGRACIÓN EN CURSO</span>
-    <h2>Inventario y colecciones separados</h2>
-    <p>La lectura y escritura del álbum ya están encapsuladas en un servicio que conserva la clave cw_digital_album. También se ha separado el cálculo de cartas únicas, repetidas, gradeadas y progreso por expansión.</p>
-  </article>
 
   @if (summary.sets.length > 0) {
     <section class="set-list">
       <h2>Progreso por colección</h2>
       @for (set of summary.sets; track set.id) {
         <article class="set-row">
-          <div class="set-copy">
-            <strong>{{ set.name }}</strong>
-            <small>{{ set.uniqueCards }}{{ set.total ? ' / ' + set.total : '' }} cartas</small>
-          </div>
-          <div class="set-progress">
-            <div class="progress-track"><i [style.width.%]="set.percentage"></i></div>
-            <b>{{ set.percentage }}%</b>
-          </div>
+          <div class="set-copy"><strong>{{ set.name }}</strong><small>{{ set.uniqueCards }}{{ set.total ? ' / ' + set.total : '' }} cartas</small></div>
+          <div class="set-progress"><div class="progress-track"><i [style.width.%]="set.percentage"></i></div><b>{{ set.percentage }}%</b></div>
         </article>
       }
     </section>
   } @else {
     <p class="empty-state">Todavía no hay cartas ilustradas guardadas en el álbum local.</p>
+  }
+
+  @if (duplicates.length > 0) {
+    <section class="album-duplicates">
+      <div class="section-heading"><div><h2>Copias repetidas</h2><p>Siempre conservarás al menos una copia de cada carta.</p></div><strong>{{ duplicates.length }} disponibles</strong></div>
+      <div class="duplicate-list">
+        @for (card of duplicates; track card.copyId) {
+          <article class="duplicate-card">
+            @if (card.image) { <img [src]="card.image" [alt]="card.name" loading="lazy"> }
+            <div class="duplicate-info"><strong>{{ card.name }}</strong><small>{{ card.setName || 'Colección' }} · {{ card.rarity || 'Rareza desconocida' }}</small></div>
+            <button type="button" (click)="sellDuplicate(card.copyId)">Vender · {{ albumPrice(card) }} tickets</button>
+          </article>
+        }
+      </div>
+    </section>
   }
 </section>
