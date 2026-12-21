@@ -32,7 +32,7 @@ export class PackOpeningService {
           setName: set.name,
           setTotal: Number(set.cardCount?.official ?? set.cardCount?.total ?? 0),
           number: card.localId || ref.localId || '',
-          rarity: String((card as Record<string, unknown>).rarity ?? ''),
+          rarity: String((card as unknown as Record<string, unknown>)['rarity'] ?? ''),
         });
       } catch {
         // A missing card detail or image must not make an invalid pull enter the album.
