@@ -1,0 +1,21 @@
+<section class="feature-page">
+  <span class="eyebrow">CARDWISE · RECOMPENSA DIARIA</span>
+  <h1>Ruleta CARDWISE</h1>
+  <p class="lead">Una tirada al día. Consigue tickets o un sobre especial para tu colección.</p>
+  <div class="wheel-balance"><span>🎟 {{ tickets.toLocaleString('es-ES') }} tickets</span><span>🎁 {{ credits }} sobres especiales</span></div>
+  <div class="wheel-stage">
+    <span class="wheel-pointer">▼</span>
+    <div class="wheel-disc" [style.transform]="'rotate(' + rotation + 'deg')">
+      @for (prize of prizes; track prize.label; let i = $index) {
+        <span class="wheel-label" [style.transform]="'rotate(' + (i * 60 + 30) + 'deg) translateY(-112px) rotate(-' + (i * 60 + 30) + 'deg)'">{{ prize.label }}</span>
+      }
+    </div>
+    <div class="wheel-hub">CW</div>
+  </div>
+  <button type="button" class="spin-action" [disabled]="spinning || used" (click)="spin()">
+    {{ spinning ? 'Girando…' : used ? 'Vuelve mañana' : 'Girar ruleta' }}
+  </button>
+  @if (result) { <div class="wheel-result" role="status"><strong>✦ Premio conseguido</strong><p>{{ result }}</p></div> }
+  @if (error) { <p class="wheel-error" role="alert">{{ error }}</p> }
+  <p class="wheel-footnote">Premios y probabilidades: 2 tickets (24%), 10 (22%), 50 (18%), 250 (14%), 1.000 (10%) y sobre especial (2%).</p>
+</section>
