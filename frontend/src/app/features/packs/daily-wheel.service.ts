@@ -27,28 +27,39 @@ export class DailyWheelService {
     return !this.economy.getDailyPackQuota().wheelUsed;
   }
 
-  getPackCredits(): number {
-    return Math.max(0, Number(this.storage.get<unknown>('cw_wheel_pack_credits', 0)) || 0);
+  getPrizes(): readonly WheelPrize[] {
+    return PRIZES;
   }
 
-  spin(random = Math.random()): WheelPrize | null {
+  draw(random = Math.random()): { prize: WheelPrize; index: number } | null {
     if (!this.canSpin()) return null;
     const total = PRIZES.reduce((sum, prize) => sum + prize.weight, 0);
     let roll = Math.max(0, Math.min(0.999999, random)) * total;
-    let selected = PRIZES[PRIZES.length - 1];
-    for (const prize of PRIZES) {
-      roll -= prize.weight;
-      if (roll < 0) { selected = prize; break; }
+    for (let index = 0; index < PRIZES.length; index++) {
+      roll -= PRIZES[index].weight;
+      if (roll < 0) return { prize: PRIZES[index], index };
     }
-    if (!this.economy.registerDailyWheelUse()) return null;
-    if (selected.tickets) this.economy.addTickets(selected.tickets);
-    if (selected.packs) this.storage.set('cw_wheel_pack_credits', this.getPackCredits() + selected.packs);
-    return selected;
+    return { prize: PRIZES[PRIZES.length - 1], index: PRIZES.length - 1 };
+  }
+
+  claim(prize: WheelPrize): boolean {
+    if (!this.canSpin() || !this.economy.registerDailyWheelUse()) return false;
+    if (prize.tickets && !this.economy.addTickets(prize.tickets)) return false;
+    if (prize.packs && !this.storage.set('cw_wheel_pack_credits', this.getPackCredits() + prize.packs)) return false;
+    return true;
+  }
+
+  getPackCredits(): number {
+    return Math.max(0, Number(this.storage.get<unknown>('cw_wheel_pack_credits', 0)) || 0);
   }
 
   consumePackCredit(): boolean {
     const credits = this.getPackCredits();
     if (credits <= 0) return false;
     return this.storage.set('cw_wheel_pack_credits', credits - 1);
+  }
+
+  restorePackCredit(): boolean {
+    return this.storage.set('cw_wheel_pack_credits', this.getPackCredits() + 1);
   }
 }
