@@ -65,6 +65,30 @@ export class DiscoverPage implements OnInit, OnDestroy {
     return this.seriesGroups.find(group => group.id === this.selectedSeriesId)?.name ?? 'Colección';
   }
 
+  setArtworkCandidates(set: TcgSetSummary): string[] {
+    const candidates: string[] = [];
+    for (const value of [set.logo, set.symbol]) {
+      if (!value) continue;
+      const match = value.match(/\\.(png|webp|jpe?g)(?=([?#]|$))/i);
+      if (!match) candidates.push(...['.png', '.webp', '.jpg'].map(ext => value + ext));
+      else {
+        const base = value.slice(0, match.index);
+        const tail = value.slice(match.index! + match[0].length);
+        candidates.push(value, ...['.png', '.webp', '.jpg'].filter(ext => ext !== match[0].toLowerCase()).map(ext => base + ext + tail));
+      }
+    }
+    return [...new Set(candidates)];
+  }
+
+  fallbackSetArtwork(event: Event, set: TcgSetSummary): void {
+    const image = event.target as HTMLImageElement | null;
+    if (!image) return;
+    const candidates = this.setArtworkCandidates(set);
+    const next = Number(image.dataset['try'] ?? 0) + 1;
+    if (candidates[next]) { image.dataset['try'] = String(next); image.src = candidates[next]; }
+    else image.remove();
+  }
+
   openSeries(id: string): void {
     this.selectedSeriesId = id;
     this.selectedSet = null;
