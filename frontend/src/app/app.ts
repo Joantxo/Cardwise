@@ -3,6 +3,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { WalletBalanceComponent } from './core/components/wallet-balance/wallet-balance.component';
 import { CurrencyRateService } from './core/services/currency-rate.service';
 import { PackRevealStateService } from './core/services/pack-reveal-state.service';
+import { RewardPopup, RewardPopupService } from './core/services/reward-popup.service';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -16,15 +17,24 @@ export class AppComponent implements OnInit, OnDestroy {
   private readonly currency = inject(CurrencyRateService);
   private readonly revealState = inject(PackRevealStateService);
   private revealSubscription: Subscription | null = null;
+  private rewardSubscription: Subscription | null = null;
+  private readonly rewards = inject(RewardPopupService);
+  rewardPopup: RewardPopup | null = null;
   isNavigationLocked = false;
 
   ngOnInit(): void {
     void this.currency.refreshIfStale();
     this.revealSubscription = this.revealState.locked$.subscribe(locked => this.isNavigationLocked = locked);
+    this.rewardSubscription = this.rewards.popup$.subscribe(popup => this.rewardPopup = popup);
   }
 
   ngOnDestroy(): void {
     this.revealSubscription?.unsubscribe();
+    this.rewardSubscription?.unsubscribe();
+  }
+
+  closeRewardPopup(): void {
+    this.rewards.close();
   }
 
   readonly navigation = [
