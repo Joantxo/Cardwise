@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { DigitalAlbumCard } from '../album/digital-album.model';
+import { TcgCardDetail } from '../../core/models/card.model';
 import { PackCatalogService } from './pack-catalog.service';
 import { TcgSetSummary } from './pack.model';
 
