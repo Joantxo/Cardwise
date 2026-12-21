@@ -81,7 +81,7 @@
     <div class="discover-set-grid">
       @for (set of seriesSets; track set.id) {
         <button type="button" class="discover-set-card" (click)="openSet(set)">
-          @if (set.logo || set.symbol) { <img class="discover-set-art" [src]="set.logo || set.symbol" [alt]="set.name" loading="lazy"> }
+          @if (setArtworkCandidates(set).length) { <img class="discover-set-art" [src]="setArtworkCandidates(set)[0]" (error)="fallbackSetArtwork($event, set)" [alt]="set.name" loading="lazy"> }
           <strong>{{ set.name }}</strong>
           <small>{{ set.cardCount?.official ?? set.cardCount?.total ?? '—' }} cartas · {{ set.releaseDate || 'Fecha desconocida' }}</small>
         </button>
