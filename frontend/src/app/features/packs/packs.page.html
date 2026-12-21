@@ -65,7 +65,7 @@
   }
 
   <div class="pack-catalog-controls">
-    <label class="catalog-search"><span>BUSCAR EXPANSIÓN</span><input type="search" placeholder="Nombre de colección o serie…" [value]="searchTerm" (input)="updateSearch($event)"><button type="button" class="pack-clear-search" [hidden]="!searchTerm" (click)="clearSearch()">Limpiar</button></label>
+    <div class="pack-search-control"><label class="catalog-search"><span>BUSCAR EXPANSIÓN</span><input type="search" placeholder="Nombre de colección o serie…" [value]="searchTerm" (input)="updateSearch($event)"></label><button type="button" class="pack-clear-search" [hidden]="!searchTerm" (click)="clearSearch()">Limpiar</button></div>
     <label class="pack-filter"><span>EXPANSIÓN</span><select [value]="selectedSetId" (change)="updateSetFilter($event)"><option value="all">Todas las expansiones</option>@for (set of sets; track set.id) { <option [value]="set.id">{{ set.name }}</option> }</select></label>
     <label class="pack-filter"><span>ORDENAR</span><select [value]="sortMode" (change)="updateSort($event)"><option value="popular">Más populares</option><option value="newest">Más recientes</option><option value="oldest">Más antiguas</option><option value="name">Nombre A–Z</option></select></label>
   </div>
