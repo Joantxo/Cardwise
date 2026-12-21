@@ -64,7 +64,18 @@ export class PackCatalogService {
   }
 
   getSet(setId: string): Observable<TcgSetDetail> {
-    return this.request<TcgSetDetail>(`/sets/${encodeURIComponent(setId)}`);
+    const path = `/sets/${encodeURIComponent(setId)}`;
+    return this.request<TcgSetDetail>(path).pipe(
+      // Spanish set metadata can exist while its card references are incomplete.
+      // Retry the same set in English before treating the expansion as empty.
+      switchMap(detail => detail?.cards?.length
+        ? of(detail)
+        : this.http.get<TcgSetDetail>(this.fallbackUrl + path).pipe(
+            timeout(12_000),
+            map(fallback => fallback?.cards?.length ? fallback : detail),
+            catchError(() => of(detail)),
+          )),
+    );
   }
 
   searchCards(name: string, limit = 100): Observable<TcgCardSummary[]> {
