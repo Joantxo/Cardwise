@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { DigitalAlbumService } from '../album/digital-album.service';
+import { CardwiseStorageService } from '../../core/services/cardwise-storage.service';
 import { DigitalAlbumCard } from '../album/digital-album.model';
 import { ArenaBattleService, ArenaMatch, ArenaSettlement } from './arena-battle.service';
 import { ArenaCard } from './arena.model';
@@ -14,12 +15,13 @@ import { ArenaRulesService } from './arena-rules.service';
 })
 export class ArenaPage {
   private readonly album = inject(DigitalAlbumService);
+  private readonly storage = inject(CardwiseStorageService);
   private readonly battle = inject(ArenaBattleService);
   private readonly opponents = inject(ArenaOpponentService);
   readonly rules = inject(ArenaRulesService);
 
   availableCards: ArenaCard[] = [];
-  selectedIds: string[] = [];
+  selectedIds: string[] = this.storage.get<string[]>('cw_arena_team', []);
   match: ArenaMatch | null = null;
   settlement: ArenaSettlement | null = null;
   loading = false;
@@ -71,6 +73,7 @@ export class ArenaPage {
       .map(card => card as DigitalAlbumCard & ArenaCard)
       .filter(card => this.rules.isPokemon(card));
     this.selectedIds = this.selectedIds.filter(id => this.availableCards.some(card => card.copyId === id));
+    this.storage.set('cw_arena_team', this.selectedIds);
   }
 
   toggleCard(card: ArenaCard): void {
@@ -78,6 +81,7 @@ export class ArenaPage {
       this.selectedIds = this.selectedIds.filter(id => id !== card.copyId);
     } else if (this.selectedIds.length < 3 && card.copyId) {
       this.selectedIds = [...this.selectedIds, card.copyId];
+    this.storage.set('cw_arena_team', this.selectedIds);
     }
   }
 
