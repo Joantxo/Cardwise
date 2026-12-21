@@ -135,12 +135,6 @@ export class ArenaPage {
     }
   }
 
-  switchPokemon(index: number): void {
-    if (!this.match || this.match.phase !== 'battle') return;
-    this.match = this.battle.switchPokemon(index);
-    this.finishTurnIfNeeded();
-  }
-
   tactic(action: 'guard' | 'focus'): void {
     if (!this.match || this.match.phase !== 'battle') return;
     const updated = this.battle.performTactic(action);
