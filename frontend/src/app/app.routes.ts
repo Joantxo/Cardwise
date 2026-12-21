@@ -1,7 +1,11 @@
 import { Routes } from '@angular/router';
+
 export const routes: Routes = [
-{path:'grading',loadComponent:()=>import('./features/grading/grading.page').then(m=>m.GradingPage)},
-{path:'album',loadComponent:()=>import('./features/album/album.page').then(m=>m.AlbumPage)},
-{path:'arena',loadComponent:()=>import('./features/arena/arena.page').then(m=>m.ArenaPage)},
-{path:'packs',loadComponent:()=>import('./features/packs/packs.page').then(m=>m.PacksPage)},
-{path:'',pathMatch:'full',redirectTo:'grading'},{path:'**',redirectTo:'grading'}];
+  { path: 'grading', loadComponent: () => import('./features/grading/grading.page').then(module => module.GradingPage) },
+  { path: 'album', loadComponent: () => import('./features/album/album.page').then(module => module.AlbumPage) },
+  { path: 'arena', loadComponent: () => import('./features/arena/arena.page').then(module => module.ArenaPage) },
+  { path: 'packs', loadComponent: () => import('./features/packs/packs.page').then(module => module.PacksPage) },
+  { path: 'wishlist', loadComponent: () => import('./features/wishlist/wishlist.page').then(module => module.WishlistPage) },
+  { path: '', pathMatch: 'full', redirectTo: 'packs' },
+  { path: '**', redirectTo: 'packs' },
+];
