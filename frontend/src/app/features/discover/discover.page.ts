@@ -371,7 +371,7 @@ export class DiscoverPage implements OnInit, OnDestroy {
 
   summaryImageUrl(value?: string): string {
     if (!value) return '';
-    return /\\.(png|jpe?g|webp)(?:[?#]|$)/i.test(value) ? value : value.replace(/\\/$/, '') + '/low.png';
+    return /\.(png|jpe?g|webp)(?:[?#]|$)/i.test(value) ? value : value.replace(/\/$/, '') + '/low.png';
   }
 
   imageUrl(card: TcgCardDetail): string {
