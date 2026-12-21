@@ -20,5 +20,6 @@ export class AppComponent {
     { label: 'Arena', path: '/arena', icon: '⚔' },
     { label: 'Tienda', path: '/store', icon: '◈' },
     { label: 'Wishboard', path: '/wishlist', icon: '♡' },
+    { label: 'Topps', path: '/topps', icon: '▣' },
   ];
 }
