@@ -18,7 +18,7 @@ export class PackOpeningService {
     // Those resources can be temporarily unavailable even when TCGdex has valid sets.
     // Actual card availability is checked when a pack is opened; failed openings are refunded.
     const available = sets
-      .filter(set => Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5)
+      .filter(set => Math.max(Number(set.cardCount?.official ?? 0), Number(set.cardCount?.total ?? 0)) >= 5)
       .sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
 
     for (let index = 0; index < available.length; index += 1) {
@@ -137,7 +137,7 @@ export class PackOpeningService {
 
   async openRandom(sets: TcgSetSummary[]): Promise<DigitalAlbumCard[]> {
     const candidates = this.shuffle(sets.filter(set =>
-      Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5,
+      Math.max(Number(set.cardCount?.official ?? 0), Number(set.cardCount?.total ?? 0)) >= 5,
     )).slice(0, 12);
     for (const set of candidates) {
       try {
