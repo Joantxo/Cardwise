@@ -17,6 +17,8 @@ export class DiscoverPage implements OnInit {
   sets: TcgSetSummary[] = [];
   cards: TcgCardDetail[] = [];
   selectedSet: TcgSetSummary | null = null;
+  selectedCard: TcgCardDetail | null = null;
+  selectedLanguage = 'Español';
   searchTerm = '';
   cardSearchTerm = '';
   loading = true;
@@ -54,6 +56,7 @@ export class DiscoverPage implements OnInit {
 
   async openSet(set: TcgSetSummary): Promise<void> {
     this.selectedSet = set;
+    this.selectedCard = null;
     this.cardSearchTerm = '';
     this.cards = [];
     this.loadingCards = true;
@@ -88,6 +91,7 @@ export class DiscoverPage implements OnInit {
 
   backToSets(): void {
     this.selectedSet = null;
+    this.selectedCard = null;
     this.cards = [];
     this.cardRefs = [];
     this.hasMoreCards = false;
@@ -95,14 +99,34 @@ export class DiscoverPage implements OnInit {
   }
 
   addToAlbum(card: TcgCardDetail): void {
-    if (!this.selectedSet || !card.id || this.addedIds.has(card.id)) return;
-    const added = this.collection.addFromCatalog(card, this.selectedSet);
+    if (this.addedIds.has(card.id)) return;
+    this.selectedCard = card;
+    this.selectedLanguage = 'Español';
+    this.message = '';
+  }
+
+  confirmAddToAlbum(): void {
+    if (!this.selectedCard || !this.selectedSet) return;
+    const raw = this.selectedCard as unknown as Record<string, unknown>;
+    const added = this.collection.addFromCatalog({
+      id: this.selectedCard.id,
+      name: this.selectedCard.name,
+      localId: this.selectedCard.localId,
+      image: this.selectedCard.image,
+      category: this.selectedCard.category,
+      rarity: String(raw['rarity'] ?? ''),
+    }, this.selectedSet, this.selectedLanguage);
     if (added) {
-      this.addedIds.add(card.id);
-      this.message = `${card.name} añadida a Mi álbum.`;
+      this.addedIds.add(this.selectedCard.id);
+      this.message = `${this.selectedCard.name} añadida a Mi álbum en ${this.selectedLanguage}.`;
+      this.selectedCard = null;
     } else {
       this.message = 'No se ha podido añadir la carta a tu colección.';
     }
+  }
+
+  cancelAddToAlbum(): void {
+    this.selectedCard = null;
   }
 
   imageUrl(card: TcgCardDetail): string {
