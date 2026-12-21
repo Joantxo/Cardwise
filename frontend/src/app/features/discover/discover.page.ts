@@ -106,6 +106,10 @@ export class DiscoverPage implements OnInit, OnDestroy {
 
   onSearchInput(value: string): void {
     this.searchTerm = value;
+    this.searchMode = false;
+    this.selectedSeriesId = null;
+    this.selectedSet = null;
+    this.detailCard = null;
     this.suggestions = [];
     if (this.suggestionTimer !== null) clearTimeout(this.suggestionTimer);
     const query = value.trim();
@@ -124,6 +128,9 @@ export class DiscoverPage implements OnInit, OnDestroy {
 
   async selectSuggestion(card: TcgCardSummary): Promise<void> {
     this.suggestions = [];
+    this.searchMode = false;
+    this.selectedSet = null;
+    this.selectedSeriesId = null;
     try {
       this.detailCard = await firstValueFrom(this.catalog.getCard(card.id));
       this.searchTerm = card.name;
@@ -360,6 +367,11 @@ export class DiscoverPage implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     if (this.suggestionTimer !== null) clearTimeout(this.suggestionTimer);
+  }
+
+  summaryImageUrl(value?: string): string {
+    if (!value) return '';
+    return /\\.(png|jpe?g|webp)(?:[?#]|$)/i.test(value) ? value : value.replace(/\\/$/, '') + '/low.png';
   }
 
   imageUrl(card: TcgCardDetail): string {
