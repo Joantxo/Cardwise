@@ -1,36 +1,38 @@
-# Cardwise Angular migration
+# Cardwise Angular application
 
-This folder is the new Angular + TypeScript application. The existing production site remains at the repository root while features are migrated and validated.
+Nueva aplicación modular de CARDWISE. La versión legacy de producción continúa en `/index.html` de la rama `main` hasta que se apruebe y complete el cambio reversible.
 
 ## Stack
-- Angular 22.3.2 (standalone components and lazy routes)
-- TypeScript strict mode
-- Angular HttpClient for external APIs
-- GitHub Pages-compatible hash routing and base href
+- Angular 22 standalone components y lazy routes.
+- TypeScript strict mode.
+- Angular HttpClient y RxJS para APIs.
+- Hash routing compatible con GitHub Pages.
 
-## Local development
+## Desarrollo
 ```bash
 cd frontend
 npm install
 npm start
 ```
 
-## Build
+## Validación
 ```bash
-npm run build
 npm run typecheck
+npm run build
 ```
 
-## Migration rules
-1. Keep the root legacy site as the production fallback until feature parity is verified.
-2. Migrate one feature at a time; do not duplicate or reset user data.
-3. Preserve existing localStorage keys and data formats until a deliberate, tested migration exists.
-4. Move domain rules into typed services; components own presentation and user interaction.
-5. Add regression tests for the feature before switching production routing.
-6. Only switch GitHub Pages to the Angular build after all core flows pass.
+El workflow de GitHub Actions ejecuta ambos pasos. Un build correcto no demuestra por sí solo que APIs externas, persistencia legacy o comportamiento visual estén validados.
 
-## Initial boundaries
-- `core/services`: shared infrastructure (storage and TCGdex API).
-- `core/models`: typed domain contracts.
-- `features/grading`, `album`, `arena`, `packs`: isolated feature entry points.
-- `app.routes.ts`: lazy-loaded feature navigation.
+## Estructura
+- `src/app/core`: almacenamiento, economía, modelos y componentes compartidos.
+- `src/app/features`: sobres, álbumes, grading, explorar, escáner, Topps, Arena, tienda y Wishboard.
+- `src/app/app.routes.ts`: rutas lazy.
+- `MIGRATION_HANDOFF.md`: cobertura, claves de persistencia, límites y procedimiento de cambio a producción.
+
+## Reglas de migración
+1. Mantener `main` y el `index.html` actual intactos hasta aprobación explícita.
+2. Conservar las claves y formatos `cw_*` existentes.
+3. No reiniciar almacenamiento ni sustituir datos del usuario.
+4. Mantener reglas de dominio y persistencia en servicios; las páginas gestionan presentación e interacción.
+5. Validar funcionalidad, APIs y responsive antes de cambiar GitHub Pages.
+6. Crear el backup exacto del `index.html` solo después de recibir aprobación.
