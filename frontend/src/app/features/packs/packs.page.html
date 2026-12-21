@@ -37,9 +37,16 @@
 
   @if (openedCards.length) {
     <section class="pack-reveal">
-      @if (!revealComplete) {
+      @if (packTearPending) {
+        <div class="pack-tear-stage">
+          <span class="card-label">SOBRE PREPARADO</span>
+          <div class="tear-pack-visual"><span>✦</span><strong>CARDWISE</strong><small>5 CARTAS · TCG</small><i>⇣</i></div>
+          <h2>¡Tu sobre está listo!</h2><p>Ábrelo para descubrir las cartas que contiene.</p>
+          <button type="button" class="reveal-next" (click)="tearPack()">Abrir sobre</button>
+        </div>
+      } @else if (!revealComplete) {
         <div class="reveal-header"><div><span class="card-label">REVELACIÓN DE CARTAS</span><h2>Carta {{ revealIndex + 1 }} de {{ openedCards.length }}</h2></div><button type="button" class="reveal-skip" (click)="revealAll()">Revelar todas</button></div>
-        <button type="button" class="reveal-card-stage" [class.flipped]="revealFlipped" (click)="flipRevealCard()" [attr.aria-label]="revealFlipped ? 'Carta revelada' : 'Girar carta para revelar'">
+        <button type="button" class="reveal-card-stage" [class.flipped]="revealFlipped" [class.rarity-ultra]="openedCards[revealIndex].rarityTier === 'ultra'" [class.rarity-legendary]="openedCards[revealIndex].rarityTier === 'legendary'" [class.rarity-mythic]="openedCards[revealIndex].rarityTier === 'mythic'" (click)="flipRevealCard()" [attr.aria-label]="revealFlipped ? 'Carta revelada' : 'Girar carta para revelar'">
           @if (revealFlipped) {
             @if (openedCards[revealIndex].image) { <img [src]="openedCards[revealIndex].image" [alt]="openedCards[revealIndex].name"> }
             <strong>{{ openedCards[revealIndex].name }}</strong><small>{{ openedCards[revealIndex].rarity || 'Carta Pokémon' }}</small>
