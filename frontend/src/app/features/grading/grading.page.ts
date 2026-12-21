@@ -8,6 +8,6 @@ import { GradingRulesService } from './grading-rules.service';
   styleUrl: './grading.page.css',
 })
 export class GradingPage {
-  private readonly gradingRules = inject(GradingRulesService);
+  readonly gradingRules = inject(GradingRulesService);
   readonly quota = this.gradingRules.getDailyQuota();
 }
