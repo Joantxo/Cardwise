@@ -114,7 +114,7 @@ export class ArenaPage {
     if (!this.match || this.match.phase !== 'battle') return;
     const updated = this.battle.performTactic(action);
     this.match = updated;
-    if (updated.phase === 'result') this.settlement = this.battle.settle();
+    this.finishTurnIfNeeded();
   }
 
   attack(index: number): void {
