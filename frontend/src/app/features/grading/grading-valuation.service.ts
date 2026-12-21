@@ -27,13 +27,13 @@ export class GradingValuationService {
     const raw = card as GradingCard & Record<string, unknown>;
     const language = String(raw['language'] ?? 'Español');
     const refs: unknown[][] = [
-      [raw['referencePrice'], raw['referenceCurrency'], raw['referenceLanguage'] ?? language],
-      [raw['marketPrice'], raw['marketCurrency'], raw['marketLanguage'] ?? language],
-      [raw['priceCharting'], raw['priceCurrency'], raw['priceLanguage'] ?? language],
+      [raw['referencePrice'], raw['referenceCurrency'], raw['referenceLanguage']],
+      [raw['marketPrice'], raw['marketCurrency'], raw['marketLanguage']],
+      [raw['priceCharting'], raw['priceCurrency'], raw['priceLanguage']],
     ];
     for (const [value, currency, priceLanguage] of refs) {
       const amount = Number(value);
-      if (priceLanguage !== language || !Number.isFinite(amount) || amount <= 0) continue;
+      if (String(priceLanguage ?? '') !== language || !Number.isFinite(amount) || amount <= 0) continue;
       const code = String(currency ?? 'EUR').toUpperCase();
       if (code === 'EUR') return amount;
       const savedRate = this.storage.get<{ rate?: number } | null>('cw_fx_usd_eur', null);
