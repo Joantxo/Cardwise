@@ -18,7 +18,6 @@ export class GradingPage implements OnDestroy {
   private readonly album = inject(DigitalAlbumService);
   private readonly economy = inject(DigitalEconomyService);
   private readonly rewards = inject(RewardPopupService);
-  private readonly rewards = inject(RewardPopupService);
   readonly valuation = inject(GradingValuationService);
 
   cards: GradingCard[] = [];
