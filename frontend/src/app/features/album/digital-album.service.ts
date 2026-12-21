@@ -59,7 +59,7 @@ export class DigitalAlbumService {
     const card = cards.find(item => item.copyId === copyId);
     if (!card) return { success: false, earned: 0, reason: 'not-found' };
     if (!card.grade) return { success: false, earned: 0, reason: 'not-found' };
-    const earned = Number(card.gradedValue) || 0;
+    const earned = Number(card['gradedValue']) || 0;
     if (earned <= 0) return { success: false, earned: 0, reason: 'storage-failed' };
     const updated = cards.filter(item => item.copyId !== copyId);
     if (!this.saveCards(updated)) return { success: false, earned: 0, reason: 'storage-failed' };
