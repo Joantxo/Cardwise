@@ -3,7 +3,7 @@
 **Rama:** `refactor/angular-foundation`  
 **Aplicación de producción actual:** `/index.html` en la raíz de `main`  
 **Nueva aplicación:** `/frontend`  
-**Estado:** arquitectura y páginas funcionales preparadas en rama separada; no desplegadas en producción.
+**Estado:** paridad de secciones y flujos legacy identificados completada en la rama Angular; no desplegada en producción. El último CI (TypeScript estricto, build de producción y verificación del artefacto Pages) ha pasado. La validación visual y de APIs externas queda separada de la migración de código.
 
 ## Seguridad y reversibilidad
 
