@@ -59,6 +59,7 @@ No renombrar, limpiar ni reinterpretar estas claves sin comparar el formato lega
 
 - **TCGdex:** `https://api.tcgdex.net/v2/es`. La carga de catálogo, cartas e imágenes depende de disponibilidad externa.
 - **PokéInvest:** `https://www.pokeinvest.io/api/identify`. La llamada se hace desde el navegador y puede fallar por CORS, autenticación, permisos, límites o cambios de API.
+- **Cambio USD/EUR:** se actualiza al iniciar la app con Frankfurter y respaldo de ExchangeRate-API; conserva el último tipo de cambio guardado si los proveedores no responden.
 - **Cardboard Checklist:** `https://www.cardboardchecklist.com/api/mcp`. El catálogo Topps depende del endpoint MCP externo y de su contrato.
 - **Tienda:** solo demostración; los botones no realizan cobros.
 - **Precios y grading:** las valoraciones son referencias o simulaciones, no precios garantizados ni certificaciones PSA.
