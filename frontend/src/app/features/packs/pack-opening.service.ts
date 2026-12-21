@@ -44,10 +44,24 @@ export class PackOpeningService {
       }
       if (!artwork) { this.validationCache.set(set.id, false); return false; }
       try {
-        await this.openSet(set);
-        this.artworkCache.set(set.id, artwork);
-        this.validationCache.set(set.id, true);
-        return true;
+        const detail = await firstValueFrom(this.catalog.getSet(set.id));
+        const refs = (detail.cards ?? []).slice(0, 20);
+        if (refs.length < 2) {
+          this.validationCache.set(set.id, false);
+          return false;
+        }
+        const checks = await Promise.all(refs.map(async ref => {
+          let image = ref.image;
+          if (!image && ref.id) {
+            try { image = (await firstValueFrom(this.catalog.getCard(ref.id))).image; }
+            catch { return false; }
+          }
+          return Boolean(image && await this.findWorkingImage(image));
+        }));
+        const valid = checks.filter(Boolean).length >= 5;
+        this.validationCache.set(set.id, valid);
+        if (valid) this.artworkCache.set(set.id, artwork);
+        return valid;
       } catch {
         this.validationCache.set(set.id, false);
         return false;
