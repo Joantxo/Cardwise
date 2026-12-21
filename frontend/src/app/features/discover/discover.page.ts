@@ -268,6 +268,11 @@ export class DiscoverPage implements OnInit {
     } catch { return price.value.toFixed(2) + ' ' + price.currency + ' · ' + price.source; }
   }
 
+  rarityLabel(card: TcgCardDetail): string {
+    const rarity = (card as unknown as Record<string, unknown>)['rarity'];
+    return String(rarity ?? 'No indicada');
+  }
+
   cardPrice(card: TcgCardDetail): string {
     const price = this.priceData(card);
     if (!price) return 'Precio no disponible';
