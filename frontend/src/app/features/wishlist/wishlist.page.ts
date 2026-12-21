@@ -1,12 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { WishlistService } from './wishlist.service';
 import { WishlistItem } from './wishlist.model';
 
 @Component({
   selector: 'cw-wishlist-page',
   standalone: true,
-  imports: [FormsModule],
   templateUrl: './wishlist.page.html',
   styleUrl: './wishlist.page.css',
 })
