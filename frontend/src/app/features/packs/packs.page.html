@@ -31,7 +31,20 @@
         <button type="button" class="primary-action" [disabled]="wheelSpinning || !wheelAvailable" (click)="spinWheel()">{{ wheelSpinning ? 'Girando…' : wheelAvailable ? 'Girar ruleta' : 'Vuelve mañana' }}</button>
         <p class="wheel-result-angular" role="status">{{ wheelMessage }}</p>
         @if (wheelPrize) { <div class="wheel-prize-angular"><strong>¡Premio conseguido!</strong><span>{{ wheelPrize.label }}</span><small>{{ wheelPrize.packs ? 'Se ha añadido un sobre especial a tus premios.' : 'Los tickets ya están en tu saldo.' }}</small></div> }
+        @if (pendingPurchase) {
+    <div class="pack-payment-overlay" role="dialog" aria-modal="true" aria-label="Confirmar compra de sobre">
+      <section class="pack-payment-panel">
+        <button type="button" class="pack-payment-close" (click)="cancelPaidPack()" aria-label="Cancelar">×</button>
+        <span class="eyebrow">CARDWISE · CONFIRMAR APERTURA</span>
+        <h2>¿Abrir este sobre?</h2>
+        <p>{{ pendingPurchase.set.name }}</p>
+        <div class="pack-payment-cost"><span>Coste del sobre</span><strong>{{ (pendingPurchase.currency === 'coins' ? packPrice(pendingPurchase.set) + ' monedas' : packTicketPrice(pendingPurchase.set) + ' tickets') }}</strong></div>
+        <p class="pack-payment-note">El importe se descontará al confirmar. Si no se puede abrir el sobre, se devolverá automáticamente.</p>
+        <div class="pack-payment-actions"><button type="button" (click)="cancelPaidPack()">Cancelar</button><button type="button" class="primary-action" [disabled]="openingPack" (click)="confirmPaidPack()">Confirmar y abrir</button></div>
       </section>
+    </div>
+  }
+</section>
     </div>
   }
 
