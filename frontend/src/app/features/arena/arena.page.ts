@@ -113,18 +113,6 @@ export class ArenaPage {
     this.finishTurnIfNeeded();
   }
 
-  guard(): void {
-    if (!this.match || this.match.phase !== 'battle') return;
-    this.match = this.battle.guard();
-    this.finishTurnIfNeeded();
-  }
-
-  focus(): void {
-    if (!this.match || this.match.phase !== 'battle') return;
-    this.match = this.battle.focus();
-    this.finishTurnIfNeeded();
-  }
-
   private finishTurnIfNeeded(): void {
     if (this.match?.phase === 'result') this.settlement = this.battle.settle();
   }
