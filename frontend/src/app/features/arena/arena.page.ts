@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { DigitalAlbumService } from '../album/digital-album.service';
 import { CardwiseStorageService } from '../../core/services/cardwise-storage.service';
 import { DigitalAlbumCard } from '../album/digital-album.model';
@@ -6,6 +7,8 @@ import { ArenaBattleService, ArenaMatch, ArenaSettlement } from './arena-battle.
 import { ArenaCard } from './arena.model';
 import { ArenaOpponentService } from './arena-opponent.service';
 import { ArenaRulesService } from './arena-rules.service';
+import { ArenaRewardService } from './arena-reward.service';
+import { PackCatalogService } from '../packs/pack-catalog.service';
 
 @Component({
   selector: 'cw-arena-page',
@@ -18,6 +21,8 @@ export class ArenaPage {
   private readonly storage = inject(CardwiseStorageService);
   private readonly battle = inject(ArenaBattleService);
   private readonly opponents = inject(ArenaOpponentService);
+  private readonly catalog = inject(PackCatalogService);
+  private readonly reward = inject(ArenaRewardService);
   readonly rules = inject(ArenaRulesService);
 
   availableCards: ArenaCard[] = [];
@@ -26,6 +31,8 @@ export class ArenaPage {
   settlement: ArenaSettlement | null = null;
   loading = false;
   message = '';
+  rewardSetName = '';
+  private rewardAssignmentStarted = false;
 
   constructor() {
     this.refresh();
@@ -90,6 +97,8 @@ export class ArenaPage {
     this.loading = true;
     this.message = '';
     this.settlement = null;
+    this.rewardSetName = '';
+    this.rewardAssignmentStarted = false;
     try {
       const leagueIndex = this.battle.getLeagueIndex();
       const rivalCards = await this.opponents.generate(leagueIndex);
@@ -115,13 +124,28 @@ export class ArenaPage {
   }
 
   private finishTurnIfNeeded(): void {
-    if (this.match?.phase === 'result') this.settlement = this.battle.settle();
+    if (this.match?.phase !== 'result') return;
+    this.settlement = this.battle.settle();
+    if (this.settlement.packReward && !this.rewardAssignmentStarted) void this.assignPromotionReward();
+  }
+
+  private async assignPromotionReward(): Promise<void> {
+    this.rewardAssignmentStarted = true;
+    try {
+      const sets = await firstValueFrom(this.catalog.getSets());
+      const chosen = this.reward.chooseSet(sets);
+      if (chosen && this.reward.savePendingSet(chosen)) this.rewardSetName = chosen.name;
+    } catch {
+      this.rewardSetName = '';
+    }
   }
 
   closeMatch(): void {
     this.battle.clear();
     this.match = null;
     this.settlement = null;
+    this.rewardSetName = '';
+    this.rewardAssignmentStarted = false;
     this.refresh();
   }
 }
