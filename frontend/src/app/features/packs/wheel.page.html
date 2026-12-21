@@ -1,0 +1,19 @@
+<section class="feature-page wheel-page">
+  <span class="eyebrow">CARDWISE · RECOMPENSA DIARIA</span>
+  <h1>Ruleta CARDWISE</h1>
+  <p class="lead">Una tirada al día. Consigue tickets o un sobre especial para tu colección.</p>
+  <div class="wheel-layout">
+    <div class="wheel-pointer">▼</div>
+    <div class="wheel-disc">
+      @for (prize of prizes; track prize.label; let i = $index) {
+        <span class="wheel-label" [style.--slot]="i">{{ prize.packs ? '🎁 SOBRE' : prize.label + ' 🎟' }}</span>
+      }
+    </div>
+    <button class="wheel-spin" type="button" [disabled]="!canSpin" (click)="spin()">
+      {{ spinning ? 'Girando…' : canSpin ? 'Girar ruleta' : 'Vuelve mañana' }}
+    </button>
+    @if (message) { <p class="wheel-message" role="status">{{ message }}</p> }
+    @if (completedPrize) { <article class="wheel-result"><span>✦ PREMIO CONSEGUIDO ✦</span><h2>{{ completedPrize.label }}</h2><p>{{ completedPrize.packs ? 'Un sobre especial está disponible en Sobres.' : 'Los tickets se han añadido a tu saldo.' }}</p></article> }
+    @if (credits > 0) { <p class="wheel-credits">Sobres especiales disponibles: <strong>{{ credits }}</strong></p> }
+  </div>
+</section>
