@@ -57,6 +57,13 @@ export class ArenaBattleService {
     return Math.max(0, Number(this.storage.get<unknown>('cw_arena_total_losses', 0)) || 0);
   }
 
+  getLeagueIndex(): number {
+    const wins = this.getTotalWins();
+    let index = 0;
+    for (let i = 0; i < LEAGUES.length; i++) if (wins >= LEAGUES[i].wins) index = i;
+    return index;
+  }
+
   getLeague(): ArenaLeague {
     const wins = this.getTotalWins();
     return [...LEAGUES].reverse().find(league => wins >= league.wins) ?? LEAGUES[0];
