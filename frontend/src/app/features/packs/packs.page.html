@@ -14,7 +14,7 @@
       </button>
     </article>
     @if (wheelPackCredits > 0) {
-      <article class="special-pack-panel"><div><span class="card-label">SOBRE ESPECIAL</span><h2>{{ wheelPackCredits }} sobre(s) especial(es)</h2><p>Tienes un sobre especial disponible para abrir.</p></div><button type="button" class="primary-action" [disabled]="openingPack || !sets.length" (click)="openSpecialPack()">Abrir sobre especial</button></article>
+      <article class="special-pack-panel"><div><span class="card-label">SOBRE ESPECIAL</span><h2>{{ wheelPackCredits }} sobre(s) especial(es)</h2><p>{{ freePacksRemaining > 0 ? 'Tienes un sobre especial disponible para abrir.' : 'Has alcanzado el límite diario. El sobre se conserva para mañana.' }}</p></div><button type="button" class="primary-action" [disabled]="openingPack || !sets.length || freePacksRemaining <= 0" (click)="openSpecialPack()">{{ freePacksRemaining > 0 ? 'Abrir sobre especial' : 'Disponible mañana' }}</button></article>
     }
   </div>
 
