@@ -24,6 +24,21 @@
         </button>
       }
     }
+    @if (selectedCard) {
+      <div class="discover-add-overlay" role="dialog" aria-modal="true" aria-label="Añadir carta a Mi álbum">
+        <section class="discover-add-panel">
+          <button type="button" class="discover-add-close" (click)="cancelAddToAlbum()" aria-label="Cancelar">×</button>
+          <span class="eyebrow">AÑADIR A MI ÁLBUM</span><h2>{{ selectedCard.name }}</h2>
+          <p>Indica el idioma del ejemplar que vas a guardar.</p>
+          <label>Idioma de la carta
+            <select [value]="selectedLanguage" (change)="selectedLanguage = $any($event.target).value">
+              <option value="Español">Español</option><option value="Inglés">Inglés</option><option value="Japonés">Japonés</option><option value="Chino">Chino</option><option value="Coreano">Coreano</option><option value="Otro">Otro / Sin confirmar</option>
+            </select>
+          </label>
+          <div class="discover-add-actions"><button type="button" (click)="cancelAddToAlbum()">Cancelar</button><button type="button" (click)="confirmAddToAlbum()">Guardar en Mi álbum</button></div>
+        </section>
+      </div>
+    }
   } @else if (loading) {
     <div class="catalog-state">Conectando con el catálogo Pokémon…</div>
   } @else {
