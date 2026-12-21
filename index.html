@@ -8279,22 +8279,59 @@ function renderDailyTicketChallenge(){
    }
   },action==='attack'?850:550);
   setTimeout(()=>{
-   if(arenaState.enemyHp<=0){arenaState.playerWins++;advanceArenaRound()}
-   else if(arenaState.playerHp<=0){arenaState.enemyWins++;advanceArenaRound()}
+   if(arenaState.enemyHp<=0){arenaState.playerWins++;advanceArenaRound('enemy')}
+   else if(arenaState.playerHp<=0){arenaState.enemyWins++;advanceArenaRound('player')}
    else{arenaState.enemyIntent=null;arenaState.busy=false;renderDailyTicketChallenge()}
   },action==='attack'?2250:1950);
  };
  root.querySelectorAll('[data-arena-move]').forEach(btn=>btn.onclick=()=>resolveArenaAction('attack',Number(btn.dataset.arenaMove)));
  root.querySelectorAll('[data-arena-action]').forEach(btn=>btn.onclick=()=>resolveArenaAction(btn.dataset.arenaAction));
- root.querySelector('#arenaSwitchPokemon')?.addEventListener('click',()=>{if(arenaState.busy||arenaState.phase!=='battle')return;const next=(Number(arenaState.playerActiveIndex||0)+1)%arenaState.team.length;if(next===arenaState.playerActiveIndex)return;const incoming=arenaState.team[next];if(!window.confirm('¿Quieres cambiar a '+(incoming.name||'este Pokémon')+'? Perderás los PS restantes del Pokémon que está luchando y el rival aprovechará el cambio para atacar.'))return;arenaState.busy=true;const button=root.querySelector('#arenaSwitchPokemon');if(button)button.disabled=true;arenaState.playerActiveIndex=next;arenaState.playerActiveCard=incoming;arenaState.playerHp=arenaCardHp(incoming);arenaState.enemyIntent=null;arenaState.focused=false;arenaState.turnLog.push({side:'player',icon:'🔄',label:'CAMBIO DE POKÉMON',text:'Entra '+(incoming.name||'tu Pokémon')+'.'});arenaState.busy=false;renderDailyTicketChallenge()});
+ root.querySelector('#arenaSwitchPokemon')?.addEventListener('click',()=>{if(arenaState.busy||arenaState.phase!=='battle')return;const next=Number(arenaState.playerActiveIndex||0)+1;if(next>=arenaState.team.length){toast('No tienes más Pokémon disponibles para cambiar.');return}const incoming=arenaState.team[next];if(!window.confirm('¿Quieres cambiar a '+(incoming.name||'este Pokémon')+'? El rival aprovechará el cambio para atacar una vez.'))return;arenaState.busy=true;const button=root.querySelector('#arenaSwitchPokemon');if(button)button.disabled=true;const outgoing=arenaState.playerActiveCard||arenaState.team[arenaState.playerActiveIndex];const enemy=arenaState.opponents[arenaState.round];const enemyMove=Array.isArray(arenaState.enemyIntent)?arenaState.enemyIntent:(arenaCardMoves(enemy)[0]||null);arenaState.playerActiveIndex=next;arenaState.playerActiveCard=incoming;arenaState.playerHp=arenaCardHp(incoming);arenaState.focused=false;arenaState.turnLog.push({side:'player',icon:'🔄',label:'CAMBIO DE POKÉMON',text:'Vuelve '+(outgoing?.name||'tu Pokémon')+'. Entra '+(incoming.name||'tu Pokémon')+'.'});if(enemyMove){const damage=Math.max(1,Math.round((Number(enemyMove[1])||0)*arenaTypeEffect(arenaTypeForCard(enemy),arenaTypeForCard(incoming))));arenaState.playerHp=Math.max(0,arenaState.playerHp-damage);arenaState.turnLog.push({side:'enemy',icon:arenaTypeIcon(arenaTypeForCard(enemy)),label:'EL RIVAL APROVECHA EL CAMBIO',text:(enemy.name||'El rival')+' usa '+enemyMove[0]+'. '+damage+' PS de daño.'});}arenaState.enemyIntent=null;if(arenaState.playerHp<=0){arenaState.turnLog.push({side:'enemy',icon:'💫',label:(incoming.name||'Tu Pokémon')+' queda debilitado',text:'El rival mantiene su Pokémon activo.'});advanceArenaRound('player');return;}arenaState.busy=false;renderDailyTicketChallenge()});
  root.querySelector('#arenaRetreat')?.addEventListener('click',async()=>{if(arenaState.busy)return;if(!await cardwiseConfirm('Abandonar combate','Perderás el progreso de este duelo y no recibirás recompensa por esta partida.','Abandonar'))return;arenaState={phase:'team',round:0,playerWins:0,enemyWins:0,playerHp:100,enemyHp:100,team:[],opponents:[],rival:'',difficulty:0};renderDailyTicketChallenge()});
 }
-function advanceArenaRound(){
- if(arenaState.playerWins>=2||arenaState.enemyWins>=2||arenaState.round>=2){arenaState.busy=false;arenaState.phase='result';renderDailyTicketChallenge();return}
- const playerWasDefeated=arenaState.playerHp<=0;
+function advanceArenaRound(defeatedSide){
+ arenaState.busy=true;
+ arenaState.enemyIntent=null;
+ arenaState.focused=false;
+ if(defeatedSide==='player'){
+  arenaState.enemyWins++;
+  const nextPlayer=Number(arenaState.playerActiveIndex||0)+1;
+  if(arenaState.enemyWins>=2||nextPlayer>=arenaState.team.length){arenaState.busy=false;arenaState.phase='result';renderDailyTicketChallenge();return;}
+  const incoming=arenaState.team[nextPlayer];
+  arenaState.playerActiveIndex=nextPlayer;
+  arenaState.playerActiveCard=incoming;
+  arenaState.playerHp=arenaCardHp(incoming);
+  const currentEnemy=arenaState.opponents[arenaState.round];
+  const available=arenaCardMoves(currentEnemy).filter(m=>Array.isArray(m)&&m.length>=2&&Number.isFinite(Number(m[1])));
+  arenaState.enemyIntent=available.slice().sort((a,b)=>Number(b[1])-Number(a[1]))[0]||available[0]||null;
+  arenaState.turnLog=[{side:'player',icon:'💫',label:'TU POKÉMON HA QUEDADO DEBILITADO',text:'Entra '+(incoming.name||'tu siguiente Pokémon')+'. El rival mantiene a '+(currentEnemy.name||'su Pokémon')+' en combate.'}];
+  arenaState.turn=0;
+  arenaState.busy=false;
+  renderDailyTicketChallenge();
+  return;
+ }
  arenaState.round++;
- if(playerWasDefeated){const nextIndex=Math.max(Number(arenaState.playerActiveIndex||0)+1,arenaState.round);if(nextIndex>=arenaState.team.length){arenaState.busy=false;arenaState.phase='result';renderDailyTicketChallenge();return}arenaState.playerActiveIndex=nextIndex;arenaState.playerActiveCard=arenaState.team[nextIndex];arenaState.playerHp=arenaCardHp(arenaState.playerActiveCard)}
- const enemy=arenaState.opponents[arenaState.round];arenaState.enemyHp=arenaCardHp(enemy);const incomingMoves=arenaCardMoves(enemy).filter(m=>Array.isArray(m)&&m.length>=2&&Number.isFinite(Number(m[1])));const incomingType=arenaTypeForCard(enemy),playerType=arenaTypeForCard(arenaState.playerActiveCard);const opening=incomingMoves.slice().sort((a,b)=>Number(b[1])-Number(a[1]))[0];arenaState.turnLog=[];arenaState.turn=0;arenaState.enemyIntent=opening||null;arenaState.focused=false;if(opening){const openingDamage=Math.max(1,Math.round(Number(opening[1])*arenaTypeEffect(incomingType,playerType)));arenaState.playerHp=Math.max(0,arenaState.playerHp-openingDamage);arenaState.turnLog.push({side:'enemy',icon:arenaTypeIcon(incomingType),label:'¡'+(enemy.name||'El rival')+' ataca primero!',text:'Entra al combate usando '+opening[0]+'. '+openingDamage+' PS de daño.'});}arenaState.busy=false;renderDailyTicketChallenge()
+ if(arenaState.playerWins>=2||arenaState.round>=arenaState.opponents.length){arenaState.busy=false;arenaState.phase='result';renderDailyTicketChallenge();return;}
+ const incomingEnemy=arenaState.opponents[arenaState.round];
+ arenaState.enemyHp=arenaCardHp(incomingEnemy);
+ const incomingMoves=arenaCardMoves(incomingEnemy).filter(m=>Array.isArray(m)&&m.length>=2&&Number.isFinite(Number(m[1])));
+ const incomingType=arenaTypeForCard(incomingEnemy),playerType=arenaTypeForCard(arenaState.playerActiveCard);
+ const opening=incomingMoves.slice().sort((a,b)=>Number(b[1])-Number(a[1]))[0]||null;
+ arenaState.turnLog=[];
+ arenaState.turn=0;
+ arenaState.enemyIntent=opening;
+ if(opening){
+  const openingDamage=Math.max(1,Math.round(Number(opening[1])*arenaTypeEffect(incomingType,playerType)));
+  arenaState.playerHp=Math.max(0,arenaState.playerHp-openingDamage);
+  arenaState.turnLog.push({side:'enemy',icon:arenaTypeIcon(incomingType),label:'¡'+(incomingEnemy.name||'El rival')+' ataca primero!',text:'Sale el nuevo Pokémon rival y usa '+opening[0]+'. '+openingDamage+' PS de daño.'});
+ }
+ if(arenaState.playerHp<=0){
+  arenaState.turnLog.push({side:'enemy',icon:'💫',label:(arenaState.playerActiveCard.name||'Tu Pokémon')+' queda debilitado',text:'El nuevo Pokémon rival mantiene su posición.'});
+  advanceArenaRound('player');
+  return;
+ }
+ arenaState.busy=false;
+ renderDailyTicketChallenge();
 }
 let packSetValidation=new Map(),packSetValidationReady=false,packValidationPromise=null;
 async function validatePackSet(set){
