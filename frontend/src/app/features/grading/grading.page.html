@@ -34,8 +34,15 @@
             <small>Intentos de grading: {{ selected.gradeAttempts || 1 }}</small>
             <div class="grading-card-actions">
               <button type="button" class="secondary-action" (click)="toggleSlab()">{{ slabVisible ? 'Ocultar certificado' : 'Ver certificado' }}</button>
-              <button type="button" class="sell-grade-action" (click)="sellSelected()">Vender por {{ (selected.gradedValue || 0).toLocaleString('es-ES') }} tickets</button>
+              <button type="button" class="sell-grade-action" (click)="sellConfirmation = true" [disabled]="sellConfirmation || scanning">Vender por {{ (selected.gradedValue || 0).toLocaleString('es-ES') }} tickets</button>
             </div>
+            @if (sellConfirmation) {
+              <div class="grading-sell-confirm" role="group" aria-label="Confirmar venta de carta">
+                <strong>¿Vender esta carta certificada?</strong>
+                <span>Se eliminarán la carta y su certificado del álbum. Recibirás {{ (selected.gradedValue || 0).toLocaleString('es-ES') }} tickets.</span>
+                <div><button type="button" class="secondary-action" (click)="cancelSell()">Cancelar</button><button type="button" class="sell-grade-action" (click)="sellSelected()">Confirmar venta</button></div>
+              </div>
+            }
             @if (slabVisible) {
               <div class="grade-slab-preview" [class.back]="slabBack">
                 @if (!slabBack) {
@@ -46,7 +53,11 @@
                   <div class="grade-slab-cert">CERTIFICADO {{ selected.gradeCert || 'CW-000000' }}</div>
                 } @else {
                   <div class="grade-slab-brand"><span class="grade-brand-mark">C</span><span>CARDWISE<small>CERTIFIED COLLECTIBLES</small></span></div>
-                  <div class="grade-slab-qr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="grade-slab-qr" role="img" aria-label="Código gráfico de certificación CARDWISE">
+                    @for (qrRow of qrRows; track $index) {
+                      @for (cell of qrRow.split(''); track $index) { <i [class.dark]="cell === '1'"></i> }
+                    }
+                  </div>
                   <strong>CERTIFICADO CARDWISE</strong>
                   <small>{{ selected.gradeCert || 'CW-000000' }}</small>
                   <small>Evaluación del {{ formatDate(selected.gradeDate) }}</small>
@@ -64,12 +75,22 @@
           }
         </div>
       </div>
+      @if (scanning) {
+        <div class="grading-scan" role="status" aria-live="polite">
+          <div class="grading-scan-visual">
+            @if (selected.image) { <img [src]="selected.image" [alt]="selected.name"> }
+            <span class="grading-scan-line"></span>
+          </div>
+          <strong>{{ ['ANALIZANDO CARTA · 01/04', 'COMPROBANDO SUPERFICIE · 02/04', 'VERIFICANDO CENTRADO · 03/04', 'SELLANDO EN SLAB · 04/04'][scanStage] }}</strong>
+          <div class="grading-scan-progress">@for (step of [1,2,3,4]; track step) { <i [class.done]="step <= scanStage + 1"></i> }</div>
+        </div>
+      }
       <div class="grading-cost-row"><span>Servicio de grading</span><strong>{{ cost.toLocaleString('es-ES') }} monedas</strong></div>
       <div class="grading-cost-row"><span>Pago alternativo</span><strong>{{ tickets.toLocaleString('es-ES') }} tickets</strong></div>
       <p class="grading-disclaimer">La nota es aleatoria y puede mejorar, mantenerse o bajar. CARDWISE grading es una simulación de juego, no una certificación oficial.</p>
       <div class="grading-payment-actions">
-        <button type="button" class="primary-action" (click)="grade('coins')">Pagar con monedas</button>
-        <button type="button" class="secondary-action" (click)="grade('tickets')">Pagar con tickets</button>
+        <button type="button" class="primary-action" (click)="grade('coins')" [disabled]="scanning">{{ scanning ? 'Inspeccionando…' : 'Pagar con monedas' }}</button>
+        <button type="button" class="secondary-action" (click)="grade('tickets')" [disabled]="scanning">{{ scanning ? 'Inspeccionando…' : 'Pagar con tickets' }}</button>
       </div>
     </article>
   } @else {
