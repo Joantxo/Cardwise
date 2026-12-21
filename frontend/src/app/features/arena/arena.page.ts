@@ -103,8 +103,9 @@ export class ArenaPage {
 
   tactic(action: 'guard' | 'focus'): void {
     if (!this.match || this.match.phase !== 'battle') return;
-    this.match = this.battle.performTactic(action);
-    if (this.match.phase === 'result') this.settlement = this.battle.settle();
+    const updated = this.battle.performTactic(action);
+    this.match = updated;
+    if (updated.phase === 'result') this.settlement = this.battle.settle();
   }
 
   attack(index: number): void {
