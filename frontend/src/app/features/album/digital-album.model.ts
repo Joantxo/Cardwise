@@ -11,6 +11,9 @@ export interface DigitalAlbumCard {
   grade?: string | number | null;
   gradeDate?: string | null;
   gradeCert?: string | null;
+  gradedValue?: number;
+  gradingCost?: number;
+  gradeAttempts?: number;
   [field: string]: unknown;
 }
 
