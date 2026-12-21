@@ -1,11 +1,12 @@
 import { Injectable, inject } from '@angular/core';
 import { CardwiseStorageService } from '../../core/services/cardwise-storage.service';
-import { PhysicalCollectionCard, PhysicalCollectionSummary } from './physical-collection.model';
+import { PhysicalCollectionCard, PhysicalCollectionSummary, PhysicalCollectionTransaction } from './physical-collection.model';
 
 @Injectable({ providedIn: 'root' })
 export class PhysicalCollectionService {
   private readonly storage = inject(CardwiseStorageService);
   private readonly key = 'cw_album';
+  private readonly transactionsKey = 'cw_transactions';
 
   getCards(): PhysicalCollectionCard[] {
     const value = this.storage.get<unknown>(this.key, []);
@@ -14,6 +15,43 @@ export class PhysicalCollectionService {
 
   saveCards(cards: PhysicalCollectionCard[]): boolean {
     return this.storage.set(this.key, cards);
+  }
+
+  getTransactions(cardId?: string): PhysicalCollectionTransaction[] {
+    const value = this.storage.get<unknown>(this.transactionsKey, []);
+    if (!Array.isArray(value)) return [];
+    const transactions = value as PhysicalCollectionTransaction[];
+    return cardId ? transactions.filter(item => item.cardId === cardId) : transactions;
+  }
+
+  recordTransaction(cardId: string, type: 'purchase' | 'sale', amount: number, quantity: number, date: string): boolean {
+    if (!Number.isFinite(amount) || amount <= 0 || !Number.isInteger(quantity) || quantity < 1 || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return false;
+    const cards = this.getCards();
+    const index = cards.findIndex(item => item.id === cardId);
+    if (index < 0) return false;
+    const card = cards[index];
+    const oldQuantity = Math.max(1, Number(card.quantity) || 1);
+    const oldUnitCost = Math.max(0, Number(card.purchasePrice) || 0);
+    if (type === 'sale' && quantity > oldQuantity) return false;
+    const transaction: PhysicalCollectionTransaction = {
+      id: `tx_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+      cardId, cardName: card.name, type, amount, quantity, date,
+      costBasis: type === 'sale' ? oldUnitCost * quantity : 0,
+    };
+    if (type === 'purchase') {
+      const nextQuantity = oldQuantity + quantity;
+      card.purchasePrice = ((oldUnitCost * oldQuantity + amount) / nextQuantity).toFixed(2);
+      card.quantity = nextQuantity;
+      card.purchaseDate = date;
+    } else {
+      card.quantity = oldQuantity - quantity;
+      if (card.quantity === 0) cards.splice(index, 1);
+    }
+    const previousTransactions = this.getTransactions();
+    if (!this.storage.set(this.transactionsKey, [transaction, ...previousTransactions])) return false;
+    if (this.saveCards(cards)) return true;
+    this.storage.set(this.transactionsKey, previousTransactions);
+    return false;
   }
 
   addFromCatalog(card: { id: string; name: string; localId?: string; image?: string; category?: string; rarity?: string; marketPrice?: number | string; marketCurrency?: string; marketSource?: string; marketUpdated?: string }, set: { id: string; name: string }, language = 'Español'): boolean {
