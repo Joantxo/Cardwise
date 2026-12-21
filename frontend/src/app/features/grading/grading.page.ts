@@ -102,6 +102,17 @@ export class GradingPage implements OnDestroy {
 
   grade(currency: 'coins' | 'tickets'): void {
     if (!this.selected || this.scanning) return;
+    this.refresh();
+    if (this.quota.remaining <= 0) {
+      this.message = 'Has alcanzado el límite de tres graduaciones de hoy.';
+      return;
+    }
+    const amount = currency === 'coins' ? this.cost : this.tickets;
+    const affordable = currency === 'coins' ? this.economy.getCoins() >= amount : this.economy.getTickets() >= amount;
+    if (!affordable) {
+      this.message = currency === 'coins' ? 'No tienes monedas suficientes.' : 'No tienes tickets suficientes.';
+      return;
+    }
     this.paymentChoiceOpen = false;
     this.scanning = true;
     this.scanStage = 0;
