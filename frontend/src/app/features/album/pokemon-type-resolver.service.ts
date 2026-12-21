@@ -158,6 +158,10 @@ export class PokemonTypeResolverService {
           copy['typeSource'] = resolved.typeSource;
           copy['category'] = resolved.category || copy['category'] || '';
           copy['nameEn'] = resolved.nameEn || copy['nameEn'] || '';
+          if (resolved.hp) copy['hp'] = resolved.hp;
+          if (resolved.attacks?.length) copy['attacks'] = resolved.attacks;
+          if (resolved.image) copy.image = resolved.image;
+          if (resolved.name) copy.name = resolved.name;
           changed = true;
         }
       }
