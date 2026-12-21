@@ -33,8 +33,7 @@ export class DailyWheelService {
 
   draw(random = Math.random()): { prize: WheelPrize; index: number } | null {
     if (!this.canSpin()) return null;
-    const total = PRIZES.reduce((sum, prize) => sum + prize.weight, 0);
-    let roll = Math.max(0, Math.min(0.999999, random)) * total;
+    let roll = Math.max(0, Math.min(0.999999, random)) * 100;
     for (let index = 0; index < PRIZES.length; index++) {
       roll -= PRIZES[index].weight;
       if (roll < 0) return { prize: PRIZES[index], index };
