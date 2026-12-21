@@ -98,7 +98,7 @@
       <div class="section-title"><h2>Cartas pendientes</h2><span>{{ pendingCards.length }}</span></div>
       @if (pendingCards.length) {
         <div class="grading-grid">
-          @for (card of pendingCards; track card.copyId) {
+          @for (card of visiblePendingCards; track card.copyId) {
             <button type="button" class="grading-card" (click)="choose(card)">
               @if (card.image) { <img [src]="card.image" [alt]="card.name" loading="lazy"> }
               <strong>{{ card.name }}</strong><small>{{ card.setName || 'Colección' }}</small>
@@ -107,6 +107,13 @@
           }
         </div>
       } @else { <p class="empty-state">No tienes cartas pendientes. Abre sobres para conseguir más.</p> }
+      @if (pendingPageCount > 1) {
+        <div class="grading-pagination" aria-label="Paginación de cartas pendientes">
+          <button type="button" [disabled]="page <= 1" (click)="page = page - 1">Anterior</button>
+          <span>Página {{ page }} de {{ pendingPageCount }}</span>
+          <button type="button" [disabled]="page >= pendingPageCount" (click)="page = page + 1">Siguiente</button>
+        </div>
+      }
     </section>
     @if (gradedCards.length) {
       <section class="grading-section">
