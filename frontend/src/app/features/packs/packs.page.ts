@@ -26,6 +26,8 @@ export class PacksPage implements OnInit {
 
   sets: TcgSetSummary[] = [];
   loading = true;
+  validationProgress = 0;
+  validationTotal = 0;
   openingPack = false;
   errorMessage = '';
   searchTerm = '';
@@ -101,7 +103,10 @@ export class PacksPage implements OnInit {
 
   private async loadValidatedSets(sets: TcgSetSummary[]): Promise<void> {
     try {
-      this.sets = await this.opening.validateCatalog(sets);
+      this.sets = await this.opening.validateCatalog(sets, (completed, total) => {
+        this.validationProgress = completed;
+        this.validationTotal = total;
+      });
       if (!this.sets.length) this.errorMessage = 'No hay expansiones con sobre y cinco cartas con imágenes verificables.';
     } catch {
       this.errorMessage = 'No se ha podido validar el catálogo de sobres.';
