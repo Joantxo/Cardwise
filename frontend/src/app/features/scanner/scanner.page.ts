@@ -1,6 +1,7 @@
 import { Component, inject, OnDestroy } from '@angular/core';
 import { PhysicalCollectionService } from '../album/physical-collection.service';
 import { CardScannerService, ScanCandidate } from './card-scanner.service';
+import { CurrencyRateService } from '../../core/services/currency-rate.service';
 
 @Component({
   selector: 'cw-scanner-page',
@@ -11,6 +12,7 @@ import { CardScannerService, ScanCandidate } from './card-scanner.service';
 export class ScannerPage implements OnDestroy {
   private readonly scanner = inject(CardScannerService);
   private readonly collection = inject(PhysicalCollectionService);
+  private readonly currency = inject(CurrencyRateService);
   file: File | null = null;
   previewUrl = '';
   result: ScanCandidate | null = null;
@@ -51,8 +53,9 @@ export class ScannerPage implements OnDestroy {
     }
   }
 
-  save(): void {
+  async save(): Promise<void> {
     if (!this.result) return;
+    await this.currency.refreshIfStale();
     this.saved = this.collection.saveIdentifiedCard(this.result as unknown as Record<string, unknown>);
     this.message = this.saved ? 'Carta guardada en Mi álbum.' : 'No se ha podido guardar la carta.';
   }
