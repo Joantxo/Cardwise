@@ -26,7 +26,7 @@
         <article class="topps-card">
           @if (card.image) { <img [src]="card.image" [alt]="card.name" loading="lazy"> } @else { <div class="topps-card-placeholder">TOPPS</div> }
           <strong>{{ card.name }}</strong><small>#{{ card.number || '—' }} · {{ card.team || card.subset || selectedCollection.name }}</small>
-          <button type="button" [disabled]="card.id && addedIds.has(card.id)" (click)="add(card)">{{ card.id && addedIds.has(card.id) ? 'Añadida' : 'Añadir a Mi álbum' }}</button>
+          <button type="button" (click)="add(card)">Añadir copia a Mi álbum</button>
         </article>
       } @empty { @if (!loading) { <p class="empty-state">No hay cartas para mostrar. Prueba otra búsqueda o consulta el checklist externo.</p> } }
     </div>
