@@ -42,6 +42,11 @@
           <div class="hp-track"><i [style.width.%]="match.playerHp / rules.getHp(playerCard!) * 100"></i></div>
         </div>
       </div>
+      <div class="arena-enemy-intent">
+        <span>ATAQUES DEL RIVAL</span>
+        <div>@for (move of enemyMoves; track move.name) { <small>{{ move.name }} · {{ move.damage }} PS</small> }</div>
+        @if (enemyStrongestMove) { <p>Movimiento más potente: <strong>{{ enemyStrongestMove.name }}</strong></p> }
+      </div>
       <p class="arena-log">{{ match.log }}</p>
       <div class="arena-switch-area">
         <button type="button" class="arena-switch-button" [disabled]="!availableSwitchCards.length" (click)="toggleSwitchPicker()">↔ Cambiar Pokémon</button>
