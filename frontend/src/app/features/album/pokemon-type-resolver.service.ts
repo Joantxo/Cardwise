@@ -54,7 +54,8 @@ export class PokemonTypeResolverService {
     const cached = this.cache.get(cacheKey);
     if (cached) return cached;
     const existingTypes = Array.isArray(card['types']) ? (card['types'] as unknown[]).map(value => String(value)) : [];
-    if (card['typeSource'] === 'pokedex' && existingTypes.length) {
+    const storedAttacks = Array.isArray(card['attacks']) ? card['attacks'] as unknown[] : [];
+    if (card['typeSource'] === 'pokedex' && existingTypes.length && card['hp'] && storedAttacks.length) {
       const resolved: ResolvedPokemonType = {
         types: existingTypes,
         typeSource: 'pokedex',
@@ -70,7 +71,6 @@ export class PokemonTypeResolverService {
     }
 
     let detail = card;
-    const storedAttacks = Array.isArray(card['attacks']) ? card['attacks'] as unknown[] : [];
     if (cardId && (!card['nameEn'] || !card['category'] || !card['hp'] || !storedAttacks.length)) {
       try { detail = { ...card, ...await firstValueFrom(this.catalog.getCard(cardId)) }; }
       catch { /* Continue with the data already stored on the card. */ }
