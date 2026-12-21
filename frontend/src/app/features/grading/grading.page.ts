@@ -29,7 +29,6 @@ export class GradingPage implements OnDestroy {
   paymentChoiceOpen = false;
   scanStage = 0;
   sellConfirmation = false;
-  pendingCurrency: 'coins' | 'tickets' | null = null;
   page = 1;
   readonly pageSize = 12;
   private scanTimer: ReturnType<typeof setInterval> | null = null;
@@ -86,22 +85,6 @@ export class GradingPage implements OnDestroy {
     this.slabVisible = false;
     this.slabBack = false;
     this.sellConfirmation = false;
-  }
-
-  requestGrade(currency: 'coins' | 'tickets'): void {
-    if (!this.selected || this.scanning) return;
-    this.pendingCurrency = currency;
-  }
-
-  cancelGrade(): void {
-    this.pendingCurrency = null;
-  }
-
-  confirmGrade(): void {
-    const currency = this.pendingCurrency;
-    if (!currency) return;
-    this.pendingCurrency = null;
-    this.grade(currency);
   }
 
   openPaymentChoice(): void {
