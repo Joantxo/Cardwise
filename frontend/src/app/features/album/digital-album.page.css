@@ -24,3 +24,10 @@
 
 
 .digital-detail-slab{cursor:grab;transform-style:preserve-3d;perspective:900px;transition:transform .28s ease,box-shadow .28s ease;touch-action:none}.digital-detail-slab.dragging{cursor:grabbing;transition:none;box-shadow:0 18px 34px #19142f38}.digital-detail-slab img{pointer-events:none;user-select:none}
+
+.digital-reward-overlay{position:fixed;inset:0;z-index:680;display:grid;place-items:center;padding:18px;background:#17142bbd;backdrop-filter:blur(7px)}
+.digital-reward-panel{display:grid;justify-items:center;gap:10px;width:min(360px,100%);padding:28px 22px;border:1px solid #e3d9b8;border-radius:20px;background:linear-gradient(145deg,#fff,#fbf8ef);box-shadow:0 20px 70px #08061755;text-align:center}
+.digital-reward-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#f4ead0;color:#a7834a;font-size:30px}
+.digital-reward-panel h2{margin:4px 0;color:#514d82}
+.digital-reward-panel p{margin:0;color:#85819d;font-size:13px}
+.digital-reward-panel button{margin-top:12px;padding:11px 22px;border:0;border-radius:9px;background:#7767b8;color:#fff;font-size:12px;font-weight:850}
