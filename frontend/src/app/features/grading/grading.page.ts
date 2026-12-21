@@ -97,7 +97,7 @@ export class GradingPage {
     this.refresh();
   }
 
-  closeResult(): void {
+  formatDate(value?: string | null): string {\n    if (!value) return 'Fecha no disponible';\n    const date = new Date(value);\n    return Number.isNaN(date.getTime()) ? 'Fecha no disponible' : new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' }).format(date);\n  }\n\n  closeResult(): void {
     this.result = null;
     this.selected = null;
     this.refresh();
