@@ -81,8 +81,8 @@ export class ArenaPage {
       this.selectedIds = this.selectedIds.filter(id => id !== card.copyId);
     } else if (this.selectedIds.length < 3 && card.copyId) {
       this.selectedIds = [...this.selectedIds, card.copyId];
-    this.storage.set('cw_arena_team', this.selectedIds);
     }
+    this.storage.set('cw_arena_team', this.selectedIds);
   }
 
   async start(): Promise<void> {
