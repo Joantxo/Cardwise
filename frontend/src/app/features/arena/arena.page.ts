@@ -7,7 +7,6 @@ import { ArenaBattleService, ArenaMatch, ArenaSettlement } from './arena-battle.
 import { ArenaCard } from './arena.model';
 import { ArenaOpponentService } from './arena-opponent.service';
 import { ArenaRulesService } from './arena-rules.service';
-import { ArenaRankRewardService, ArenaRankPackResult } from './arena-rank-reward.service';
 import { ArenaRewardService } from './arena-reward.service';
 import { PackCatalogService } from '../packs/pack-catalog.service';
 
@@ -25,7 +24,6 @@ export class ArenaPage {
   private readonly catalog = inject(PackCatalogService);
   private readonly reward = inject(ArenaRewardService);
   readonly rules = inject(ArenaRulesService);
-  private readonly rankRewards = inject(ArenaRankRewardService);
 
   availableCards: ArenaCard[] = [];
   selectedIds: string[] = this.storage.get<string[]>('cw_arena_team', []);
@@ -33,9 +31,6 @@ export class ArenaPage {
   settlement: ArenaSettlement | null = null;
   loading = false;
   message = '';
-  rankRewardLoading = false;
-  rankRewardMessage = '';
-  rankRewardResult: ArenaRankPackResult | null = null;
   rewardSetName = '';
   rewardDisplayName = '';
   rewardRolling = false;
@@ -116,20 +111,6 @@ export class ArenaPage {
       this.message = error instanceof Error ? error.message : 'No se ha podido iniciar el combate.';
     } finally {
       this.loading = false;
-    }
-  }
-
-  async claimRankReward(): Promise<void> {
-    if (this.rankRewardLoading || this.rankRewardResult) return;
-    this.rankRewardLoading = true;
-    this.rankRewardMessage = '';
-    try {
-      this.rankRewardResult = await this.rankRewards.claim();
-      this.rankRewardMessage = '¡Sobre de ascenso abierto y cartas añadidas al álbum digital!';
-    } catch (error) {
-      this.rankRewardMessage = error instanceof Error ? error.message : 'No se ha podido abrir el sobre de ascenso.';
-    } finally {
-      this.rankRewardLoading = false;
     }
   }
 
