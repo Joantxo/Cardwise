@@ -16,6 +16,7 @@ export class AppComponent {
     { label: 'Grading', path: '/grading', icon: '✦' },
     { label: 'Explorar', path: '/discover', icon: '⌕' },
     { label: 'Escáner', path: '/scanner', icon: '◉' },
+    { label: 'Wishboard', path: '/wishlist', icon: '♡' },
     { label: 'Arena', path: '/arena', icon: '⚔' },
     { label: 'Tienda', path: '/store', icon: '◈' },
     { label: 'Wishboard', path: '/wishlist', icon: '✧' },
