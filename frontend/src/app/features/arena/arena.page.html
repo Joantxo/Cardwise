@@ -44,6 +44,10 @@
         }
       </div>
       <div class="arena-tactics">
+        <button type="button" (click)="guard()"><strong>🛡️ Defender</strong><small>Reduce mucho el próximo golpe</small></button>
+        <button type="button" (click)="focus()"><strong>✨ Concentrarse</strong><small>Potencia tu siguiente ataque</small></button>
+      </div>
+      <div class="arena-tactics">
         <button type="button" (click)="tactic('guard')"><strong>🛡️ Defender</strong><span>Reduce el próximo golpe rival.</span></button>
         <button type="button" (click)="tactic('focus')"><strong>✨ Concentrarse</strong><span>Potencia tu siguiente ataque un 35%.</span></button>
       </div>
