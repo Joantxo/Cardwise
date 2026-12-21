@@ -26,6 +26,7 @@ export class GradingPage implements OnDestroy {
   slabVisible = false;
   slabBack = false;
   scanning = false;
+  paymentChoiceOpen = false;
   scanStage = 0;
   sellConfirmation = false;
   pendingCurrency: 'coins' | 'tickets' | null = null;
@@ -103,8 +104,22 @@ export class GradingPage implements OnDestroy {
     this.grade(currency);
   }
 
+  openPaymentChoice(): void {
+    if (this.selected && !this.scanning) this.paymentChoiceOpen = true;
+  }
+
+  cancelPaymentChoice(): void {
+    this.paymentChoiceOpen = false;
+  }
+
+  choosePayment(currency: 'coins' | 'tickets'): void {
+    this.paymentChoiceOpen = false;
+    this.grade(currency);
+  }
+
   grade(currency: 'coins' | 'tickets'): void {
     if (!this.selected || this.scanning) return;
+    this.paymentChoiceOpen = false;
     this.scanning = true;
     this.scanStage = 0;
     this.message = '';
@@ -206,6 +221,7 @@ export class GradingPage implements OnDestroy {
   }
 
   closeResult(): void {
+    this.paymentChoiceOpen = false;
     this.result = null;
     this.sellConfirmation = false;
     this.selected = null;
