@@ -10,6 +10,7 @@ import { ArenaRewardService } from '../arena/arena-reward.service';
 import { TcgSetSummary } from './pack.model';
 import { PackRevealStateService } from '../../core/services/pack-reveal-state.service';
 import { CardwiseSoundService } from '../../core/services/cardwise-sound.service';
+import { CardwiseStorageService } from '../../core/services/cardwise-storage.service';
 
 @Component({
   selector: 'cw-packs-page',
@@ -27,6 +28,7 @@ export class PacksPage implements OnInit, OnDestroy {
   private readonly arenaReward = inject(ArenaRewardService);
   private readonly revealState = inject(PackRevealStateService);
   private readonly sound = inject(CardwiseSoundService);
+  private readonly storage = inject(CardwiseStorageService);
 
   sets: TcgSetSummary[] = [];
   loading = true;
@@ -185,6 +187,8 @@ export class PacksPage implements OnInit, OnDestroy {
       let pulls: DigitalAlbumCard[];
       if (kind === 'special') {
         const pending = this.arenaReward.getPendingSet();
+        const pendingRank = Number(this.storage.get<unknown>('cw_arena_bonus_pack_pending_rank', 0)) || 0;
+        if (pendingRank > 0 && !pending) throw new Error('Tu recompensa de ascenso está pendiente de validación. Entra en Arena para completar la selección antes de abrir el sobre.');
         const selected = pending ? this.sets.find(set => set.id === pending.id) : undefined;
         if (pending) {
           if (selected) {
