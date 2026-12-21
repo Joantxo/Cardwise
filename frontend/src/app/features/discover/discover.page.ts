@@ -92,7 +92,6 @@ export class DiscoverPage implements OnInit, OnDestroy {
   openSeries(id: string): void {
     this.selectedSeriesId = id;
     this.selectedSet = null;
-    this.searchTerm = '';
     this.message = '';
   }
 
