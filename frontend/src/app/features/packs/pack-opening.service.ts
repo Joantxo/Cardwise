@@ -1,0 +1,95 @@
+import { Injectable, inject } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { DigitalAlbumCard } from '../album/digital-album.model';
+import { PackCatalogService } from './pack-catalog.service';
+import { TcgSetSummary } from './pack.model';
+
+@Injectable({ providedIn: 'root' })
+export class PackOpeningService {
+  private readonly catalog = inject(PackCatalogService);
+
+  async openSet(set: TcgSetSummary): Promise<DigitalAlbumCard[]> {
+    const detail = await firstValueFrom(this.catalog.getSet(set.id));
+    const refs = this.shuffle([...(detail.cards ?? [])]);
+    const cards: DigitalAlbumCard[] = [];
+    const seen = new Set<string>();
+
+    for (const ref of refs) {
+      if (cards.length >= 5) break;
+      if (!ref.id || seen.has(ref.id)) continue;
+      seen.add(ref.id);
+      try {
+        const card = await firstValueFrom(this.catalog.getCard(ref.id));
+        const image = this.resolveImage(card.image || ref.image);
+        if (!card.name || !image || !await this.imageLoads(image)) continue;
+        cards.push({
+          ...card,
+          copyId: this.createCopyId(ref.id),
+          cardId: card.id || ref.id,
+          name: card.name,
+          image,
+          setId: set.id,
+          setName: set.name,
+          setTotal: Number(set.cardCount?.official ?? set.cardCount?.total ?? 0),
+          number: card.localId || ref.localId || '',
+          rarity: String((card as Record<string, unknown>).rarity ?? ''),
+        });
+      } catch {
+        // A missing card detail or image must not make an invalid pull enter the album.
+      }
+    }
+
+    if (cards.length !== 5) {
+      throw new Error(`La expansión ${set.name} no ha proporcionado cinco cartas con imagen verificable.`);
+    }
+    return cards;
+  }
+
+  async openRandom(sets: TcgSetSummary[]): Promise<DigitalAlbumCard[]> {
+    const candidates = this.shuffle(sets.filter(set =>
+      Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5,
+    )).slice(0, 12);
+    for (const set of candidates) {
+      try {
+        return await this.openSet(set);
+      } catch {
+        // Continue with another expansion when the current one cannot provide five valid cards.
+      }
+    }
+    throw new Error('No hay ninguna expansión disponible con cinco cartas e imágenes verificables.');
+  }
+
+  resolveImage(value?: string): string {
+    if (!value) return '';
+    const url = String(value);
+    if (/\.(png|jpe?g|webp)(?:[?#]|$)/i.test(url)) return url;
+    return url.replace(/\/$/, '') + '/high.png';
+  }
+
+  private imageLoads(url: string): Promise<boolean> {
+    return new Promise(resolve => {
+      const image = new Image();
+      const finish = (loaded: boolean) => {
+        image.onload = null;
+        image.onerror = null;
+        resolve(loaded);
+      };
+      image.onload = () => finish(true);
+      image.onerror = () => finish(false);
+      image.src = url;
+    });
+  }
+
+  private shuffle<T>(values: T[]): T[] {
+    const result = [...values];
+    for (let index = result.length - 1; index > 0; index--) {
+      const target = Math.floor(Math.random() * (index + 1));
+      [result[index], result[target]] = [result[target], result[index]];
+    }
+    return result;
+  }
+
+  private createCopyId(cardId: string): string {
+    return `cw-${cardId}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  }
+}
