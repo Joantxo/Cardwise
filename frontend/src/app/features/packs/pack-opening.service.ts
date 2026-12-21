@@ -102,7 +102,8 @@ export class PackOpeningService {
     if (cards.length !== 5) {
       throw new Error(`La expansión ${set.name} no ha proporcionado cinco cartas con imagen verificable.`);
     }
-    return cards;
+    const rarityOrder: Record<string, number> = { common: 0, rare: 1, ultra: 2, legendary: 3, mythic: 4 };
+    return cards.sort((a, b) => (rarityOrder[String(a.rarityTier)] ?? 0) - (rarityOrder[String(b.rarityTier)] ?? 0));
   }
 
   async openRandom(sets: TcgSetSummary[]): Promise<DigitalAlbumCard[]> {
