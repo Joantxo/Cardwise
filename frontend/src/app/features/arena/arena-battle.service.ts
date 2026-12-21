@@ -20,6 +20,7 @@ export interface ArenaMatch {
   playerWins: number;
   enemyWins: number;
   playerHp: number;
+  playerHpByIndex: number[];
   enemyHp: number;
   log: string;
   focused: boolean;
@@ -93,7 +94,7 @@ export class ArenaBattleService {
     this.match = {
       phase: 'battle', team: [...team], opponents: [...opponents],
       playerActiveIndex: 0, round: 0, playerWins: 0, enemyWins: 0,
-      playerHp: this.rules.getHp(team[0]), enemyHp: this.rules.getHp(opponents[0]),
+      playerHp: this.rules.getHp(team[0]), playerHpByIndex: team.map(card => this.rules.getHp(card)), enemyHp: this.rules.getHp(opponents[0]),
       log: '¡Comienza el combate! Elige uno de los movimientos de tu Pokémon.',
       focused: false,
       turn: 0,
@@ -193,6 +194,34 @@ export class ArenaBattleService {
     match.playerHp = this.rules.getHp(incoming);
     match.focused = false;
     match.log += ` ${incoming.name} entra en combate contra el mismo rival.`;
+  }
+
+  switchPokemon(index: number): ArenaMatch {
+    const match = this.getMatch();
+    if (match.phase !== 'battle' || index < 0 || index >= match.team.length ||
+        index === match.playerActiveIndex || match.playerHpByIndex[index] <= 0) return match;
+    match.playerActiveIndex = index;
+    match.playerHp = match.playerHpByIndex[index];
+    const player = match.team[index];
+    const enemy = match.opponents[match.round];
+    const enemyMove = [...this.rules.getMoves(enemy)].sort((a, b) => b.damage - a.damage)[0];
+    const hit = this.rules.calculateDamage(enemy, player, enemyMove);
+    match.playerHp = Math.max(0, match.playerHp - hit.damage);
+    match.playerHpByIndex[index] = match.playerHp;
+    match.focused = false;
+    match.log = `Cambias a ${player.name}. ${enemy.name} aprovecha el cambio con ${enemyMove.name} y causa ${hit.damage} de daño.`;
+    if (match.playerHp <= 0) {
+      const next = match.playerHpByIndex.findIndex((hp, candidate) => candidate !== index && hp > 0);
+      if (next < 0) {
+        match.enemyWins = 1;
+        match.phase = 'result';
+      } else {
+        match.playerActiveIndex = next;
+        match.playerHp = match.playerHpByIndex[next];
+        match.log += ` ${match.team[next].name} entra en combate.`;
+      }
+    }
+    return match;
   }
 
   settle(now = new Date()): ArenaSettlement {
