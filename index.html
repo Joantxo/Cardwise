@@ -8601,6 +8601,8 @@ function cardRevealTier(card){
  const number=String(card.number||card.localId||'').replace(/^0+/,'');
  const holo=!!(card.variants?.holo||(Array.isArray(card.variants_detailed)&&card.variants_detailed.some(v=>normalizeCardRarity(localName(v.type))==='holo')));
  const signals=rarity+' '+name;
+ const gxSignals=[card.rarity,card.rarityRaw,card.name,card.nameEn,card.variant,card.variantName].filter(Boolean).join(' ');
+ if(/(?:^|[\\s-])gx(?:$|[\\s-])/i.test(gxSignals))return 'ultra';
  if(cardwiseHeadliner(card))return 'apex';
  if(/secret|hyper|special illustration|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|black white rare|mega attack rare|trainer gallery|character rare|rara secreta|hiper rara|ilustracion especial|rara ilustracion|dorada|arcoiris|brillante|galeria de entrenadores|rare secret|rare rainbow|rare gold|rare shiny|rare prism|mega hyper|futuristic rare|rgb rare|pikachu rare/.test(signals))return 'legendary';
  if(setId==='base1'&&number==='4'&&name.includes('charizard')&&holo)return 'mythic';
