@@ -73,7 +73,7 @@
   @if (loading) {
     <div class="catalog-state pack-validation-state"><strong>Validando expansiones e imágenes…</strong><span>{{ validationProgress }} / {{ validationTotal || '—' }}</span><div class="pack-validation-track"><i [style.width.%]="validationTotal ? validationProgress / validationTotal * 100 : 0"></i></div><small>Solo se mostrarán sobres con cinco cartas e imágenes verificadas.</small></div>
   } @else if (errorMessage) {
-    <div class="catalog-state error">{{ errorMessage }}</div>
+    <div class="catalog-state error">{{ errorMessage }}<button type="button" class="pack-catalog-retry" (click)="retryCatalog()">Reintentar carga</button></div>
   } @else {
     <div class="catalog-heading"><strong>{{ filteredSets.length }} expansiones</strong><span>Página {{ page }} de {{ pageCount }} · TCGdex</span></div>
     <div class="pack-set-grid">
