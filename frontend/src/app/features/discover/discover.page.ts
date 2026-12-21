@@ -31,6 +31,8 @@ export class DiscoverPage implements OnInit {
   private cardRefs: Array<{ id: string }> = [];
   private cardCursor = 0;
   loadingMoreCards = false;
+  searchMode = false;
+  searching = false;
   hasMoreCards = false;
 
   get seriesGroups(): DiscoverSeries[] {
@@ -66,6 +68,7 @@ export class DiscoverPage implements OnInit {
   }
 
   backToSeries(): void {
+    this.searchMode = false;
     this.selectedSeriesId = null;
     this.selectedSet = null;
     this.cards = [];
@@ -96,6 +99,31 @@ export class DiscoverPage implements OnInit {
       },
       error: () => { this.message = 'No se ha podido cargar el catálogo TCGdex.'; this.loading = false; },
     });
+  }
+
+  async searchCatalog(): Promise<void> {
+    const query = this.searchTerm.trim();
+    if (!query || this.searching) return;
+    this.searching = true;
+    this.message = '';
+    this.selectedSeriesId = null;
+    this.selectedSet = null;
+    this.selectedCard = null;
+    this.detailCard = null;
+    try {
+      const refs = await firstValueFrom(this.catalog.searchCards(query, 100));
+      const details = await Promise.all(refs.slice(0, 60).map(async ref => {
+        try { return await firstValueFrom(this.catalog.getCard(ref.id)); }
+        catch { return null; }
+      }));
+      this.cards = details.filter((card): card is TcgCardDetail => Boolean(card?.id && card.name));
+      this.searchMode = true;
+      this.cardSearchTerm = '';
+      this.hasMoreCards = false;
+      if (!this.cards.length) this.message = 'No se han encontrado cartas con ese nombre.';
+    } catch {
+      this.message = 'No se ha podido buscar en el catálogo. Inténtalo de nuevo.';
+    } finally { this.searching = false; }
   }
 
   async openSet(set: TcgSetSummary): Promise<void> {
@@ -136,6 +164,7 @@ export class DiscoverPage implements OnInit {
   }
 
   backToSets(): void {
+    this.searchMode = false;
     this.selectedSet = null;
     this.detailCard = null;
     this.selectedCard = null;
