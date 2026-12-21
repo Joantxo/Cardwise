@@ -10,6 +10,7 @@ import { ArenaRulesService } from './arena-rules.service';
 import { ArenaRewardService } from './arena-reward.service';
 import { PackCatalogService } from '../packs/pack-catalog.service';
 import { PackOpeningService } from '../packs/pack-opening.service';
+import { PokemonTypeResolverService } from '../album/pokemon-type-resolver.service';
 
 @Component({
   selector: 'cw-arena-page',
@@ -24,6 +25,7 @@ export class ArenaPage {
   private readonly opponents = inject(ArenaOpponentService);
   private readonly catalog = inject(PackCatalogService);
   private readonly opening = inject(PackOpeningService);
+  private readonly typeResolver = inject(PokemonTypeResolverService);
   private readonly reward = inject(ArenaRewardService);
   readonly rules = inject(ArenaRulesService);
 
@@ -42,6 +44,7 @@ export class ArenaPage {
 
   constructor() {
     this.refresh();
+    void this.typeResolver.hydrateAlbum().then(() => this.refresh());
   }
 
   get leagueProgress() {
@@ -143,8 +146,18 @@ export class ArenaPage {
     this.rewardAssignmentStarted = false;
     try {
       const leagueIndex = this.battle.getLeagueIndex();
-      const rivalCards = await this.opponents.generate(leagueIndex);
-      this.match = this.battle.start(this.selectedCards, rivalCards);
+      const [team, generatedRivals] = await Promise.all([
+        Promise.all(this.selectedCards.map(async card => {
+          const resolved = await this.typeResolver.resolveCard(card as unknown as Record<string, unknown>);
+          return { ...card, types: resolved.types, typeSource: resolved.typeSource, nameEn: resolved.nameEn, category: resolved.category };
+        })),
+        this.opponents.generate(leagueIndex),
+      ]);
+      const rivalCards = await Promise.all(generatedRivals.map(async card => {
+        const resolved = await this.typeResolver.resolveCard(card as unknown as Record<string, unknown>);
+        return { ...card, types: resolved.types, typeSource: resolved.typeSource, nameEn: resolved.nameEn, category: resolved.category };
+      }));
+      this.match = this.battle.start(team, rivalCards);
     } catch (error) {
       this.message = error instanceof Error ? error.message : 'No se ha podido iniciar el combate.';
     } finally {
