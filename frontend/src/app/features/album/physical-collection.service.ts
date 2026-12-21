@@ -60,9 +60,10 @@ export class PhysicalCollectionService {
       language: 'Por confirmar',
       variant: card.variant ?? 'Normal',
       condition: 'Sin revisar',
-      marketPrice: '',
-      marketCurrency: 'EUR',
-      marketSource: 'Sin cotización',
+      purchasePrice: '', estimatedValue: '', purchaseDate: '', location: '',
+      referencePrice: '', referenceSource: '', referenceCurrency: 'EUR', referenceLanguage: '', referenceUpdated: '',
+      priceCharting: '', priceCurrency: 'EUR', marketPrice: '', marketCurrency: 'EUR', marketLanguage: '',
+      marketSource: 'Sin cotización', marketUpdated: '',
       notes: card.serialNumber ? `Numeración: ${card.serialNumber}` : '',
     });
     return this.saveCards(cards);
@@ -130,13 +131,22 @@ export class PhysicalCollectionService {
   }
 
   getPriceEur(card: PhysicalCollectionCard): number | null {
-    const amount = Number(card.marketPrice);
-    if (!Number.isFinite(amount) || amount <= 0) return null;
-    const currency = String(card.marketCurrency ?? 'EUR').toUpperCase();
-    if (currency === 'EUR') return amount;
-    if (currency === 'USD') {
-      const rate = this.getUsdEurRate();
-      return rate ? amount * rate : null;
+    const language = String(card.language ?? 'Español');
+    const references: Array<[unknown, unknown, unknown]> = [
+      [card.referencePrice, card.referenceCurrency, card.referenceLanguage || language],
+      [card.marketPrice, card.marketCurrency, card.marketLanguage || language],
+      [card.priceCharting, card.priceCurrency, card.language || language],
+    ];
+    for (const [rawAmount, rawCurrency, rawLanguage] of references) {
+      if (String(rawLanguage ?? language) !== language) continue;
+      const amount = Number(rawAmount);
+      if (!Number.isFinite(amount) || amount <= 0) continue;
+      const currency = String(rawCurrency ?? 'EUR').toUpperCase();
+      if (currency === 'EUR') return amount;
+      if (currency === 'USD') {
+        const rate = this.getUsdEurRate();
+        if (rate) return amount * rate;
+      }
     }
     return null;
   }
