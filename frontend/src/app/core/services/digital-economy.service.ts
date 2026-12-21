@@ -20,7 +20,7 @@ export class DigitalEconomyService {
     if (stored !== null && Number.isFinite(value) && value >= 0) return value;
     const legacyStored = this.storage.get<unknown>('cw_digital_wallet', null);
     const legacy = legacyStored === null ? 500 : Number(legacyStored);
-    const migrated = Number.isFinite(legacy) && legacy >= 0 ? legacy : 500;
+    const migrated = Number.isFinite(legacy) && legacy > 0 ? legacy : 500;
     this.storage.set(this.ticketsKey, migrated);
     this.storage.set('cw_digital_wallet', '0');
     return migrated;
