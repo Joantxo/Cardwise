@@ -7813,6 +7813,20 @@ body.arena-battle-active #arenaGame .arena-move-heading{margin:12px 0 6px!import
 'use strict';
 const API='https://api.tcgdex.net/v2/es';
 const $=id=>document.getElementById(id);
+/* Reinicio único y explícito: reproduce el estado de una primera instalación sin tocar datos de otras webs. */
+(function cardwiseFreshInstallReset(){
+ try{
+  const url=new URL(window.location.href);
+  if(url.searchParams.get('cardwise-fresh-install')!=='1')return;
+  const storage=window.localStorage;
+  const keys=[];
+  for(let i=0;i<storage.length;i++){const key=storage.key(i);if(key&&key.startsWith('cw_'))keys.push(key)}
+  keys.forEach(key=>storage.removeItem(key));
+  url.searchParams.delete('cardwise-fresh-install');
+  window.history.replaceState({},'',url.pathname+url.search+url.hash);
+  console.info('CARDWISE: datos locales reiniciados como una primera instalación.',keys.length);
+ }catch(error){console.error('CARDWISE: no se pudo completar el reinicio inicial',error)}
+})();
 const safeStorageGet=key=>{try{return window['localStorage']['getItem'](key)}catch(error){console.warn('CARDWISE: almacenamiento privado/no disponible',error);return null}};
 const safeStorageSet=(key,value)=>{try{window['localStorage']['setItem'](key,value);return true}catch(error){console.warn('CARDWISE: no se pudo persistir '+key,error);return false}};
 const read=(key,fallback)=>{try{const v=JSON.parse(safeStorageGet(key)||'null');return v??fallback}catch(e){console.warn('CARDWISE local storage',e);return fallback}};
