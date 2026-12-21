@@ -34,6 +34,7 @@ export class ArenaPage {
   rewardSetName = '';
   rewardDisplayName = '';
   rewardRolling = false;
+  switchPickerOpen = false;
   private rewardAssignmentStarted = false;
 
   constructor() {
@@ -76,6 +77,25 @@ export class ArenaPage {
     return this.match ? this.battle.getPlayerMoves() : [];
   }
 
+  get availableSwitchCards(): Array<{ card: ArenaCard; index: number; hp: number }> {
+    if (!this.match) return [];
+    return this.match.team.map((card, index) => ({
+      card, index, hp: this.match?.playerHpByIndex[index] ?? this.rules.getHp(card),
+    })).filter(item => item.index !== this.match?.playerActiveIndex &&
+      !this.match?.defeatedPlayerIndices.includes(item.index));
+  }
+
+  toggleSwitchPicker(): void {
+    if (this.availableSwitchCards.length) this.switchPickerOpen = !this.switchPickerOpen;
+  }
+
+  switchTo(index: number): void {
+    if (!this.match) return;
+    this.match = this.battle.switchPlayer(index);
+    this.switchPickerOpen = false;
+    this.finishTurnIfNeeded();
+  }
+
   refresh(): void {
     this.availableCards = this.album.getCards()
       .filter(card => !card.grade)
@@ -102,6 +122,7 @@ export class ArenaPage {
     this.rewardSetName = '';
     this.rewardDisplayName = '';
     this.rewardRolling = false;
+    this.switchPickerOpen = false;
     this.rewardAssignmentStarted = false;
     try {
       const leagueIndex = this.battle.getLeagueIndex();
@@ -172,6 +193,7 @@ export class ArenaPage {
     this.rewardSetName = '';
     this.rewardDisplayName = '';
     this.rewardRolling = false;
+    this.switchPickerOpen = false;
     this.rewardAssignmentStarted = false;
     this.refresh();
   }
