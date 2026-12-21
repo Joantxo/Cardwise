@@ -12,7 +12,8 @@
       @for (card of visibleCards; track card.id) {
         <article class="physical-card">
           @if (card.image) { <img [src]="imageUrl(card.image)" [alt]="card.name" loading="lazy"> }
-          <div><strong>{{ card.name }}</strong><small>{{ card.set || card.game || 'Pokémon TCG' }} · #{{ card.number || '—' }}</small><small>{{ card.language || 'Español' }} · {{ card.variant || 'Normal' }}</small><div class="physical-price"><b>{{ price(card) }}</b><span>×{{ quantity(card) }}</span></div></div>
+          <div><strong>{{ card.name }}</strong><small>{{ card.set || card.game || 'Pokémon TCG' }} · #{{ card.number || '—' }}</small><small>{{ card.language || 'Español' }} · {{ card.variant || 'Normal' }}</small><div class="physical-price"><b>{{ price(card) }}</b><span>×{{ quantity(card) }}</span></div>
+            <div class="physical-card-actions"><button type="button" [disabled]="quantity(card) <= 1" (click)="adjustQuantity(card, -1)" aria-label="Restar una copia">−</button><button type="button" (click)="adjustQuantity(card, 1)" aria-label="Añadir una copia">+</button><button type="button" class="physical-remove" (click)="remove(card)">Eliminar</button></div></div>
         </article>
       }
     </div>
