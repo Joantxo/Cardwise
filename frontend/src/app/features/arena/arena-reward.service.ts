@@ -29,7 +29,8 @@ export class ArenaRewardService {
       roll -= weights[key];
       if (roll < 0) { selected = values; break; }
     }
-    const index = Math.min(selected.length - 1, Math.floor(Math.random() * selected.length));
+    const selectionRoll = Math.max(0, Math.min(0.999999, random));
+    const index = Math.min(selected.length - 1, Math.floor(selectionRoll * selected.length));
     return selected[index] ?? null;
   }
 
