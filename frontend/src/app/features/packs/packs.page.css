@@ -17,3 +17,6 @@
 .pack-payment-cost{margin:12px 0 7px}
 
 .pack-validation-state{display:grid;gap:9px;max-width:560px;margin:28px auto;padding:22px;border:1px solid #e6e0ef;border-radius:15px;background:#fff;text-align:center}.pack-validation-state strong{color:#5d5489;font-size:13px}.pack-validation-state>span{color:#8b84a0;font-size:11px;font-variant-numeric:tabular-nums}.pack-validation-state small{color:#928ca5;font-size:10px;line-height:1.5}.pack-validation-track{height:7px;overflow:hidden;border-radius:8px;background:#eeeaf4}.pack-validation-track i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#7767b8,#c39acb);transition:width .2s ease}
+
+.tear-pack-artwork{display:grid;place-items:center;width:min(180px,55vw);height:235px;margin:12px auto;padding:10px;border:1px solid #d5bd80;border-radius:14px;background:linear-gradient(145deg,#fff,#f3eefb);box-shadow:0 16px 30px #1c263b35;animation:pack-ready-float 2.8s ease-in-out infinite}
+.tear-pack-artwork img{display:block;width:100%;height:100%;object-fit:contain}
