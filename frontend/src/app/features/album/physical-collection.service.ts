@@ -97,8 +97,20 @@ export class PhysicalCollectionService {
     };
     const cards = this.getCards();
     const existing = cards.find(card => card.id === id);
-    if (existing) Object.assign(existing, record);
-    else cards.unshift(record);
+    if (existing) {
+      existing.quantity = Math.max(1, Number(existing.quantity) || 1) + 1;
+      if (!existing.image && record.image) existing.image = record.image;
+      if (!Number(existing.marketPrice) && record.marketPrice) {
+        existing.marketPrice = record.marketPrice;
+        existing.marketCurrency = record.marketCurrency;
+        existing.marketSource = record.marketSource;
+        existing.marketUpdated = record.marketUpdated;
+      }
+      if (!Number(existing.psa10Price) && record.psa10Price) {
+        existing.psa10Price = record.psa10Price;
+        existing.psa10Currency = record.psa10Currency;
+      }
+    } else cards.unshift(record);
     return this.saveCards(cards);
   }
 
