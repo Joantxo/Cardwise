@@ -33,7 +33,7 @@ export class PackOpeningService {
         onProgress?.(completed, total);
       }
     };
-    await Promise.all(Array.from({ length: 8 }, () => worker()));
+    await Promise.all(Array.from({ length: 3 }, () => worker()));
     return valid.sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
   }
 
@@ -45,7 +45,7 @@ export class PackOpeningService {
     const pending = (async (): Promise<boolean> => {
       let artwork = '';
       for (const candidate of packArtworkCandidates(set)) {
-        const loaded = await this.findWorkingImage(candidate, 1500, false);
+        const loaded = await this.findWorkingImage(candidate, 6500, false);
         if (loaded) { artwork = loaded; break; }
       }
       if (!artwork) { this.validationCache.set(set.id, false); return false; }
@@ -61,7 +61,7 @@ export class PackOpeningService {
               try { image = (await firstValueFrom(this.catalog.getCard(ref.id))).image; }
               catch { return false; }
             }
-            return Boolean(image && await this.findWorkingImage(image, 1500));
+            return Boolean(image && await this.findWorkingImage(image, 5000));
           }));
           validImages += checks.filter(Boolean).length;
         }
