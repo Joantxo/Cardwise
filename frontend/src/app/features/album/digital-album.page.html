@@ -1,36 +1,18 @@
 <section class="feature-page digital-album-page">
   <span class="eyebrow">CARDWISE · COLECCIÓN DIGITAL</span><h1>Álbum digital</h1>
-  <p class="lead">Las cartas obtenidas en sobres, sus repeticiones y las certificaciones CARDWISE.</p>
-  <div class="digital-summary">
-    <article><span>PROGRESO GLOBAL</span><strong>{{ summary.completionPercentage }}%</strong><small>{{ summary.uniqueCards }} únicas · {{ summary.setCount }} expansiones</small></article>
-    <article><span>COPIAS</span><strong>{{ summary.totalCopies }}</strong><small>{{ summary.duplicates }} repetidas</small></article>
-    <article><span>GRADEADAS</span><strong>{{ summary.graded }}</strong><small>Cartas certificadas</small></article>
-  </div>
-  @if (summary.sets.length) {
-    <section class="digital-set-list"><h2>Progreso por expansión</h2>
-      @for (set of summary.sets; track set.id) {
-        <article><div><strong>{{ set.name }}</strong><small>{{ set.uniqueCards }}{{ set.total ? ' / ' + set.total : '' }} cartas</small></div><div class="progress-track"><i [style.width.%]="set.percentage"></i></div><b>{{ set.percentage }}%</b></article>
-      }
-    </section>
-  } @else { <p class="empty-state">Todavía no tienes cartas digitales. Abre tu primer sobre.</p> }
-  @if (cards.length) {
-    <section class="digital-card-section"><h2>Tus cartas</h2>
-      <div class="digital-owned-grid">
-        @for (card of cards; track card.copyId) {
-          <article class="digital-owned-card">
-            @if (card.image) { <img [src]="imageUrl(card.image)" [alt]="card.name" loading="lazy"> }
-            <strong>{{ card.name }}</strong><small>{{ card.setName || 'Expansión' }} · #{{ card.number || '—' }}</small>
-            @if (card.grade) { <span class="digital-grade-label">CARDWISE {{ card.grade }}</span> }
-          </article>
-        }
-      </div>
-    </section>
-  }
-  @if (duplicates.length) {
-    <section class="digital-duplicates"><h2>Copias repetidas</h2><p>Siempre conservarás una copia de cada carta.</p>
-      @for (card of duplicates; track card.copyId) {
-        <article>@if (card.image) { <img [src]="imageUrl(card.image)" [alt]="card.name"> }<div><strong>{{ card.name }}</strong><small>{{ card.setName || 'Expansión' }}</small></div><button type="button" (click)="sellDuplicate(card.copyId)">Vender · {{ sellPrice(card) }} tickets</button></article>
-      }
-    </section>
-  }
+  <p class="lead">Tus cartas obtenidas en sobres, sus copias y certificados CARDWISE.</p>
+  <div class="digital-summary"><article><span>COPIAS</span><strong>{{ summary.totalCopies }}</strong></article><article><span>ÚNICAS</span><strong>{{ summary.uniqueCards }}</strong></article><article><span>DUPLICADAS</span><strong>{{ summary.duplicates }}</strong></article><article><span>GRADEADAS</span><strong>{{ summary.graded }}</strong></article></div>
+  @if (message) { <p class="album-message" role="status">{{ message }}</p> }
+  <label class="catalog-search"><span>BUSCAR CARTA</span><input type="search" [value]="searchTerm" (input)="searchTerm = $any($event.target).value" placeholder="Nombre, expansión o rareza…"></label>
+  @if (visibleCards.length) {
+    <div class="digital-card-grid">@for (card of visibleCards; track card.copyId) {
+      <article class="digital-card">@if (card.image) { <img [src]="imageUrl(card.image)" [alt]="card.name" loading="lazy"> }
+        <div class="digital-card-info"><strong>{{ card.name }}</strong><small>{{ card.setName || 'Pokémon TCG' }} · #{{ card.number || '—' }}</small><small>{{ card.rarity || 'Rareza no indicada' }}</small>
+          @if (card.grade) { <span class="grade-badge">CARDWISE {{ card.grade }}</span><button type="button" class="sell-graded" (click)="sellGraded(card)">Vender por {{ (card.gradedValue || 0).toLocaleString('es-ES') }} tickets</button> }
+          @else if (getCopies(card).length > 1 && getCopies(card)[0].copyId !== card.copyId) { <span class="duplicate-badge">Copia repetida</span><button type="button" class="sell-duplicate" (click)="sellDuplicate(card)">Vender copia · {{ duplicatePrice(card) }} tickets</button> }
+          @else if (getCopies(card).length > 1) { <span class="copy-count">{{ getCopies(card).length }} copias</span> }
+        </div>
+      </article>
+    }</div>
+  } @else { <p class="empty-state">{{ cards.length ? 'No hay cartas que coincidan con la búsqueda.' : 'Todavía no tienes cartas digitales. Abre sobres o explora el catálogo.' }}</p> }
 </section>
