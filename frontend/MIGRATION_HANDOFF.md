@@ -25,14 +25,14 @@
 
 ## Funcionalidades migradas
 
-- **Sobres:** catálogo TCGdex, precios por expansión, búsqueda, filtro, orden y paginación; apertura gratuita, de pago y especial; verificación de imágenes con alternativas high/low; reembolso si falla la apertura; revelado carta a carta y resumen; ruleta diaria.
+- **Sobres:** catálogo TCGdex, precios por expansión, búsqueda, filtro, orden y paginación; apertura gratuita, de pago y especial; verificación de imágenes con alternativas high/low; reembolso si falla la apertura; revelado carta a carta y resumen; ruleta diaria con ajuste circular responsive para tablet.
 - **Álbum digital:** progreso por expansión, progreso global, hitos de recompensa al 25/50/75/100 %, filtros de colecciones/repetidas/gradeadas, paginación, venta individual y masiva de duplicados y venta de cartas gradeadas.
-- **Grading:** límite diario, pagos con monedas o tickets, valoración simulada, probabilidades, reintentos, certificado e historial.
+- **Grading:** límite diario, pagos con monedas o tickets, valoración simulada, probabilidades, reintentos, historial, vista de certificado anverso/reverso y venta de cartas gradeadas.
 - **Mi colección física:** búsqueda, cantidades, edición de datos, idioma, variante, estado, notas, cotización manual y eliminación.
 - **Explorar:** catálogo TCGdex, búsqueda de expansiones/cartas y alta a la colección física con selector de idioma.
 - **Escáner:** preparación y compresión de imagen, identificación mediante PokéInvest y alta a la colección física.
 - **Topps:** colecciones curadas de fútbol, NBA y Disney, consulta de checklist externo mediante Cardboard Checklist y alta a la colección física.
-- **Arena:** selección de equipo persistida, generación de rivales, reglas de tipo/daño, ataques, defensa y concentración, ligas, recompensas diarias y sobre por ascenso con selección ponderada 76/20/4.
+- **Arena:** selección de equipo persistida, generación de rivales, reglas de tipo/daño con límite para evitar KO de un golpe, ataques, defensa y concentración, ligas, recompensas diarias y sobre por ascenso con selección ponderada 76/20/4 y fallback dentro de la misma categoría.
 - **Tienda:** catálogo de paquetes de monedas en modo demostración; no existe pasarela de pago.
 - **Wishboard:** alta y eliminación de objetivos persistidos.
 
@@ -62,7 +62,7 @@ No renombrar, limpiar ni reinterpretar estas claves sin comparar el formato lega
 - **Tienda:** solo demostración; los botones no realizan cobros.
 - **Precios y grading:** las valoraciones son referencias o simulaciones, no precios garantizados ni certificaciones PSA.
 - **Validación actual:** CI ejecuta chequeo estricto de TypeScript y build de producción. No sustituye pruebas funcionales reales, pruebas de API ni revisión visual en dispositivos.
-- No se ha realizado todavía un smoke test completo de todos los flujos en iPhone/tablet ni un despliegue de preview de la nueva aplicación.
+- No se ha realizado todavía un smoke test completo de todos los flujos en iPhone/tablet ni un despliegue de preview de la nueva aplicación. Los ajustes responsive de ruleta y Arena están implementados en CSS, pero necesitan revisión visual real en dispositivos.
 
 ## Antes de cambiar producción
 
