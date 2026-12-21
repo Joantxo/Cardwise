@@ -50,6 +50,7 @@ Entre otras, se mantienen estas claves legacy:
 - `cw_daily_quota_v2`, `cw_free_pack_day`, `cw_free_pack_count`, `cw_wheel_day`: límites diarios.
 - `cw_wheel_pack_credits`: sobres especiales.
 - `cw_arena_bonus_pack_set`: colección seleccionada para el sobre de ascenso pendiente.
+- `cw_arena_bonus_pack_pending_rank`: ascenso pendiente de validar/seleccionar; se conserva hasta que haya una expansión verificada de su categoría.
 - `cw_arena_bonus_pack_pending_rank`: ascenso pendiente de asignar a una colección verificada, para no perder la recompensa si TCGdex falla.
 - `cw_grading_daily_quota`: cuota diaria de grading.
 - `cw_arena_total_wins`, `cw_arena_total_losses`, `cw_arena_reward_day`, `cw_arena_reward_count`, `cw_arena_team`, `cw_arena_pack_rewarded_rank`: Arena.
