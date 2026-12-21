@@ -33,6 +33,13 @@ export class ToppsCatalogService {
     })).filter(card => !query || [card.name, card.number, card.team, card.subset].join(' ').toLowerCase().includes(query.toLowerCase())).slice(0, 60);
   }
 
+  private async fetchWithTimeout(url: string, init: RequestInit, timeoutMs = 15_000): Promise<Response> {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+    try { return await fetch(url, { ...init, signal: controller.signal }); }
+    finally { window.clearTimeout(timer); }
+  }
+
   private async initialize(): Promise<void> {
     if (this.tools.length) return;
     if (!this.initPromise) {
