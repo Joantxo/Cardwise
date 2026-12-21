@@ -24,7 +24,6 @@ export class DiscoverPage implements OnInit {
   loading = true;
   loadingCards = false;
   message = '';
-  addedIds = new Set<string>();
   private cardRefs: Array<{ id: string }> = [];
   loadingMoreCards = false;
   hasMoreCards = false;
@@ -99,7 +98,6 @@ export class DiscoverPage implements OnInit {
   }
 
   addToAlbum(card: TcgCardDetail): void {
-    if (this.addedIds.has(card.id)) return;
     this.selectedCard = card;
     this.selectedLanguage = 'Español';
     this.message = '';
@@ -117,7 +115,6 @@ export class DiscoverPage implements OnInit {
       rarity: String(raw['rarity'] ?? ''),
     }, this.selectedSet, this.selectedLanguage);
     if (added) {
-      this.addedIds.add(this.selectedCard.id);
       this.message = `${this.selectedCard.name} añadida a Mi álbum en ${this.selectedLanguage}.`;
       this.selectedCard = null;
     } else {
