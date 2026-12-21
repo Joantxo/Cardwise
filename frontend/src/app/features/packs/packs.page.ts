@@ -224,8 +224,11 @@ export class PacksPage implements OnInit {
   }
 
   private markNewCards(cards: DigitalAlbumCard[], existing: DigitalAlbumCard[]): void {
-    const existingCopies = new Set(existing.map(card => card.copyId));
-    for (const card of cards) card['isNew'] = !existingCopies.has(card.copyId);
+    const seen = new Set(existing.map(card => card.cardId));
+    for (const card of cards) {
+      card['isNew'] = !seen.has(card.cardId);
+      seen.add(card.cardId);
+    }
   }
 
   private startReveal(cards: Array<{ name: string; image?: string; rarity?: string; rarityTier?: string }>): void {
