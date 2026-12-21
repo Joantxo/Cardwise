@@ -12,14 +12,35 @@
     </article>
   }
 
-  <article class="free-pack-panel">
-    <div><span class="card-label">REGALO DIARIO</span><h2>Sobre gratuito · {{ freePacksRemaining }}/3</h2><p>Cinco cartas aleatorias de expansiones disponibles.</p></div>
-    <button type="button" class="primary-action" [disabled]="openingPack || freePacksRemaining <= 0 || loading" (click)="openFreePack()">
-      {{ openingPack ? 'Abriendo…' : freePacksRemaining > 0 ? 'Abrir sobre gratuito' : 'Vuelve mañana' }}
-    </button>
-  </article>
+  <div class="daily-actions">
+    <button type="button" class="wheel-open-button" (click)="openWheel()">🎡 {{ wheelAvailable ? 'Girar ruleta diaria' : 'Ruleta disponible mañana' }}</button>
+    <article class="free-pack-panel">
+      <div><span class="card-label">REGALO DIARIO</span><h2>Sobre gratuito · {{ freePacksRemaining }}/3</h2><p>Cinco cartas aleatorias de expansiones disponibles.</p></div>
+      <button type="button" class="primary-action" [disabled]="openingPack || freePacksRemaining <= 0 || loading" (click)="openFreePack()">
+        {{ openingPack ? 'Abriendo…' : freePacksRemaining > 0 ? 'Abrir sobre gratuito' : 'Vuelve mañana' }}
+      </button>
+    </article>
+    @if (wheelPackCredits > 0) {
+      <article class="special-pack-panel"><div><span class="card-label">PREMIO DE RULETA</span><h2>{{ wheelPackCredits }} sobre(s) especial(es)</h2><p>Abre el premio que has conseguido en la ruleta.</p></div><button type="button" class="primary-action" [disabled]="openingPack || freePacksRemaining <= 0 || loading" (click)="openSpecialPack()">Abrir sobre especial</button></article>
+    }
+  </div>
 
   @if (statusMessage) { <p class="pack-status" role="status">{{ statusMessage }}</p> }
+  @if (wheelOpen) {
+    <div class="wheel-overlay-angular" role="dialog" aria-modal="true" aria-label="Ruleta CARDWISE">
+      <section class="wheel-panel-angular">
+        <button type="button" class="wheel-close-angular" (click)="closeWheel()" [disabled]="wheelSpinning">×</button>
+        <span class="eyebrow">CARDWISE · RECOMPENSA DIARIA</span><h2>Ruleta CARDWISE</h2><p>Una tirada diaria. ¡Mucha suerte!</p>
+        <div class="wheel-pointer-angular">▼</div>
+        <div class="wheel-disc-angular" [style.transform]="'rotate(' + wheelRotation + 'deg)'">
+          @for (prize of wheelPrizes; track prize.label; let i = $index) { <span [style.transform]="'rotate(' + (i * 60 + 30) + 'deg) translateY(-82px) rotate(-' + (i * 60 + 30) + 'deg)'">{{ prize.packs ? '🎁' : prize.label }}</span> }
+        </div>
+        <button type="button" class="primary-action" [disabled]="wheelSpinning || !wheelAvailable" (click)="spinWheel()">{{ wheelSpinning ? 'Girando…' : wheelAvailable ? 'Girar ruleta' : 'Vuelve mañana' }}</button>
+        <p class="wheel-result-angular" role="status">{{ wheelMessage }}</p>
+        @if (wheelPrize) { <div class="wheel-prize-angular"><strong>¡Premio conseguido!</strong><span>{{ wheelPrize.label }}</span><small>{{ wheelPrize.packs ? 'Se ha añadido un sobre especial a tus premios.' : 'Los tickets ya están en tu saldo.' }}</small></div> }
+      </section>
+    </div>
+  }
 
   @if (openedCards.length) {
     <section class="pack-reveal"><div class="section-title"><h2>Cartas obtenidas</h2><span>5 cartas</span></div>
