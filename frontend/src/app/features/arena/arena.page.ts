@@ -166,14 +166,15 @@ export class ArenaPage {
 
   private async assignPromotionReward(): Promise<void> {
     this.rewardAssignmentStarted = true;
+    this.rewardRolling = true;
+    this.rewardDisplayName = 'Comprobando sobres disponibles…';
     try {
       const allSets = await firstValueFrom(this.catalog.getSets());
       const sets = await this.opening.validateCatalog(allSets);
       const chosen = this.reward.chooseSet(sets);
-      if (!chosen || !this.reward.savePendingSet(chosen)) return;
+      if (!chosen || !this.reward.savePendingSet(chosen)) { this.rewardRolling = false; this.rewardDisplayName = ''; return; }
       const candidates = sets.filter(set => Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5);
       if (!candidates.length) { this.rewardSetName = chosen.name; return; }
-      this.rewardRolling = true;
       let index = 0;
       this.rewardDisplayName = candidates[0].name;
       const timer = window.setInterval(() => {
@@ -187,7 +188,9 @@ export class ArenaPage {
         this.rewardDisplayName = chosen.name;
       }, 3200);
     } catch {
+      this.rewardRolling = false;
       this.rewardSetName = '';
+      this.rewardDisplayName = '';
     }
   }
 
