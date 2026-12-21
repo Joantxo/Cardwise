@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { PhysicalCollectionCard, PhysicalCollectionSummary } from './physical-collection.model';
+import { PhysicalCollectionCard, PhysicalCollectionSummary, PhysicalCollectionTransaction } from './physical-collection.model';
 import { PhysicalCollectionService } from './physical-collection.service';
 import { CurrencyRateService } from '../../core/services/currency-rate.service';
 
@@ -16,11 +16,25 @@ export class AlbumPage {
   summary: PhysicalCollectionSummary = this.collection.getSummary([]);
   searchTerm = '';
   editingId: string | null = null;
+  selectedId: string | null = null;
+  transactionType: 'purchase' | 'sale' | null = null;
+  transactionAmount = '';
+  transactionQuantity = '1';
+  transactionDate = this.today();
+  transactionMessage = '';
   editDraft: Partial<PhysicalCollectionCard> = {};
 
   constructor() {
     this.refresh();
     void this.currency.refreshIfStale().then(() => this.refresh());
+  }
+
+  get selectedCard(): PhysicalCollectionCard | null {
+    return this.cards.find(card => card.id === this.selectedId) ?? null;
+  }
+
+  get selectedTransactions(): PhysicalCollectionTransaction[] {
+    return this.selectedId ? this.collection.getTransactions(this.selectedId) : [];
   }
 
   get visibleCards(): PhysicalCollectionCard[] {
@@ -59,7 +73,20 @@ export class AlbumPage {
     if (this.collection.updateQuantity(card.id, next)) this.refresh();
   }
 
+  openDetails(card: PhysicalCollectionCard): void {
+    this.selectedId = card.id;
+    this.transactionType = null;
+    this.transactionMessage = '';
+  }
+
+  closeDetails(): void {
+    this.selectedId = null;
+    this.transactionType = null;
+    this.transactionMessage = '';
+  }
+
   edit(card: PhysicalCollectionCard): void {
+    this.selectedId = card.id;
     this.editingId = card.id;
     this.editDraft = { ...card };
   }
@@ -118,6 +145,48 @@ export class AlbumPage {
   }
 
   remove(card: PhysicalCollectionCard): void {
-    if (this.collection.removeCard(card.id)) this.refresh();
+    if (this.collection.removeCard(card.id)) {
+      if (this.selectedId === card.id) this.closeDetails();
+      this.refresh();
+    }
+  }
+
+  startTransaction(type: 'purchase' | 'sale'): void {
+    this.transactionType = type;
+    this.transactionAmount = '';
+    this.transactionQuantity = '1';
+    this.transactionDate = this.today();
+    this.transactionMessage = '';
+  }
+
+  saveTransaction(): void {
+    if (!this.selectedId || !this.transactionType) return;
+    const amount = Number(this.transactionAmount);
+    const quantity = Number(this.transactionQuantity);
+    if (!Number.isFinite(amount) || amount <= 0 || !Number.isInteger(quantity) || quantity < 1) {
+      this.transactionMessage = 'Introduce un importe y una cantidad válidos.';
+      return;
+    }
+    const saved = this.collection.recordTransaction(this.selectedId, this.transactionType, amount, quantity, this.transactionDate);
+    if (!saved) {
+      this.transactionMessage = this.transactionType === 'sale'
+        ? 'No se pudo registrar la venta. Comprueba que no superas las copias disponibles.'
+        : 'No se pudo guardar la compra. Revisa los datos e inténtalo de nuevo.';
+      return;
+    }
+    this.transactionMessage = this.transactionType === 'purchase' ? 'Compra registrada.' : 'Venta registrada.';
+    this.transactionType = null;
+    this.refresh();
+    if (!this.selectedCard) this.closeDetails();
+  }
+
+  formatTransactionDate(value: string): string {
+    const date = new Date(`${value}T12:00:00`);
+    return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' }).format(date);
+  }
+
+  private today(): string {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   }
 }
