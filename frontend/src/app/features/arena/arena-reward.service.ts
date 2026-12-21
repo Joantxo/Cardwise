@@ -6,18 +6,18 @@ import { TcgSetSummary } from '../packs/pack.model';
 export class ArenaRewardService {
   private readonly storage = inject(CardwiseStorageService);
   private readonly setKey = 'cw_arena_bonus_pack_set';
+  private readonly premium = /prismatic evolutions|151|evolving skies|base set|team up|hidden fates|crown zenith|celebrations|shining legends|neo destiny|crystal guardians/i;
+  private readonly featured = /mega evolution|destined rivals|surging sparks|paldean fates|shining fates|fusion strike|lost origin|brilliant stars|evolutions|jungle|fossil|team rocket|phantasmal flames/i;
 
   chooseSet(sets: TcgSetSummary[], random = Math.random(), selectionRandom = Math.random()): TcgSetSummary | null {
     const eligible = sets.filter(set =>
       set.id && Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5,
     );
     if (!eligible.length) return null;
-    const premium = /prismatic evolutions|151|evolving skies|base set|team up|hidden fates|crown zenith|celebrations|shining legends|neo destiny|crystal guardians/i;
-    const featured = /mega evolution|destined rivals|surging sparks|paldean fates|shining fates|fusion strike|lost origin|brilliant stars|evolutions|jungle|fossil|team rocket|phantasmal flames/i;
     const groups = {
-      standard: eligible.filter(set => !premium.test(set.name) && !featured.test(set.name)),
-      featured: eligible.filter(set => featured.test(set.name) && !premium.test(set.name)),
-      premium: eligible.filter(set => premium.test(set.name)),
+      standard: eligible.filter(set => !this.premium.test(set.name) && !this.featured.test(set.name)),
+      featured: eligible.filter(set => this.featured.test(set.name) && !this.premium.test(set.name)),
+      premium: eligible.filter(set => this.premium.test(set.name)),
     };
     const available = (Object.entries(groups) as Array<[keyof typeof groups, TcgSetSummary[]]>)
       .filter(([, values]) => values.length > 0);
@@ -34,13 +34,29 @@ export class ArenaRewardService {
     return selected[index] ?? null;
   }
 
-  savePendingSet(set: TcgSetSummary): boolean {
-    return this.storage.set(this.setKey, { id: set.id, name: set.name });
+  getTier(set: TcgSetSummary): 'standard' | 'featured' | 'premium' {
+    if (this.premium.test(set.name)) return 'premium';
+    if (this.featured.test(set.name)) return 'featured';
+    return 'standard';
   }
 
-  getPendingSet(): { id: string; name: string } | null {
-    const value = this.storage.get<{ id?: string; name?: string } | null>(this.setKey, null);
-    return value?.id && value.name ? { id: value.id, name: value.name } : null;
+  getFallbackSets(sets: TcgSetSummary[], excludedId = ''): TcgSetSummary[] {
+    const pending = this.getPendingSet();
+    if (!pending) return [];
+    return sets.filter(set => set.id !== excludedId &&
+      Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5 &&
+      this.getTier(set) === pending.tier,
+    );
+  }
+
+  savePendingSet(set: TcgSetSummary): boolean {
+    return this.storage.set(this.setKey, { id: set.id, name: set.name, tier: this.getTier(set) });
+  }
+
+  getPendingSet(): { id: string; name: string; tier: 'standard' | 'featured' | 'premium' } | null {
+    const value = this.storage.get<{ id?: string; name?: string; tier?: 'standard' | 'featured' | 'premium' } | null>(this.setKey, null);
+    if (!value?.id || !value.name) return null;
+    return { id: value.id, name: value.name, tier: value.tier ?? this.getTier({ id: value.id, name: value.name }) };
   }
 
   clearPendingSet(): boolean {
