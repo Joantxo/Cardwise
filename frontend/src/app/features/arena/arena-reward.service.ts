@@ -11,7 +11,7 @@ export class ArenaRewardService {
 
   chooseSet(sets: TcgSetSummary[], random = Math.random(), selectionRandom = Math.random()): TcgSetSummary | null {
     const eligible = sets.filter(set =>
-      set.id && Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5,
+      set.id && Math.max(Number(set.cardCount?.official ?? 0), Number(set.cardCount?.total ?? 0)) >= 5,
     );
     if (!eligible.length) return null;
     const groups = {
@@ -44,7 +44,7 @@ export class ArenaRewardService {
     const pending = this.getPendingSet();
     if (!pending) return [];
     return sets.filter(set => set.id !== excludedId &&
-      Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5 &&
+      Math.max(Number(set.cardCount?.official ?? 0), Number(set.cardCount?.total ?? 0)) >= 5 &&
       this.getTier(set) === pending.tier,
     );
   }
