@@ -13,10 +13,31 @@
         <article class="physical-card">
           @if (card.image) { <img [src]="imageUrl(card.image)" [alt]="card.name" loading="lazy"> }
           <div><strong>{{ card.name }}</strong><small>{{ card.set || card.game || 'Pokémon TCG' }} · #{{ card.number || '—' }}</small><small>{{ card.language || 'Español' }} · {{ card.variant || 'Normal' }}</small><div class="physical-price"><b>{{ price(card) }}</b><span>×{{ quantity(card) }}</span></div>
-            <div class="physical-card-actions"><button type="button" [disabled]="quantity(card) <= 1" (click)="adjustQuantity(card, -1)" aria-label="Restar una copia">−</button><button type="button" (click)="adjustQuantity(card, 1)" aria-label="Añadir una copia">+</button><button type="button" class="physical-remove" (click)="remove(card)">Eliminar</button></div></div>
+            <div class="physical-card-actions"><button type="button" [disabled]="quantity(card) <= 1" (click)="adjustQuantity(card, -1)" aria-label="Restar una copia">−</button><button type="button" (click)="adjustQuantity(card, 1)" aria-label="Añadir una copia">+</button><button type="button" (click)="edit(card)">Editar</button><button type="button" class="physical-remove" (click)="remove(card)">Eliminar</button></div></div>
         </article>
       }
     </div>
+  }
+  @if (editingId) {
+    <section class="physical-edit-panel">
+      <h2>Editar carta</h2>
+      <label>Nombre<input [(ngModel)]="editDraft.name" required></label>
+      <label>Expansión<input [(ngModel)]="editDraft.set"></label>
+      <div class="physical-edit-row">
+        <label>Número<input [(ngModel)]="editDraft.number"></label>
+        <label>Idioma<input [(ngModel)]="editDraft.language"></label>
+      </div>
+      <div class="physical-edit-row">
+        <label>Variante<input [(ngModel)]="editDraft.variant"></label>
+        <label>Estado<input [(ngModel)]="editDraft.condition"></label>
+      </div>
+      <div class="physical-edit-row">
+        <label>Precio de mercado<input type="number" min="0" step="0.01" [(ngModel)]="editDraft.marketPrice"></label>
+        <label>Moneda<select [(ngModel)]="editDraft.marketCurrency"><option value="EUR">EUR</option><option value="USD">USD</option></select></label>
+      </div>
+      <label>Notas<textarea rows="3" [(ngModel)]="editDraft.notes"></textarea></label>
+      <div class="physical-edit-actions"><button type="button" (click)="cancelEdit()">Cancelar</button><button type="button" (click)="saveEdit()">Guardar cambios</button></div>
+    </section>
   } @else {
     <p class="empty-state">{{ cards.length ? 'No hay cartas que coincidan con la búsqueda.' : 'Tu álbum está vacío. Explora el catálogo o utiliza el escáner para añadir cartas.' }}</p>
   }
