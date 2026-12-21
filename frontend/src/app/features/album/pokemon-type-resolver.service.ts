@@ -142,7 +142,9 @@ export class PokemonTypeResolverService {
     const cards = this.album.getCards();
     const missing = cards.filter(card => {
       const category = String(card['category'] ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
-      return !!card.cardId && card['typeSource'] !== 'pokedex' && ['pokemon', 'pokmon'].includes(category);
+      const isPokemon = ['pokemon', 'pokmon'].includes(category);
+      const hasAttacks = Array.isArray(card['attacks']) && (card['attacks'] as unknown[]).length > 0;
+      return !!card.cardId && isPokemon && (card['typeSource'] !== 'pokedex' || !card['hp'] || !hasAttacks);
     });
     const unique = [...new Map(missing.map(card => [card.cardId, card])).values()];
     if (!unique.length) return;
