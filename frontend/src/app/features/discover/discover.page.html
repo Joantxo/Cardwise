@@ -11,7 +11,7 @@
         <div class="discover-suggestions" role="listbox" aria-label="Sugerencias de cartas">
           @for (suggestion of suggestions; track suggestion.id) {
             <button type="button" role="option" (click)="selectSuggestion(suggestion)">
-              @if (suggestion.image) { <img [src]="suggestion.image + '/low.png'" [alt]="''" loading="lazy"> }
+              @if (suggestion.image) { <img [src]="summaryImageUrl(suggestion.image)" [alt]="''" loading="lazy"> }
               <span><strong>{{ suggestion.name }}</strong><small>{{ suggestion.set?.name || 'Pokémon TCG' }} · #{{ suggestion.localId || '—' }}</small></span>
             </button>
           }
