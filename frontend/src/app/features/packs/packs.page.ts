@@ -32,6 +32,9 @@ export class PacksPage implements OnInit {
   readonly pageSize = 18;
   statusMessage = '';
   openedCards: Array<{ name: string; image?: string; rarity?: string }> = [];
+  revealIndex = 0;
+  revealFlipped = false;
+  revealComplete = false;
   wheelOpen = false;
   wheelSpinning = false;
   wheelRotation = 0;
@@ -126,7 +129,7 @@ export class PacksPage implements OnInit {
         this.album.saveCards(current);
         throw new Error('No se pudo consumir el crédito del sobre especial.');
       }
-      this.openedCards = pulls;
+      this.startReveal(pulls);
       this.statusMessage = kind === 'special'
         ? '¡Sobre especial abierto! Las cinco cartas se han añadido a tu álbum.'
         : '¡Sobre abierto! Las cinco cartas se han añadido a tu álbum.';
@@ -152,7 +155,7 @@ export class PacksPage implements OnInit {
       const pulls = await this.opening.openSet(set);
       const current = this.album.getCards();
       if (!this.album.saveCards([...current, ...pulls])) throw new Error('No se pudo guardar el contenido en el álbum.');
-      this.openedCards = pulls;
+      this.startReveal(pulls);
       this.statusMessage = `¡Sobre de ${set.name} abierto! Las cinco cartas se han añadido a tu álbum.`;
     } catch (error) {
       if (currency === 'coins') this.economy.addCoins(amount);
@@ -161,6 +164,41 @@ export class PacksPage implements OnInit {
     } finally {
       this.openingPack = false;
     }
+  }
+
+  private startReveal(cards: Array<{ name: string; image?: string; rarity?: string }>): void {
+    this.openedCards = cards;
+    this.revealIndex = 0;
+    this.revealFlipped = false;
+    this.revealComplete = false;
+  }
+
+  flipRevealCard(): void {
+    if (this.openedCards.length && !this.revealComplete) this.revealFlipped = true;
+  }
+
+  nextRevealCard(): void {
+    if (!this.revealFlipped) {
+      this.revealFlipped = true;
+      return;
+    }
+    if (this.revealIndex >= this.openedCards.length - 1) {
+      this.revealComplete = true;
+      return;
+    }
+    this.revealIndex += 1;
+    this.revealFlipped = false;
+  }
+
+  revealAll(): void {
+    this.revealComplete = true;
+  }
+
+  closeReveal(): void {
+    this.openedCards = [];
+    this.revealComplete = false;
+    this.revealFlipped = false;
+    this.revealIndex = 0;
   }
 
   updateSetFilter(event: Event): void {
