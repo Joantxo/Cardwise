@@ -56,6 +56,7 @@ export class PacksPage implements OnInit, OnDestroy {
   wheelPrize: WheelPrize | null = null;
   wheelMessage = '';
   pendingPurchase: TcgSetSummary | null = null;
+  failedPurchase: { set: TcgSetSummary; currency: 'coins' | 'tickets' } | null = null;
 
   get filteredSets(): TcgSetSummary[] {
     const query = this.searchTerm.trim().toLocaleLowerCase('es');
@@ -225,11 +226,24 @@ export class PacksPage implements OnInit, OnDestroy {
 
   openPaidPack(set: TcgSetSummary): void {
     if (this.openingPack) return;
+    this.failedPurchase = null;
     this.pendingPurchase = set;
   }
 
   cancelPaidPack(): void {
     this.pendingPurchase = null;
+  }
+
+  retryFailedPack(): void {
+    const failed = this.failedPurchase;
+    if (!failed || this.openingPack) return;
+    this.failedPurchase = null;
+    this.statusMessage = '';
+    void this.completePaidPack(failed.set, failed.currency);
+  }
+
+  clearStatusMessage(): void {
+    this.statusMessage = '';
   }
 
   async confirmPaidPack(currency: 'coins' | 'tickets'): Promise<void> {
@@ -255,12 +269,14 @@ export class PacksPage implements OnInit, OnDestroy {
       const current = this.album.getCards();
       this.markNewCards(pulls, current);
       if (!this.album.saveCards([...current, ...pulls])) throw new Error('No se pudo guardar el contenido en el álbum.');
+      this.failedPurchase = null;
       this.startReveal(pulls);
       this.statusMessage = `¡Sobre de ${set.name} abierto! Las cinco cartas se han añadido a tu álbum.`;
     } catch (error) {
       if (currency === 'coins') this.economy.addCoins(amount);
       else this.economy.addTickets(amount);
-      this.statusMessage = error instanceof Error ? error.message : 'No se ha podido abrir el sobre. Se ha devuelto el pago.';
+      this.failedPurchase = { set, currency };
+      this.statusMessage = (error instanceof Error ? error.message : 'No se ha podido abrir el sobre.') + ' Se ha devuelto el pago.';
     } finally {
       this.openingPack = false;
     }
