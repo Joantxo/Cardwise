@@ -26,7 +26,7 @@ export class PhysicalCollectionService {
       return this.saveCards(cards);
     }
     const image = card.image
-      ? /\\.(png|jpe?g|webp)(?:[?#]|$)/i.test(card.image) ? card.image : card.image.replace(/\\/$/, '') + '/high.png'
+      ? /\.(png|jpe?g|webp)(?:[?#]|$)/i.test(card.image) ? card.image : card.image.replace(/\/$/, '') + '/high.png'
       : '';
     cards.unshift({
       id, name: card.name, number: card.localId ?? '', set: set.name, rarity: '', image,
