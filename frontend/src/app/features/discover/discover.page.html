@@ -5,7 +5,18 @@
   <div class="discover-global-search">
     <label class="catalog-search">
       <span>BUSCAR EN TODO EL CATÁLOGO</span>
-      <input type="search" placeholder="Nombre de carta, serie o expansión…" [value]="searchTerm" (input)="searchTerm = $any($event.target).value" (keydown.enter)="searchCatalog()">
+      <input type="search" placeholder="Nombre de carta, serie o expansión…" [value]="searchTerm" (input)="onSearchInput($any($event.target).value)" (keydown.enter)="searchCatalog()">
+      @if (loadingSuggestions) { <span class="discover-suggestion-status">Buscando sugerencias…</span> }
+      @if (suggestions.length) {
+        <div class="discover-suggestions" role="listbox" aria-label="Sugerencias de cartas">
+          @for (suggestion of suggestions; track suggestion.id) {
+            <button type="button" role="option" (click)="selectSuggestion(suggestion)">
+              @if (suggestion.image) { <img [src]="suggestion.image + '/low.png'" [alt]="''" loading="lazy"> }
+              <span><strong>{{ suggestion.name }}</strong><small>{{ suggestion.set?.name || 'Pokémon TCG' }} · #{{ suggestion.localId || '—' }}</small></span>
+            </button>
+          }
+        </div>
+      }
     </label>
     <button type="button" class="discover-search-button" [disabled]="searching || !searchTerm.trim()" (click)="searchCatalog()">{{ searching ? 'Buscando…' : 'Buscar cartas' }}</button>
   </div>
