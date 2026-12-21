@@ -20,15 +20,6 @@
     </label>
     <button type="button" class="discover-search-button" [disabled]="searching || !searchTerm.trim()" (click)="searchCatalog()">{{ searching ? 'Buscando…' : 'Buscar cartas' }}</button>
   </div>
-  @if (searchSuggestions.length && !searchMode) {
-    <div class="discover-suggestions" role="listbox" aria-label="Sugerencias de cartas">
-      @for (suggestion of searchSuggestions; track suggestion.id) {
-        <button type="button" role="option" (click)="openSuggestion(suggestion)">
-          <strong>{{ suggestion.name }}</strong><small>{{ suggestion.set?.name || 'Pokémon TCG' }} · #{{ suggestion.localId || '—' }}</small>
-        </button>
-      }
-    </div>
-  }
   @if (message) { <p class="discover-message" role="status">{{ message }}</p> }
 
   @if (searching) { <div class="catalog-state">Buscando cartas en TCGdex…</div> }
