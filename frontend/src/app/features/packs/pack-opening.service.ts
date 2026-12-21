@@ -13,7 +13,7 @@ export class PackOpeningService {
   private readonly validationCache = new Map<string, boolean>();
   private readonly validationPromises = new Map<string, Promise<boolean>>();
 
-  async validateCatalog(sets: TcgSetSummary[], onProgress?: (completed: number, total: number) => void): Promise<TcgSetSummary[]> {
+  async validateCatalog(sets: TcgSetSummary[], onProgress?: (completed: number, total: number) => void, onValidSet?: (set: TcgSetSummary) => void): Promise<TcgSetSummary[]> {
     const queue = sets.filter(set =>
       Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5 &&
       packArtworkCandidates(set).length > 0,
@@ -25,7 +25,10 @@ export class PackOpeningService {
     const worker = async (): Promise<void> => {
       while (cursor < queue.length) {
         const set = queue[cursor++];
-        if (await this.validateSet(set)) valid.push(set);
+        if (await this.validateSet(set)) {
+          valid.push(set);
+          onValidSet?.(set);
+        }
         completed += 1;
         onProgress?.(completed, total);
       }
