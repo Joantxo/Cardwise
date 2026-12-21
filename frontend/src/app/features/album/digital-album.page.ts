@@ -223,6 +223,7 @@ export class DigitalAlbumPage {
   }
 
   sellGraded(card: DigitalAlbumCard): void {
+    if (!window.confirm(`Vender «${card.name}» con CARDWISE ${card.grade} por ${Number(card['gradedValue'] ?? 0).toLocaleString('es-ES')} tickets? Se eliminará su certificado.`)) return;
     const result = this.album.sellGradedCard(card.copyId);
     this.message = result.success ? `Carta gradeada vendida por ${result.earned.toLocaleString('es-ES')} tickets.` : 'No se ha podido vender la carta gradeada.';
     this.refresh();
