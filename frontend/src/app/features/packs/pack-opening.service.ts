@@ -33,6 +33,9 @@ export class PackOpeningService {
           setTotal: Number(set.cardCount?.official ?? set.cardCount?.total ?? 0),
           number: card.localId || ref.localId || '',
           rarity: String((card as unknown as Record<string, unknown>)['rarity'] ?? ''),
+          rarityTier: this.getRarityTier(card, set.id),
+          rarityRaw: String((card as unknown as Record<string, unknown>)['rarity'] ?? ''),
+          obtained: new Date().toISOString(),
         });
       } catch {
         // A missing card detail or image must not make an invalid pull enter the album.
@@ -88,6 +91,23 @@ export class PackOpeningService {
       if (loaded) return url;
     }
     return null;
+  }
+
+  private getRarityTier(card: TcgCardDetail, setId: string): string {
+    const raw = card as unknown as Record<string, unknown>;
+    const rarity = this.normalize([raw['rarity'], raw['rarityRaw'], raw['variant'], raw['variantName']].filter(Boolean).join(' '));
+    const name = this.normalize(card.name);
+    const holo = Boolean((raw['variants'] as Record<string, unknown> | undefined)?.['holo']);
+    const number = String(card.localId ?? '').replace(/^0+/, '');
+    if (/secret|hyper|special illustration|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|trainer gallery|character rare/.test(rarity)) return 'legendary';
+    if (setId.toLowerCase() === 'base1' && number === '4' && name.includes('charizard') && holo) return 'mythic';
+    if (/vmax|vstar|\\bgx\\b|\\bex\\b|alternate art|alt art|full art|double rare|triple rare|tag team|ultra rare/.test(rarity + ' ' + name)) return 'ultra';
+    if (holo || /rare|uncommon|infrequent|holographic/.test(rarity)) return 'rare';
+    return 'common';
+  }
+
+  private normalize(value: unknown): string {
+    return String(value ?? '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
   }
 
   private shuffle<T>(values: T[]): T[] {
