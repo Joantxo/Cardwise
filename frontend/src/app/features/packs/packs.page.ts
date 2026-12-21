@@ -120,14 +120,24 @@ export class PacksPage implements OnInit, OnDestroy {
   }
 
   private async loadValidatedSets(sets: TcgSetSummary[]): Promise<void> {
+    this.sets = [];
     try {
-      this.sets = await this.opening.validateCatalog(sets, (completed, total) => {
-        this.validationProgress = completed;
-        this.validationTotal = total;
-      });
+      const validated = await this.opening.validateCatalog(
+        sets,
+        (completed, total) => {
+          this.validationProgress = completed;
+          this.validationTotal = total;
+        },
+        set => {
+          this.sets = [...this.sets, set].sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
+        },
+      );
+      this.sets = validated;
       if (!this.sets.length) this.errorMessage = 'No hay expansiones con sobre y cinco cartas con imágenes verificables.';
     } catch {
-      this.errorMessage = 'No se ha podido validar el catálogo de sobres.';
+      this.errorMessage = this.sets.length
+        ? ''
+        : 'No se ha podido validar el catálogo de sobres.';
     } finally { this.loading = false; }
   }
 
