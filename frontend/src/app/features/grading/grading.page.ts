@@ -159,6 +159,10 @@ export class GradingPage implements OnDestroy {
     this.slabBack = !this.slabBack;
   }
 
+  cancelSell(): void {
+    this.sellConfirmation = false;
+  }
+
   sellSelected(): void {
     if (!this.selected?.grade) return;
     const sold = this.album.sellGradedCard(this.selected.copyId);
