@@ -54,6 +54,27 @@ export class DigitalAlbumService {
     return { success: true, earned };
   }
 
+  sellAllDuplicates(): AlbumSaleResult {
+    const cards = this.getCards();
+    const seen = new Set<string>();
+    const duplicates: DigitalAlbumCard[] = [];
+    for (const card of cards) {
+      const key = card.cardId || card.copyId;
+      if (seen.has(key)) duplicates.push(card);
+      else seen.add(key);
+    }
+    if (!duplicates.length) return { success: false, earned: 0, reason: 'not-found' };
+    const earned = duplicates.reduce((sum, card) => sum + this.getDuplicateSalePrice(card), 0);
+    const duplicateIds = new Set(duplicates.map(card => card.copyId));
+    const updated = cards.filter(card => !duplicateIds.has(card.copyId));
+    if (!this.saveCards(updated)) return { success: false, earned: 0, reason: 'storage-failed' };
+    if (!this.economy.addTickets(earned)) {
+      this.saveCards(cards);
+      return { success: false, earned: 0, reason: 'storage-failed' };
+    }
+    return { success: true, earned };
+  }
+
   sellGradedCard(copyId: string): AlbumSaleResult {
     const cards = this.getCards();
     const card = cards.find(item => item.copyId === copyId);
