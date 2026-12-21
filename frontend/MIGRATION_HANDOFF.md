@@ -71,7 +71,7 @@ No renombrar, limpiar ni reinterpretar estas claves sin comparar el formato lega
 
 ## Antes de cambiar producción
 
-1. Auditar el árbol y confirmar que no quedan vistas legacy activas sin ruta equivalente.
+1. **Hecho:** auditoría de correspondencia documentada en `MIGRATION_PARITY_AUDIT.md`; las once secciones tienen ruta Angular equivalente.
 2. Probar manualmente los flujos críticos: sobres y devoluciones, economía, grading/regrading, hitos, venta de duplicados, colección física, escáner, Topps y Arena.
 3. Revisar la persistencia con datos legacy reales sin reiniciarlos.
 4. Verificar comportamiento responsive en móvil y tablet.
