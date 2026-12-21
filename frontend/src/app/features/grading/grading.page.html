@@ -1,1 +1,24 @@
-<section class="feature-page"><span class="eyebrow">CARDWISE · COLECCIONISMO</span><h1>Grading</h1><p class="lead">La nueva sección de graduación se está preparando.</p><div class="migration-card"><span class="status">BASE ANGULAR CREADA</span><h2>Graduación independiente</h2><p>La lógica de graduación, el límite diario, las animaciones y el estado de las cartas se migrarán aquí sin cambiar las reglas actuales ni perder los datos guardados.</p></div></section>
+<section class="feature-page">
+  <span class="eyebrow">CARDWISE · COLECCIONISMO</span>
+  <h1>Grading</h1>
+  <p class="lead">Primera parte migrada: reglas de graduación y límite diario centralizados en un servicio Angular.</p>
+
+  <article class="quota-card">
+    <div>
+      <span class="card-label">LÍMITE DIARIO</span>
+      <h2>{{ quota.remaining }} de {{ quota.limit }} disponibles</h2>
+      <p>Has utilizado {{ quota.used }} {{ quota.used === 1 ? 'graduación' : 'graduaciones' }} hoy.</p>
+    </div>
+    <div class="quota-meter" role="img" [attr.aria-label]="quota.remaining + ' graduaciones disponibles de ' + quota.limit">
+      @for (slot of [1, 2, 3]; track slot) {
+        <span class="quota-slot" [class.used]="slot <= quota.used"></span>
+      }
+    </div>
+  </article>
+
+  <article class="migration-card">
+    <span class="status">MIGRACIÓN EN CURSO</span>
+    <h2>Graduación independiente</h2>
+    <p>Las reglas de coste, multiplicadores de valor, probabilidades de nota y cuota diaria ya están separadas de la interfaz. El siguiente paso será migrar el flujo de selección, confirmación y certificado, manteniendo las claves de guardado actuales.</p>
+  </article>
+</section>
