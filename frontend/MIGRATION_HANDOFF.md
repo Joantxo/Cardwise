@@ -32,7 +32,7 @@
 - **Explorar:** catálogo TCGdex, búsqueda de expansiones/cartas y alta a la colección física con selector de idioma.
 - **Escáner:** preparación y compresión de imagen, identificación mediante PokéInvest y alta a la colección física.
 - **Topps:** colecciones curadas de fútbol, NBA y Disney, consulta de checklist externo mediante Cardboard Checklist y alta a la colección física.
-- **Arena:** selección de equipo persistida, generación de rivales, reglas de tipo/daño con límite para evitar KO de un golpe, ataques, defensa y concentración, ligas, recompensas diarias y sobre por ascenso con selección ponderada 76/20/4 y fallback dentro de la misma categoría.
+- **Arena:** selección de equipo persistida, generación de rivales, reglas de tipo/daño con límite para evitar KO de un golpe, ataques, defensa, concentración, cambio estratégico de Pokémon con PS persistentes por miembro, ligas, recompensas diarias y sobre por ascenso con selección ponderada 76/20/4 y fallback dentro de la misma categoría.
 - **Tienda:** catálogo de paquetes de monedas en modo demostración; no existe pasarela de pago.
 - **Wishboard:** alta y eliminación de objetivos persistidos.
 
