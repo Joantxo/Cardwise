@@ -192,7 +192,7 @@ export class DigitalAlbumPage {
       ghost: 'Fantasma', fantasma: 'Fantasma', dragon: 'Dragón', dark: 'Siniestro', darkness: 'Siniestro', siniestro: 'Siniestro',
       steel: 'Acero', metal: 'Acero', acero: 'Acero', fairy: 'Hada', hada: 'Hada', ice: 'Hielo', hielo: 'Hielo', normal: 'Normal', colorless: 'Incoloro', incoloro: 'Incoloro',
     };
-    const raw = Array.isArray(card.types) ? card.types : card.types ? [card.types] : card['type'] ? [card['type']] : [];
+    const raw = Array.isArray(card['types']) ? card['types'] : card['types'] ? [card['types']] : card['type'] ? [card['type']] : [];
     const names = [...new Set(raw.map(value => {
       const name = typeof value === 'string' ? value : String((value as Record<string, unknown>)['name'] ?? (value as Record<string, unknown>)['type'] ?? '');
       const key = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
