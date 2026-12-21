@@ -137,7 +137,6 @@ export class DiscoverPage implements OnInit {
 
   backToSets(): void {
     this.selectedSet = null;
-    this.selectedSeriesId = null;
     this.detailCard = null;
     this.selectedCard = null;
     this.cards = [];
