@@ -33,6 +33,29 @@ jobs:
         run: npm run build
       - name: Verify GitHub Pages artifact
         run: test -s dist/cardwise/browser/index.html
+      - name: Smoke-test live TCGdex catalogues
+        run: |
+          node --input-type=module <<'JS'
+          const base = 'https://api.tcgdex.net/v2';
+          async function get(url) {
+            const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+            if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}`);
+            return response.json();
+          }
+          const [es, en] = await Promise.all([
+            get(`${base}/es/sets`).catch(() => []),
+            get(`${base}/en/sets`),
+          ]);
+          const catalogue = Array.isArray(es) && es.length ? es : en;
+          if (!Array.isArray(catalogue) || catalogue.length < 50) {
+            throw new Error(`No usable TCGdex catalogue: es=${es.length ?? 'error'}, en=${en.length ?? 'error'}`);
+          }
+          const knownSet = await get(`${base}/en/sets/base1`);
+          if (!Array.isArray(knownSet.cards) || knownSet.cards.length < 5) {
+            throw new Error('Known TCGdex set does not contain at least five cards');
+          }
+          console.log(`TCGdex catalogue OK: ${catalogue.length} sets; Base Set: ${knownSet.cards.length} cards`);
+          JS
       - name: Verify deployable output
         run: |
           test -f dist/cardwise/browser/index.html
