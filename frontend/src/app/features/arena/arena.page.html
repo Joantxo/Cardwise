@@ -9,6 +9,9 @@
   </div>
 
   @if (message) { <p class="arena-message" role="status">{{ message }}</p> }
+  @if (hasPendingPromotionReward && !rewardRolling) {
+    <button type="button" class="arena-reward-retry" (click)="assignPromotionReward()">Reintentar selección de recompensa de ascenso</button>
+  }
 
   @if (match && settlement) {
     <article class="arena-result" [class.win]="settlement.won">
