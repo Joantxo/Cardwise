@@ -84,12 +84,12 @@ export class ArenaRulesService {
 
   getMoves(card: ArenaCard): ArenaMove[] {
     const source = Array.isArray(card.attacks) ? card.attacks : [];
-    const parsed: ArenaMove[] = source.map(attack => {
+    const parsed = source.map(attack => {
       const name = String(attack.name ?? attack.attackName ?? attack.title ?? '').trim();
       const damageText = String(attack.damage ?? attack.power ?? '').trim();
       const damage = Number(damageText.match(/\d+/)?.[0] ?? 0);
       return name ? { name, damage: Number.isFinite(damage) ? damage : 0, effect: String(attack.effect ?? attack.text ?? attack.description ?? '') } : null;
-    }).filter((move): move is ArenaMove => move !== null).slice(0, 4);
+    }).filter(Boolean).slice(0, 4) as ArenaMove[];
     if (parsed.length) return parsed;
     return TYPE_MOVES[this.getType(card)].map(move => ({ ...move }));
   }
