@@ -8,7 +8,7 @@
     <div class="digital-card-grid">@for (card of visibleCards; track card.copyId) {
       <article class="digital-card">@if (card.image) { <img [src]="imageUrl(card.image)" [alt]="card.name" loading="lazy"> }
         <div class="digital-card-info"><strong>{{ card.name }}</strong><small>{{ card.setName || 'Pokémon TCG' }} · #{{ card.number || '—' }}</small><small>{{ card.rarity || 'Rareza no indicada' }}</small>
-          @if (card.grade) { <span class="grade-badge">CARDWISE {{ card.grade }}</span><button type="button" class="sell-graded" (click)="sellGraded(card)">Vender por {{ (card.gradedValue || 0).toLocaleString('es-ES') }} tickets</button> }
+          @if (card.grade) { <span class="grade-badge">CARDWISE {{ card.grade }}</span><button type="button" class="sell-graded" (click)="sellGraded(card)">Vender por {{ gradedValueLabel(card) }} tickets</button> }
           @else if (getCopies(card).length > 1 && getCopies(card)[0].copyId !== card.copyId) { <span class="duplicate-badge">Copia repetida</span><button type="button" class="sell-duplicate" (click)="sellDuplicate(card)">Vender copia · {{ duplicatePrice(card) }} tickets</button> }
           @else if (getCopies(card).length > 1) { <span class="copy-count">{{ getCopies(card).length }} copias</span> }
         </div>
