@@ -9082,9 +9082,3 @@ window.addEventListener('pageshow',event=>{if(event.persisted){document.body.cla
 
 const hideStartup=()=>{$('appLoader')?.classList.add('done')};setTimeout(hideStartup,4500);try{renderPacks();updateWallet();renderAlbum()}catch(error){console.error('CARDWISE startup render failed',error);hideStartup();toast('La aplicación ha tenido un problema al iniciar. Recarga la página.')}initCatalog().catch(error=>{console.error('CARDWISE catalogue startup failed',error)}).finally(hideStartup);loadFxRate().catch(e=>console.warn('FX init',e));
 </script></body></html>
-
-/* CARDWISE: botón de resultado compacto y canje de álbum de un solo uso */
-#arenaGame .arena-result{display:flex!important;flex-direction:column!important;align-items:center!important}
-#arenaGame .arena-result #arenaAgain{display:inline-flex!important;width:auto!important;max-width:fit-content!important;min-width:0!important;min-height:40px!important;padding:9px 16px!important;margin:12px auto 0!important;font-size:12px!important;line-height:1.2!important;border-radius:12px!important;white-space:nowrap!important}
-#arenaGame .arena-result #arenaAgain span{float:none!important;margin-left:8px!important}
-.album-reward-claim:disabled{opacity:.65!important;cursor:default!important;filter:saturate(.65)!important}
