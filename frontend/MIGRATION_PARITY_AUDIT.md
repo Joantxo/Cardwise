@@ -6,14 +6,14 @@ Esta auditoría acompaña a la migración Angular. No autoriza despliegue ni cam
 
 | Sección legacy / flujo | Implementación Angular |
 |---|---|
-| Catálogo y apertura de sobres | `features/packs` — catálogo, búsqueda, filtro, orden, paginación, apertura gratuita/de pago/especial, devoluciones, reintento, resumen y abrir otro sobre |
+| Catálogo y apertura de sobres | `features/packs` — catálogo, búsqueda, filtro, orden, paginación, apertura gratuita/de pago/especial con límite diario también para premios de ruleta, devoluciones, reintento, resumen y abrir otro sobre |
 | Ruleta diaria | `features/packs/daily-wheel.service.ts` + UI de `PacksPage` |
 | Álbum digital | `features/album/digital-album.page` + `digital-album.service` — progreso, hitos, filtros, orden, ficha, slab y ventas |
 | Grading | `features/grading` — cuota, pago, inspección, nota, regrading, historial, certificado visual y venta |
 | Explorador TCGdex | `features/discover` — series, expansiones, búsqueda global y sugerencias, ficha y alta por idioma |
 | Colección física | `features/album/album.page` + `physical-collection.service` — búsqueda, ficha, edición, cantidades y transacciones |
 | Escáner PokéInvest | `features/scanner` — cámara/galería, compresión, identificación y guardado |
-| Arena | `features/arena` — equipo, tipos, rivales, combate, tácticas, ligas, recompensas y ruleta de ascenso |
+| Arena | `features/arena` — equipo, búsqueda, tipos Pokédex, HP/movimientos impresos, rivales, combate, tácticas, ligas, recompensas diarias y ruleta de ascenso |
 | Tienda | `features/store` — catálogo de demostración, sin cobros reales |
 | Wishboard | `features/wishlist` — alta, persistencia y eliminación |
 | Topps | `features/topps` — colecciones fútbol/NBA/Disney, checklist externo y alta en colección física |
