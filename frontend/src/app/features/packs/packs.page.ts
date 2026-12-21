@@ -166,6 +166,7 @@ export class PacksPage implements OnInit, OnDestroy {
   async openFreePack(): Promise<void> {
     if (this.openingPack || this.freePacksRemaining <= 0) return;
     this.openingPack = true;
+    this.revealState.setLocked(true);
     this.statusMessage = '';
     await this.openAndSaveRandomPack('free');
   }
@@ -177,6 +178,7 @@ export class PacksPage implements OnInit, OnDestroy {
       return;
     }
     this.openingPack = true;
+    this.revealState.setLocked(true);
     this.statusMessage = '';
     await this.openAndSaveRandomPack('special');
   }
@@ -236,6 +238,7 @@ export class PacksPage implements OnInit, OnDestroy {
         ? '¡Sobre especial abierto! Las cinco cartas se han añadido a tu álbum.'
         : '¡Sobre abierto! Las cinco cartas se han añadido a tu álbum.';
     } catch (error) {
+      this.revealState.setLocked(false);
       this.statusMessage = error instanceof Error ? error.message : 'No se ha podido abrir el sobre.';
     } finally {
       this.openingPack = false;
@@ -281,6 +284,7 @@ export class PacksPage implements OnInit, OnDestroy {
       return;
     }
     this.openingPack = true;
+    this.revealState.setLocked(true);
     this.statusMessage = '';
     try {
       const pulls = await this.opening.openSet(set);
@@ -293,6 +297,7 @@ export class PacksPage implements OnInit, OnDestroy {
     } catch (error) {
       if (currency === 'coins') this.economy.addCoins(amount);
       else this.economy.addTickets(amount);
+      this.revealState.setLocked(false);
       this.failedPurchase = { set, currency };
       this.statusMessage = (error instanceof Error ? error.message : 'No se ha podido abrir el sobre.') + ' Se ha devuelto el pago.';
     } finally {
