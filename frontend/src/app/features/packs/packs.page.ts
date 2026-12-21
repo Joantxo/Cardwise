@@ -8,6 +8,7 @@ import { PackOpeningService } from './pack-opening.service';
 import { DailyWheelService, WheelPrize } from './daily-wheel.service';
 import { ArenaRewardService } from '../arena/arena-reward.service';
 import { TcgSetSummary } from './pack.model';
+import { ArenaRewardService } from '../arena/arena-reward.service';
 
 @Component({
   selector: 'cw-packs-page',
@@ -22,6 +23,7 @@ export class PacksPage implements OnInit {
   private readonly economy = inject(DigitalEconomyService);
   private readonly album = inject(DigitalAlbumService);
   private readonly wheel = inject(DailyWheelService);
+  private readonly arenaReward = inject(ArenaRewardService);
   private readonly arenaReward = inject(ArenaRewardService);
 
   sets: TcgSetSummary[] = [];
