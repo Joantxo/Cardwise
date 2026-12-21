@@ -10,6 +10,7 @@ import { ArenaRulesService } from './arena-rules.service';
 import { ArenaRewardService } from './arena-reward.service';
 import { PackCatalogService } from '../packs/pack-catalog.service';
 import { PackOpeningService } from '../packs/pack-opening.service';
+import { CardwiseSoundService } from '../../core/services/cardwise-sound.service';
 import { PokemonTypeResolverService } from '../album/pokemon-type-resolver.service';
 
 @Component({
@@ -25,6 +26,7 @@ export class ArenaPage implements OnDestroy {
   private readonly opponents = inject(ArenaOpponentService);
   private readonly catalog = inject(PackCatalogService);
   private readonly opening = inject(PackOpeningService);
+  private readonly sound = inject(CardwiseSoundService);
   private readonly typeResolver = inject(PokemonTypeResolverService);
   private readonly reward = inject(ArenaRewardService);
   readonly rules = inject(ArenaRulesService);
@@ -177,6 +179,7 @@ export class ArenaPage implements OnDestroy {
 
   attack(index: number): void {
     if (!this.match || this.match.phase !== 'battle') return;
+    this.sound.play('hit');
     this.match = this.battle.attack(index);
     this.finishTurnIfNeeded();
   }
