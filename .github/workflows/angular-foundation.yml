@@ -5,6 +5,7 @@ on:
     paths:
       - "frontend/**"
       - ".github/workflows/angular-foundation.yml"
+      - ".github/workflows/pages-deploy.yml"
   pull_request:
     paths:
       - "frontend/**"
