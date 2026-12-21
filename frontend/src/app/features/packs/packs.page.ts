@@ -4,6 +4,7 @@ import { DigitalEconomyService } from '../../core/services/digital-economy.servi
 import { PackCatalogService } from './pack-catalog.service';
 import { PackEconomyService } from './pack-economy.service';
 import { PackOpeningService } from './pack-opening.service';
+import { DailyWheelService, WheelPrize } from './daily-wheel.service';
 import { TcgSetSummary } from './pack.model';
 
 @Component({
@@ -18,6 +19,7 @@ export class PacksPage implements OnInit {
   private readonly packEconomy = inject(PackEconomyService);
   private readonly economy = inject(DigitalEconomyService);
   private readonly album = inject(DigitalAlbumService);
+  private readonly wheel = inject(DailyWheelService);
 
   sets: TcgSetSummary[] = [];
   loading = true;
@@ -26,6 +28,11 @@ export class PacksPage implements OnInit {
   searchTerm = '';
   statusMessage = '';
   openedCards: Array<{ name: string; image?: string; rarity?: string }> = [];
+  wheelOpen = false;
+  wheelSpinning = false;
+  wheelRotation = 0;
+  wheelPrize: WheelPrize | null = null;
+  wheelMessage = '';
 
   get visibleSets(): TcgSetSummary[] {
     const query = this.searchTerm.trim().toLocaleLowerCase('es');
@@ -117,7 +124,7 @@ export class PacksPage implements OnInit {
     }
   }
 
-  packPrice(set: TcgSetSummary): string {
+  openWheel(): void {\n    this.wheelOpen = true;\n    this.wheelPrize = null;\n    this.wheelMessage = this.wheelAvailable ? 'Tu premio te espera.' : 'Ya has girado hoy. Vuelve mañana.';\n    this.wheelRotation = 0;\n  }\n\n  closeWheel(): void {\n    if (!this.wheelSpinning) this.wheelOpen = false;\n  }\n\n  spinWheel(): void {\n    if (this.wheelSpinning || !this.wheelAvailable) return;\n    const draw = this.wheel.draw();\n    if (!draw) return;\n    this.wheelSpinning = true;\n    this.wheelPrize = null;\n    this.wheelRotation = 360 * 7 - (360 / this.wheelPrizes.length) * draw.index - (360 / this.wheelPrizes.length / 2);\n    window.setTimeout(() => {\n      if (this.wheel.claim(draw.prize)) {\n        this.wheelPrize = draw.prize;\n        this.wheelMessage = draw.prize.packs ? 'Has ganado un sobre especial.' : `Has conseguido ${draw.prize.tickets?.toLocaleString('es-ES')} tickets.`;\n      } else {\n        this.wheelMessage = 'No se ha podido guardar el premio. Inténtalo de nuevo.';\n      }\n      this.wheelSpinning = false;\n    }, 5300);\n  }\n\n  async openWheelPack(): Promise<void> {\n    if (this.openingPack || this.wheelPackCredits <= 0 || this.freePacksRemaining <= 0) return;\n    this.openingPack = true;\n    this.statusMessage = '';\n    const current = this.album.getCards();\n    try {\n      const pulls = await this.opening.openRandom(this.sets);\n      if (!this.album.saveCards([...current, ...pulls])) throw new Error('No se pudo guardar el contenido en el álbum.');\n      if (!this.economy.registerFreePackOpening()) { this.album.saveCards(current); throw new Error('No se pudo registrar el sobre de premio.'); }\n      if (!this.wheel.consumePackCredit()) { this.album.saveCards(current); throw new Error('No se pudo consumir el crédito de sobre.'); }\n      this.openedCards = pulls;\n      this.statusMessage = '¡Sobre de la ruleta abierto! Las cinco cartas se han añadido a tu álbum.';\n    } catch (error) {\n      this.statusMessage = error instanceof Error ? error.message : 'No se ha podido abrir el sobre de premio.';\n    } finally { this.openingPack = false; }\n  }\n\n  packPrice(set: TcgSetSummary): string {
     return this.packEconomy.getPrice(set).coins.toLocaleString('es-ES');
   }
 
