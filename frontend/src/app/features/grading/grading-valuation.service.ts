@@ -1,8 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { GradingCard } from './grading-card.model';
+import { CardwiseStorageService } from '../../core/services/cardwise-storage.service';
 
 @Injectable({ providedIn: 'root' })
 export class GradingValuationService {
+  private readonly storage = inject(CardwiseStorageService);
   getBaseValue(card: GradingCard): number {
     const setId = String(card.setId ?? '').toLowerCase();
     const number = String(card.number ?? card.localId ?? '').replace(/^0+/, '');
@@ -34,7 +36,8 @@ export class GradingValuationService {
       if (priceLanguage !== language || !Number.isFinite(amount) || amount <= 0) continue;
       const code = String(currency ?? 'EUR').toUpperCase();
       if (code === 'EUR') return amount;
-      const rate = Number(raw['usdEurRate']);
+      const savedRate = this.storage.get<{ rate?: number } | null>('cw_fx_usd_eur', null);
+      const rate = Number(raw['usdEurRate'] ?? savedRate?.rate);
       if (code === 'USD' && rate > 0) return amount * rate;
     }
     return null;
