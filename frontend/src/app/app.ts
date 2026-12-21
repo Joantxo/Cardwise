@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { WalletBalanceComponent } from './core/components/wallet-balance/wallet-balance.component';
 
 @Component({
   selector: 'cw-root',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, WalletBalanceComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
