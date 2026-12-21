@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { DigitalAlbumCard, DigitalAlbumSummary } from './digital-album.model';
 import { DigitalAlbumService } from './digital-album.service';
+import { PokemonTypeResolverService } from './pokemon-type-resolver.service';
 
 type AlbumMode = 'sets' | 'repeats' | 'graded';
 type AlbumMilestone = 25 | 50 | 75 | 100;
@@ -13,6 +14,7 @@ type AlbumMilestone = 25 | 50 | 75 | 100;
 })
 export class DigitalAlbumPage {
   private readonly album = inject(DigitalAlbumService);
+  private readonly typeResolver = inject(PokemonTypeResolverService);
   cards: DigitalAlbumCard[] = [];
   summary: DigitalAlbumSummary = this.album.getSummary([]);
   mode: AlbumMode = 'sets';
@@ -26,7 +28,10 @@ export class DigitalAlbumPage {
   rewardTitle = '';
   rewardMessage = '';
 
-  constructor() { this.refresh(); }
+  constructor() {
+    this.refresh();
+    void this.typeResolver.hydrateAlbum().then(() => this.refresh());
+  }
 
   get uniqueCards(): DigitalAlbumCard[] {
     const seen = new Set<string>();
