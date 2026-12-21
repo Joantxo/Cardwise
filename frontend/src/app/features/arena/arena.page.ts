@@ -125,6 +125,7 @@ export class ArenaPage {
   }
 
   toggleCard(card: ArenaCard): void {
+    if (this.loading) return;
     if (this.selectedIds.includes(card.copyId ?? '')) {
       this.selectedIds = this.selectedIds.filter(id => id !== card.copyId);
     } else if (this.selectedIds.length < 3 && card.copyId) {
