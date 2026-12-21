@@ -4,13 +4,24 @@ import { PackCatalogService } from '../packs/pack-catalog.service';
 import { DigitalAlbumService } from './digital-album.service';
 import { DigitalAlbumCard } from './digital-album.model';
 
+interface ResolvedAttack {
+  name?: string;
+  attackName?: string;
+  title?: string;
+  damage?: string | number;
+  power?: string | number;
+  effect?: string;
+  text?: string;
+  description?: string;
+}
+
 interface ResolvedPokemonType {
   types: string[];
   typeSource: 'pokedex' | 'tcg-fallback' | 'category' | 'unresolved';
   nameEn: string;
   category: string;
   hp?: string | number;
-  attacks?: unknown[];
+  attacks?: ResolvedAttack[];
   image?: string;
   name?: string;
 }
@@ -54,7 +65,7 @@ export class PokemonTypeResolverService {
     const cached = this.cache.get(cacheKey);
     if (cached) return cached;
     const existingTypes = Array.isArray(card['types']) ? (card['types'] as unknown[]).map(value => String(value)) : [];
-    const storedAttacks = Array.isArray(card['attacks']) ? card['attacks'] as unknown[] : [];
+    const storedAttacks = Array.isArray(card['attacks']) ? card['attacks'] as ResolvedAttack[] : [];
     if (card['typeSource'] === 'pokedex' && existingTypes.length && card['hp'] && storedAttacks.length) {
       const resolved: ResolvedPokemonType = {
         types: existingTypes,
@@ -62,7 +73,7 @@ export class PokemonTypeResolverService {
         nameEn: String(card['nameEn'] ?? card['name'] ?? ''),
         category: String(card['category'] ?? ''),
         hp: card['hp'] as string | number | undefined,
-        attacks: Array.isArray(card['attacks']) ? card['attacks'] as unknown[] : [],
+        attacks: Array.isArray(card['attacks']) ? card['attacks'] as ResolvedAttack[] : [],
         image: String(card['image'] ?? ''),
         name: String(card['name'] ?? ''),
       };
@@ -123,7 +134,7 @@ export class PokemonTypeResolverService {
       nameEn,
       category: String(detail['category'] ?? card['category'] ?? ''),
       hp: (detail['hp'] ?? card['hp']) as string | number | undefined,
-      attacks: Array.isArray(detail['attacks']) && detail['attacks'].length ? detail['attacks'] as unknown[] : storedAttacks,
+      attacks: Array.isArray(detail['attacks']) && detail['attacks'].length ? detail['attacks'] as ResolvedAttack[] : storedAttacks,
       image: String(detail['image'] ?? card['image'] ?? ''),
       name: String(detail['name'] ?? card['name'] ?? ''),
     };
