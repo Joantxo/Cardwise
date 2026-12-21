@@ -89,8 +89,8 @@
       @for (set of visibleSets; track set.id) {
         <article class="pack-set-card">
           <div class="set-card-top"><span class="set-symbol">✦</span><small>{{ set.serie?.name || 'Pokémon TCG' }}</small></div>
-          @if (set.logo || set.symbol) {
-            <div class="set-artwork"><img [src]="set.logo || set.symbol" [alt]="'Logo de ' + set.name" loading="lazy"></div>
+          @if (packArtworkUrl(set)) {
+            <div class="set-artwork"><img [src]="packArtworkUrl(set)" [alt]="'Sobre de ' + set.name" loading="lazy"></div>
           }
           <h2>{{ set.name }}</h2>
           <div class="set-card-meta"><span>{{ set.cardCount?.total ?? '—' }} cartas</span><span>{{ set.releaseDate || 'Fecha no disponible' }}</span></div>
