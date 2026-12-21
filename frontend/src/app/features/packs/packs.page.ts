@@ -130,7 +130,8 @@ export class PacksPage implements OnInit {
           try {
             pulls = await this.opening.openSet(selected);
           } catch {
-            pulls = await this.opening.openRandom(this.sets);
+            const sameTier = this.arenaReward.getFallbackSets(this.sets, selected.id);
+            pulls = await this.opening.openRandom(sameTier.length ? sameTier : this.sets);
           }
         } else {
           pulls = await this.opening.openRandom(this.sets);
