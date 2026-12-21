@@ -28,7 +28,7 @@
         <div><span>PRECIO DE MERCADO</span><strong>{{ price(selectedCard) }}</strong><small>{{ selectedCard.marketSource || selectedCard.referenceSource || 'Sin fuente' }}</small></div>
         <div><span>COSTE MEDIO DE COMPRA</span><strong>{{ formatEuro(selectedCard.purchasePrice) }}</strong></div>
         <div><span>VALOR ESTIMADO PROPIO</span><strong>{{ formatEuro(selectedCard.estimatedValue) }}</strong></div>
-        <div><span>PREGRADING</span><strong>{{ pregradingLabel(selectedCard.psaGrade) }}</strong></div>
+        <div><span>PREGRADING</span><strong>{{ pregradingLabel(selectedCard['psaGrade']) }}</strong></div>
         <div><span>REFERENCIA PSA 10</span><strong>{{ psa10Label(selectedCard) }}</strong></div>
         <div><span>UBICACIÓN</span><strong>{{ selectedCard.location || 'Sin indicar' }}</strong></div>
       </div>
