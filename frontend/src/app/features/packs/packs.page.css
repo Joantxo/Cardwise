@@ -24,3 +24,5 @@
 @media(max-width:440px){.reveal-summary-actions{flex-direction:column}.reveal-summary-actions .reveal-next{width:100%}}
 
 .pack-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pack-status>span{flex:1 1 220px}.pack-status-retry,.pack-status-close{padding:7px 10px;border:1px solid #d8d0eb;border-radius:8px;background:#fff;color:#655a9b;font-size:10px;font-weight:850;cursor:pointer}.pack-status-close{font-size:16px;line-height:1}
+
+.pack-search-control{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.pack-search-control .catalog-search{width:100%}
