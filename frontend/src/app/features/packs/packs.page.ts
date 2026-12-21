@@ -133,7 +133,8 @@ export class PacksPage implements OnInit {
             pulls = await this.opening.openSet(selected);
           } catch {
             const sameTier = this.arenaReward.getFallbackSets(this.sets, selected.id);
-            pulls = await this.opening.openRandom(sameTier.length ? sameTier : this.sets);
+            if (!sameTier.length) throw new Error('El sobre de ascenso todavía no tiene una expansión válida de su misma categoría. Tu recompensa se conserva para volver a intentarlo.');
+            pulls = await this.opening.openRandom(sameTier);
           }
         } else {
           pulls = await this.opening.openRandom(this.sets);
