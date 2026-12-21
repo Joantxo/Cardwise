@@ -82,7 +82,7 @@ export class GradingPage {
     const updated = graded
       ? this.cards.map(item => item.copyId === graded.card.copyId ? graded.card : item)
       : this.cards;
-    if (!graded || !this.album.saveCards(updated)) {
+    if (!graded || !this.album.saveCards(updated as unknown as import('../album/digital-album.model').DigitalAlbumCard[])) {
       if (graded) this.gradingRules.restoreDailyQuota();
       if (currency === 'coins') this.economy.addCoins(amount);
       else this.economy.addTickets(amount);
