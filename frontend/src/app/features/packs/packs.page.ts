@@ -141,7 +141,7 @@ export class PacksPage implements OnInit, OnDestroy {
         },
       );
       this.sets = validated;
-      if (!this.sets.length) this.errorMessage = 'No hay expansiones con sobre y cinco cartas con imágenes verificables.';
+      if (!this.sets.length) this.errorMessage = 'TCGdex no ha devuelto expansiones disponibles. Comprueba la conexión e inténtalo de nuevo.';
     } catch {
       this.errorMessage = this.sets.length
         ? ''
