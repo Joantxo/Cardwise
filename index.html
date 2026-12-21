@@ -8046,8 +8046,9 @@ async function initCatalog(){
   allSets=[...merged.values()];
   if(!allSets.length)throw Error('TCGdex no ha respondido con expansiones');
   seriesBySet=Object.create(null);allSets.forEach(set=>{const relation=set.serie||set.series||null;const sid=relation?.id||(typeof relation==='string'?relation:null)||set.id;seriesBySet[set.id]=sid});
-  packSetValidation.clear();packSetValidationReady=true;renderPacks();
-  console.info('CARDWISE catalogue loaded for boosters',allSets.length,'sets available; pack artwork rendered without blocking catalogue');
+  packSetValidation.clear();packSetValidationReady=false;renderPacks();
+  validatePackCatalog().then(()=>{packSetValidationReady=true;renderPacks();console.info('CARDWISE validated booster catalog',packSetValidation.size,'sets checked')}).catch(error=>{console.error('CARDWISE booster validation failed',error);packSetValidationReady=true;renderPacks()});
+  console.info('CARDWISE catalogue loaded; checking booster and card images before making collections available');
  }catch(e){const msg='No se ha podido conectar con TCGdex. Tus cartas guardadas siguen a salvo.';const box=$('packShop');if(box)box.innerHTML='<div class="empty">'+msg+'<br><button class="btn" id="retryCatalogPacks">Reintentar</button></div>';const button=document.getElementById('retryCatalogPacks');if(button)button.onclick=()=>{button.disabled=true;button.textContent='Conectando…';initCatalog()};console.error('CARDWISE catalogue load failed',e)}
 }
 
@@ -8284,7 +8285,7 @@ async function arenaGenerateIndependentOpponents(leagueIdx){
  return shuffle(target).slice(0,3).map(card=>{const scale=1+Math.min(.72,leagueIdx*.12);return {...card,hp:Math.round(arenaCardHp(card)*scale),attacks:arenaCardMoves(card).map(move=>({name:move[0],damage:String(Math.max(1,Math.round(Number(move[1])*(1+Math.min(.6,leagueIdx*.09)))))}))}});
 }
 function arenaChooseRankRewardSet(){
- const eligible=allSets.filter(set=>Number(set.cardCount?.official??set.cardCount?.total??0)>0&&packArtworkCandidates(set).length>0);
+ const eligible=allSets.filter(set=>Number(set.cardCount?.official??set.cardCount?.total??0)>0&&packArtworkCandidates(set).length>0&&packSetValidation.get(set.id)===true);
  if(!eligible.length)return null;
  const premium=/prismatic evolutions|151|evolving skies|base set|team up|hidden fates|crown zenith|celebrations|shining legends|neo destiny|crystal guardians/i;
  const featured=/mega evolution|destined rivals|surging sparks|paldean fates|shining fates|fusion strike|lost origin|brilliant stars|evolutions|jungle|fossil|team rocket|phantasmal flames/i;
@@ -8300,7 +8301,7 @@ let arenaRankRewardOverlay=null;function showArenaRankPackRoulette(){if(arenaRan
  const chosen=arenaChooseRankRewardSet();
  if(!chosen){toast('¡Has ascendido! El catálogo de sobres aún se está cargando.');return}
  const title=localName(chosen.name||chosen.id);
- const options=allSets.filter(s=>Number(s.cardCount?.official??s.cardCount?.total??0)>0&&packArtworkCandidates(s).length>0);
+ const options=allSets.filter(s=>Number(s.cardCount?.official??s.cardCount?.total??0)>0&&packArtworkCandidates(s).length>0&&packSetValidation.get(s.id)===true);
  const overlay=document.createElement('div');overlay.className='arena-pack-roulette';
  overlay.innerHTML='<section class="arena-pack-roulette-panel" role="dialog" aria-modal="true" aria-label="Recompensa por ascenso"><span class="arena-pack-roulette-kicker">RECOMPENSA DE ASCENSO</span><h2>¡Nuevo rango!</h2><p>Has conseguido un sobre gratis. Vamos a elegir tu colección…</p><div class="arena-pack-roulette-window"><div class="arena-pack-roulette-track"><span>🎴</span><b>ELIGIENDO COLECCIÓN</b><span>✨</span></div></div><small class="arena-pack-roulette-note">Las colecciones especiales son mucho más difíciles de conseguir.</small><div class="arena-pack-roulette-result" hidden><div class="arena-pack-roulette-art">✦</div><span>SOBRE DESBLOQUEADO</span><strong></strong><button type="button" class="arena-pack-open">Abrir mi sobre gratis →</button></div></section>';
  document.body.appendChild(overlay);arenaRankRewardOverlay=overlay;
@@ -8366,7 +8367,7 @@ function renderDailyTicketChallenge(){
  const round=Math.min(2,arenaState.round),ally=arenaState.playerActiveCard||arenaState.team[round],enemy=arenaState.opponents[round],league=arenaLeagues[arenaState.difficulty]||arenaLeagues[0];
  if(!ally||!enemy){arenaState.phase='result';renderDailyTicketChallenge();return}
  const pMax=arenaCardHp(ally),eMax=arenaCardHp(enemy);
- const moves=arenaCardMoves(ally).filter(m=>Array.isArray(m)&&m.length>=2&&Number.isFinite(Number(m[1])));const enemyMoves=arenaCardMoves(enemy).filter(m=>Array.isArray(m)&&m.length>=2&&Number.isFinite(Number(m[1])));if(!moves.length||!enemyMoves.length){arenaState.phase='result';arenaState.playerWins=0;arenaState.enemyWins=3;renderDailyTicketChallenge();return}
+ const moves=arenaCardMoves(ally).filter(m=>Array.isArray(m)&&m.length>=2&&Number.isFinite(Number(m[1])));const enemyMoves=arenaCardMoves(enemy).filter(m=>Array.isArray(m)&&m.length>=2&&Number.isFinite(Number(m[1])));if(!moves.length||!enemyMoves.length){arenaState.phase='result';arenaState.playerWins=0;arenaState.enemyWins=1;renderDailyTicketChallenge();return}
  const allyType=arenaTypeForCard(ally),enemyType=arenaTypeForCard(enemy),allyTypeIcon=arenaTypeIcon(allyType);
  const logMarkup=(arenaState.turnLog||[]).slice(-4).map(entry=>'<div class="arena-log-entry '+entry.side+'"><span>'+entry.icon+'</span><div><b>'+entry.label+'</b><small>'+entry.text+'</small></div></div>').join('');
  if(!arenaState.enemyIntent){const pool=enemyMoves;const ranked=pool.map(m=>({move:m,effect:arenaTypeEffect(enemyType,allyType)})).sort((a,b)=>b.move[1]*b.effect-a.move[1]*a.effect);const pick=arenaState.difficulty>=2&&Math.random()<.72?ranked[0]:pool[Math.floor(Math.random()*pool.length)];arenaState.enemyIntent=Array.isArray(pick)?pick:pick.move;}
@@ -8429,11 +8430,10 @@ function advanceArenaRound(defeatedSide){
  arenaState.enemyIntent=null;
  arenaState.focused=false;
  if(defeatedSide==='player'){
-  arenaState.enemyWins++;
   const defeatedIndex=Number(arenaState.playerActiveIndex||0);
   arenaState.playerDefeated=[...new Set([...(arenaState.playerDefeated||[]),defeatedIndex])];arenaState.playerHpByIndex={...(arenaState.playerHpByIndex||{}),[defeatedIndex]:0};
   const nextPlayer=arenaState.team.findIndex((card,index)=>index>defeatedIndex&&!arenaState.playerDefeated.includes(index));
-  if(arenaState.enemyWins>=2||nextPlayer<0){arenaState.busy=false;arenaState.phase='result';renderDailyTicketChallenge();return;}
+  if(nextPlayer<0){arenaState.enemyWins=1;arenaState.busy=false;arenaState.phase='result';renderDailyTicketChallenge();return;}
   const incoming=arenaState.team[nextPlayer];
   arenaState.playerActiveIndex=nextPlayer;
   arenaState.playerActiveCard=incoming;
@@ -8449,7 +8449,7 @@ function advanceArenaRound(defeatedSide){
  }
  arenaState.playerWins++;
  arenaState.round++;
- if(arenaState.round>=arenaState.opponents.length){arenaState.busy=false;arenaState.phase='result';renderDailyTicketChallenge();return;}
+ if(arenaState.playerWins>=2||arenaState.round>=arenaState.opponents.length){arenaState.busy=false;arenaState.phase='result';renderDailyTicketChallenge();return;}
  const incomingEnemy=arenaState.opponents[arenaState.round];
  arenaState.enemyHp=arenaCardHp(incomingEnemy);
  const incomingMoves=arenaCardMoves(incomingEnemy).filter(m=>Array.isArray(m)&&m.length>=2&&Number.isFinite(Number(m[1])));
@@ -8482,7 +8482,7 @@ async function validatePackSet(set){
   const data=await api('/sets/'+encodeURIComponent(set.id));
   const refs=Array.isArray(data?.cards)?data.cards:[];
   if(refs.length<2)return false;
-  const samples=refs.slice(0,5);
+  const samples=refs.slice(0,Math.min(refs.length,20));
   const checks=await Promise.all(samples.map(async ref=>{
    let card=ref;
    if(!card.image&&card.id){try{card=await apiCard(card.id)}catch(_){return false}}
@@ -8490,7 +8490,7 @@ async function validatePackSet(set){
    const candidates=[url,url.replace('high.png','high.webp'),url.replace('high.png','low.png'),url.replace('high.png','low.webp')];
    return Promise.any([...new Set(candidates)].map(src=>cardwiseImageLoads(src,5000).then(ok=>{if(!ok)throw Error('image');return true}))).catch(()=>false);
   }));
-  return checks.filter(Boolean).length>=2;
+  return checks.filter(Boolean).length>=5;
  }catch(error){console.warn('CARDWISE: expansión omitida por falta de sobre/cartas verificables',set.id,error);return false}
 }
 async function validatePackCatalog(){
@@ -8515,7 +8515,7 @@ function renderPacks(){
  const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const popularOrder=[/prismatic evolutions/i,/151/i,/base set/i,/evolving skies/i,/crown zenith/i,/mega evolution/i,/celebrations/i,/destined rivals/i,/surging sparks/i,/paldean fates/i,/hidden fates/i,/shining fates/i,/team rocket/i,/jungle/i,/fossil/i,/evolutions/i,/lost origin/i,/fusion strike/i,/brilliant stars/i,/pokemon go/i,/fuegos fantasmales|phantasmal flames/i];
  const rankSet=set=>{const name=localName(set.name||'');const i=popularOrder.findIndex(rx=>rx.test(name));return i<0?999:i};
- const allSorted=allSets.filter(set=>Number(set.cardCount?.official??set.cardCount?.total??0)>0&&packArtworkCandidates(set).length>0).sort((a,b)=>rankSet(a)-rankSet(b)||String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
+ const allSorted=allSets.filter(set=>Number(set.cardCount?.official??set.cardCount?.total??0)>0&&packArtworkCandidates(set).length>0&&packSetValidation.get(set.id)===true).sort((a,b)=>rankSet(a)-rankSet(b)||String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));
  let sets=allSorted.filter(set=>normalize(localName(set.name||'')).includes(normalize(packSearchQuery)));if(packCategoryFilter!=='all')sets=sets.filter(set=>String(set.id)===String(packCategoryFilter));if(packSortMode==='name')sets.sort((a,b)=>localName(a.name||'').localeCompare(localName(b.name||'')));else if(packSortMode==='newest')sets.sort((a,b)=>String(b.releaseDate||'').localeCompare(String(a.releaseDate||'')));else if(packSortMode==='oldest')sets.sort((a,b)=>String(a.releaseDate||'').localeCompare(String(b.releaseDate||'')));
  const pages=Math.max(1,Math.ceil(sets.length/PACKS_PER_PAGE));packPage=Math.min(packPage,pages);
  const visible=sets.slice((packPage-1)*PACKS_PER_PAGE,(packPage)*PACKS_PER_PAGE);
@@ -8635,6 +8635,7 @@ async function openDigitalPackContents(setId,isFree){
  const random=setId==='__cardwise_random__';
  const set=random?{id:setId,name:'Sobre CARDWISE'}:allSets.find(x=>x.id===setId);
  if(!set){toast('No encuentro esta expansión. Actualiza el catálogo e inténtalo de nuevo.');if(!allSets.length)initCatalog();return}
+ if(!random&&packSetValidationReady&&packSetValidation.get(set.id)!==true){toast('Esta colección no está disponible porque no tiene cinco cartas con imágenes verificadas. Elige otra colección.');return}
  if(isFree&&!canOpenFreePack()){toast('Has abierto los tres sobres gratuitos de hoy. Vuelve mañana.');return}
  openingPack=true;lastOpenedPack={setId,isFree:!!isFree};renderPacks();showPackLoading(set.name);
  const shuffled=items=>{const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out};
@@ -8663,7 +8664,7 @@ async function openDigitalPackContents(setId,isFree){
   let loaded=[];
   if(random){
    if(!allSets.length)throw Error('El catálogo todavía se está cargando. Pulsa Reintentar en unos segundos.');
-   const candidates=shuffled(allSets.filter(st=>Number(st.cardCount?.official??st.cardCount?.total??0)>0)).slice(0,12);
+   const candidates=shuffled(allSets.filter(st=>Number(st.cardCount?.official??st.cardCount?.total??0)>0&&packSetValidation.get(st.id)===true)).slice(0,12);
    const results=await Promise.all(candidates.map(async st=>{
     try{
      const refs=shuffled(await loadSetCards(st)).filter(ref=>ref?.id||ref?.localId).slice(0,4);
