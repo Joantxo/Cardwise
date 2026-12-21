@@ -75,6 +75,13 @@
           }
         </div>
       </div>
+      <div class="grading-arena-warning" role="note">
+        <strong>⚠️ Esta carta dejará de estar disponible en Arena</strong>
+        <span>Al graduarla, se moverá al álbum de cartas certificadas y no podrás utilizarla para formar equipos de combate.</span>
+      </div>
+      @if (selected.grade) {
+        <div class="grading-previous-warning"><span>NOTA ACTUAL</span><strong>CARDWISE {{ selected.grade }}</strong><small>La nueva evaluación puede mejorar, mantenerse o bajar.</small></div>
+      }
       @if (scanning) {
         <div class="grading-scan" role="status" aria-live="polite">
           <div class="grading-scan-visual">
@@ -89,8 +96,7 @@
       <div class="grading-cost-row"><span>Pago alternativo</span><strong>{{ tickets.toLocaleString('es-ES') }} tickets</strong></div>
       <p class="grading-disclaimer">La nota es aleatoria y puede mejorar, mantenerse o bajar. CARDWISE grading es una simulación de juego, no una certificación oficial.</p>
       <div class="grading-payment-actions">
-        <button type="button" class="primary-action" (click)="requestGrade('coins')" [disabled]="scanning">{{ scanning ? 'Inspeccionando…' : 'Pagar con monedas' }}</button>
-        <button type="button" class="secondary-action" (click)="requestGrade('tickets')" [disabled]="scanning">{{ scanning ? 'Inspeccionando…' : 'Pagar con tickets' }}</button>
+        <button type="button" class="primary-action" (click)="openPaymentChoice()" [disabled]="scanning">{{ selected.grade ? 'Reintentar grading' : 'Iniciar grading' }}</button>
       </div>
     </article>
   } @else {
@@ -130,19 +136,18 @@
       </section>
     }
   }
-  @if (pendingCurrency && selected) {
-    <div class="grading-payment-overlay" role="dialog" aria-modal="true" aria-label="Confirmar pago de grading">
+  @if (paymentChoiceOpen && selected) {
+    <div class="grading-payment-overlay" role="dialog" aria-modal="true" aria-label="Elegir pago de grading">
       <section class="grading-payment-panel">
-        <button type="button" class="grading-payment-close" (click)="cancelGrade()" aria-label="Cancelar">×</button>
+        <button type="button" class="grading-payment-close" (click)="cancelPaymentChoice()" aria-label="Cancelar">×</button>
         <span class="eyebrow">CARDWISE · GRADING</span>
-        <h2>Confirmar inspección</h2>
+        <h2>Elegir método de pago</h2>
         <p>{{ selected.name }}</p>
-        <div class="grading-payment-cost"><span>Coste del servicio</span><strong>{{ (pendingCurrency === 'coins' ? cost.toLocaleString('es-ES') + ' monedas' : tickets.toLocaleString('es-ES') + ' tickets') }}</strong></div>
-        <p class="grading-payment-note">El importe se descontará al comenzar el análisis. La nota obtenida es aleatoria y puede mejorar, mantenerse o bajar.</p>
-        <div class="grading-payment-actions">
-          <button type="button" (click)="cancelGrade()">Cancelar</button>
-          <button type="button" class="primary-action" (click)="confirmGrade()">Confirmar y gradear</button>
-        </div>
+        <div class="grading-payment-cost"><span>Monedas</span><strong>◈ {{ cost.toLocaleString('es-ES') }}</strong></div>
+        <button type="button" class="grading-payment-option" (click)="choosePayment('coins')">Pagar con monedas</button>
+        <div class="grading-payment-cost"><span>Tickets</span><strong>🎟 {{ tickets.toLocaleString('es-ES') }}</strong></div>
+        <button type="button" class="grading-payment-option" (click)="choosePayment('tickets')">Pagar con tickets</button>
+        <p class="grading-payment-note">El coste se descontará al comenzar la inspección. La nota puede mejorar, mantenerse o bajar.</p>
       </section>
     </div>
   }
