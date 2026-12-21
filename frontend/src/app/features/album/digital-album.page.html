@@ -58,7 +58,7 @@
     <div class="digital-card-tools">
       <label class="catalog-search"><span>BUSCAR CARTA</span><input type="search" [value]="searchTerm" (input)="updateSearch($event)" placeholder="Nombre, expansión, número o rareza…"></label>
       @if (mode !== 'repeats') {
-        <label class="digital-sort"><span>ORDENAR</span><select [value]="sortMode" (change)="updateSort($event)"><option value="default">Orden de colección</option><option value="price-desc">Mayor valor primero</option><option value="price-asc">Menor valor primero</option><option value="name">Nombre A–Z</option></select></label>
+        <label class="digital-sort"><span>ORDENAR</span><select [value]="sortMode" (change)="updateSort($event)"><option value="default">Orden de colección</option><option value="type">Por tipo</option><option value="rarity">Por rareza</option><option value="price-desc">Mayor valor primero</option><option value="price-asc">Menor valor primero</option><option value="name">Nombre A–Z</option></select></label>
       }
     </div>
     @if (visibleCards.length) {
@@ -71,12 +71,14 @@
               @if (mode === 'sets' && getCopies(card).length > 1) { <span class="copy-count">{{ getCopies(card).length }} copias</span> }
               @if (mode === 'graded') {
                 <span class="grade-badge">CARDWISE {{ card.grade }}</span>
+                @if (card.gradeCert) { <small>Certificado {{ card.gradeCert }}</small> }
                 <button type="button" class="sell-graded" (click)="sellGraded(card)">Vender · {{ gradedValueLabel(card) }} tickets</button>
               } @else if (mode === 'repeats') {
                 <span class="duplicate-badge">Copia repetida</span>
                 <button type="button" class="sell-duplicate" (click)="sellDuplicate(card)">Vender copia · {{ duplicatePrice(card) }} tickets</button>
               }
               <button type="button" class="digital-card-details" (click)="openCardDetail(card)">Ver ficha</button>
+              <button type="button" class="digital-card-detail" (click)="openDetails(card)">Ver detalles</button>
             </div>
           </article>
         }
