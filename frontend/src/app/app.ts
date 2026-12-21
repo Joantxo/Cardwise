@@ -11,6 +11,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 export class AppComponent {
   readonly navigation = [
     { label: 'Sobres', path: '/packs', icon: '◇' },
+    { label: 'Ruleta', path: '/wheel', icon: '◉' },
     { label: 'Álbum digital', path: '/digital-album', icon: '▦' },
     { label: 'Mi colección', path: '/album', icon: '▤' },
     { label: 'Grading', path: '/grading', icon: '✦' },
