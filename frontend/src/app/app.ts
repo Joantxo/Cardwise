@@ -1,7 +1,9 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { WalletBalanceComponent } from './core/components/wallet-balance/wallet-balance.component';
 import { CurrencyRateService } from './core/services/currency-rate.service';
+import { PackRevealStateService } from './core/services/pack-reveal-state.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'cw-root',
@@ -10,11 +12,19 @@ import { CurrencyRateService } from './core/services/currency-rate.service';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, OnDestroy {
   private readonly currency = inject(CurrencyRateService);
+  private readonly revealState = inject(PackRevealStateService);
+  private revealSubscription: Subscription | null = null;
+  isNavigationLocked = false;
 
   ngOnInit(): void {
     void this.currency.refreshIfStale();
+    this.revealSubscription = this.revealState.locked$.subscribe(locked => this.isNavigationLocked = locked);
+  }
+
+  ngOnDestroy(): void {
+    this.revealSubscription?.unsubscribe();
   }
 
   readonly navigation = [
