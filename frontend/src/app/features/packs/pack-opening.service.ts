@@ -39,7 +39,7 @@ export class PackOpeningService {
     const pending = (async (): Promise<boolean> => {
       let artwork = '';
       for (const candidate of packArtworkCandidates(set)) {
-        const loaded = await this.findWorkingImage(candidate, 1800);
+        const loaded = await this.findWorkingImage(candidate, 1500, false);
         if (loaded) { artwork = loaded; break; }
       }
       if (!artwork) { this.validationCache.set(set.id, false); return false; }
@@ -152,11 +152,11 @@ export class PackOpeningService {
     return url.replace(/\/$/, '') + '/high.png';
   }
 
-  private async findWorkingImage(value?: string, timeoutMs = 5000): Promise<string | null> {
+  private async findWorkingImage(value?: string, timeoutMs = 5000, tryAlternatives = true): Promise<string | null> {
     if (!value) return null;
     const original = this.resolveImage(value);
     const base = original.replace(/\/(high|low)\.(png|webp|jpe?g)(?=([?#]|$))/i, '');
-    const candidates = [...new Set([original, base + '/high.webp', base + '/low.png', base + '/low.webp'])];
+    const candidates = tryAlternatives ? [...new Set([original, base + '/high.webp', base + '/low.png', base + '/low.webp'])] : [original];
     for (const url of candidates) {
       const loaded = await new Promise<boolean>(resolve => {
         const image = new Image();
