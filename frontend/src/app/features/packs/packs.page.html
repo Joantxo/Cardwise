@@ -40,8 +40,12 @@
       @if (packTearPending) {
         <div class="pack-tear-stage">
           <span class="card-label">SOBRE PREPARADO</span>
-          <div class="tear-pack-visual"><span>✦</span><strong>CARDWISE</strong><small>5 CARTAS · TCG</small><i>⇣</i></div>
-          <h2>¡Tu sobre está listo!</h2><p>Ábrelo para descubrir las cartas que contiene.</p>
+          @if (openedPackArtwork) {
+            <div class="tear-pack-artwork"><img [src]="openedPackArtwork" [alt]="'Sobre ' + openedSetName"></div>
+          } @else {
+            <div class="tear-pack-visual"><span>✦</span><strong>CARDWISE</strong><small>5 CARTAS · TCG</small><i>⇣</i></div>
+          }
+          <h2>¡Tu sobre de {{ openedSetName }} está listo!</h2><p>Ábrelo para descubrir las cartas que contiene.</p>
           <button type="button" class="reveal-next" (click)="tearPack()">Abrir sobre</button>
         </div>
       } @else if (!revealComplete) {
