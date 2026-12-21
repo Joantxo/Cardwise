@@ -31,14 +31,19 @@ export class AlbumPage {
 
   price(card: PhysicalCollectionCard): string {
     const value = this.collection.getPriceEur(card);
-    return value === null ? 'Precio no disponible' : new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(value);
+    return value === null
+      ? 'Precio no disponible'
+      : new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(value);
   }
 
   imageUrl(value: string): string {
     if (!value) return '';
-    return /\.(png|jpe?g|webp)(?:[?#]|$)/i.test(value) ? value : value.replace(/\/$/, '') + '/high.png';
+    return /\.(png|jpe?g|webp)(?:[?#]|$)/i.test(value)
+      ? value
+      : value.replace(/\/$/, '') + '/high.png';
   }
 
+  quantity(card: PhysicalCollectionCard): number {
     return Math.max(1, Number(card.quantity) || 1);
   }
 }
