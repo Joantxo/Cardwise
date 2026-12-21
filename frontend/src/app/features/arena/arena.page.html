@@ -28,7 +28,7 @@
     </article>
   } @else if (match) {
     <article class="arena-battle">
-      <div class="arena-battle-head"><span>DUelo {{ match.round + 1 }}/3</span><strong>{{ match.playerWins }} — {{ match.enemyWins }}</strong></div>
+      <div class="arena-battle-head"><span>DUELO {{ match.round + 1 }}/3</span><strong>{{ match.playerWins }} — {{ match.enemyWins }}</strong></div>
       <div class="arena-fighters">
         <div class="arena-fighter">
           @if (enemyCard?.image) { <img [src]="enemyCard?.image" [alt]="enemyCard?.name"> }
