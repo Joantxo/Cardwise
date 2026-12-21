@@ -298,6 +298,8 @@ export class PacksPage implements OnInit, OnDestroy {
   closeReveal(): void {
     this.revealState.setLocked(false);
     this.openedCards = [];
+    this.openedPackArtwork = '';
+    this.openedSetName = 'CARDWISE';
     this.packTearPending = false;
     this.revealComplete = false;
     this.revealFlipped = false;
