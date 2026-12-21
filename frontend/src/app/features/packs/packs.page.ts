@@ -74,7 +74,7 @@ export class PacksPage implements OnInit {
   }
 
   async openSpecialPack(): Promise<void> {
-    if (this.openingPack || this.wheelPackCredits <= 0 || this.freePacksRemaining <= 0) return;
+    if (this.openingPack || this.wheelPackCredits <= 0) return;
     this.openingPack = true;
     this.statusMessage = '';
     await this.openAndSaveRandomPack('special');
@@ -85,7 +85,7 @@ export class PacksPage implements OnInit {
     try {
       const pulls = await this.opening.openRandom(this.sets);
       if (!this.album.saveCards([...current, ...pulls])) throw new Error('No se pudo guardar el contenido en el álbum.');
-      if (!this.economy.registerFreePackOpening()) {
+      if (kind === 'free' && !this.economy.registerFreePackOpening()) {
         this.album.saveCards(current);
         throw new Error('No se pudo registrar el sobre gratuito.');
       }
