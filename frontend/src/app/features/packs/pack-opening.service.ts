@@ -75,6 +75,12 @@ export class PackOpeningService {
     try { return await pending; }
     finally { this.validationPromises.delete(set.id); }
   }
+  clearValidationCache(): void {
+    this.validationCache.clear();
+    this.artworkCache.clear();
+    this.validationPromises.clear();
+  }
+
   getPackArtwork(set: TcgSetSummary): string {
     return this.artworkCache.get(set.id) ?? packArtworkCandidates(set)[0] ?? '';
   }
