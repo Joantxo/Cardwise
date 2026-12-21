@@ -26,7 +26,7 @@
 
 ## Funcionalidades migradas
 
-- **Sobres:** catálogo TCGdex, búsqueda, filtro, orden y paginación; validación progresiva de expansiones con arte del sobre y cinco cartas con imágenes comprobadas, mostrando cada expansión en cuanto pasa la validación y permitiendo reintentar tras fallos de red; apertura gratuita, de pago con selector monedas/tickets y especial; reembolso si falla la apertura; arte real de la expansión en la animación de apertura, revelado carta a carta y resumen; bloqueo de navegación durante la revelación; ruleta diaria con probabilidades legacy y ajuste circular responsive para tablet.
+- **Sobres:** catálogo TCGdex, búsqueda, filtro, orden y paginación; validación progresiva de expansiones con arte del sobre y cinco cartas con imágenes comprobadas, mostrando cada expansión en cuanto pasa la validación y permitiendo reintentar tras fallos de red; apertura gratuita, de pago con selector monedas/tickets y especial; reembolso si falla la apertura; arte real de la expansión en la animación de apertura, revelado carta a carta y resumen con acción de abrir otro sobre; reintento y cierre de errores de apertura; búsqueda con borrado rápido; bloqueo de navegación durante la revelación; efectos de sonido; ruleta diaria con probabilidades legacy y ajuste circular responsive para tablet.
 - **Álbum digital:** progreso por expansión, progreso global, hitos de recompensa al 25/50/75/100 %, filtros de colecciones/repetidas/gradeadas, paginación, ficha detallada con tipos Pokédex, ataques y certificado/slab interactivo, venta individual y masiva de duplicados, venta confirmada de cartas gradeadas y popup de recompensa.
 - **Grading:** confirmación previa, aviso de exclusión de Arena, elección de pago con monedas o tickets, límite diario, animación de inspección, valoración simulada, probabilidades, reintentos, historial, certificado anverso/reverso y venta confirmada de cartas gradeadas.
 - **Mi colección física:** búsqueda, cantidades, ficha detallada, edición de datos, idioma, variante, estado, notas, cotización manual, registro de compras/ventas con cantidades, importes, fechas e historial por carta, y eliminación.
@@ -50,6 +50,7 @@ Entre otras, se mantienen estas claves legacy:
 - `cw_daily_quota_v2`, `cw_free_pack_day`, `cw_free_pack_count`, `cw_wheel_day`: límites diarios.
 - `cw_wheel_pack_credits`: sobres especiales.
 - `cw_arena_bonus_pack_set`: colección seleccionada para el sobre de ascenso pendiente.
+- `cw_arena_bonus_pack_pending_rank`: ascenso pendiente de asignar a una colección verificada, para no perder la recompensa si TCGdex falla.
 - `cw_grading_daily_quota`: cuota diaria de grading.
 - `cw_arena_total_wins`, `cw_arena_total_losses`, `cw_arena_reward_day`, `cw_arena_reward_count`, `cw_arena_team`, `cw_arena_pack_rewarded_rank`: Arena.
 - `cw_album_reward_<setId>_<milestone>`: hitos de álbum.
