@@ -3,6 +3,7 @@
   <p class="lead">Tus cartas obtenidas en sobres, sus copias y certificados CARDWISE.</p>
   <div class="digital-summary"><article><span>COPIAS</span><strong>{{ summary.totalCopies }}</strong></article><article><span>ÚNICAS</span><strong>{{ summary.uniqueCards }}</strong></article><article><span>DUPLICADAS</span><strong>{{ summary.duplicates }}</strong></article><article><span>GRADEADAS</span><strong>{{ summary.graded }}</strong></article></div>
   @if (message) { <p class="album-message" role="status">{{ message }}</p> }
+  @if (duplicateCount > 0) { <button type="button" class="sell-all-duplicates" (click)="sellAllDuplicates()">Vender todas las repetidas · {{ duplicateCount }}</button> }
   <label class="catalog-search"><span>BUSCAR CARTA</span><input type="search" [value]="searchTerm" (input)="searchTerm = $any($event.target).value" placeholder="Nombre, expansión o rareza…"></label>
   @if (visibleCards.length) {
     <div class="digital-card-grid">@for (card of visibleCards; track card.copyId) {
