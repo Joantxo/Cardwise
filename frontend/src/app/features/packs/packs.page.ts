@@ -43,6 +43,7 @@ export class PacksPage implements OnInit, OnDestroy {
   openedCards: DigitalAlbumCard[] = [];
   openedSetName = 'CARDWISE';
   openedPackArtwork = '';
+  openedSet: TcgSetSummary | null = null;
   packTearPending = false;
   revealIndex = 0;
   revealFlipped = false;
@@ -288,6 +289,7 @@ export class PacksPage implements OnInit, OnDestroy {
     const set = this.sets.find(item => item.id === cards[0]?.setId);
     this.openedSetName = cards[0]?.setName || set?.name || 'CARDWISE';
     this.openedPackArtwork = set ? this.opening.getPackArtwork(set) : '';
+    this.openedSet = set ?? null;
     this.packTearPending = true;
     this.revealIndex = 0;
     this.revealFlipped = false;
@@ -324,10 +326,18 @@ export class PacksPage implements OnInit, OnDestroy {
     this.revealComplete = true;
   }
 
+  openAnotherPack(): void {
+    const set = this.openedSet;
+    this.closeReveal();
+    if (set) this.openPaidPack(set);
+    else this.statusMessage = 'No se ha podido recuperar la expansión del último sobre.';
+  }
+
   closeReveal(): void {
     this.revealState.setLocked(false);
     this.openedCards = [];
     this.openedPackArtwork = '';
+    this.openedSet = null;
     this.openedSetName = 'CARDWISE';
     this.packTearPending = false;
     this.revealComplete = false;
