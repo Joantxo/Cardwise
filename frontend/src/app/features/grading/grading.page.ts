@@ -101,7 +101,7 @@ export class GradingPage implements OnDestroy {
   }
 
   grade(currency: 'coins' | 'tickets'): void {
-    if (!this.selected || this.scanning) return;
+    if (!this.selected || this.scanning || this.quota.remaining <= 0) return;
     this.refresh();
     if (this.quota.remaining <= 0) {
       this.message = 'Has alcanzado el límite de tres graduaciones de hoy.';
