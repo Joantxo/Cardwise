@@ -1,10 +1,12 @@
 import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { PhysicalCollectionCard, PhysicalCollectionSummary } from './physical-collection.model';
 import { PhysicalCollectionService } from './physical-collection.service';
 
 @Component({
   selector: 'cw-album-page',
   standalone: true,
+  imports: [FormsModule],
   templateUrl: './album.page.html',
   styleUrl: './album.page.css',
 })
