@@ -45,4 +45,14 @@ export class AlbumPage {
   quantity(card: PhysicalCollectionCard): number {
     return Math.max(1, Number(card.quantity) || 1);
   }
+
+  adjustQuantity(card: PhysicalCollectionCard, delta: number): void {
+    const next = this.quantity(card) + delta;
+    if (next < 1) return;
+    if (this.collection.updateQuantity(card.id, next)) this.refresh();
+  }
+
+  remove(card: PhysicalCollectionCard): void {
+    if (this.collection.removeCard(card.id)) this.refresh();
+  }
 }
