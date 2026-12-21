@@ -38,8 +38,8 @@ export class AlbumPage {
 
   imageUrl(value: string): string {
     if (!value) return '';
-    const hasExtension = /\\.(png|jpe?g|webp)(?:[?#]|$)/i.test(value);
-    return hasExtension ? value : value.replace(/\\/$/, '') + '/high.png';
+    const hasExtension = /\.(png|jpe?g|webp)(?:[?#]|$)/i.test(value);
+    return hasExtension ? value : value.replace(/\/$/, '') + '/high.png';
   }
 
   quantity(card: PhysicalCollectionCard): number {
