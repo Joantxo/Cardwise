@@ -35,6 +35,7 @@
 - **Arena:** selección de equipo persistida, generación de rivales, reglas de tipo/daño con límite para evitar KO de un golpe, ataques, defensa, concentración, cambio estratégico de Pokémon con PS persistentes por miembro, ligas, recompensas diarias y sobre por ascenso con selección ponderada 76/20/4 y fallback dentro de la misma categoría.
 - **Tienda:** catálogo de paquetes de monedas en modo demostración; no existe pasarela de pago.
 - **Wishboard:** alta y eliminación de objetivos persistidos.
+- **Studio:** resumen conjunto de colección física/digital, valor estimado, duplicados, idioma predominante, objetivos e insights con accesos directos a acciones pendientes.
 
 ## Persistencia que debe conservarse
 
