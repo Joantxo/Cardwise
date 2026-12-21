@@ -14,7 +14,7 @@
           <article class="discover-card">
             @if (imageUrl(card)) { <img [src]="imageUrl(card)" [alt]="card.name" loading="lazy"> }
             <strong>{{ card.name }}</strong><small>#{{ card.localId || '—' }} · {{ card.category || 'Carta' }}</small><small class="discover-price">{{ cardPrice(card) }}</small>
-            <button type="button" (click)="addToAlbum(card)">Añadir a Mi álbum</button>
+            <button type="button" class="discover-card-details" (click)="openCardDetail(card)">Ver ficha</button><button type="button" (click)="addToAlbum(card)">Añadir a Mi álbum</button>
           </article>
         } @empty { <p class="empty-state">No hay cartas que coincidan con la búsqueda.</p> }
       </div>
