@@ -62,3 +62,10 @@ jobs:
           cp dist/cardwise/browser/index.html dist/cardwise/browser/404.html
           test -f dist/cardwise/browser/404.html
           find dist/cardwise/browser -maxdepth 1 -type f | sort | head -40
+      - name: Upload isolated Angular preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cardwise-angular-preview
+          path: frontend/dist/cardwise/browser/
+          if-no-files-found: error
+          retention-days: 7
