@@ -40,3 +40,14 @@ export interface PhysicalCollectionSummary {
   missingPriceCopies: number;
   estimatedValueEur: number;
 }
+
+export interface PhysicalCollectionTransaction {
+  id: string;
+  cardId: string;
+  cardName: string;
+  type: 'purchase' | 'sale';
+  amount: number;
+  costBasis: number;
+  quantity: number;
+  date: string;
+}
