@@ -50,6 +50,7 @@ export class PacksPage implements OnInit, OnDestroy {
   wheelOpen = false;
   wheelSpinning = false;
   private wheelTimer: number | null = null;
+  private wheelTickTimer: number | null = null;
   wheelRotation = 0;
   wheelPrize: WheelPrize | null = null;
   wheelMessage = '';
@@ -261,6 +262,8 @@ export class PacksPage implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     if (this.wheelTimer !== null) window.clearTimeout(this.wheelTimer);
+    if (this.wheelTickTimer !== null) window.clearInterval(this.wheelTickTimer);
+    this.wheelTickTimer = null;
     this.wheelTimer = null;
     this.revealState.setLocked(false);
   }
@@ -357,9 +360,13 @@ export class PacksPage implements OnInit, OnDestroy {
     if (!draw) return;
     this.wheelSpinning = true;
     this.wheelPrize = null;
+    if (this.wheelTickTimer !== null) window.clearInterval(this.wheelTickTimer);
+    this.wheelTickTimer = window.setInterval(() => this.sound.play('tick'), 220);
     this.wheelRotation = 360 * 7 - (360 / this.wheelPrizes.length) * draw.index - (360 / this.wheelPrizes.length / 2);
     this.wheelTimer = window.setTimeout(() => {
       this.wheelTimer = null;
+      if (this.wheelTickTimer !== null) window.clearInterval(this.wheelTickTimer);
+      this.wheelTickTimer = null;
       if (this.wheel.claim(draw.prize)) {
         this.wheelPrize = draw.prize;
         this.sound.play('wheel-win');
