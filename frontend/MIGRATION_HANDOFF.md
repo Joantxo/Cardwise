@@ -25,11 +25,11 @@
 
 ## Funcionalidades migradas
 
-- **Sobres:** catálogo TCGdex, precios por expansión, búsqueda, filtro, orden y paginación; apertura gratuita, de pago y especial; verificación de imágenes con alternativas high/low; reembolso si falla la apertura; revelado carta a carta y resumen; ruleta diaria con ajuste circular responsive para tablet.
-- **Álbum digital:** progreso por expansión, progreso global, hitos de recompensa al 25/50/75/100 %, filtros de colecciones/repetidas/gradeadas, paginación, venta individual y masiva de duplicados y venta de cartas gradeadas.
-- **Grading:** límite diario, pagos con monedas o tickets, valoración simulada, probabilidades, reintentos, historial, vista de certificado anverso/reverso y venta de cartas gradeadas.
-- **Mi colección física:** búsqueda, cantidades, edición de datos, idioma, variante, estado, notas, cotización manual y eliminación.
-- **Explorar:** catálogo TCGdex, búsqueda de expansiones/cartas y alta a la colección física con selector de idioma.
+- **Sobres:** catálogo TCGdex, búsqueda, filtro, orden y paginación; validación previa de arte del sobre y cinco cartas con imágenes comprobadas; apertura gratuita, de pago con selector monedas/tickets y especial; reembolso si falla la apertura; arte real de la expansión en la animación de apertura, revelado carta a carta y resumen; bloqueo de navegación durante la revelación; ruleta diaria con probabilidades legacy y ajuste circular responsive para tablet.
+- **Álbum digital:** progreso por expansión, progreso global, hitos de recompensa al 25/50/75/100 %, filtros de colecciones/repetidas/gradeadas, paginación, ficha detallada de carta y certificado, venta individual y masiva de duplicados y venta confirmada de cartas gradeadas.
+- **Grading:** confirmación previa, aviso de exclusión de Arena, elección de pago con monedas o tickets, límite diario, animación de inspección, valoración simulada, probabilidades, reintentos, historial, certificado anverso/reverso y venta confirmada de cartas gradeadas.
+- **Mi colección física:** búsqueda, cantidades, ficha detallada, edición de datos, idioma, variante, estado, notas, cotización manual, registro de compras/ventas con cantidades, importes, fechas e historial por carta, y eliminación.
+- **Explorar:** series y expansiones, búsqueda global de cartas con sugerencias, búsqueda dentro de expansiones, fichas de cartas, fallback de arte de expansión, datos TCGdex ES/EN y alta a la colección física con selector de idioma y precio solo cuando existe cotización explícita para ese idioma.
 - **Escáner:** preparación y compresión de imagen, identificación mediante PokéInvest y alta a la colección física.
 - **Topps:** colecciones curadas de fútbol, NBA y Disney, consulta de checklist externo mediante Cardboard Checklist y alta a la colección física.
 - **Arena:** selección de equipo persistida, generación de rivales, reglas de tipo/daño con límite para evitar KO de un golpe, ataques, defensa, concentración, cambio estratégico de Pokémon con PS persistentes por miembro, ligas, recompensas diarias y sobre por ascenso con selección ponderada 76/20/4 y fallback dentro de la misma categoría.
@@ -43,6 +43,7 @@ Entre otras, se mantienen estas claves legacy:
 
 - `cw_digital_album`: álbum digital.
 - `cw_album`: colección física.
+- `cw_transactions`: historial de compras y ventas de la colección física.
 - `cw_wishlist`: Wishboard.
 - `cw_digital_tickets`, `cw_digital_wallet`, `cw_digital_coins`: economía.
 - `cw_daily_quota_v2`, `cw_free_pack_day`, `cw_free_pack_count`, `cw_wheel_day`: límites diarios.
@@ -57,7 +58,7 @@ No renombrar, limpiar ni reinterpretar estas claves sin comparar el formato lega
 
 ## Dependencias externas y limitaciones
 
-- **TCGdex:** `https://api.tcgdex.net/v2/es`. La carga de catálogo, cartas e imágenes depende de disponibilidad externa.
+- **TCGdex:** `https://api.tcgdex.net/v2/es` con fallback/merge de datos de `https://api.tcgdex.net/v2/en`. La carga de catálogo, cartas, precios e imágenes depende de disponibilidad externa.
 - **PokéInvest:** `https://www.pokeinvest.io/api/identify`. La llamada se hace desde el navegador y puede fallar por CORS, autenticación, permisos, límites o cambios de API.
 - **Cambio USD/EUR:** se actualiza al iniciar la app con Frankfurter y respaldo de ExchangeRate-API; conserva el último tipo de cambio guardado si los proveedores no responden.
 - **Cardboard Checklist:** `https://www.cardboardchecklist.com/api/mcp`. El catálogo Topps depende del endpoint MCP externo y de su contrato.
