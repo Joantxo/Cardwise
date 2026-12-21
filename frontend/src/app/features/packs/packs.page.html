@@ -1,1 +1,44 @@
-<section class="feature-page"><span class="eyebrow">CARDWISE · APERTURAS</span><h1>Sobres</h1><p class="lead">La nueva sección de sobres se está preparando.</p><div class="migration-card"><span class="status">BASE ANGULAR CREADA</span><h2>Catálogo y aperturas</h2><p>Catálogo de expansiones, probabilidades, aperturas, recompensas y animaciones se trasladarán de forma independiente.</p></div></section>
+<section class="feature-page">
+  <span class="eyebrow">CARDWISE · APERTURAS</span>
+  <h1>Catálogo de sobres</h1>
+  <p class="lead">Primera parte migrada: consulta de expansiones TCG mediante un servicio independiente.</p>
+
+  <label class="catalog-search">
+    <span>BUSCAR EXPANSIÓN</span>
+    <input type="search" placeholder="Nombre de colección o serie…" [value]="searchTerm" (input)="updateSearch($event)">
+  </label>
+
+  @if (loading) {
+    <div class="catalog-state">Cargando expansiones…</div>
+  } @else if (errorMessage) {
+    <div class="catalog-state error">{{ errorMessage }}</div>
+  } @else {
+    <div class="catalog-heading">
+      <strong>{{ visibleSets.length }} expansiones</strong>
+      <span>Fuente: TCGdex · Español</span>
+    </div>
+    <div class="pack-set-grid">
+      @for (set of visibleSets; track set.id) {
+        <article class="pack-set-card">
+          <div class="set-card-top">
+            <span class="set-symbol">✦</span>
+            <small>{{ set.serie?.name || 'Pokémon TCG' }}</small>
+          </div>
+          <h2>{{ set.name }}</h2>
+          <div class="set-card-meta">
+            <span>{{ set.cardCount?.total ?? '—' }} cartas</span>
+            <span>{{ set.releaseDate || 'Fecha no disponible' }}</span>
+          </div>
+        </article>
+      } @empty {
+        <p class="catalog-state">No hay expansiones que coincidan con la búsqueda.</p>
+      }
+    </div>
+  }
+
+  <article class="migration-card">
+    <span class="status">MIGRACIÓN EN CURSO</span>
+    <h2>Catálogo desacoplado</h2>
+    <p>Los modelos de expansión y las peticiones a TCGdex ya están separados de la pantalla. Las aperturas, probabilidades, recompensas y validación de cartas se migrarán como servicios de dominio independientes.</p>
+  </article>
+</section>
