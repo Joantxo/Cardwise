@@ -20,6 +20,8 @@ export class PackOpeningService {
     const worker = async (): Promise<void> => {
       while (cursor < queue.length) {
         const set = queue[cursor++];
+        const cachedArtwork = this.artworkCache.get(set.id);
+        if (cachedArtwork) { valid.push(set); continue; }
         let artwork = '';
         for (const candidate of packArtworkCandidates(set)) {
           const loaded = await this.findWorkingImage(candidate);
