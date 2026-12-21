@@ -100,6 +100,33 @@ export class DigitalAlbumService {
     return value;
   }
 
+  claimSetMilestone(setId: string, milestone: 25 | 50 | 75 | 100): number | null {
+    const rewards: Record<number, number> = { 25: 250, 50: 500, 75: 1_000, 100: 2_500 };
+    const summary = this.getSummary();
+    const set = summary.sets.find(item => item.id === setId);
+    if (!set || set.percentage < milestone) return null;
+    const legacyKey = `cw_album_reward_${setId}`;
+    if (this.storage.get<unknown>(legacyKey, '') === 'claimed') {
+      for (const point of [25, 50, 75, 100]) this.storage.set(`cw_album_reward_${setId}_${point}`, 'claimed');
+      return null;
+    }
+    const key = `${legacyKey}_${milestone}`;
+    if (this.storage.get<unknown>(key, '') === 'claimed') return null;
+    const reward = rewards[milestone];
+    if (!this.economy.addTickets(reward)) return null;
+    if (!this.storage.set(key, 'claimed')) {
+      this.economy.spendTickets(reward);
+      return null;
+    }
+    return reward;
+  }
+
+  isMilestoneClaimed(setId: string, milestone: 25 | 50 | 75 | 100): boolean {
+    const legacy = this.storage.get<unknown>(`cw_album_reward_${setId}`, '');
+    const current = this.storage.get<unknown>(`cw_album_reward_${setId}_${milestone}`, '');
+    return legacy === 'claimed' || current === 'claimed';
+  }
+
   getSummary(cards = this.getCards()): DigitalAlbumSummary {
     const illustratedCards = cards.filter(card =>
       typeof card.image === 'string' && card.image.trim().length > 0,
