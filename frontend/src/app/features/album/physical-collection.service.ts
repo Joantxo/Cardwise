@@ -16,9 +16,10 @@ export class PhysicalCollectionService {
     return this.storage.set(this.key, cards);
   }
 
-  addFromCatalog(card: { id: string; name: string; localId?: string; image?: string; category?: string }, set: { id: string; name: string }): boolean {
+  addFromCatalog(card: { id: string; name: string; localId?: string; image?: string; category?: string; rarity?: string }, set: { id: string; name: string }, language = 'Español'): boolean {
     if (!card.id || !card.name) return false;
-    const id = 'tcgdex_' + card.id;
+    const languageCode = language.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    const id = 'tcgdex_' + card.id + '_' + languageCode;
     const cards = this.getCards();
     const existing = cards.find(item => item.id === id);
     if (existing) {
@@ -29,9 +30,9 @@ export class PhysicalCollectionService {
       ? /\.(png|jpe?g|webp)(?:[?#]|$)/i.test(card.image) ? card.image : card.image.replace(/\/$/, '') + '/high.png'
       : '';
     cards.unshift({
-      id, name: card.name, number: card.localId ?? '', set: set.name, rarity: '', image,
+      id, name: card.name, number: card.localId ?? '', set: set.name, rarity: card.rarity ?? '', image,
       game: 'Pokémon TCG', added: new Date().toISOString(), quantity: 1,
-      language: 'Español', variant: 'Normal', condition: 'Sin revisar', marketPrice: '',
+      language, variant: 'Normal', condition: 'Sin revisar', marketPrice: '',
       marketCurrency: 'EUR', marketSource: 'Sin cotización', notes: 'Añadida desde el catálogo TCGdex.',
     });
     return this.saveCards(cards);
