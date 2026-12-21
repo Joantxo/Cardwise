@@ -227,7 +227,10 @@ export class PacksPage implements OnInit, OnDestroy {
           throw new Error('No se pudo consumir el crédito del sobre especial.');
         }
       }
-      if (kind === 'special') this.arenaReward.clearPendingSet();
+      if (kind === 'special') {
+        this.arenaReward.clearPendingSet();
+        this.storage.remove('cw_arena_bonus_pack_pending_rank');
+      }
       this.startReveal(pulls);
       this.statusMessage = kind === 'special'
         ? '¡Sobre especial abierto! Las cinco cartas se han añadido a tu álbum.'
