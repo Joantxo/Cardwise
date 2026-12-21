@@ -112,7 +112,7 @@
             @if (selectedCard.grade) {
               <div><span>CERTIFICADO</span><strong>{{ selectedCard.gradeCert || 'No disponible' }}</strong></div>
               <div><span>FECHA DE GRADING</span><strong>{{ selectedGradeDate }}</strong></div>
-              <div class="digital-detail-slab"><b>CARDWISE {{ selectedCard.grade }}</b><small>CERTIFIED COLLECTIBLES · {{ selectedCard.gradeCert || 'CW-000000' }}</small></div>
+              <div class="digital-detail-slab" [class.dragging]="slabDragging" [style.transform]="'rotateY(' + slabRotationY + 'deg) rotateX(' + slabRotationX + 'deg)'" (pointerdown)="startSlabDrag($event)" (pointermove)="moveSlabDrag($event)" (pointerup)="endSlabDrag()" (pointercancel)="endSlabDrag()"><b>CARDWISE {{ selectedCard.grade }}</b><small>CERTIFIED COLLECTIBLES · {{ selectedCard.gradeCert || 'CW-000000' }}</small></div>
             }
           </div>
         </div>
