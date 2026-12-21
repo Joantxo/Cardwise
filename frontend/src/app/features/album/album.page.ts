@@ -155,7 +155,7 @@ export class AlbumPage {
       referenceLanguage: String(this.editDraft.referenceLanguage ?? '').trim(),
       marketPrice: numericPrice,
       marketCurrency: String(this.editDraft.marketCurrency ?? 'EUR').toUpperCase(),
-      marketLanguage: String(this.editDraft.marketLanguage ?? cards[index].language ?? '').trim(),
+      marketLanguage: String(this.editDraft.marketLanguage || cards[index].language || '').trim(),
       marketSource: numericPrice === '' ? (cards[index].marketSource || 'Sin cotización') : 'Edición manual',
       marketUpdated: numericPrice === '' ? cards[index].marketUpdated : new Date().toISOString(),
     };
