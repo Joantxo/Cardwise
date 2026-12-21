@@ -9,6 +9,7 @@ import { DailyWheelService, WheelPrize } from './daily-wheel.service';
 import { ArenaRewardService } from '../arena/arena-reward.service';
 import { TcgSetSummary } from './pack.model';
 import { PackRevealStateService } from '../../core/services/pack-reveal-state.service';
+import { CardwiseSoundService } from '../../core/services/cardwise-sound.service';
 
 @Component({
   selector: 'cw-packs-page',
@@ -25,6 +26,7 @@ export class PacksPage implements OnInit, OnDestroy {
   private readonly wheel = inject(DailyWheelService);
   private readonly arenaReward = inject(ArenaRewardService);
   private readonly revealState = inject(PackRevealStateService);
+  private readonly sound = inject(CardwiseSoundService);
 
   sets: TcgSetSummary[] = [];
   loading = true;
@@ -272,6 +274,7 @@ export class PacksPage implements OnInit, OnDestroy {
   }
 
   private startReveal(cards: DigitalAlbumCard[]): void {
+    this.sound.play('open');
     this.revealState.setLocked(true);
     this.openedCards = cards;
     const set = this.sets.find(item => item.id === cards[0]?.setId);
@@ -284,12 +287,16 @@ export class PacksPage implements OnInit, OnDestroy {
   }
 
   flipRevealCard(): void {
-    if (this.openedCards.length && !this.revealComplete) this.revealFlipped = true;
+    if (this.openedCards.length && !this.revealComplete && !this.revealFlipped) {
+      this.revealFlipped = true;
+      this.sound.play('flip');
+    }
   }
 
   nextRevealCard(): void {
     if (!this.revealFlipped) {
       this.revealFlipped = true;
+      this.sound.play('flip');
       return;
     }
     if (this.revealIndex >= this.openedCards.length - 1) {
@@ -355,6 +362,7 @@ export class PacksPage implements OnInit, OnDestroy {
       this.wheelTimer = null;
       if (this.wheel.claim(draw.prize)) {
         this.wheelPrize = draw.prize;
+        this.sound.play('wheel-win');
         this.wheelMessage = draw.prize.packs
           ? 'Has ganado un sobre especial.'
           : `Has conseguido ${draw.prize.tickets?.toLocaleString('es-ES')} tickets.`;
