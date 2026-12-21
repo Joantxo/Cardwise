@@ -1,83 +1,73 @@
 # Cardwise — estado de migración Angular
 
-Este documento es una guía de continuidad para revisar la migración. No significa que la migración esté terminada ni que exista paridad completa con la aplicación legacy.
+**Rama:** `refactor/angular-foundation`  
+**Aplicación de producción actual:** `/index.html` en la raíz de `main`  
+**Nueva aplicación:** `/frontend`  
+**Estado:** arquitectura y páginas funcionales preparadas en rama separada; no desplegadas en producción.
 
-## Entorno y seguridad
+## Seguridad y reversibilidad
 
-- Aplicación legacy de producción: `/index.html` en la raíz del repositorio.
-- Nueva aplicación: `/frontend`, Angular standalone, TypeScript estricto.
-- Rama de trabajo: `refactor/angular-foundation`.
-- No cambiar `main`, GitHub Pages ni el `index.html` de producción durante esta fase.
-- No ejecutar reinicios de almacenamiento ni borrar claves `cw_*`.
-- Antes de editar un archivo, recuperar su versión y SHA más recientes de la rama; pueden existir commits concurrentes.
+- No modificar `main`, GitHub Pages ni el `index.html` legacy antes de la aprobación explícita del propietario.
+- No borrar, reiniciar ni renombrar claves `cw_*` del almacenamiento local.
+- Antes de editar un archivo, recuperar su versión y SHA actuales de la rama; pueden existir cambios concurrentes.
+- La copia de seguridad exacta de `index.html` se creará solo después de recibir aprobación.
+- El cambio de producción deberá poder revertirse restaurando el backup y el workflow anterior.
 
-## Arquitectura actual
+## Arquitectura
 
-- `src/app/core/services/cardwise-storage.service.ts`: persistencia local compatible con claves legacy.
-- `src/app/core/services/digital-economy.service.ts`: monedas, tickets, límites diarios y créditos de sobres.
-- `src/app/features/packs`: catálogo TCGdex, aperturas, validación de imágenes, economía y ruleta diaria.
-- `src/app/features/album`: álbum digital y colección física separados.
-- `src/app/features/grading`: reglas, valoración y flujo de grading simulado.
-- `src/app/features/discover`: explorador de expansiones/cartas y alta al álbum digital.
-- `src/app/features/scanner`: integración experimental con PokéInvest.
-- `src/app/features/arena`: equipo, combate, ligas y recompensas.
-- `src/app/features/wishlist`: Wishboard.
-- `src/app/features/store`: tienda de monedas de demostración.
+- Angular standalone, TypeScript estricto y rutas lazy.
+- `src/app/core`: infraestructura, modelos compartidos y componentes comunes.
+- `src/app/features`: módulos funcionales independientes.
+- `src/app/app.routes.ts`: rutas; `src/app/app.ts` y `app.html`: navegación y shell.
+- `src/app/core/components/wallet-balance`: saldo compartido.
+- `CardwiseStorageService`: adaptador único de persistencia compatible con formatos legacy.
+- Las páginas no deben acceder directamente a claves de almacenamiento si existe un servicio de dominio para ello.
 
-Las rutas lazy se definen en `src/app/app.routes.ts`; el enrutado usa hash para GitHub Pages.
+## Funcionalidades migradas
+
+- **Sobres:** catálogo TCGdex, precios por expansión, búsqueda, filtro, orden y paginación; apertura gratuita, de pago y especial; verificación de imágenes con alternativas high/low; reembolso si falla la apertura; revelado carta a carta y resumen; ruleta diaria.
+- **Álbum digital:** progreso por expansión, progreso global, hitos de recompensa al 25/50/75/100 %, filtros de colecciones/repetidas/gradeadas, paginación, venta individual y masiva de duplicados y venta de cartas gradeadas.
+- **Grading:** límite diario, pagos con monedas o tickets, valoración simulada, probabilidades, reintentos, certificado e historial.
+- **Mi colección física:** búsqueda, cantidades, edición de datos, idioma, variante, estado, notas, cotización manual y eliminación.
+- **Explorar:** catálogo TCGdex, búsqueda de expansiones/cartas y alta a la colección física con selector de idioma.
+- **Escáner:** preparación y compresión de imagen, identificación mediante PokéInvest y alta a la colección física.
+- **Topps:** colecciones curadas de fútbol, NBA y Disney, consulta de checklist externo mediante Cardboard Checklist y alta a la colección física.
+- **Arena:** selección de equipo persistida, generación de rivales, reglas de tipo/daño, ataques, defensa y concentración, ligas, recompensas diarias y sobre por ascenso con selección ponderada 76/20/4.
+- **Tienda:** catálogo de paquetes de monedas en modo demostración; no existe pasarela de pago.
+- **Wishboard:** alta y eliminación de objetivos persistidos.
 
 ## Persistencia que debe conservarse
 
-Entre otras, se utilizan estas claves legacy:
+Entre otras, se mantienen estas claves legacy:
 
 - `cw_digital_album`: álbum digital.
 - `cw_album`: colección física.
 - `cw_wishlist`: Wishboard.
 - `cw_digital_tickets`, `cw_digital_wallet`, `cw_digital_coins`: economía.
 - `cw_daily_quota_v2`, `cw_free_pack_day`, `cw_free_pack_count`, `cw_wheel_day`: límites diarios.
-- `cw_wheel_pack_credits`: créditos de sobres.
+- `cw_wheel_pack_credits`: sobres especiales.
+- `cw_arena_bonus_pack_set`: colección seleccionada para el sobre de ascenso pendiente.
 - `cw_grading_daily_quota`: cuota diaria de grading.
 - `cw_arena_total_wins`, `cw_arena_total_losses`, `cw_arena_reward_day`, `cw_arena_reward_count`, `cw_arena_team`, `cw_arena_pack_rewarded_rank`: Arena.
+- `cw_album_reward_<setId>_<milestone>`: hitos de álbum.
 - `cw_fx_usd_eur`: conversión USD/EUR almacenada.
 
-No renombrar, limpiar ni reinterpretar estas claves sin comparar primero el formato legacy y preparar migración reversible. Revisar especialmente la inicialización de saldo para no conceder saldo nuevo a usuarios existentes.
+No renombrar, limpiar ni reinterpretar estas claves sin comparar el formato legacy y preparar una migración reversible.
 
-## APIs externas y límites conocidos
+## Dependencias externas y limitaciones
 
-- TCGdex: `https://api.tcgdex.net/v2/es`.
-- PokéInvest scanner: `https://www.pokeinvest.io/api/identify`. La llamada se hace desde el navegador y puede fallar por CORS, autenticación, permisos, límites o cambios en el contrato de la API. No afirmar que está validada en producción hasta probarla con una respuesta real.
-- La tienda de monedas es solo demostrativa: no existe pasarela de pago y no debe mostrarse como compra funcional.
-- Los precios y valores de grading son estimaciones/simulaciones, no valoraciones oficiales ni certificaciones PSA.
+- **TCGdex:** `https://api.tcgdex.net/v2/es`. La carga de catálogo, cartas e imágenes depende de disponibilidad externa.
+- **PokéInvest:** `https://www.pokeinvest.io/api/identify`. La llamada se hace desde el navegador y puede fallar por CORS, autenticación, permisos, límites o cambios de API.
+- **Cardboard Checklist:** `https://www.cardboardchecklist.com/api/mcp`. El catálogo Topps depende del endpoint MCP externo y de su contrato.
+- **Tienda:** solo demostración; los botones no realizan cobros.
+- **Precios y grading:** las valoraciones son referencias o simulaciones, no precios garantizados ni certificaciones PSA.
+- **Validación actual:** CI ejecuta chequeo estricto de TypeScript y build de producción. No sustituye pruebas funcionales reales, pruebas de API ni revisión visual en dispositivos.
+- No se ha realizado todavía un smoke test completo de todos los flujos en iPhone/tablet ni un despliegue de preview de la nueva aplicación.
 
-## Pendiente de paridad funcional
+## Antes de cambiar producción
 
-1. Comparar sección por sección la aplicación legacy con Angular, incluyendo vistas secundarias y estados ocultos.
-2. Replicar la ruleta de recompensa por ascenso de Arena y la selección ponderada de sobres (76% estándar, 20% destacado, 4% premium), manteniendo la validación de sets e imágenes y evitando premios duplicados por rango.
-3. Completar la experiencia de apertura de sobres: arte real, secuencia de rasgado/revelado, navegación entre cinco cartas, estados de carga/error y reversión de cobros/cuotas si falla el guardado.
-4. Completar grading: certificado, historial, reintento, valoración y presentación; contrastar probabilidades, costes y multiplicadores con legacy.
-5. Completar el explorador: búsqueda global/autocompletado, series, paginación completa, ficha de carta, filtros y selector de idioma/precio donde existan en legacy.
-6. Completar colección física: campos de compra, estado, ubicación, variante, idioma, precios de referencia por idioma y fuentes; verificar que los datos legacy no se pierden al editar.
-7. Revisar Arena contra las reglas legacy: daño, turnos, cambios de Pokémon, victoria/derrota, recompensas diarias, ligas y ascensos.
-8. Comparar Wishboard, tienda, paneles de estadísticas y cualquier vista legacy adicional (incluidas las referencias a Topps) antes de declarar cobertura.
-9. Añadir pruebas automatizadas de servicios/reglas y pruebas de integración de flujos críticos; realizar smoke test de navegación y persistencia.
-10. Verificar build de producción y despliegue de preview; realizar revisión real en móvil/tablet antes de cualquier cambio de producción.
-
-## Validación
-
-Desde `frontend/`:
-
-```bash
-npm install
-npm run typecheck
-npm run build
-```
-
-El CI de GitHub Actions debe completar tanto el chequeo estricto de TypeScript como el build de producción. Un typecheck verde no sustituye pruebas funcionales ni visuales.
-
-## Condición para sustituir producción
-
-Solo después de completar la auditoría de paridad, resolver los pendientes críticos, revisar el árbol completo y recibir aprobación explícita del propietario:
-1. Crear copia exacta del `index.html` de `main` en una rama/tag de backup.
-2. Confirmar que el backup puede recuperarse.
-3. Preparar el cambio de GitHub Pages de forma reversible.
-4. No borrar ni alterar datos de usuario durante el cambio.
+1. Auditar el árbol y confirmar que no quedan vistas legacy activas sin ruta equivalente.
+2. Probar manualmente los flujos críticos: sobres y devoluciones, economía, grading/regrading, hitos, venta de duplicados, colección física, escáner, Topps y Arena.
+3. Revisar la persistencia con datos legacy reales sin reiniciarlos.
+4. Verificar comportamiento responsive en móvil y tablet.
+5. Con aprobación explícita: crear backup exacto de `index.html` en rama/tag, confirmar su recuperación y preparar el cambio reversible de GitHub Pages.
