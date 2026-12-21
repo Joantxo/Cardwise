@@ -24,6 +24,13 @@ export class PhysicalCollectionService {
     const existing = cards.find(item => item.id === id);
     if (existing) {
       existing.quantity = Math.max(1, Number(existing.quantity) || 1) + 1;
+      if (card.marketPrice !== undefined && card.marketPrice !== null && Number(card.marketPrice) > 0) {
+        existing.marketPrice = card.marketPrice;
+        existing.marketCurrency = card.marketCurrency ?? 'EUR';
+        existing.marketLanguage = language;
+        existing.marketSource = card.marketSource ?? 'Catálogo';
+        existing.marketUpdated = card.marketUpdated ?? new Date().toISOString();
+      }
       return this.saveCards(cards);
     }
     const image = card.image
@@ -35,8 +42,11 @@ export class PhysicalCollectionService {
       language, variant: 'Normal', condition: 'Sin revisar',
       purchasePrice: '', estimatedValue: '', purchaseDate: '', location: '',
       referencePrice: '', referenceSource: '', referenceCurrency: 'EUR', referenceLanguage: '', referenceUpdated: '',
-      priceCharting: '', priceCurrency: 'EUR', marketPrice: '', marketCurrency: 'EUR', marketLanguage: '',
-      marketSource: 'Sin cotización', marketUpdated: '', notes: 'Añadida desde el catálogo TCGdex.',
+      priceCharting: '', priceCurrency: 'EUR',
+      marketPrice: card.marketPrice ?? '', marketCurrency: card.marketCurrency ?? 'EUR',
+      marketLanguage: card.marketPrice !== undefined && card.marketPrice !== null && Number(card.marketPrice) > 0 ? language : '',
+      marketSource: card.marketSource ?? 'Sin cotización', marketUpdated: card.marketUpdated ?? '',
+      notes: 'Añadida desde el catálogo TCGdex.',
     });
     return this.saveCards(cards);
   }
