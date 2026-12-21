@@ -12,8 +12,12 @@ export class PackOpeningService {
   private readonly artworkCache = new Map<string, string>();
 
   async validateCatalog(sets: TcgSetSummary[], onProgress?: (completed: number, total: number) => void): Promise<TcgSetSummary[]> {
+    // The catalogue must not open five full card records for every expansion.
+    // Validate only the booster artwork here; the five card images are verified
+    // when a pack is actually opened, with payment rollback on failure.
     const queue = sets.filter(set =>
-      Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5 && packArtworkCandidates(set).length > 0,
+      Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5 &&
+      packArtworkCandidates(set).length > 0,
     );
     const valid: TcgSetSummary[] = [];
     let cursor = 0;
@@ -24,25 +28,24 @@ export class PackOpeningService {
       while (cursor < queue.length) {
         const set = queue[cursor++];
         const cachedArtwork = this.artworkCache.get(set.id);
-        if (cachedArtwork) { valid.push(set); reportProgress(); continue; }
+        if (cachedArtwork) {
+          valid.push(set);
+          reportProgress();
+          continue;
+        }
         let artwork = '';
         for (const candidate of packArtworkCandidates(set)) {
-          const loaded = await this.findWorkingImage(candidate);
+          const loaded = await this.findWorkingImage(candidate, 1800);
           if (loaded) { artwork = loaded; break; }
         }
-        if (!artwork) { reportProgress(); continue; }
-        try {
-          await this.openSet(set);
+        if (artwork) {
           this.artworkCache.set(set.id, artwork);
           valid.push(set);
-        } catch {
-          // Exclude expansions that cannot provide five cards with verified artwork.
-        } finally {
-          reportProgress();
         }
+        reportProgress();
       }
     };
-    await Promise.all(Array.from({ length: 3 }, () => worker()));
+    await Promise.all(Array.from({ length: 8 }, () => worker()));
     return valid.sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
   }
 
@@ -127,7 +130,7 @@ export class PackOpeningService {
     return url.replace(/\/$/, '') + '/high.png';
   }
 
-  private async findWorkingImage(value?: string): Promise<string | null> {
+  private async findWorkingImage(value?: string, timeoutMs = 5000): Promise<string | null> {
     if (!value) return null;
     const original = this.resolveImage(value);
     const base = original.replace(/\/(high|low)\.(png|webp|jpe?g)(?=([?#]|$))/i, '');
@@ -135,7 +138,7 @@ export class PackOpeningService {
     for (const url of candidates) {
       const loaded = await new Promise<boolean>(resolve => {
         const image = new Image();
-        const timer = window.setTimeout(() => finish(false), 5000);
+        const timer = window.setTimeout(() => finish(false), timeoutMs);
         const finish = (ok: boolean) => {
           window.clearTimeout(timer);
           image.onload = null;
