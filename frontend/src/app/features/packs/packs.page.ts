@@ -48,7 +48,20 @@ export class PacksPage implements OnInit {
     if (this.sortMode === 'name') result = [...result].sort((a, b) => a.name.localeCompare(b.name, 'es'));
     else if (this.sortMode === 'oldest') result = [...result].sort((a, b) => (a.releaseDate ?? '').localeCompare(b.releaseDate ?? ''));
     else if (this.sortMode === 'newest') result = [...result].sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
-    else result = [...result].sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
+    else {
+      const popularOrder = [
+        /prismatic evolutions/i, /151/i, /base set/i, /evolving skies/i, /crown zenith/i,
+        /mega evolution/i, /celebrations/i, /destined rivals/i, /surging sparks/i,
+        /paldean fates/i, /hidden fates/i, /shining fates/i, /team rocket/i,
+        /jungle/i, /fossil/i, /evolutions/i, /lost origin/i, /fusion strike/i,
+      ];
+      const rank = (set: TcgSetSummary) => {
+        const index = popularOrder.findIndex(pattern => pattern.test(set.name));
+        return index < 0 ? 999 : index;
+      };
+      result = [...result].sort((a, b) => rank(a) - rank(b) ||
+        (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
+    }
     return result;
   }
 
