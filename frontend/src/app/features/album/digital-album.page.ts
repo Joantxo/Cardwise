@@ -18,7 +18,8 @@ export class DigitalAlbumPage {
   mode: AlbumMode = 'sets';
   selectedSetId = 'all';
   searchTerm = '';
-  sortMode: 'default' | 'price-desc' | 'price-asc' | 'name' = 'default';
+  sortMode: 'default' | 'type' | 'rarity' | 'price-desc' | 'price-asc' | 'name' = 'default';
+  selectedCard: DigitalAlbumCard | null = null;
   page = 1;
   readonly pageSize = 12;
   message = '';
@@ -126,6 +127,9 @@ export class DigitalAlbumPage {
     if (this.sortMode === 'name') cards = [...cards].sort((a, b) => a.name.localeCompare(b.name, 'es'));
     else if (this.sortMode === 'price-desc') cards = [...cards].sort((a, b) => Number(b.gradedValue ?? 0) - Number(a.gradedValue ?? 0));
     else if (this.sortMode === 'price-asc') cards = [...cards].sort((a, b) => Number(a.gradedValue ?? 0) - Number(b.gradedValue ?? 0));
+    else if (this.sortMode === 'type') cards = [...cards].sort((a, b) => this.typeRank(a) - this.typeRank(b) || a.name.localeCompare(b.name, 'es'));
+    else if (this.sortMode === 'rarity') cards = [...cards].sort((a, b) => this.rarityRank(b) - this.rarityRank(a) || a.name.localeCompare(b.name, 'es'));
+    else cards = [...cards].sort((a, b) => this.typeRank(a) - this.typeRank(b) || this.rarityRank(b) - this.rarityRank(a) || a.name.localeCompare(b.name, 'es'));
     return cards;
   }
 
@@ -147,6 +151,52 @@ export class DigitalAlbumPage {
     this.summary = this.album.getSummary(this.cards);
     this.page = Math.min(this.page, this.pageCount);
   }
+
+  typeNames(card: DigitalAlbumCard): string[] {
+    if (card['typeSource'] === 'tcg-fallback' || card['typeSource'] === 'unresolved') return ['Tipo pendiente'];
+    const aliases: Record<string, string> = {
+      grass: 'Planta', plant: 'Planta', planta: 'Planta', water: 'Agua', agua: 'Agua', fire: 'Fuego', fuego: 'Fuego',
+      lightning: 'Rayo', electric: 'Rayo', electricity: 'Rayo', rayo: 'Rayo', electrico: 'Rayo', psychic: 'Psíquico', psíquico: 'Psíquico',
+      fighting: 'Lucha', fight: 'Lucha', lucha: 'Lucha', poison: 'Veneno', veneno: 'Veneno', rock: 'Roca', roca: 'Roca',
+      ground: 'Tierra', earth: 'Tierra', tierra: 'Tierra', flying: 'Volador', volador: 'Volador', bug: 'Bicho', insect: 'Bicho', bicho: 'Bicho',
+      ghost: 'Fantasma', fantasma: 'Fantasma', dragon: 'Dragón', dark: 'Siniestro', darkness: 'Siniestro', siniestro: 'Siniestro',
+      steel: 'Acero', metal: 'Acero', acero: 'Acero', fairy: 'Hada', hada: 'Hada', ice: 'Hielo', hielo: 'Hielo', normal: 'Normal', colorless: 'Incoloro', incoloro: 'Incoloro',
+    };
+    const raw = Array.isArray(card.types) ? card.types : card.types ? [card.types] : card['type'] ? [card['type']] : [];
+    const names = [...new Set(raw.map(value => {
+      const name = typeof value === 'string' ? value : String((value as Record<string, unknown>)['name'] ?? (value as Record<string, unknown>)['type'] ?? '');
+      const key = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+      return aliases[key] ?? '';
+    }).filter(Boolean))];
+    return names.length ? names : ['Tipo pendiente'];
+  }
+
+  typeRank(card: DigitalAlbumCard): number {
+    const order = ['Planta','Agua','Fuego','Rayo','Veneno','Psíquico','Lucha','Roca','Tierra','Volador','Bicho','Fantasma','Dragón','Siniestro','Acero','Hada','Hielo','Normal','Incoloro','Entrenador','Energía','Tipo pendiente'];
+    return Math.min(...this.typeNames(card).map(name => { const index = order.indexOf(name); return index < 0 ? order.length : index; }));
+  }
+
+  rarityRank(card: DigitalAlbumCard): number {
+    const rarity = String(card.rarity ?? '').toLowerCase();
+    if (/common|com[uú]n/.test(rarity)) return 0;
+    if (/uncommon|infrecuente|poco com[uú]n/.test(rarity)) return 1;
+    if (/special illustration|rara ilustraci[oó]n especial/.test(rarity)) return 6;
+    if (/hyper|hiper|secret|secreta|gold|oro|rainbow|arco[ií]ris|ace spec/.test(rarity)) return 7;
+    if (/ultra rare|ultra rara|illustration rare|rara ilustraci[oó]n|amazing rare|shiny|radiant|brillante/.test(rarity)) return 5;
+    if (/double rare|doble rara/.test(rarity)) return 4;
+    if (/rare|rara|holo|hologr[aá]fica/.test(rarity)) return 3;
+    return 2;
+  }
+
+  openDetails(card: DigitalAlbumCard): void {
+    if (card.isNew) {
+      const updated = this.cards.map(item => item.copyId === card.copyId ? { ...item, isNew: false } : item);
+      if (this.album.saveCards(updated)) this.refresh();
+    }
+    this.selectedCard = this.cards.find(item => item.copyId === card.copyId) ?? card;
+  }
+
+  closeDetails(): void { this.selectedCard = null; }
 
   setMode(mode: AlbumMode): void {
     this.mode = mode;
