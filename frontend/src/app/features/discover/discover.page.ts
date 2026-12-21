@@ -248,7 +248,11 @@ export class DiscoverPage implements OnInit {
   }
 
   confirmAddToAlbum(): void {
-    if (!this.selectedCard || !this.selectedSet) return;
+    if (!this.selectedCard) return;
+    const targetSet = this.selectedSet ?? this.sets.find(set => set.id === this.selectedCard?.set?.id) ?? {
+      id: this.selectedCard.set?.id || 'unknown',
+      name: this.selectedCard.set?.name || 'Pokémon TCG',
+    };
     const raw = this.selectedCard as unknown as Record<string, unknown>;
     const price = this.languagePriceData(this.selectedCard, this.selectedLanguage);
     const added = this.collection.addFromCatalog({
@@ -262,7 +266,7 @@ export class DiscoverPage implements OnInit {
       marketCurrency: price?.currency,
       marketSource: price?.source,
       marketUpdated: price?.updated,
-    }, this.selectedSet, this.selectedLanguage);
+    }, targetSet, this.selectedLanguage);
     if (added) {
       this.message = `${this.selectedCard.name} añadida a Mi álbum en ${this.selectedLanguage}.`;
       this.selectedCard = null;
