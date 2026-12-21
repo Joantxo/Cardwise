@@ -51,7 +51,7 @@ export class GradingRulesService {
     });
   }
 
-  getGradingCost(baseValue: number): number {
+  restoreDailyQuota(now = new Date()): boolean {\n    const quota = this.getDailyQuota(now);\n    if (quota.used <= 0) return false;\n    return this.storage.set<StoredGradingQuota>(this.quotaKey, { day: quota.day, count: quota.used - 1 });\n  }\n\n  getGradingCost(baseValue: number): number {
     if (baseValue >= 20_000) return 6_000;
     if (baseValue >= 10_000) return 4_500;
     if (baseValue >= 5_000) return 3_000;
