@@ -16,7 +16,7 @@
   @if (items.length) {
     <div class="wish-list">
       @for (item of items; track item.id) {
-        <article class="wish-item"><div class="wish-symbol">✧</div><div class="wish-info"><strong>{{ item.name }}</strong><small>{{ [item.game, item.set].filter(value => !!value).join(' · ') || 'Objetivo personal' }}</small>@if (item.note) { <p>{{ item.note }}</p> }</div><button type="button" class="remove-action" (click)="remove(item)" [attr.aria-label]="'Eliminar ' + item.name">×</button></article>
+        <article class="wish-item"><div class="wish-symbol">✧</div><div class="wish-info"><strong>{{ item.name }}</strong><small>{{ collectionLabel(item) }}</small>@if (item.note) { <p>{{ item.note }}</p> }</div><button type="button" class="remove-action" (click)="remove(item)" [attr.aria-label]="'Eliminar ' + item.name">×</button></article>
       }
     </div>
   } @else { <div class="wish-empty"><span>✧</span><strong>Tu próxima gran carta empieza aquí.</strong><p>Añade tu primera carta o colección para crear tu lista de objetivos.</p></div> }
