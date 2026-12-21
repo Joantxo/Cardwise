@@ -52,7 +52,7 @@ export class ArenaRulesService {
 
   isPokemon(card: ArenaCard | null | undefined): boolean {
     if (!card || card.grade) return false;
-    const labels = [card.category, card.supertype, card.cardType, card.card_type, card.kind, card.subtype]
+    const labels = [card.category, card['supertype'], card['cardType'], card['card_type'], card['kind'], card['subtype']]
       .filter((value): value is string => typeof value === 'string')
       .join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     if (/trainer|energia|energy|supporter|support|item|objeto|stadium|estadio|tool|herramienta/.test(labels)) return false;
@@ -84,7 +84,7 @@ export class ArenaRulesService {
 
   getMoves(card: ArenaCard): ArenaMove[] {
     const source = Array.isArray(card.attacks) ? card.attacks : [];
-    const parsed = source.map(attack => {
+    const parsed: ArenaMove[] = source.map(attack => {
       const name = String(attack.name ?? attack.attackName ?? attack.title ?? '').trim();
       const damageText = String(attack.damage ?? attack.power ?? '').trim();
       const damage = Number(damageText.match(/\d+/)?.[0] ?? 0);
