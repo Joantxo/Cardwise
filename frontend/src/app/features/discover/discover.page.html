@@ -13,7 +13,7 @@
         @for (card of visibleCards; track card.id) {
           <article class="discover-card">
             @if (imageUrl(card)) { <img [src]="imageUrl(card)" [alt]="card.name" loading="lazy"> }
-            <strong>{{ card.name }}</strong><small>#{{ card.localId || '—' }} · {{ card.category || 'Carta' }}</small>
+            <strong>{{ card.name }}</strong><small>#{{ card.localId || '—' }} · {{ card.category || 'Carta' }}</small><small class="discover-price">{{ cardPrice(card) }}</small>
             <button type="button" (click)="addToAlbum(card)">Añadir a Mi álbum</button>
           </article>
         } @empty { <p class="empty-state">No hay cartas que coincidan con la búsqueda.</p> }
@@ -29,10 +29,10 @@
         <section class="discover-add-panel">
           <button type="button" class="discover-add-close" (click)="cancelAddToAlbum()" aria-label="Cancelar">×</button>
           <span class="eyebrow">AÑADIR A MI ÁLBUM</span><h2>{{ selectedCard.name }}</h2>
-          <p>Indica el idioma del ejemplar que vas a guardar.</p>
+          <p>Indica el idioma del ejemplar que vas a guardar.</p><p class="discover-price">{{ cardPrice(selectedCard) }}</p>
           <label>Idioma de la carta
             <select [value]="selectedLanguage" (change)="selectedLanguage = $any($event.target).value">
-              <option value="Español">Español</option><option value="Inglés">Inglés</option><option value="Japonés">Japonés</option><option value="Chino">Chino</option><option value="Coreano">Coreano</option><option value="Otro">Otro / Sin confirmar</option>
+              <option value="Español">Español</option><option value="Inglés">Inglés</option><option value="Japonés">Japonés</option><option value="Francés">Francés</option><option value="Alemán">Alemán</option><option value="Italiano">Italiano</option><option value="Portugués">Portugués</option><option value="Chino">Chino</option><option value="Coreano">Coreano</option><option value="Otro">Otro / Sin confirmar</option>
             </select>
           </label>
           <div class="discover-add-actions"><button type="button" (click)="cancelAddToAlbum()">Cancelar</button><button type="button" (click)="confirmAddToAlbum()">Guardar en Mi álbum</button></div>
