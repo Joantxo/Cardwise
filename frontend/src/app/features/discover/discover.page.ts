@@ -4,6 +4,7 @@ import { PhysicalCollectionService } from '../album/physical-collection.service'
 import { PackCatalogService } from '../packs/pack-catalog.service';
 import { TcgCardDetail, TcgCardSummary } from '../../core/models/card.model';
 import { TcgSetSummary } from '../packs/pack.model';
+import { CurrencyRateService } from '../../core/services/currency-rate.service';
 
 type DiscoverSeries = { id: string; name: string; sets: TcgSetSummary[]; coverSet: TcgSetSummary | null };
 
@@ -16,6 +17,7 @@ type DiscoverSeries = { id: string; name: string; sets: TcgSetSummary[]; coverSe
 export class DiscoverPage implements OnInit, OnDestroy {
   private readonly catalog = inject(PackCatalogService);
   private readonly collection = inject(PhysicalCollectionService);
+  private readonly currency = inject(CurrencyRateService);
   sets: TcgSetSummary[] = [];
   cards: TcgCardDetail[] = [];
   selectedSet: TcgSetSummary | null = null;
@@ -328,12 +330,18 @@ export class DiscoverPage implements OnInit, OnDestroy {
     return null;
   }
 
+  private formatReferencePrice(value: number, currency: string): string {
+    const code = currency.toUpperCase();
+    const rate = this.currency.getRate();
+    if (code === 'USD' && rate > 0) return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(value * rate);
+    try { return new Intl.NumberFormat('es-ES', { style: 'currency', currency: code }).format(value); }
+    catch { return value.toFixed(2) + ' ' + code; }
+  }
+
   languagePriceLabel(card: TcgCardDetail, language: string): string {
     const price = this.languagePriceData(card, language);
     if (!price) return 'Sin cotización específica para ' + language;
-    try {
-      return new Intl.NumberFormat('es-ES', { style: 'currency', currency: price.currency }).format(price.value) + ' · ' + price.source;
-    } catch { return price.value.toFixed(2) + ' ' + price.currency + ' · ' + price.source; }
+    return this.formatReferencePrice(price.value, price.currency) + ' · ' + price.source;
   }
 
   rarityLabel(card: TcgCardDetail): string {
@@ -352,9 +360,7 @@ export class DiscoverPage implements OnInit, OnDestroy {
   cardPrice(card: TcgCardDetail): string {
     const price = this.priceData(card);
     if (!price) return 'Precio no disponible';
-    try {
-      return new Intl.NumberFormat('es-ES', { style: 'currency', currency: price.currency }).format(price.value) + ' · ' + price.source;
-    } catch { return price.value.toFixed(2) + ' ' + price.currency + ' · ' + price.source; }
+    return this.formatReferencePrice(price.value, price.currency) + ' · ' + price.source;
   }
 
   confirmAddToAlbum(): void {
