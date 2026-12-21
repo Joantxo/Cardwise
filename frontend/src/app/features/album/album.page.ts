@@ -13,6 +13,8 @@ export class AlbumPage {
   cards: PhysicalCollectionCard[] = [];
   summary: PhysicalCollectionSummary = this.collection.getSummary([]);
   searchTerm = '';
+  editingId: string | null = null;
+  editDraft: Partial<PhysicalCollectionCard> = {};
 
   constructor() { this.refresh(); }
 
@@ -50,6 +52,46 @@ export class AlbumPage {
     const next = this.quantity(card) + delta;
     if (next < 1) return;
     if (this.collection.updateQuantity(card.id, next)) this.refresh();
+  }
+
+  edit(card: PhysicalCollectionCard): void {
+    this.editingId = card.id;
+    this.editDraft = { ...card };
+  }
+
+  cancelEdit(): void {
+    this.editingId = null;
+    this.editDraft = {};
+  }
+
+  saveEdit(): void {
+    if (!this.editingId) return;
+    const name = String(this.editDraft.name ?? '').trim();
+    if (!name) return;
+    const cards = this.collection.getCards();
+    const index = cards.findIndex(card => card.id === this.editingId);
+    if (index < 0) return;
+    const priceValue = this.editDraft.marketPrice;
+    const numericPrice = priceValue === '' || priceValue === null || priceValue === undefined
+      ? ''
+      : Number(priceValue);
+    if (numericPrice !== '' && (!Number.isFinite(numericPrice) || numericPrice < 0)) return;
+    cards[index] = {
+      ...cards[index],
+      name,
+      set: String(this.editDraft.set ?? '').trim(),
+      number: String(this.editDraft.number ?? '').trim(),
+      language: String(this.editDraft.language ?? '').trim(),
+      variant: String(this.editDraft.variant ?? '').trim(),
+      condition: String(this.editDraft.condition ?? '').trim(),
+      notes: String(this.editDraft.notes ?? '').trim(),
+      marketPrice: numericPrice,
+      marketCurrency: String(this.editDraft.marketCurrency ?? 'EUR').toUpperCase(),
+    };
+    if (this.collection.saveCards(cards)) {
+      this.cancelEdit();
+      this.refresh();
+    }
   }
 
   remove(card: PhysicalCollectionCard): void {
