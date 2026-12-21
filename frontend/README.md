@@ -28,6 +28,7 @@ El workflow de GitHub Actions ejecuta ambos pasos. Un build correcto no demuestr
 - `src/app/features`: sobres, álbumes, grading, explorar, escáner, Topps, Arena, tienda y Wishboard.
 - `src/app/app.routes.ts`: rutas lazy.
 - `MIGRATION_HANDOFF.md`: cobertura, claves de persistencia, límites y procedimiento de cambio a producción.
+- `MIGRATION_PARITY_AUDIT.md`: correspondencia entre secciones legacy y rutas Angular.
 
 ## Reglas de migración
 1. Mantener `main` y el `index.html` actual intactos hasta aprobación explícita.
