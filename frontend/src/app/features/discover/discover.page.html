@@ -108,12 +108,26 @@
         <div class="discover-detail-layout">
           @if (imageUrl(detailCard)) { <img [src]="imageUrl(detailCard)" [alt]="detailCard.name"> }
           <div class="discover-detail-data">
-            <div><span>CATEGORÍA</span><strong>{{ detailCard.category || 'No indicada' }}</strong></div>
+            <div><span>CATEGORÍA</span><strong>{{ detailCard.category || detailCard.trainerType || 'No indicada' }}</strong></div>
             <div><span>TIPOS</span><strong>{{ (detailCard.types || []).join(' · ') || 'No indicados' }}</strong></div>
             <div><span>RAREZA</span><strong>{{ rarityLabel(detailCard) }}</strong></div>
+            <div><span>PS</span><strong>{{ detailCard.hp || '—' }}</strong></div>
+            <div><span>ILUSTRADOR</span><strong>{{ detailCard.illustrator || 'No indicado' }}</strong></div>
+            <div><span>RETIRADA</span><strong>{{ detailCard.retreat ?? '—' }}</strong></div>
+            <div><span>DEBILIDADES</span><strong>{{ weaknessLabel(detailCard) }}</strong></div>
+            <div><span>RESISTENCIAS</span><strong>{{ resistanceLabel(detailCard) }}</strong></div>
             <div><span>PRECIO DE REFERENCIA</span><strong>{{ cardPrice(detailCard) }}</strong></div>
           </div>
         </div>
+        @if (detailCard.attacks?.length) {
+          <div class="discover-detail-attacks">
+            <h3>Ataques</h3>
+            @for (attack of detailCard.attacks; track $index) {
+              <article><div><strong>{{ attack.name }}</strong><small>{{ (attack.cost || []).join(' · ') || 'Sin coste indicado' }}</small></div><b>{{ attack.damage || '—' }}</b>@if (attack.effect) { <p>{{ attack.effect }}</p> }</article>
+            }
+          </div>
+        }
+        @if (detailCard.effect) { <p class="discover-detail-effect">{{ detailCard.effect }}</p> }
         <button type="button" class="discover-detail-add" (click)="addDetailCardToAlbum()">Añadir a Mi álbum</button>
       </section>
     </div>
