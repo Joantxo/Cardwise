@@ -16,7 +16,7 @@ export class PhysicalCollectionService {
     return this.storage.set(this.key, cards);
   }
 
-  addFromCatalog(card: { id: string; name: string; localId?: string; image?: string; category?: string; rarity?: string }, set: { id: string; name: string }, language = 'Español'): boolean {
+  addFromCatalog(card: { id: string; name: string; localId?: string; image?: string; category?: string; rarity?: string; marketPrice?: number | string; marketCurrency?: string; marketSource?: string; marketUpdated?: string }, set: { id: string; name: string }, language = 'Español'): boolean {
     if (!card.id || !card.name) return false;
     const languageCode = language.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_');
     const id = 'tcgdex_' + card.id + '_' + languageCode;
