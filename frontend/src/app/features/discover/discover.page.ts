@@ -25,6 +25,7 @@ export class DiscoverPage implements OnInit {
   loadingCards = false;
   message = '';
   private cardRefs: Array<{ id: string }> = [];
+  private cardCursor = 0;
   loadingMoreCards = false;
   hasMoreCards = false;
 
@@ -63,6 +64,7 @@ export class DiscoverPage implements OnInit {
     try {
       const detail = await firstValueFrom(this.catalog.getSet(set.id));
       this.cardRefs = (detail.cards ?? []).map(ref => ({ id: ref.id }));
+      this.cardCursor = 0;
       this.cards = [];
       await this.loadNextCards();
     } catch {
@@ -75,14 +77,15 @@ export class DiscoverPage implements OnInit {
   async loadNextCards(): Promise<void> {
     if (this.loadingMoreCards || !this.cardRefs.length) return;
     this.loadingMoreCards = true;
-    const batch = this.cardRefs.slice(this.cards.length, this.cards.length + 30);
+    const batch = this.cardRefs.slice(this.cardCursor, this.cardCursor + 30);
+    this.cardCursor += batch.length;
     try {
       const loaded = await Promise.all(batch.map(async ref => {
         try { return await firstValueFrom(this.catalog.getCard(ref.id)); }
         catch { return null; }
       }));
       this.cards = [...this.cards, ...loaded.filter((card): card is TcgCardDetail => Boolean(card?.id && card.name))];
-      this.hasMoreCards = this.cards.length < this.cardRefs.length;
+      this.hasMoreCards = this.cardCursor < this.cardRefs.length;
     } finally {
       this.loadingMoreCards = false;
     }
@@ -93,6 +96,7 @@ export class DiscoverPage implements OnInit {
     this.selectedCard = null;
     this.cards = [];
     this.cardRefs = [];
+    this.cardCursor = 0;
     this.hasMoreCards = false;
     this.message = '';
   }
