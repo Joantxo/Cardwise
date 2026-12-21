@@ -158,7 +158,7 @@ export class ArenaPage implements OnDestroy {
       const [team, generatedRivals] = await Promise.all([
         Promise.all(this.selectedCards.map(async card => {
           const resolved = await this.typeResolver.resolveCard(card as unknown as Record<string, unknown>);
-          return { ...card, types: resolved.types, typeSource: resolved.typeSource, nameEn: resolved.nameEn, category: resolved.category };
+          return { ...card, name: resolved.name || card.name, image: resolved.image || card.image, hp: resolved.hp ?? card.hp, attacks: resolved.attacks?.length ? resolved.attacks : card.attacks, types: resolved.types, typeSource: resolved.typeSource, nameEn: resolved.nameEn, category: resolved.category };
         })),
         this.opponents.generate(leagueIndex),
       ]);
