@@ -11,6 +11,7 @@
 - No borrar, reiniciar ni renombrar claves `cw_*` del almacenamiento local.
 - Antes de editar un archivo, recuperar su versión y SHA actuales de la rama; pueden existir cambios concurrentes.
 - La copia de seguridad exacta de `index.html` se creará solo después de recibir aprobación.
+- `pages-deploy.yml` en esta rama está preparado para compilar Angular y publicar `frontend/dist/cardwise/browser`; solo se activa al hacer push a `main`, nunca desde esta rama.
 - El cambio de producción deberá poder revertirse restaurando el backup y el workflow anterior.
 
 ## Arquitectura
