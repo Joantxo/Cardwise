@@ -11,35 +11,39 @@ export class PackOpeningService {
 
   async openSet(set: TcgSetSummary): Promise<DigitalAlbumCard[]> {
     const detail = await firstValueFrom(this.catalog.getSet(set.id));
-    const refs = this.shuffle([...(detail.cards ?? [])]);
+    const uniqueRefs = [...new Map(
+      this.shuffle([...(detail.cards ?? [])]).filter(ref => Boolean(ref.id)).map(ref => [ref.id, ref]),
+    ).values()].slice(0, 20);
     const cards: DigitalAlbumCard[] = [];
-    const seen = new Set<string>();
 
-    for (const ref of refs) {
-      if (cards.length >= 5) break;
-      if (!ref.id || seen.has(ref.id)) continue;
-      seen.add(ref.id);
-      try {
-        const card = await firstValueFrom(this.catalog.getCard(ref.id));
-        const image = await this.findWorkingImage(card.image || ref.image);
-        if (!card.name || !image) continue;
-        cards.push({
-          ...card,
-          copyId: this.createCopyId(ref.id),
-          cardId: card.id || ref.id,
-          name: card.name,
-          image,
-          setId: set.id,
-          setName: set.name,
-          setTotal: Number(set.cardCount?.official ?? set.cardCount?.total ?? 0),
-          number: card.localId || ref.localId || '',
-          rarity: String((card as unknown as Record<string, unknown>)['rarity'] ?? ''),
-          rarityTier: this.getRarityTier(card, set.id),
-          rarityRaw: String((card as unknown as Record<string, unknown>)['rarity'] ?? ''),
-          obtained: new Date().toISOString(),
-        });
-      } catch {
-        // A missing card detail or image must not make an invalid pull enter the album.
+    for (let cursor = 0; cursor < uniqueRefs.length && cards.length < 5; cursor += 8) {
+      const batch = uniqueRefs.slice(cursor, cursor + 8);
+      const results = await Promise.all(batch.map(async ref => {
+        try {
+          const card = await firstValueFrom(this.catalog.getCard(ref.id));
+          const image = await this.findWorkingImage(card.image || ref.image);
+          if (!card.name || !image) return null;
+          return {
+            ...card,
+            copyId: this.createCopyId(ref.id),
+            cardId: card.id || ref.id,
+            name: card.name,
+            image,
+            setId: set.id,
+            setName: set.name,
+            setTotal: Number(set.cardCount?.official ?? set.cardCount?.total ?? 0),
+            number: card.localId || ref.localId || '',
+            rarity: String((card as unknown as Record<string, unknown>)['rarity'] ?? ''),
+            rarityTier: this.getRarityTier(card, set.id),
+            rarityRaw: String((card as unknown as Record<string, unknown>)['rarity'] ?? ''),
+            obtained: new Date().toISOString(),
+          } as DigitalAlbumCard;
+        } catch {
+          return null;
+        }
+      }));
+      for (const card of results) {
+        if (card && cards.length < 5) cards.push(card);
       }
     }
 
