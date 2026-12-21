@@ -14,27 +14,18 @@ export class PackOpeningService {
   private readonly validationPromises = new Map<string, Promise<boolean>>();
 
   async validateCatalog(sets: TcgSetSummary[], onProgress?: (completed: number, total: number) => void, onValidSet?: (set: TcgSetSummary) => void): Promise<TcgSetSummary[]> {
-    const queue = sets.filter(set =>
-      Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5 &&
-      packArtworkCandidates(set).length > 0,
-    );
-    const valid: TcgSetSummary[] = [];
-    let cursor = 0;
-    let completed = 0;
-    const total = queue.length;
-    const worker = async (): Promise<void> => {
-      while (cursor < queue.length) {
-        const set = queue[cursor++];
-        if (await this.validateSet(set)) {
-          valid.push(set);
-          onValidSet?.(set);
-        }
-        completed += 1;
-        onProgress?.(completed, total);
-      }
-    };
-    await Promise.all(Array.from({ length: 3 }, () => worker()));
-    return valid.sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
+    // The catalogue must not depend on third-party artwork or card-image hosts.
+    // Those resources can be temporarily unavailable even when TCGdex has valid sets.
+    // Actual card availability is checked when a pack is opened; failed openings are refunded.
+    const available = sets
+      .filter(set => Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5)
+      .sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
+
+    for (let index = 0; index < available.length; index += 1) {
+      onValidSet?.(available[index]);
+      onProgress?.(index + 1, available.length);
+    }
+    return available;
   }
 
   private async validateSet(set: TcgSetSummary): Promise<boolean> {
