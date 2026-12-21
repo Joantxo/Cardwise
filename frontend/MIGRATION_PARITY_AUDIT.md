@@ -45,6 +45,7 @@ Todas las rutas cargan componentes standalone mediante lazy loading. El shell y 
 - Build Angular de producción.
 - Existencia del artefacto `dist/cardwise/browser/index.html`.
 - Verificación de que el directorio de salida contiene archivos publicables.
+- Smoke test de TCGdex en CI: catálogo ES/EN, fallback de catálogo vacío y detalle de una expansión conocida.
 - El workflow de migración corre en `refactor/angular-foundation`; el workflow de Pages se activa únicamente en `main`.
 
 ## Límites que no deben confundirse con paridad de código
