@@ -115,6 +115,21 @@
         </div>
       }
     
+</section>
+    @if (gradedCards.length) {
+      <section class="grading-section">
+        <div class="section-title"><h2>Cartas certificadas</h2><span>{{ gradedCards.length }}</span></div>
+        <div class="grading-grid">
+          @for (card of gradedCards; track card.copyId) {
+            <button type="button" class="grading-card graded" (click)="choose(card)">
+              @if (card.image) { <img [src]="card.image" [alt]="card.name" loading="lazy"> }
+              <strong>{{ card.name }}</strong><small>CARDWISE {{ card.grade }}</small><span>Reintentar grading</span>
+            </button>
+          }
+        </div>
+      </section>
+    }
+  }
   @if (pendingCurrency && selected) {
     <div class="grading-payment-overlay" role="dialog" aria-modal="true" aria-label="Confirmar pago de grading">
       <section class="grading-payment-panel">
@@ -130,20 +145,5 @@
         </div>
       </section>
     </div>
-  }
-</section>
-    @if (gradedCards.length) {
-      <section class="grading-section">
-        <div class="section-title"><h2>Cartas certificadas</h2><span>{{ gradedCards.length }}</span></div>
-        <div class="grading-grid">
-          @for (card of gradedCards; track card.copyId) {
-            <button type="button" class="grading-card graded" (click)="choose(card)">
-              @if (card.image) { <img [src]="card.image" [alt]="card.name" loading="lazy"> }
-              <strong>{{ card.name }}</strong><small>CARDWISE {{ card.grade }}</small><span>Reintentar grading</span>
-            </button>
-          }
-        </div>
-      </section>
-    }
   }
 </section>
