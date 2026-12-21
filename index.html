@@ -8253,7 +8253,7 @@ function arenaChooseRankRewardSet(){
  for(const [key,items] of available){roll-=weights[key];if(roll<0){chosen=items;break}}
  return chosen[Math.floor(Math.random()*chosen.length)]||eligible[Math.floor(Math.random()*eligible.length)];
 }
-function showArenaRankPackRoulette(rankName){
+function showArenaRankPackRoulette(){
  const chosen=arenaChooseRankRewardSet();
  if(!chosen){toast('¡Has ascendido! El catálogo de sobres aún se está cargando.');return}
  const title=localName(chosen.name||chosen.id);
@@ -8263,15 +8263,14 @@ function showArenaRankPackRoulette(rankName){
  document.body.appendChild(overlay);
  const track=overlay.querySelector('.arena-pack-roulette-track');
  const result=overlay.querySelector('.arena-pack-roulette-result');
- let ticks=0;
- const timer=setInterval(()=>{const item=options[Math.floor(Math.random()*options.length)];track.innerHTML='<span>🎴</span><b>'+esc(localName(item.name||item.id))+'</b><span>✨</span>';ticks++},115);
+ const timer=setInterval(()=>{const item=options[Math.floor(Math.random()*options.length)];track.innerHTML='<span>🎴</span><b>'+esc(localName(item.name||item.id))+'</b><span>✨</span>'},115);
  setTimeout(()=>{
   clearInterval(timer);track.innerHTML='<span>🎁</span><b>'+esc(title)+'</b><span>🎁</span>';
   overlay.querySelector('.arena-pack-roulette-panel>p').textContent='¡La ruleta ha elegido tu colección!';
   overlay.querySelector('.arena-pack-roulette-note').textContent='Tu sobre ya está guardado. No cuesta tickets ni consume el regalo diario.';
   result.hidden=false;result.querySelector('strong').textContent=title;
   result.querySelector('.arena-pack-open').onclick=()=>{overlay.remove();openDigitalPackContents(chosen.id,false)};
- },Math.max(2600,Math.min(3900,2600+ticks*0)));
+ },3200);
 }
 function renderArenaLeague(){
  const el=$('arenaLeaguePanel');if(!el)return;
@@ -8317,7 +8316,7 @@ function renderDailyTicketChallenge(){
   }
   root.innerHTML='<div class="arena-result '+(won?'win':'loss')+'"><div class="arena-result-emblem">'+(won?'🏆':'⚔️')+'</div><span class="arena-kicker">'+(promoted?'ASCENSO DE LIGA':won?'VICTORIA REGISTRADA':'COMBATE FINALIZADO')+'</span><h3>'+(promoted?'¡Has ascendido!':won?'¡Victoria!':'Esta vez gana el rival')+'</h3><p>'+(promoted?'Has subido a la división '+arenaLeagues[newIdx].name+'.':won?'Has ganado '+arenaState.playerWins+' de los tres duelos.':'Has ganado '+arenaState.playerWins+' de los tres duelos. La próxima victoria te acerca al ascenso.')+'</p><div class="arena-result-score"><b>'+arenaState.playerWins+'</b><span>—</span><b>'+arenaState.enemyWins+'</b></div><div class="arena-reward-earned">'+(finalReward?'+'+finalReward+' tickets':won?'Has agotado las recompensas de hoy. ¡Puedes seguir jugando!':'Sigue practicando para subir de liga.')+'</div><button type="button" class="arena-start" id="arenaAgain" style="display:inline-flex!important;flex:0 0 240px!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;align-self:center!important;width:240px!important;min-width:0!important;max-width:calc(100% - 32px)!important;height:48px!important;min-height:48px!important;max-height:48px!important;aspect-ratio:auto!important;overflow:hidden!important;margin:14px auto 0!important;padding:0 16px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important"><span style="float:none!important;margin:0 0 0 8px!important;order:2">→</span><span style="float:none!important;margin:0!important;order:1">Volver a la Arena</span></button></div>';
   if(finalReward)toast('¡Victoria en Arena! +'+finalReward+' tickets');
-  if(rankPackReward)showArenaRankPackRoulette(arenaLeagues[newIdx].name);
+  if(rankPackReward)showArenaRankPackRoulette();
   root.querySelector('#arenaAgain')?.addEventListener('click',()=>{arenaState={phase:'home',round:0,playerWins:0,enemyWins:0,playerHp:100,enemyHp:100,team:[],opponents:[],rival:'',difficulty:0};renderDailyTicketChallenge()});
   return;
  }
