@@ -4,6 +4,7 @@ export const routes: Routes = [
   { path: 'packs', loadComponent: () => import('./features/packs/packs.page').then(module => module.PacksPage) },
   { path: 'digital-album', loadComponent: () => import('./features/album/digital-album.page').then(module => module.DigitalAlbumPage) },
   { path: 'album', loadComponent: () => import('./features/album/album.page').then(module => module.AlbumPage) },
+  { path: 'digital-album', loadComponent: () => import('./features/album/digital-album.page').then(module => module.DigitalAlbumPage) },
   { path: 'grading', loadComponent: () => import('./features/grading/grading.page').then(module => module.GradingPage) },
   { path: 'discover', loadComponent: () => import('./features/discover/discover.page').then(module => module.DiscoverPage) },
   { path: 'scanner', loadComponent: () => import('./features/scanner/scanner.page').then(module => module.ScannerPage) },
