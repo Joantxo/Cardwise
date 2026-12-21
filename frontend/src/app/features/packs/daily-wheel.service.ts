@@ -43,10 +43,14 @@ export class DailyWheelService {
   }
 
   claim(prize: WheelPrize): boolean {
-    if (!this.canSpin() || !this.economy.registerDailyWheelUse()) return false;
+    if (!this.canSpin()) return false;
+    const previousCredits = this.getPackCredits();
     if (prize.tickets && !this.economy.addTickets(prize.tickets)) return false;
-    if (prize.packs && !this.storage.set('cw_wheel_pack_credits', this.getPackCredits() + prize.packs)) return false;
-    return true;
+    if (prize.packs && !this.storage.set('cw_wheel_pack_credits', previousCredits + prize.packs)) return false;
+    if (this.economy.registerDailyWheelUse()) return true;
+    if (prize.tickets) this.economy.spendTickets(prize.tickets);
+    if (prize.packs) this.storage.set('cw_wheel_pack_credits', previousCredits);
+    return false;
   }
 
   getPackCredits(): number {
