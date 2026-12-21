@@ -32,7 +32,7 @@
 - **Explorar:** series y expansiones, búsqueda global de cartas con sugerencias, búsqueda dentro de expansiones, fichas de cartas, fallback de arte de expansión, datos TCGdex ES/EN y alta a la colección física con selector de idioma y precio solo cuando existe cotización explícita para ese idioma.
 - **Escáner:** preparación y compresión de imagen, identificación mediante PokéInvest y alta a la colección física.
 - **Topps:** colecciones curadas de fútbol, NBA y Disney, consulta de checklist externo mediante Cardboard Checklist y alta a la colección física.
-- **Arena:** selección de equipo persistida, generación de rivales, reglas de tipo/daño con límite para evitar KO de un golpe, ataques, defensa, concentración, cambio estratégico de Pokémon con PS persistentes por miembro, ligas, recompensas diarias y sobre por ascenso con selección ponderada 76/20/4 y fallback dentro de la misma categoría.
+- **Arena:** selección de equipo persistida y buscable, hidratación de tipos Pokédex para Pokémon propios y rivales, generación de rivales, reglas de tipo/daño con límite para evitar KO de un golpe, ataques, defensa, concentración, cambio estratégico de Pokémon con PS persistentes por miembro, ligas, recompensas diarias y sobre por ascenso con selección ponderada 76/20/4 y fallback dentro de la misma categoría.
 - **Tienda:** catálogo de paquetes de monedas en modo demostración; no existe pasarela de pago.
 - **Wishboard:** alta y eliminación de objetivos persistidos.
 - **Studio:** resumen conjunto de colección física/digital, valor estimado, duplicados, idioma predominante, objetivos e insights con accesos directos a acciones pendientes.
@@ -43,6 +43,7 @@ Entre otras, se mantienen estas claves legacy:
 
 - `cw_digital_album`: álbum digital.
 - `cw_album`: colección física.
+- `cw_transactions`: historial de compras y ventas de la colección física.
 - `cw_transactions`: historial de compras y ventas de la colección física.
 - `cw_wishlist`: Wishboard.
 - `cw_digital_tickets`, `cw_digital_wallet`, `cw_digital_coins`: economía.
