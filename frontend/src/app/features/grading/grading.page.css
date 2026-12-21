@@ -52,3 +52,9 @@
 .grading-payment-actions button{flex:1;padding:11px;border:1px solid #ded8eb;border-radius:9px;background:#fff;color:#665a9d;font-size:11px;font-weight:850}
 .grading-payment-actions .primary-action{border:0;background:#7767b8;color:#fff}
 @media(max-width:480px){.grading-payment-panel{padding:21px 17px}.grading-payment-actions{flex-direction:column}}
+
+.grading-payment-option{width:100%;padding:11px;border:0;border-radius:9px;background:#7767b8;color:#fff;font-size:11px;font-weight:850;cursor:pointer}
+.grading-arena-warning{display:grid;gap:5px;margin:14px 0;padding:12px;border:1px solid #e8d9aa;border-radius:11px;background:#fffdf5}
+.grading-arena-warning strong{color:#806b34;font-size:11px}.grading-arena-warning span{color:#81795f;font-size:10px;line-height:1.5}
+.grading-previous-warning{display:grid;gap:5px;margin:12px 0;padding:12px;border:1px solid #ded8ef;border-radius:10px;background:#faf9fd}
+.grading-previous-warning span{color:#89839d;font-size:8px;font-weight:900;letter-spacing:.1em}.grading-previous-warning strong{color:#6557a6;font-size:18px}.grading-previous-warning small{color:#85819d;font-size:10px}
