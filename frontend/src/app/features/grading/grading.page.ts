@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnDestroy, inject } from '@angular/core';
 import { DigitalAlbumService } from '../album/digital-album.service';
 import { DigitalAlbumCard } from '../album/digital-album.model';
 import { DigitalEconomyService } from '../../core/services/digital-economy.service';
@@ -12,7 +12,7 @@ import { GradingValuationService } from './grading-valuation.service';
   templateUrl: './grading.page.html',
   styleUrl: './grading.page.css',
 })
-export class GradingPage {
+export class GradingPage implements OnDestroy {
   readonly gradingRules = inject(GradingRulesService);
   private readonly album = inject(DigitalAlbumService);
   private readonly economy = inject(DigitalEconomyService);
@@ -25,6 +25,19 @@ export class GradingPage {
   message = '';
   slabVisible = false;
   slabBack = false;
+  scanning = false;
+  scanStage = 0;
+  sellConfirmation = false;
+  private scanTimer: ReturnType<typeof setInterval> | null = null;
+  readonly qrRows = [
+    '1111111001011111111','1000001011010000001','1011101010010111011',
+    '1011101001110111011','1011101011010111011','1000001010110000001',
+    '1111111010101111111','0000000011010000000','1101011100101110101',
+    '0110110011110011010','1011101110011101011','0010010101110010100',
+    '1111111001010110111','1000001011101011001','1011101010111110101',
+    '1011101001000011101','1011101011011010111','1000001010010110001',
+    '1111111011101101111',
+  ];
 
   constructor() {
     this.refresh();
@@ -62,6 +75,20 @@ export class GradingPage {
   }
 
   grade(currency: 'coins' | 'tickets'): void {
+    if (!this.selected || this.scanning) return;
+    this.scanning = true;
+    this.scanStage = 0;
+    this.message = '';
+    this.scanTimer = setInterval(() => {
+      this.scanStage += 1;
+      if (this.scanStage >= 4) {
+        this.stopScan();
+        this.completeGrade(currency);
+      }
+    }, 850);
+  }
+
+  private completeGrade(currency: 'coins' | 'tickets'): void {
     if (!this.selected) return;
     this.refresh();
     if (this.quota.remaining <= 0) {
@@ -130,8 +157,19 @@ export class GradingPage {
     this.message = `Carta vendida: has conseguido ${sold.earned.toLocaleString('es-ES')} tickets.`;
     this.selected = null;
     this.result = null;
+    this.sellConfirmation = false;
     this.slabVisible = false;
     this.refresh();
+  }
+
+  private stopScan(): void {
+    if (this.scanTimer !== null) clearInterval(this.scanTimer);
+    this.scanTimer = null;
+    this.scanning = false;
+  }
+
+  ngOnDestroy(): void {
+    this.stopScan();
   }
 
   closeResult(): void {
