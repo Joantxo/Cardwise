@@ -28,6 +28,8 @@ export class GradingPage implements OnDestroy {
   scanning = false;
   scanStage = 0;
   sellConfirmation = false;
+  page = 1;
+  readonly pageSize = 12;
   private scanTimer: ReturnType<typeof setInterval> | null = null;
   readonly qrRows = [
     '1111111001011111111','1000001011010000001','1011101010010111011',
@@ -45,6 +47,15 @@ export class GradingPage implements OnDestroy {
 
   get pendingCards(): GradingCard[] {
     return this.cards.filter(card => !card.grade);
+  }
+
+  get visiblePendingCards(): GradingCard[] {
+    const start = (this.page - 1) * this.pageSize;
+    return this.pendingCards.slice(start, start + this.pageSize);
+  }
+
+  get pendingPageCount(): number {
+    return Math.max(1, Math.ceil(this.pendingCards.length / this.pageSize));
   }
 
   get gradedCards(): GradingCard[] {
@@ -72,6 +83,7 @@ export class GradingPage implements OnDestroy {
     this.message = '';
     this.slabVisible = false;
     this.slabBack = false;
+    this.sellConfirmation = false;
   }
 
   grade(currency: 'coins' | 'tickets'): void {
@@ -174,6 +186,7 @@ export class GradingPage implements OnDestroy {
 
   closeResult(): void {
     this.result = null;
+    this.sellConfirmation = false;
     this.selected = null;
     this.slabVisible = false;
     this.slabBack = false;
