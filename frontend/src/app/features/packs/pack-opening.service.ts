@@ -57,6 +57,7 @@ export class PackOpeningService {
       const results = await Promise.all(batch.map(async ref => {
         try {
           const card = await firstValueFrom(this.catalog.getCard(ref.id));
+          const raw = card as unknown as Record<string, unknown>;
           const image = await this.findWorkingImage(card.image || ref.image);
           if (!card.name || !image) return null;
           return {
@@ -69,9 +70,19 @@ export class PackOpeningService {
             setName: set.name,
             setTotal: Number(set.cardCount?.official ?? set.cardCount?.total ?? 0),
             number: card.localId || ref.localId || '',
-            rarity: String((card as unknown as Record<string, unknown>)['rarity'] ?? ''),
+            hp: card.hp || raw['hitPoints'] || null,
+            types: Array.isArray(card.types) ? card.types.map(String) : card.types ? [String(card.types)] : [],
+            typeSource: Array.isArray(card.types) && card.types.length ? 'tcgdex' : 'unresolved',
+            category: card.category || '',
+            nameEn: String(raw['nameEn'] ?? card.name),
+            rarity: String(raw['rarity'] ?? 'Rareza no indicada'),
             rarityTier: this.getRarityTier(card, set.id),
-            rarityRaw: String((card as unknown as Record<string, unknown>)['rarity'] ?? ''),
+            rarityRaw: String(raw['rarity'] ?? ''),
+            isHolo: Boolean((raw['variants'] as Record<string, unknown> | undefined)?.['holo']) ||
+              (Array.isArray(raw['variants_detailed']) && raw['variants_detailed'].some(value =>
+                this.normalize((value as Record<string, unknown>)['type']) === 'holo',
+              )),
+            grade: '',
             obtained: new Date().toISOString(),
           } as DigitalAlbumCard;
         } catch {
