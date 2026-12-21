@@ -89,8 +89,8 @@
       <div class="grading-cost-row"><span>Pago alternativo</span><strong>{{ tickets.toLocaleString('es-ES') }} tickets</strong></div>
       <p class="grading-disclaimer">La nota es aleatoria y puede mejorar, mantenerse o bajar. CARDWISE grading es una simulación de juego, no una certificación oficial.</p>
       <div class="grading-payment-actions">
-        <button type="button" class="primary-action" (click)="grade('coins')" [disabled]="scanning">{{ scanning ? 'Inspeccionando…' : 'Pagar con monedas' }}</button>
-        <button type="button" class="secondary-action" (click)="grade('tickets')" [disabled]="scanning">{{ scanning ? 'Inspeccionando…' : 'Pagar con tickets' }}</button>
+        <button type="button" class="primary-action" (click)="requestGrade('coins')" [disabled]="scanning">{{ scanning ? 'Inspeccionando…' : 'Pagar con monedas' }}</button>
+        <button type="button" class="secondary-action" (click)="requestGrade('tickets')" [disabled]="scanning">{{ scanning ? 'Inspeccionando…' : 'Pagar con tickets' }}</button>
       </div>
     </article>
   } @else {
@@ -114,7 +114,24 @@
           <button type="button" [disabled]="page >= pendingPageCount" (click)="page = page + 1">Siguiente</button>
         </div>
       }
-    </section>
+    
+  @if (pendingCurrency && selected) {
+    <div class="grading-payment-overlay" role="dialog" aria-modal="true" aria-label="Confirmar pago de grading">
+      <section class="grading-payment-panel">
+        <button type="button" class="grading-payment-close" (click)="cancelGrade()" aria-label="Cancelar">×</button>
+        <span class="eyebrow">CARDWISE · GRADING</span>
+        <h2>Confirmar inspección</h2>
+        <p>{{ selected.name }}</p>
+        <div class="grading-payment-cost"><span>Coste del servicio</span><strong>{{ (pendingCurrency === 'coins' ? cost.toLocaleString('es-ES') + ' monedas' : tickets.toLocaleString('es-ES') + ' tickets') }}</strong></div>
+        <p class="grading-payment-note">El importe se descontará al comenzar el análisis. La nota obtenida es aleatoria y puede mejorar, mantenerse o bajar.</p>
+        <div class="grading-payment-actions">
+          <button type="button" (click)="cancelGrade()">Cancelar</button>
+          <button type="button" class="primary-action" (click)="confirmGrade()">Confirmar y gradear</button>
+        </div>
+      </section>
+    </div>
+  }
+</section>
     @if (gradedCards.length) {
       <section class="grading-section">
         <div class="section-title"><h2>Cartas certificadas</h2><span>{{ gradedCards.length }}</span></div>
