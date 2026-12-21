@@ -32,8 +32,11 @@ export class PhysicalCollectionService {
     cards.unshift({
       id, name: card.name, number: card.localId ?? '', set: set.name, rarity: card.rarity ?? '', image,
       game: 'Pokémon TCG', added: new Date().toISOString(), quantity: 1,
-      language, variant: 'Normal', condition: 'Sin revisar', marketPrice: '',
-      marketCurrency: 'EUR', marketSource: 'Sin cotización', notes: 'Añadida desde el catálogo TCGdex.',
+      language, variant: 'Normal', condition: 'Sin revisar',
+      purchasePrice: '', estimatedValue: '', purchaseDate: '', location: '',
+      referencePrice: '', referenceSource: '', referenceCurrency: 'EUR', referenceLanguage: '', referenceUpdated: '',
+      priceCharting: '', priceCurrency: 'EUR', marketPrice: '', marketCurrency: 'EUR', marketLanguage: '',
+      marketSource: 'Sin cotización', marketUpdated: '', notes: 'Añadida desde el catálogo TCGdex.',
     });
     return this.saveCards(cards);
   }
