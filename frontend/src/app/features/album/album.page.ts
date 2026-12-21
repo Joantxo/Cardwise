@@ -166,6 +166,7 @@ export class AlbumPage {
   }
 
   remove(card: PhysicalCollectionCard): void {
+    if (!window.confirm(`¿Eliminar «${card.name}» de Mi álbum? Esta acción no se puede deshacer.`)) return;
     if (this.collection.removeCard(card.id)) {
       if (this.selectedId === card.id) this.closeDetails();
       this.refresh();
