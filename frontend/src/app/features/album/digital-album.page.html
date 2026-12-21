@@ -1,19 +1,94 @@
 <section class="feature-page digital-album-page">
-  <span class="eyebrow">CARDWISE · COLECCIÓN DIGITAL</span><h1>Álbum digital</h1>
-  <p class="lead">Tus cartas obtenidas en sobres, sus copias y certificados CARDWISE.</p>
-  <div class="digital-summary"><article><span>COPIAS</span><strong>{{ summary.totalCopies }}</strong></article><article><span>ÚNICAS</span><strong>{{ summary.uniqueCards }}</strong></article><article><span>DUPLICADAS</span><strong>{{ summary.duplicates }}</strong></article><article><span>GRADEADAS</span><strong>{{ summary.graded }}</strong></article></div>
+  <span class="eyebrow">CARDWISE · COLECCIÓN DIGITAL</span>
+  <h1>Álbum digital</h1>
+  <p class="lead">Completa expansiones, administra tus repetidas y conserva tus certificados CARDWISE.</p>
+  <div class="digital-summary">
+    <article><span>COPIAS</span><strong>{{ summary.totalCopies }}</strong></article>
+    <article><span>ÚNICAS</span><strong>{{ summary.uniqueCards }}</strong></article>
+    <article><span>REPETIDAS</span><strong>{{ summary.duplicates }}</strong></article>
+    <article><span>GRADEADAS</span><strong>{{ summary.graded }}</strong></article>
+  </div>
   @if (message) { <p class="album-message" role="status">{{ message }}</p> }
-  @if (duplicateCount > 0) { <button type="button" class="sell-all-duplicates" (click)="sellAllDuplicates()">Vender todas las repetidas · {{ duplicateCount }}</button> }
-  <label class="catalog-search"><span>BUSCAR CARTA</span><input type="search" [value]="searchTerm" (input)="searchTerm = $any($event.target).value" placeholder="Nombre, expansión o rareza…"></label>
-  @if (visibleCards.length) {
-    <div class="digital-card-grid">@for (card of visibleCards; track card.copyId) {
-      <article class="digital-card">@if (card.image) { <img [src]="imageUrl(card.image)" [alt]="card.name" loading="lazy"> }
-        <div class="digital-card-info"><strong>{{ card.name }}</strong><small>{{ card.setName || 'Pokémon TCG' }} · #{{ card.number || '—' }}</small><small>{{ card.rarity || 'Rareza no indicada' }}</small>
-          @if (card.grade) { <span class="grade-badge">CARDWISE {{ card.grade }}</span><button type="button" class="sell-graded" (click)="sellGraded(card)">Vender por {{ gradedValueLabel(card) }} tickets</button> }
-          @else if (getCopies(card).length > 1 && getCopies(card)[0].copyId !== card.copyId) { <span class="duplicate-badge">Copia repetida</span><button type="button" class="sell-duplicate" (click)="sellDuplicate(card)">Vender copia · {{ duplicatePrice(card) }} tickets</button> }
-          @else if (getCopies(card).length > 1) { <span class="copy-count">{{ getCopies(card).length }} copias</span> }
-        </div>
-      </article>
-    }</div>
-  } @else { <p class="empty-state">{{ cards.length ? 'No hay cartas que coincidan con la búsqueda.' : 'Todavía no tienes cartas digitales. Abre sobres o explora el catálogo.' }}</p> }
+  <div class="album-mode-tabs" role="tablist" aria-label="Vistas del álbum">
+    <button type="button" [class.active]="mode === 'sets'" (click)="setMode('sets')">Colecciones</button>
+    <button type="button" [class.active]="mode === 'repeats'" (click)="setMode('repeats')">Repetidas · {{ summary.duplicates }}</button>
+    <button type="button" [class.active]="mode === 'graded'" (click)="setMode('graded')">Gradeadas · {{ summary.graded }}</button>
+  </div>
+  @if (mode === 'sets' && selectedSetId === 'all') {
+    <div class="digital-overall-progress">
+      <div><span>PROGRESO TOTAL</span><strong>{{ summary.completionPercentage }}%</strong></div>
+      <div class="digital-progress-track"><i [style.width.%]="summary.completionPercentage"></i></div>
+      <small>{{ summary.uniqueCards }} cartas únicas en {{ summary.setCount }} colecciones</small>
+    </div>
+    @if (summary.sets.length) {
+      <div class="digital-set-shelf">
+        @for (set of summary.sets; track set.id) {
+          <button type="button" class="digital-set-card" (click)="selectSet(set.id)">
+            <span class="digital-set-art">✦</span><strong>{{ set.name }}</strong>
+            <small>{{ set.uniqueCards }} / {{ set.total || '—' }} cartas</small>
+            <div class="digital-progress-track"><i [style.width.%]="set.percentage"></i></div>
+            <b>{{ set.percentage }}% completado</b>
+            @if (claimableMilestones(set.id).length) { <span class="digital-reward-ready">🎁 Recompensa disponible</span> }
+          </button>
+        }
+      </div>
+    } @else { <p class="empty-state">Todavía no tienes cartas digitales. Abre sobres para empezar a completar tus expansiones.</p> }
+  } @else {
+    <div class="digital-album-heading">
+      <div>
+        @if (mode === 'sets') {
+          <button type="button" class="album-back-button" (click)="backToSets()">← Todas las colecciones</button>
+          <h2>{{ selectedSet?.name || 'Colección' }}</h2>
+          @if (selectedSet) { <p>{{ selectedSet.uniqueCards }} de {{ selectedSet.total || '—' }} cartas · {{ selectedSet.percentage }}%</p> }
+        } @else if (mode === 'repeats') {
+          <h2>Copias repetidas</h2><p>Vende las copias extra y conserva siempre una de cada carta.</p>
+        } @else { <h2>Cartas gradeadas</h2><p>Certificados, valores simulados y opciones de venta.</p> }
+      </div>
+      @if (mode === 'repeats' && duplicateCards.length) {
+        <button type="button" class="sell-all-duplicates" (click)="sellAllDuplicates()">Vender todas · {{ totalDuplicateValue.toLocaleString('es-ES') }} tickets</button>
+      }
+    </div>
+    @if (mode === 'sets' && selectedSet) {
+      <div class="digital-milestones">
+        @for (milestone of claimableMilestones(selectedSet.id); track milestone) {
+          <button type="button" (click)="claimMilestone(selectedSet.id, milestone)">Canjear {{ milestone }}% · +{{ milestoneReward(milestone).toLocaleString('es-ES') }} tickets</button>
+        }
+      </div>
+    }
+    <div class="digital-card-tools">
+      <label class="catalog-search"><span>BUSCAR CARTA</span><input type="search" [value]="searchTerm" (input)="updateSearch($event)" placeholder="Nombre, expansión, número o rareza…"></label>
+      @if (mode !== 'repeats') {
+        <label class="digital-sort"><span>ORDENAR</span><select [value]="sortMode" (change)="updateSort($event)"><option value="default">Orden de colección</option><option value="price-desc">Mayor valor primero</option><option value="price-asc">Menor valor primero</option><option value="name">Nombre A–Z</option></select></label>
+      }
+    </div>
+    @if (visibleCards.length) {
+      <div class="digital-card-grid">
+        @for (card of visibleCards; track card.copyId) {
+          <article class="digital-card">
+            @if (card.image) { <img [src]="imageUrl(card.image)" [alt]="card.name" loading="lazy"> }
+            <div class="digital-card-info">
+              <strong>{{ card.name }}</strong><small>{{ card.setName || 'Pokémon TCG' }} · #{{ card.number || '—' }}</small><small>{{ card.rarity || 'Rareza no indicada' }}</small>
+              @if (mode === 'sets' && getCopies(card).length > 1) { <span class="copy-count">{{ getCopies(card).length }} copias</span> }
+              @if (mode === 'graded') {
+                <span class="grade-badge">CARDWISE {{ card.grade }}</span>
+                <button type="button" class="sell-graded" (click)="sellGraded(card)">Vender · {{ gradedValueLabel(card) }} tickets</button>
+              } @else if (mode === 'repeats') {
+                <span class="duplicate-badge">Copia repetida</span>
+                <button type="button" class="sell-duplicate" (click)="sellDuplicate(card)">Vender copia · {{ duplicatePrice(card) }} tickets</button>
+              }
+            </div>
+          </article>
+        }
+      </div>
+      @if (pageCount > 1) {
+        <nav class="digital-pagination" aria-label="Paginación del álbum">
+          <button type="button" [disabled]="page <= 1" (click)="previousPage()">‹ Anterior</button>
+          <span>Página {{ page }} / {{ pageCount }}</span>
+          <button type="button" [disabled]="page >= pageCount" (click)="nextPage()">Siguiente ›</button>
+        </nav>
+      }
+    } @else {
+      <p class="empty-state">{{ mode === 'repeats' ? 'No tienes copias repetidas.' : mode === 'graded' ? 'Todavía no tienes cartas gradeadas. Ve a Grading para empezar.' : 'No hay cartas que coincidan con la búsqueda.' }}</p>
+    }
+  }
 </section>
