@@ -29,6 +29,7 @@ export interface ArenaSettlement {
   reward: number;
   league: ArenaLeague;
   promoted: boolean;
+  packReward: boolean;
   newLeague: ArenaLeague;
 }
 
@@ -48,6 +49,7 @@ export class ArenaBattleService {
   private readonly economy = inject(DigitalEconomyService);
   private readonly rules = inject(ArenaRulesService);
   private match: ArenaMatch | null = null;
+  private settlement: ArenaSettlement | null = null;
 
   getTotalWins(): number {
     return Math.max(0, Number(this.storage.get<unknown>('cw_arena_total_wins', 0)) || 0);
@@ -85,6 +87,7 @@ export class ArenaBattleService {
 
   start(team: ArenaCard[], opponents: ArenaCard[]): ArenaMatch {
     if (team.length !== 3 || opponents.length !== 3) throw new Error('El combate necesita tres Pokémon por equipo.');
+    this.settlement = null;
     this.match = {
       phase: 'battle', team: [...team], opponents: [...opponents],
       playerActiveIndex: 0, round: 0, playerWins: 0, enemyWins: 0,
@@ -147,6 +150,7 @@ export class ArenaBattleService {
   }
 
   settle(now = new Date()): ArenaSettlement {
+    if (this.settlement) return this.settlement;
     const match = this.getMatch();
     if (match.phase !== 'result') throw new Error('El combate todavía no ha terminado.');
     const won = match.playerWins >= 2;
@@ -168,11 +172,23 @@ export class ArenaBattleService {
       this.storage.set('cw_arena_total_losses', this.getTotalLosses() + 1);
     }
     const newLeague = this.getLeague();
-    return { won, reward, league: oldLeague, promoted: newLeague.wins > oldLeague.wins, newLeague };
+    const promoted = newLeague.wins > oldLeague.wins;
+    let packReward = false;
+    if (promoted) {
+      const rewardedRank = Math.max(0, Number(this.storage.get<unknown>('cw_arena_pack_rewarded_rank', 0)) || 0);
+      const nextRank = LEAGUES.findIndex(league => league.name === newLeague.name);
+      if (nextRank > rewardedRank) {
+        packReward = this.economy.addWheelPackCredits(1);
+        if (packReward) this.storage.set('cw_arena_pack_rewarded_rank', nextRank);
+      }
+    }
+    this.settlement = { won, reward, league: oldLeague, promoted, packReward, newLeague };
+    return this.settlement;
   }
 
   clear(): void {
     this.match = null;
+    this.settlement = null;
   }
 
   private localDay(date: Date): string {
