@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { DigitalAlbumService } from '../album/digital-album.service';
+import { DigitalAlbumCard } from '../album/digital-album.model';
 import { DigitalEconomyService } from '../../core/services/digital-economy.service';
 import { GradingCard, GradingResult } from './grading-card.model';
 import { GradingRulesService } from './grading-rules.service';
