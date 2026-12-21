@@ -95,6 +95,8 @@ export class ArenaBattleService {
       playerHp: this.rules.getHp(team[0]), enemyHp: this.rules.getHp(opponents[0]),
       log: '¡Comienza el combate! Elige uno de los movimientos de tu Pokémon.',
       focused: false,
+      turn: 0,
+      focused: false,
     };
     return this.getMatch();
   }
@@ -110,18 +112,42 @@ export class ArenaBattleService {
   }
 
   attack(moveIndex: number): ArenaMatch {
+    return this.act('attack', moveIndex);
+  }
+
+  guard(): ArenaMatch {
+    return this.act('guard');
+  }
+
+  focus(): ArenaMatch {
+    return this.act('focus');
+  }
+
+  private act(action: 'attack' | 'guard' | 'focus', moveIndex = -1): ArenaMatch {
     const match = this.getMatch();
     if (match.phase !== 'battle') return match;
     const player = match.team[match.playerActiveIndex];
     const enemy = match.opponents[match.round];
-    const move = this.rules.getMoves(player)[moveIndex];
-    if (!move) throw new Error('Ese movimiento no está disponible.');
+    const move = action === 'attack' ? this.rules.getMoves(player)[moveIndex] : null;
+    if (action === 'attack' && !move) throw new Error('Ese movimiento no está disponible.');
 
-    const playerHit = this.rules.calculateDamage(player, enemy, move);
-    const damage = Math.round(playerHit.damage * (match.focused ? 1.35 : 1));
-    match.focused = false;
-    match.enemyHp = Math.max(0, match.enemyHp - damage);
-    match.log = `${player.name} usa ${move.name} y causa ${damage} de daño${playerHit.effectiveness > 1 ? ' (supereficaz)' : playerHit.effectiveness < 1 ? ' (poco eficaz)' : ''}.`;
+    match.turn += 1;
+    let retaliationMultiplier = 1;
+    if (action === 'attack' && move) {
+      const hit = this.rules.calculateDamage(player, enemy, move);
+      const damage = Math.max(1, Math.round(hit.damage * (match.focused ? 1.35 : 1)));
+      match.enemyHp = Math.max(0, match.enemyHp - damage);
+      match.log = `${player.name} usa ${move.name} y causa ${damage} de daño${hit.critical ? ' (¡golpe crítico!)' : ''}.`;
+      match.focused = false;
+    } else if (action === 'guard') {
+      retaliationMultiplier = 0.32;
+      match.log = `${player.name} se protege. El próximo golpe rival será mucho menos eficaz.`;
+    } else {
+      match.focused = true;
+      retaliationMultiplier = 1.08;
+      match.log = `${player.name} se concentra y potencia su siguiente ataque.`;
+    }
+
     if (match.enemyHp <= 0) {
       match.playerWins += 1;
       match.round += 1;
@@ -129,56 +155,40 @@ export class ArenaBattleService {
         match.phase = 'result';
         return match;
       }
-      match.enemyHp = this.rules.getHp(match.opponents[match.round]);
-      match.log += ` ${match.opponents[match.round].name} entra en combate.`;
+      const nextEnemy = match.opponents[match.round];
+      match.enemyHp = this.rules.getHp(nextEnemy);
+      const openingMove = this.strongestMove(nextEnemy);
+      const openingHit = this.rules.calculateDamage(nextEnemy, player, openingMove);
+      match.playerHp = Math.max(0, match.playerHp - openingHit.damage);
+      match.log += ` ${nextEnemy.name} entra y ataca primero con ${openingMove.name}: ${openingHit.damage} de daño.`;
+      if (match.playerHp <= 0) this.advancePlayer(match);
       return match;
     }
 
-    const enemyMoves = this.rules.getMoves(enemy);
-    const enemyMove = [...enemyMoves].sort((a, b) => b.damage - a.damage)[0];
+    const enemyMove = this.strongestMove(enemy);
     const enemyHit = this.rules.calculateDamage(enemy, player, enemyMove);
-    match.playerHp = Math.max(0, match.playerHp - enemyHit.damage);
-    match.log += ` ${enemy.name} responde con ${enemyMove.name}: ${enemyHit.damage} de daño.`;
-    if (match.playerHp <= 0) {
-      match.playerActiveIndex += 1;
-      if (match.playerActiveIndex >= match.team.length) {
-        match.enemyWins = 1;
-        match.phase = 'result';
-      } else {
-        const incoming = match.team[match.playerActiveIndex];
-        match.playerHp = this.rules.getHp(incoming);
-        match.log += ` ${incoming.name} entra en combate contra el mismo rival.`;
-      }
-    }
+    const retaliation = Math.max(1, Math.round(enemyHit.damage * retaliationMultiplier));
+    match.playerHp = Math.max(0, match.playerHp - retaliation);
+    match.log += ` ${enemy.name} responde con ${enemyMove.name}: ${retaliation} de daño.`;
+    if (match.playerHp <= 0) this.advancePlayer(match);
     return match;
   }
 
-  performTactic(action: 'guard' | 'focus'): ArenaMatch {
-    const match = this.getMatch();
-    if (match.phase !== 'battle') return match;
-    const player = match.team[match.playerActiveIndex];
-    const enemy = match.opponents[match.round];
-    const enemyMove = [...this.rules.getMoves(enemy)].sort((a, b) => b.damage - a.damage)[0];
-    match.focused = action === 'focus';
-    const hit = this.rules.calculateDamage(enemy, player, enemyMove);
-    const damage = Math.max(1, Math.round(hit.damage * (action === 'guard' ? 0.32 : 1.08)));
-    match.playerHp = Math.max(0, match.playerHp - damage);
-    match.log = action === 'guard'
-      ? `${player.name} se protege. ${enemy.name} usa ${enemyMove.name}, pero solo causa ${damage} de daño.`
-      : `${player.name} se concentra para potenciar su siguiente ataque. ${enemy.name} responde con ${enemyMove.name} y causa ${damage} de daño.`;
-    if (match.playerHp <= 0) {
-      match.playerActiveIndex += 1;
-      match.focused = false;
-      if (match.playerActiveIndex >= match.team.length) {
-        match.enemyWins = 1;
-        match.phase = 'result';
-      } else {
-        const incoming = match.team[match.playerActiveIndex];
-        match.playerHp = this.rules.getHp(incoming);
-        match.log += ` ${incoming.name} entra en combate contra el mismo rival.`;
-      }
+  private strongestMove(card: ArenaCard): ArenaMove {
+    return [...this.rules.getMoves(card)].sort((a, b) => b.damage - a.damage)[0] ?? { name: 'Ataque básico', damage: 12 };
+  }
+
+  private advancePlayer(match: ArenaMatch): void {
+    match.playerActiveIndex += 1;
+    if (match.playerActiveIndex >= match.team.length) {
+      match.enemyWins = 1;
+      match.phase = 'result';
+      return;
     }
-    return match;
+    const incoming = match.team[match.playerActiveIndex];
+    match.playerHp = this.rules.getHp(incoming);
+    match.focused = false;
+    match.log += ` ${incoming.name} entra en combate contra el mismo rival.`;
   }
 
   settle(now = new Date()): ArenaSettlement {
