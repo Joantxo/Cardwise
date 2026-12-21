@@ -8,6 +8,7 @@ export const routes: Routes = [
   { path: 'discover', loadComponent: () => import('./features/discover/discover.page').then(module => module.DiscoverPage) },
   { path: 'scanner', loadComponent: () => import('./features/scanner/scanner.page').then(module => module.ScannerPage) },
   { path: 'wishlist', loadComponent: () => import('./features/wishlist/wishlist.page').then(module => module.WishlistPage) },
+  { path: 'topps', loadComponent: () => import('./features/topps/topps.page').then(module => module.ToppsPage) },
   { path: 'arena', loadComponent: () => import('./features/arena/arena.page').then(module => module.ArenaPage) },
   { path: 'store', loadComponent: () => import('./features/store/store.page').then(module => module.StorePage) },
   { path: '', pathMatch: 'full', redirectTo: 'packs' },
