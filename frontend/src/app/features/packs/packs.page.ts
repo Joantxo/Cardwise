@@ -121,6 +121,10 @@ export class PacksPage implements OnInit {
     return this.packEconomy.getPrice(set).coins.toLocaleString('es-ES');
   }
 
+  packTicketPrice(set: TcgSetSummary): string {
+    return this.packEconomy.getPrice(set).tickets.toLocaleString('es-ES');
+  }
+
   trackBySet(_index: number, set: TcgSetSummary): string {
     return set.id;
   }
