@@ -18,7 +18,11 @@
       <p>{{ settlement.promoted ? 'Has ascendido a ' + settlement.newLeague.name + '.' : settlement.won ? 'Has ganado dos de los tres duelos.' : 'Sigue entrenando para mejorar tu equipo.' }}</p>
       <strong class="arena-reward">{{ settlement.reward ? '+' + settlement.reward + ' tickets' : settlement.won ? 'Recompensa diaria agotada' : 'Sin recompensa en esta ocasión' }}</strong>
       @if (settlement.packReward) {
-        <p class="arena-pack-reward">🎁 ¡Ascenso recompensado! Has conseguido un sobre especial{{ rewardSetName ? ' de ' + rewardSetName : '' }}. Puedes abrirlo desde Sobres.</p>
+        <div class="arena-pack-reward">
+          <span>🎁 RECOMPENSA DE ASCENSO</span>
+          <strong>{{ rewardRolling ? rewardDisplayName : rewardSetName || 'Sobre especial' }}</strong>
+          <small>{{ rewardRolling ? 'La ruleta está eligiendo tu colección…' : 'Tu sobre está guardado. Puedes abrirlo desde Sobres.' }}</small>
+        </div>
       }
       <button type="button" class="arena-primary" (click)="closeMatch()">Volver a Arena</button>
     </article>
