@@ -82,7 +82,7 @@ export class AlbumPage {
     const purchasePrice = this.editDraft.purchasePrice === '' || this.editDraft.purchasePrice === null || this.editDraft.purchasePrice === undefined ? '' : Number(this.editDraft.purchasePrice);
     const estimatedValue = this.editDraft.estimatedValue === '' || this.editDraft.estimatedValue === null || this.editDraft.estimatedValue === undefined ? '' : Number(this.editDraft.estimatedValue);
     const referencePrice = this.editDraft.referencePrice === '' || this.editDraft.referencePrice === null || this.editDraft.referencePrice === undefined ? '' : Number(this.editDraft.referencePrice);
-    if ([numericPrice, purchasePrice, estimatedValue, referencePrice].some(value => value !== '' && (!Number.isFinite(value) || value < 0))) return;
+    if ([numericPrice, purchasePrice, estimatedValue, referencePrice].some(value => value !== '' && (!Number.isFinite(Number(value)) || Number(value) < 0))) return;
     cards[index] = {
       ...cards[index],
       name,
