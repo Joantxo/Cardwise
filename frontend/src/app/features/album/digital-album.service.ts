@@ -1,0 +1,71 @@
+import { Injectable, inject } from '@angular/core';
+import { CardwiseStorageService } from '../../core/services/cardwise-storage.service';
+import { DigitalAlbumCard, DigitalAlbumSummary } from './digital-album.model';
+
+@Injectable({ providedIn: 'root' })
+export class DigitalAlbumService {
+  private readonly storage = inject(CardwiseStorageService);
+  private readonly storageKey = 'cw_digital_album';
+
+  getCards(): DigitalAlbumCard[] {
+    const cards = this.storage.get<unknown>(this.storageKey, []);
+    return Array.isArray(cards) ? cards as DigitalAlbumCard[] : [];
+  }
+
+  saveCards(cards: DigitalAlbumCard[]): boolean {
+    return this.storage.set(this.storageKey, cards);
+  }
+
+  getSummary(cards = this.getCards()): DigitalAlbumSummary {
+    const illustratedCards = cards.filter(card =>
+      typeof card.image === 'string' && card.image.trim().length > 0,
+    );
+    const byCard = new Map<string, DigitalAlbumCard[]>();
+    for (const card of illustratedCards) {
+      const key = card.cardId || card.copyId;
+      const copies = byCard.get(key) ?? [];
+      copies.push(card);
+      byCard.set(key, copies);
+    }
+
+    const bySet = new Map<string, { name: string; total: number; unique: number }>();
+    for (const copies of byCard.values()) {
+      const card = copies[0];
+      const id = card.setId || 'unknown';
+      const group = bySet.get(id) ?? {
+        name: card.setName || 'Expansión',
+        total: 0,
+        unique: 0,
+      };
+      group.total = Math.max(group.total, Number(card.setTotal) || 0);
+      group.unique += 1;
+      bySet.set(id, group);
+    }
+
+    const sets = [...bySet.entries()]
+      .map(([id, group]) => ({
+        id,
+        name: group.name,
+        total: group.total,
+        uniqueCards: group.unique,
+        percentage: group.total
+          ? Math.min(100, Math.round(group.unique / group.total * 100))
+          : 0,
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    const totalSetCards = sets.reduce((sum, set) => sum + set.total, 0);
+    const uniqueCards = byCard.size;
+    return {
+      totalCopies: cards.length,
+      uniqueCards,
+      duplicates: [...byCard.values()].reduce((sum, copies) => sum + Math.max(0, copies.length - 1), 0),
+      graded: cards.filter(card => Boolean(card.grade)).length,
+      setCount: sets.length,
+      completionPercentage: totalSetCards
+        ? Math.min(100, Math.round(uniqueCards / totalSetCards * 100))
+        : 0,
+      sets,
+    };
+  }
+}
