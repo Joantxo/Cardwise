@@ -18,6 +18,7 @@ export class DiscoverPage implements OnInit {
   cards: TcgCardDetail[] = [];
   selectedSet: TcgSetSummary | null = null;
   searchTerm = '';
+  cardSearchTerm = '';
   loading = true;
   loadingCards = false;
   message = '';
@@ -29,6 +30,13 @@ export class DiscoverPage implements OnInit {
       set.name.toLocaleLowerCase('es').includes(query) ||
       (set.serie?.name ?? '').toLocaleLowerCase('es').includes(query),
     ) : this.sets;
+  }
+
+  get visibleCards(): TcgCardDetail[] {
+    const query = this.cardSearchTerm.trim().toLocaleLowerCase('es');
+    return query ? this.cards.filter(card =>
+      [card.name, card.localId, card.category, ...(card.types ?? [])].join(' ').toLocaleLowerCase('es').includes(query),
+    ) : this.cards;
   }
 
   ngOnInit(): void {
@@ -43,6 +51,7 @@ export class DiscoverPage implements OnInit {
 
   async openSet(set: TcgSetSummary): Promise<void> {
     this.selectedSet = set;
+    this.cardSearchTerm = '';
     this.cards = [];
     this.loadingCards = true;
     this.message = '';
