@@ -96,7 +96,28 @@ export class PacksPage implements OnInit {
     }
   }
 
-  async openSpecialPack(): Promise<void> {\n    if (this.openingPack || this.specialPackCredits <= 0) return;\n    this.openingPack = true;\n    this.statusMessage = '';\n    try {\n      const pulls = await this.opening.openRandom(this.sets);\n      const current = this.album.getCards();\n      if (!this.album.saveCards([...current, ...pulls])) throw new Error('No se pudo guardar el contenido en el álbum.');\n      if (!this.economy.consumeWheelPackCredit()) {\n        this.album.saveCards(current);\n        throw new Error('No se pudo consumir el crédito del sobre especial.');\n      }\n      this.openedCards = pulls;\n      this.statusMessage = '¡Sobre especial abierto! Las cinco cartas se han añadido a tu álbum.';\n    } catch (error) {\n      this.statusMessage = error instanceof Error ? error.message : 'No se ha podido abrir el sobre especial.';\n    } finally {\n      this.openingPack = false;\n    }\n  }\n\n  async openPaidPack(set: TcgSetSummary, currency: 'coins' | 'tickets'): Promise<void> {
+  async openSpecialPack(): Promise<void> {
+    if (this.openingPack || this.specialPackCredits <= 0) return;
+    this.openingPack = true;
+    this.statusMessage = '';
+    try {
+      const pulls = await this.opening.openRandom(this.sets);
+      const current = this.album.getCards();
+      if (!this.album.saveCards([...current, ...pulls])) throw new Error('No se pudo guardar el contenido en el álbum.');
+      if (!this.economy.consumeWheelPackCredit()) {
+        this.album.saveCards(current);
+        throw new Error('No se pudo consumir el crédito del sobre especial.');
+      }
+      this.openedCards = pulls;
+      this.statusMessage = '¡Sobre especial abierto! Las cinco cartas se han añadido a tu álbum.';
+    } catch (error) {
+      this.statusMessage = error instanceof Error ? error.message : 'No se ha podido abrir el sobre especial.';
+    } finally {
+      this.openingPack = false;
+    }
+  }
+
+  async openPaidPack(set: TcgSetSummary, currency: 'coins' | 'tickets'): Promise<void> {
     if (this.openingPack) return;
     const price = this.packEconomy.getPrice(set);
     const amount = currency === 'coins' ? price.coins : price.tickets;
