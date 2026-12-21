@@ -91,15 +91,25 @@ export class PacksPage implements OnInit {
 
   ngOnInit(): void {
     this.catalog.getSets().subscribe({
-      next: sets => {
-        this.sets = [...sets].sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
-        this.loading = false;
-      },
+      next: sets => { void this.loadValidatedSets(sets); },
       error: () => {
         this.errorMessage = 'No se ha podido cargar el catálogo de expansiones. Inténtalo de nuevo más tarde.';
         this.loading = false;
       },
     });
+  }
+
+  private async loadValidatedSets(sets: TcgSetSummary[]): Promise<void> {
+    try {
+      this.sets = await this.opening.validateCatalog(sets);
+      if (!this.sets.length) this.errorMessage = 'No hay expansiones con sobre y cinco cartas con imágenes verificables.';
+    } catch {
+      this.errorMessage = 'No se ha podido validar el catálogo de sobres.';
+    } finally { this.loading = false; }
+  }
+
+  packArtworkUrl(set: TcgSetSummary): string {
+    return this.opening.getPackArtwork(set);
   }
 
   updateSearch(event: Event): void {
