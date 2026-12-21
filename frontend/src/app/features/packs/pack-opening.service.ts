@@ -4,10 +4,44 @@ import { DigitalAlbumCard } from '../album/digital-album.model';
 import { TcgCardDetail } from '../../core/models/card.model';
 import { PackCatalogService } from './pack-catalog.service';
 import { TcgSetSummary } from './pack.model';
+import { packArtworkCandidates } from './pack-artwork';
 
 @Injectable({ providedIn: 'root' })
 export class PackOpeningService {
   private readonly catalog = inject(PackCatalogService);
+  private readonly artworkCache = new Map<string, string>();
+
+  async validateCatalog(sets: TcgSetSummary[]): Promise<TcgSetSummary[]> {
+    const queue = sets.filter(set =>
+      Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5 && packArtworkCandidates(set).length > 0,
+    );
+    const valid: TcgSetSummary[] = [];
+    let cursor = 0;
+    const worker = async (): Promise<void> => {
+      while (cursor < queue.length) {
+        const set = queue[cursor++];
+        let artwork = '';
+        for (const candidate of packArtworkCandidates(set)) {
+          const loaded = await this.findWorkingImage(candidate);
+          if (loaded) { artwork = loaded; break; }
+        }
+        if (!artwork) continue;
+        try {
+          await this.openSet(set);
+          this.artworkCache.set(set.id, artwork);
+          valid.push(set);
+        } catch {
+          // Exclude expansions that cannot provide five cards with verified artwork.
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: 3 }, () => worker()));
+    return valid.sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
+  }
+
+  getPackArtwork(set: TcgSetSummary): string {
+    return this.artworkCache.get(set.id) ?? packArtworkCandidates(set)[0] ?? '';
+  }
 
   async openSet(set: TcgSetSummary): Promise<DigitalAlbumCard[]> {
     const detail = await firstValueFrom(this.catalog.getSet(set.id));
