@@ -5,14 +5,14 @@ import { PackCatalogService } from '../packs/pack-catalog.service';
 import { TcgCardDetail } from '../../core/models/card.model';
 import { TcgSetSummary } from '../packs/pack.model';
 
+type DiscoverSeries = { id: string; name: string; sets: TcgSetSummary[]; cover: string };
+
 @Component({
   selector: 'cw-discover-page',
   standalone: true,
   templateUrl: './discover.page.html',
   styleUrl: './discover.page.css',
 })
-type DiscoverSeries = { id: string; name: string; sets: TcgSetSummary[]; cover: string };
-
 export class DiscoverPage implements OnInit {
   private readonly catalog = inject(PackCatalogService);
   private readonly collection = inject(PhysicalCollectionService);
