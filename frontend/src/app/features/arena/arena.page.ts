@@ -49,6 +49,8 @@ export class ArenaPage implements OnDestroy {
   constructor() {
     this.refresh();
     void this.typeResolver.hydrateAlbum().then(() => this.refresh());
+    const pendingRank = Number(this.storage.get<unknown>('cw_arena_bonus_pack_pending_rank', 0)) || 0;
+    if (pendingRank > 0 && !this.reward.getPendingSet()) void this.assignPromotionReward();
   }
 
   get leagueProgress() {
@@ -201,7 +203,14 @@ export class ArenaPage implements OnDestroy {
       const allSets = await firstValueFrom(this.catalog.getSets());
       const sets = await this.opening.validateCatalog(allSets);
       const chosen = this.reward.chooseSet(sets);
-      if (!chosen || !this.reward.savePendingSet(chosen)) { this.rewardRolling = false; this.rewardDisplayName = ''; return; }
+      if (!chosen || !this.reward.savePendingSet(chosen)) {
+        this.rewardAssignmentStarted = false;
+        this.rewardRolling = false;
+        this.rewardDisplayName = '';
+        this.message = 'La recompensa de ascenso se conserva, pero el catálogo todavía no ha validado una expansión disponible. Vuelve a intentarlo más tarde.';
+        return;
+      }
+      this.storage.remove('cw_arena_bonus_pack_pending_rank');
       const candidates = sets.filter(set => Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5);
       if (!candidates.length) { this.rewardSetName = chosen.name; return; }
       let index = 0;
@@ -218,9 +227,11 @@ export class ArenaPage implements OnDestroy {
       }, 3200);
     } catch {
       this.clearRewardTimers();
+      this.rewardAssignmentStarted = false;
       this.rewardRolling = false;
       this.rewardSetName = '';
       this.rewardDisplayName = '';
+      this.message = 'No se ha podido validar la recompensa de ascenso. Se conserva para volver a intentarlo.';
     }
   }
 
