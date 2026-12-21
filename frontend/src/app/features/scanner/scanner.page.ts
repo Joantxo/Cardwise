@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { PhysicalCollectionService } from '../album/physical-collection.service';
 import { CardScannerService, ScanCandidate } from './card-scanner.service';
 
@@ -8,7 +8,7 @@ import { CardScannerService, ScanCandidate } from './card-scanner.service';
   templateUrl: './scanner.page.html',
   styleUrl: './scanner.page.css',
 })
-export class ScannerPage {
+export class ScannerPage implements OnDestroy {
   private readonly scanner = inject(CardScannerService);
   private readonly collection = inject(PhysicalCollectionService);
   file: File | null = null;
@@ -17,6 +17,10 @@ export class ScannerPage {
   loading = false;
   message = '';
   saved = false;
+
+  ngOnDestroy(): void {
+    if (this.previewUrl) URL.revokeObjectURL(this.previewUrl);
+  }
 
   onFile(event: Event): void {
     const file = (event.target as HTMLInputElement).files?.[0] ?? null;
