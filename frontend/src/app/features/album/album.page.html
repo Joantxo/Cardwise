@@ -13,10 +13,44 @@
         <article class="physical-card">
           @if (card.image) { <img [src]="imageUrl(card.image)" [alt]="card.name" loading="lazy"> }
           <div><strong>{{ card.name }}</strong><small>{{ card.set || card.game || 'Pokémon TCG' }} · #{{ card.number || '—' }}</small><small>{{ card.language || 'Español' }} · {{ card.variant || 'Normal' }}</small><div class="physical-price"><b>{{ price(card) }}</b><span>×{{ quantity(card) }}</span></div>
-            <div class="physical-card-actions"><button type="button" [disabled]="quantity(card) <= 1" (click)="adjustQuantity(card, -1)" aria-label="Restar una copia">−</button><button type="button" (click)="adjustQuantity(card, 1)" aria-label="Añadir una copia">+</button><button type="button" (click)="edit(card)">Editar</button><button type="button" class="physical-remove" (click)="remove(card)">Eliminar</button></div></div>
+            <div class="physical-card-actions"><button type="button" [disabled]="quantity(card) <= 1" (click)="adjustQuantity(card, -1)" aria-label="Restar una copia">−</button><button type="button" (click)="adjustQuantity(card, 1)" aria-label="Añadir una copia">+</button><button type="button" (click)="openDetails(card)">Detalles</button><button type="button" (click)="edit(card)">Editar</button><button type="button" class="physical-remove" (click)="remove(card)">Eliminar</button></div></div>
         </article>
       }
     </div>
+  }
+  @if (selectedCard) {
+    <section class="physical-detail-panel">
+      <div class="physical-detail-heading"><div><span class="eyebrow">FICHA DE COLECCIÓN</span><h2>{{ selectedCard.name }}</h2><p>{{ selectedCard.game || 'Pokémon TCG' }} · {{ selectedCard.set || 'Sin expansión' }} · #{{ selectedCard.number || '—' }}</p></div><button type="button" (click)="closeDetails()" aria-label="Cerrar ficha">×</button></div>
+      <div class="physical-detail-grid">
+        <div><span>IDIOMA / VARIANTE</span><strong>{{ selectedCard.language || 'Sin indicar' }} · {{ selectedCard.variant || 'Normal' }}</strong></div>
+        <div><span>ESTADO</span><strong>{{ selectedCard.condition || 'Sin revisar' }}</strong></div>
+        <div><span>CANTIDAD</span><strong>{{ quantity(selectedCard) }} copias</strong></div>
+        <div><span>PRECIO DE MERCADO</span><strong>{{ price(selectedCard) }}</strong><small>{{ selectedCard.marketSource || selectedCard.referenceSource || 'Sin fuente' }}</small></div>
+        <div><span>COSTE MEDIO DE COMPRA</span><strong>{{ selectedCard.purchasePrice ? Number(selectedCard.purchasePrice).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' }) : 'Sin registrar' }}</strong></div>
+        <div><span>VALOR ESTIMADO PROPIO</span><strong>{{ selectedCard.estimatedValue ? Number(selectedCard.estimatedValue).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' }) : 'Sin registrar' }}</strong></div>
+        <div><span>PREGRADING</span><strong>{{ selectedCard.psaGrade !== undefined && selectedCard.psaGrade !== '' ? selectedCard.psaGrade + '/10' : 'Sin dato' }}</strong></div>
+        <div><span>REFERENCIA PSA 10</span><strong>{{ selectedCard.psa10Price ? selectedCard.psa10Price + ' ' + (selectedCard.psa10Currency || 'USD') : 'Sin dato' }}</strong></div>
+        <div><span>UBICACIÓN</span><strong>{{ selectedCard.location || 'Sin indicar' }}</strong></div>
+      </div>
+      @if (selectedCard.notes) { <p class="physical-detail-notes">{{ selectedCard.notes }}</p> }
+      <div class="physical-detail-actions"><button type="button" (click)="edit(selectedCard)">Editar ficha</button><button type="button" (click)="startTransaction('purchase')">Registrar compra</button><button type="button" (click)="startTransaction('sale')">Registrar venta</button><button type="button" class="physical-remove" (click)="remove(selectedCard)">Eliminar carta</button></div>
+      @if (transactionType) {
+        <div class="physical-transaction-form">
+          <h3>{{ transactionType === 'purchase' ? 'Registrar compra' : 'Registrar venta' }}</h3>
+          <div class="physical-edit-row"><label>Importe total (€)<input type="number" min="0.01" step="0.01" [value]="transactionAmount" (input)="transactionAmount = $any($event.target).value"></label><label>Unidades<input type="number" min="1" step="1" [max]="transactionType === 'sale' ? quantity(selectedCard) : null" [value]="transactionQuantity" (input)="transactionQuantity = $any($event.target).value"></label></div>
+          <label>Fecha<input type="date" [value]="transactionDate" (input)="transactionDate = $any($event.target).value"></label>
+          @if (transactionMessage) { <p role="status">{{ transactionMessage }}</p> }
+          <div class="physical-edit-actions"><button type="button" (click)="transactionType = null">Cancelar</button><button type="button" (click)="saveTransaction()">Guardar movimiento</button></div>
+        </div>
+      }
+      <div class="physical-history"><h3>Historial de movimientos</h3>
+        @if (selectedTransactions.length) {
+          @for (movement of selectedTransactions; track movement.id) {
+            <div><span>{{ movement.type === 'purchase' ? 'Compra' : 'Venta' }} · {{ movement.quantity }} ud. · {{ formatTransactionDate(movement.date) }}</span><strong>{{ movement.amount.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' }) }}</strong></div>
+          }
+        } @else { <p>No hay compras o ventas registradas para esta carta.</p> }
+      </div>
+    </section>
   }
   @if (editingId) {
     <section class="physical-edit-panel">
