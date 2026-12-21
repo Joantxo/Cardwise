@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { DigitalAlbumService } from '../album/digital-album.service';
 import { DigitalAlbumCard } from '../album/digital-album.model';
 import { DigitalEconomyService } from '../../core/services/digital-economy.service';
@@ -8,6 +8,7 @@ import { PackOpeningService } from './pack-opening.service';
 import { DailyWheelService, WheelPrize } from './daily-wheel.service';
 import { ArenaRewardService } from '../arena/arena-reward.service';
 import { TcgSetSummary } from './pack.model';
+import { PackRevealStateService } from '../../core/services/pack-reveal-state.service';
 
 @Component({
   selector: 'cw-packs-page',
@@ -15,7 +16,7 @@ import { TcgSetSummary } from './pack.model';
   templateUrl: './packs.page.html',
   styleUrl: './packs.page.css',
 })
-export class PacksPage implements OnInit {
+export class PacksPage implements OnInit, OnDestroy {
   private readonly catalog = inject(PackCatalogService);
   private readonly opening = inject(PackOpeningService);
   private readonly packEconomy = inject(PackEconomyService);
@@ -23,6 +24,7 @@ export class PacksPage implements OnInit {
   private readonly album = inject(DigitalAlbumService);
   private readonly wheel = inject(DailyWheelService);
   private readonly arenaReward = inject(ArenaRewardService);
+  private readonly revealState = inject(PackRevealStateService);
 
   sets: TcgSetSummary[] = [];
   loading = true;
@@ -228,6 +230,10 @@ export class PacksPage implements OnInit {
     }
   }
 
+  ngOnDestroy(): void {
+    this.revealState.setLocked(false);
+  }
+
   private markNewCards(cards: DigitalAlbumCard[], existing: DigitalAlbumCard[]): void {
     const seen = new Set(existing.map(card => card.cardId));
     for (const card of cards) {
@@ -237,6 +243,7 @@ export class PacksPage implements OnInit {
   }
 
   private startReveal(cards: Array<{ name: string; image?: string; rarity?: string; rarityTier?: string }>): void {
+    this.revealState.setLocked(true);
     this.openedCards = cards;
     this.packTearPending = true;
     this.revealIndex = 0;
@@ -271,6 +278,7 @@ export class PacksPage implements OnInit {
   }
 
   closeReveal(): void {
+    this.revealState.setLocked(false);
     this.openedCards = [];
     this.packTearPending = false;
     this.revealComplete = false;
