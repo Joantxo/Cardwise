@@ -44,7 +44,7 @@ export class PacksPage implements OnInit {
   wheelRotation = 0;
   wheelPrize: WheelPrize | null = null;
   wheelMessage = '';
-  pendingPurchase: { set: TcgSetSummary; currency: 'coins' | 'tickets' } | null = null;
+  pendingPurchase: TcgSetSummary | null = null;
 
   get filteredSets(): TcgSetSummary[] {
     const query = this.searchTerm.trim().toLocaleLowerCase('es');
@@ -180,20 +180,20 @@ export class PacksPage implements OnInit {
     }
   }
 
-  openPaidPack(set: TcgSetSummary, currency: 'coins' | 'tickets'): void {
+  openPaidPack(set: TcgSetSummary): void {
     if (this.openingPack) return;
-    this.pendingPurchase = { set, currency };
+    this.pendingPurchase = set;
   }
 
   cancelPaidPack(): void {
     this.pendingPurchase = null;
   }
 
-  async confirmPaidPack(): Promise<void> {
-    const purchase = this.pendingPurchase;
-    if (!purchase || this.openingPack) return;
+  async confirmPaidPack(currency: 'coins' | 'tickets'): Promise<void> {
+    const set = this.pendingPurchase;
+    if (!set || this.openingPack) return;
     this.pendingPurchase = null;
-    await this.completePaidPack(purchase.set, purchase.currency);
+    await this.completePaidPack(set, currency);
   }
 
   private async completePaidPack(set: TcgSetSummary, currency: 'coins' | 'tickets'): Promise<void> {
