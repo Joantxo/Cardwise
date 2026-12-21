@@ -1,13 +1,13 @@
 <div class="app-shell">
   <header class="topbar">
-    <a class="brand" routerLink="/packs"><span class="brand-mark">C</span><span>CARDWISE</span></a>
+    <a class="brand" [routerLink]="isNavigationLocked ? null : '/packs'" [attr.aria-disabled]="isNavigationLocked"><span class="brand-mark">C</span><span>CARDWISE</span></a>
     <cw-wallet-balance />
   </header>
   <div class="workspace">
     <aside class="sidebar" aria-label="Navegación principal">
       <span class="nav-caption">TU COLECCIÓN</span>
       @for (item of navigation; track item.path) {
-        <a class="nav-link" [routerLink]="item.path" routerLinkActive="active">
+        <a class="nav-link" [class.nav-link-disabled]="isNavigationLocked" [routerLink]="isNavigationLocked ? null : item.path" [attr.aria-disabled]="isNavigationLocked" routerLinkActive="active">
           <span class="nav-icon">{{ item.icon }}</span><span>{{ item.label }}</span>
         </a>
       }
