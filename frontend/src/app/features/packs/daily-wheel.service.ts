@@ -1,5 +1,4 @@
 import { Injectable, inject } from '@angular/core';
-import { CardwiseStorageService } from '../../core/services/cardwise-storage.service';
 import { DigitalEconomyService } from '../../core/services/digital-economy.service';
 
 export interface WheelPrize {
@@ -20,7 +19,6 @@ const PRIZES: readonly WheelPrize[] = [
 
 @Injectable({ providedIn: 'root' })
 export class DailyWheelService {
-  private readonly storage = inject(CardwiseStorageService);
   private readonly economy = inject(DigitalEconomyService);
 
   canSpin(): boolean {
@@ -43,26 +41,26 @@ export class DailyWheelService {
 
   claim(prize: WheelPrize): boolean {
     if (!this.canSpin()) return false;
-    const previousCredits = this.getPackCredits();
     if (prize.tickets && !this.economy.addTickets(prize.tickets)) return false;
-    if (prize.packs && !this.storage.set('cw_wheel_pack_credits', previousCredits + prize.packs)) return false;
+    if (prize.packs && !this.economy.addWheelPackCredits(prize.packs)) {
+      if (prize.tickets) this.economy.spendTickets(prize.tickets);
+      return false;
+    }
     if (this.economy.registerDailyWheelUse()) return true;
     if (prize.tickets) this.economy.spendTickets(prize.tickets);
-    if (prize.packs) this.storage.set('cw_wheel_pack_credits', previousCredits);
+    if (prize.packs) for (let index = 0; index < prize.packs; index++) this.economy.consumeWheelPackCredit();
     return false;
   }
 
   getPackCredits(): number {
-    return Math.max(0, Number(this.storage.get<unknown>('cw_wheel_pack_credits', 0)) || 0);
+    return this.economy.getWheelPackCredits();
   }
 
   consumePackCredit(): boolean {
-    const credits = this.getPackCredits();
-    if (credits <= 0) return false;
-    return this.storage.set('cw_wheel_pack_credits', credits - 1);
+    return this.economy.consumeWheelPackCredit();
   }
 
   restorePackCredit(): boolean {
-    return this.storage.set('cw_wheel_pack_credits', this.getPackCredits() + 1);
+    return this.economy.addWheelPackCredits(1);
   }
 }
