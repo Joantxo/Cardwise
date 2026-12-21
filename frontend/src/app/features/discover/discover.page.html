@@ -29,7 +29,7 @@
         <section class="discover-add-panel">
           <button type="button" class="discover-add-close" (click)="cancelAddToAlbum()" aria-label="Cancelar">×</button>
           <span class="eyebrow">AÑADIR A MI ÁLBUM</span><h2>{{ selectedCard.name }}</h2>
-          <p>Indica el idioma del ejemplar que vas a guardar.</p><p class="discover-price">{{ cardPrice(selectedCard) }}</p>
+          <p>Indica el idioma del ejemplar que vas a guardar.</p><p class="discover-price">{{ languagePriceLabel(selectedCard, selectedLanguage) }}</p>
           <label>Idioma de la carta
             <select [value]="selectedLanguage" (change)="selectedLanguage = $any($event.target).value">
               <option value="Español">Español</option><option value="Inglés">Inglés</option><option value="Japonés">Japonés</option><option value="Francés">Francés</option><option value="Alemán">Alemán</option><option value="Italiano">Italiano</option><option value="Portugués">Portugués</option><option value="Chino">Chino</option><option value="Coreano">Coreano</option><option value="Otro">Otro / Sin confirmar</option>
