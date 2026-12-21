@@ -8047,7 +8047,7 @@ async function initCatalog(){
   if(!allSets.length)throw Error('TCGdex no ha respondido con expansiones');
   seriesBySet=Object.create(null);allSets.forEach(set=>{const relation=set.serie||set.series||null;const sid=relation?.id||(typeof relation==='string'?relation:null)||set.id;seriesBySet[set.id]=sid});
   packSetValidation.clear();packSetValidationReady=false;renderPacks();
-  validatePackCatalog().then(()=>{packSetValidationReady=true;renderPacks();console.info('CARDWISE validated booster catalog',packSetValidation.size,'sets checked')}).catch(error=>{console.error('CARDWISE booster validation failed',error);packSetValidationReady=true;renderPacks()});
+  validatePackCatalog().then(()=>{packSetValidationReady=true;renderPacks();if(arenaRankRewardPending){arenaRankRewardPending=false;showArenaRankPackRoulette()}console.info('CARDWISE validated booster catalog',packSetValidation.size,'sets checked')}).catch(error=>{console.error('CARDWISE booster validation failed',error);packSetValidationReady=true;renderPacks();if(arenaRankRewardPending){arenaRankRewardPending=false;showArenaRankPackRoulette()}});
   console.info('CARDWISE catalogue loaded; checking booster and card images before making collections available');
  }catch(e){const msg='No se ha podido conectar con TCGdex. Tus cartas guardadas siguen a salvo.';const box=$('packShop');if(box)box.innerHTML='<div class="empty">'+msg+'<br><button class="btn" id="retryCatalogPacks">Reintentar</button></div>';const button=document.getElementById('retryCatalogPacks');if(button)button.onclick=()=>{button.disabled=true;button.textContent='Conectando…';initCatalog()};console.error('CARDWISE catalogue load failed',e)}
 }
@@ -8297,7 +8297,7 @@ function arenaChooseRankRewardSet(){
  for(const [key,items] of available){roll-=weights[key];if(roll<0){chosen=items;break}}
  return chosen[Math.floor(Math.random()*chosen.length)]||eligible[Math.floor(Math.random()*eligible.length)];
 }
-let arenaRankRewardOverlay=null;function showArenaRankPackRoulette(){if(arenaRankRewardOverlay?.isConnected)return;
+let arenaRankRewardOverlay=null,arenaRankRewardPending=false;function showArenaRankPackRoulette(){if(arenaRankRewardOverlay?.isConnected)return;if(!packSetValidationReady){arenaRankRewardPending=true;return;}
  const chosen=arenaChooseRankRewardSet();
  if(!chosen){toast('¡Has ascendido! El catálogo de sobres aún se está cargando.');return}
  const title=localName(chosen.name||chosen.id);
@@ -8635,6 +8635,8 @@ async function openDigitalPackContents(setId,isFree){
  const random=setId==='__cardwise_random__';
  const set=random?{id:setId,name:'Sobre CARDWISE'}:allSets.find(x=>x.id===setId);
  if(!set){toast('No encuentro esta expansión. Actualiza el catálogo e inténtalo de nuevo.');if(!allSets.length)initCatalog();return}
+ if(random&&!packSetValidationReady){toast('Estamos comprobando las colecciones disponibles. Inténtalo de nuevo en unos segundos.');return}
+ if(random&&!allSets.some(st=>packSetValidation.get(st.id)===true)){toast('Ahora mismo no hay sobres con cinco cartas e imágenes verificadas.');return}
  if(!random&&packSetValidationReady&&packSetValidation.get(set.id)!==true){toast('Esta colección no está disponible porque no tiene cinco cartas con imágenes verificadas. Elige otra colección.');return}
  if(isFree&&!canOpenFreePack()){toast('Has abierto los tres sobres gratuitos de hoy. Vuelve mañana.');return}
  openingPack=true;lastOpenedPack={setId,isFree:!!isFree};renderPacks();showPackLoading(set.name);
