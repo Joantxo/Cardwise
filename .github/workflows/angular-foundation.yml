@@ -34,4 +34,8 @@ jobs:
       - name: Verify GitHub Pages artifact
         run: test -s dist/cardwise/browser/index.html
       - name: Verify deployable output
-        run: find dist/cardwise -maxdepth 2 -type f | sort | head -40
+        run: |
+          test -f dist/cardwise/browser/index.html
+          cp dist/cardwise/browser/index.html dist/cardwise/browser/404.html
+          test -f dist/cardwise/browser/404.html
+          find dist/cardwise/browser -maxdepth 1 -type f | sort | head -40
