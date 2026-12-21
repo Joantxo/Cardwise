@@ -67,3 +67,10 @@
 .arena-switch-choice strong{font-size:11px;overflow-wrap:anywhere}
 .arena-switch-choice small{color:#89839d;font-size:10px}
 .arena-switch-choice>b{color:#7668b5;font-size:10px;text-transform:uppercase}
+
+.arena-enemy-intent{display:grid;gap:8px;margin:12px 0;padding:12px;border:1px solid #e6e1f0;border-radius:11px;background:#faf9fd}
+.arena-enemy-intent>span{color:#8a84a1;font-size:9px;font-weight:950;letter-spacing:.12em}
+.arena-enemy-intent>div{display:flex;flex-wrap:wrap;gap:6px}
+.arena-enemy-intent small{padding:6px 8px;border-radius:7px;background:#eeeaf6;color:#625987;font-size:10px;font-weight:750}
+.arena-enemy-intent p{margin:0;color:#8a84a1;font-size:10px}
+.arena-enemy-intent p strong{color:#514d82}
