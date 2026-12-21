@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnDestroy, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { DigitalAlbumService } from '../album/digital-album.service';
 import { CardwiseStorageService } from '../../core/services/cardwise-storage.service';
@@ -18,7 +18,7 @@ import { PokemonTypeResolverService } from '../album/pokemon-type-resolver.servi
   templateUrl: './arena.page.html',
   styleUrl: './arena.page.css',
 })
-export class ArenaPage {
+export class ArenaPage implements OnDestroy {
   private readonly album = inject(DigitalAlbumService);
   private readonly storage = inject(CardwiseStorageService);
   private readonly battle = inject(ArenaBattleService);
@@ -41,6 +41,8 @@ export class ArenaPage {
   rewardRolling = false;
   switchPickerOpen = false;
   private rewardAssignmentStarted = false;
+  private rewardTimer: number | null = null;
+  private rewardInterval: number | null = null;
 
   constructor() {
     this.refresh();
@@ -187,6 +189,7 @@ export class ArenaPage {
 
   private async assignPromotionReward(): Promise<void> {
     this.rewardAssignmentStarted = true;
+    this.clearRewardTimers();
     this.rewardRolling = true;
     this.rewardDisplayName = 'Comprobando sobres disponibles…';
     try {
@@ -198,24 +201,35 @@ export class ArenaPage {
       if (!candidates.length) { this.rewardSetName = chosen.name; return; }
       let index = 0;
       this.rewardDisplayName = candidates[0].name;
-      const timer = window.setInterval(() => {
+      this.rewardInterval = window.setInterval(() => {
         this.rewardDisplayName = candidates[index % candidates.length].name;
         index += 1;
       }, 180);
-      window.setTimeout(() => {
-        window.clearInterval(timer);
+      this.rewardTimer = window.setTimeout(() => {
+        this.clearRewardTimers();
         this.rewardRolling = false;
         this.rewardSetName = chosen.name;
         this.rewardDisplayName = chosen.name;
       }, 3200);
     } catch {
+      this.clearRewardTimers();
       this.rewardRolling = false;
       this.rewardSetName = '';
       this.rewardDisplayName = '';
     }
   }
 
+  private clearRewardTimers(): void {
+    if (this.rewardTimer !== null) window.clearTimeout(this.rewardTimer);
+    if (this.rewardInterval !== null) window.clearInterval(this.rewardInterval);
+    this.rewardTimer = null;
+    this.rewardInterval = null;
+  }
+
+  ngOnDestroy(): void { this.clearRewardTimers(); }
+
   closeMatch(): void {
+    this.clearRewardTimers();
     this.battle.clear();
     this.match = null;
     this.settlement = null;
