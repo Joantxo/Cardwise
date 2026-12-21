@@ -53,6 +53,14 @@
         <button type="button" (click)="tactic('guard')"><strong>🛡️ Defender</strong><span>Reduce el próximo golpe rival.</span></button>
         <button type="button" (click)="tactic('focus')"><strong>✨ Concentrarse</strong><span>Potencia tu siguiente ataque un 35%.</span></button>
       </div>
+      <div class="arena-switches">
+        <span>CAMBIAR POKÉMON</span>
+        @for (card of match.team; track card.copyId; let i = $index) {
+          <button type="button" [disabled]="i === match.playerActiveIndex || match.playerHpByIndex[i] <= 0" (click)="switchPokemon(i)">
+            {{ card.name }} · {{ match.playerHpByIndex[i] }} PS
+          </button>
+        }
+      </div>
     </article>
   } @else {
     <section class="arena-team-section">
