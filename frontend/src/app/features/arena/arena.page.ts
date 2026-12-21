@@ -62,7 +62,7 @@ export class ArenaPage {
 
   get visibleCards(): ArenaCard[] {
     const query = this.searchTerm.trim().toLocaleLowerCase('es');
-    return query ? this.availableCards.filter(card => [card.name, card.setName, card.rarity, ...(card.types ?? [])].join(' ').toLocaleLowerCase('es').includes(query)) : this.availableCards;
+    return query ? this.availableCards.filter(card => [card.name, card['setName'], card['rarity'], ...(card.types ?? [])].join(' ').toLocaleLowerCase('es').includes(query)) : this.availableCards;
   }
 
   get selectedCards(): ArenaCard[] {
