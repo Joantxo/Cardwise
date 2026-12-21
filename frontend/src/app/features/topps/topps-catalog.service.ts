@@ -14,12 +14,12 @@ export class ToppsCatalogService {
     if (!searchTool || !cardsTool) throw new Error('El proveedor no ofrece herramientas compatibles para consultar esta colección.');
     const sport = collection.category === 'football' ? 'soccer' : collection.category;
     const searchArgs = this.buildArgs(searchTool, { query: collection.name, setName: collection.name, sport, year: collection.year, limit: 10 });
-    const found = this.unwrap(await this.request('tools/call', { name: searchTool.name, arguments: searchArgs }, 3));
+    const found = this.unwrap(await this.request('tools/call', { name: searchTool['name'], arguments: searchArgs }, 3));
     const sets = this.findArray(found);
     const set = sets.find(item => String(item['name'] ?? item['title'] ?? item['set_name'] ?? '').toLowerCase().includes(collection.name.toLowerCase().replace(/^topps\s*/i, ''))) ?? sets[0] ?? found;
     const setId = String(set['id'] ?? set['set_id'] ?? set['checklist_id'] ?? set['slug'] ?? set['name'] ?? collection.name);
     const cardArgs = this.buildArgs(cardsTool, { query, setId, setName: collection.name, sport, year: collection.year, limit: 60 });
-    const result = this.unwrap(await this.request('tools/call', { name: cardsTool.name, arguments: cardArgs }, 4));
+    const result = this.unwrap(await this.request('tools/call', { name: cardsTool['name'], arguments: cardArgs }, 4));
     return this.findArray(result).map(raw => ({
       id: String(raw['id'] ?? raw['card_id'] ?? raw['number'] ?? ''),
       name: String(raw['player'] ?? raw['character'] ?? raw['name'] ?? raw['subject'] ?? 'Carta Topps'),
