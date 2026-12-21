@@ -25,6 +25,8 @@ export interface ArenaMatch {
   log: string;
   focused: boolean;
   turn: number;
+  playerHpByIndex: number[];
+  defeatedPlayerIndices: number[];
 }
 
 export interface ArenaSettlement {
@@ -98,6 +100,8 @@ export class ArenaBattleService {
       log: '¡Comienza el combate! Elige uno de los movimientos de tu Pokémon.',
       focused: false,
       turn: 0,
+      playerHpByIndex: team.map(card => this.rules.getHp(card)),
+      defeatedPlayerIndices: [],
     };
     return this.getMatch();
   }
@@ -126,6 +130,27 @@ export class ArenaBattleService {
 
   focus(): ArenaMatch {
     return this.act('focus');
+  }
+
+  switchPlayer(nextIndex: number): ArenaMatch {
+    const match = this.getMatch();
+    if (match.phase !== 'battle' || !Number.isInteger(nextIndex) || nextIndex < 0 || nextIndex >= match.team.length ||
+        nextIndex === match.playerActiveIndex || match.defeatedPlayerIndices.includes(nextIndex)) return match;
+    match.playerHpByIndex[match.playerActiveIndex] = match.playerHp;
+    const outgoing = match.team[match.playerActiveIndex];
+    const incoming = match.team[nextIndex];
+    match.playerActiveIndex = nextIndex;
+    match.playerHp = match.playerHpByIndex[nextIndex] ?? this.rules.getHp(incoming);
+    match.focused = false;
+    match.turn += 1;
+    const enemy = match.opponents[match.round];
+    const enemyMove = this.strongestMove(enemy);
+    const hit = this.rules.calculateDamage(enemy, incoming, enemyMove);
+    match.playerHp = Math.max(0, match.playerHp - hit.damage);
+    match.playerHpByIndex[nextIndex] = match.playerHp;
+    match.log = `Cambio: vuelve ${outgoing.name} y entra ${incoming.name}. ${enemy.name} aprovecha el cambio con ${enemyMove.name} y causa ${hit.damage} de daño.`;
+    if (match.playerHp <= 0) this.advancePlayer(match);
+    return match;
   }
 
   private act(action: 'attack' | 'guard' | 'focus', moveIndex = -1): ArenaMatch {
@@ -166,6 +191,7 @@ export class ArenaBattleService {
       const openingHit = this.rules.calculateDamage(nextEnemy, player, openingMove);
       match.playerHp = Math.max(0, match.playerHp - openingHit.damage);
       match.log += ` ${nextEnemy.name} entra y ataca primero con ${openingMove.name}: ${openingHit.damage} de daño.`;
+      match.playerHpByIndex[match.playerActiveIndex] = match.playerHp;
       if (match.playerHp <= 0) this.advancePlayer(match);
       return match;
     }
@@ -175,6 +201,7 @@ export class ArenaBattleService {
     const retaliation = Math.max(1, Math.round(enemyHit.damage * retaliationMultiplier));
     match.playerHp = Math.max(0, match.playerHp - retaliation);
     match.log += ` ${enemy.name} responde con ${enemyMove.name}: ${retaliation} de daño.`;
+    match.playerHpByIndex[match.playerActiveIndex] = match.playerHp;
     if (match.playerHp <= 0) this.advancePlayer(match);
     return match;
   }
@@ -184,14 +211,18 @@ export class ArenaBattleService {
   }
 
   private advancePlayer(match: ArenaMatch): void {
-    match.playerActiveIndex += 1;
-    if (match.playerActiveIndex >= match.team.length) {
+    const defeatedIndex = match.playerActiveIndex;
+    if (!match.defeatedPlayerIndices.includes(defeatedIndex)) match.defeatedPlayerIndices.push(defeatedIndex);
+    match.playerHpByIndex[defeatedIndex] = 0;
+    const nextIndex = match.team.findIndex((_, index) => !match.defeatedPlayerIndices.includes(index));
+    if (nextIndex < 0) {
       match.enemyWins = 1;
       match.phase = 'result';
       return;
     }
-    const incoming = match.team[match.playerActiveIndex];
-    match.playerHp = this.rules.getHp(incoming);
+    match.playerActiveIndex = nextIndex;
+    const incoming = match.team[nextIndex];
+    match.playerHp = match.playerHpByIndex[nextIndex] ?? this.rules.getHp(incoming);
     match.focused = false;
     match.log += ` ${incoming.name} entra en combate contra el mismo rival.`;
   }
