@@ -273,6 +273,14 @@ export class DiscoverPage implements OnInit {
     return String(rarity ?? 'No indicada');
   }
 
+  weaknessLabel(card: TcgCardDetail): string {
+    return (card.weaknesses ?? []).map(item => item.type + (item.value ? ' ' + item.value : '')).join(' · ') || '—';
+  }
+
+  resistanceLabel(card: TcgCardDetail): string {
+    return (card.resistances ?? []).map(item => item.type + (item.value ? ' ' + item.value : '')).join(' · ') || '—';
+  }
+
   cardPrice(card: TcgCardDetail): string {
     const price = this.priceData(card);
     if (!price) return 'Precio no disponible';
