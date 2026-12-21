@@ -77,6 +77,8 @@ export class ToppsCatalogService {
   }
 
   private unwrap(value: Record<string, any>): Record<string, any> {
+    const structured = value['structuredContent'];
+    if (structured && typeof structured === 'object' && !Array.isArray(structured)) return structured as Record<string, any>;
     if (Array.isArray(value['content'])) {
       for (const item of value['content']) {
         if (typeof item?.['text'] !== 'string') continue;
@@ -93,8 +95,13 @@ export class ToppsCatalogService {
       for (const item of value) { const found = this.findArray(item, depth + 1); if (found.length) return found; }
       return [];
     }
+    const record = value as Record<string, unknown>;
     for (const key of ['cards', 'checklist', 'items', 'results', 'data', 'sets']) {
-      const found = this.findArray((value as Record<string, unknown>)[key], depth + 1);
+      const found = this.findArray(record[key], depth + 1);
+      if (found.length) return found;
+    }
+    for (const nested of Object.values(record)) {
+      const found = this.findArray(nested, depth + 1);
       if (found.length) return found;
     }
     return [];
