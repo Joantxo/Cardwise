@@ -25,7 +25,7 @@ export class PhysicalCollectionService {
   }
 
   recordTransaction(cardId: string, type: 'purchase' | 'sale', amount: number, quantity: number, date: string): boolean {
-    if (!Number.isFinite(amount) || amount <= 0 || !Number.isInteger(quantity) || quantity < 1 || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return false;
+    if (!Number.isFinite(amount) || amount <= 0 || !Number.isInteger(quantity) || quantity < 1 || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
     const cards = this.getCards();
     const index = cards.findIndex(item => item.id === cardId);
     if (index < 0) return false;
