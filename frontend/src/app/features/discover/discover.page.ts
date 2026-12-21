@@ -107,9 +107,40 @@ export class DiscoverPage implements OnInit {
     this.message = '';
   }
 
+  private priceData(card: TcgCardDetail): { value: number; currency: string; source: string; updated: string } | null {
+    const pricing = (card as unknown as Record<string, unknown>)['pricing'] as Record<string, unknown> | undefined;
+    if (!pricing) return null;
+    const cardmarket = pricing['cardmarket'] as Record<string, unknown> | undefined;
+    const cardmarketPrices = (cardmarket?.['prices'] ?? cardmarket) as Record<string, unknown> | undefined;
+    for (const key of ['trend', 'avg', 'low', 'avg30', 'avg7', 'avg1']) {
+      const value = Number(cardmarketPrices?.[key]);
+      if (Number.isFinite(value) && value > 0) return { value, currency: String(cardmarket?.['unit'] ?? 'EUR').toUpperCase(), source: 'Cardmarket', updated: String(cardmarket?.['updated'] ?? '') };
+    }
+    const tcgplayer = pricing['tcgplayer'] as Record<string, unknown> | undefined;
+    for (const key of ['normal', 'holofoil', 'reverse-holofoil']) {
+      const row = tcgplayer?.[key] as Record<string, unknown> | undefined;
+      const value = Number(row?.['marketPrice'] ?? row?.['midPrice'] ?? row?.['lowPrice']);
+      if (Number.isFinite(value) && value > 0) return { value, currency: 'USD', source: 'TCGplayer', updated: String(tcgplayer?.['updated'] ?? '') };
+    }
+    const priceCharting = (pricing['pricecharting'] ?? pricing['priceCharting']) as Record<string, unknown> | undefined;
+    const chartValue = Number(priceCharting?.['ungraded'] ?? priceCharting?.['loose'] ?? priceCharting?.['price']);
+    return Number.isFinite(chartValue) && chartValue > 0
+      ? { value: chartValue, currency: 'USD', source: 'PriceCharting', updated: String(priceCharting?.['updated'] ?? '') }
+      : null;
+  }
+
+  cardPrice(card: TcgCardDetail): string {
+    const price = this.priceData(card);
+    if (!price) return 'Precio no disponible';
+    try {
+      return new Intl.NumberFormat('es-ES', { style: 'currency', currency: price.currency }).format(price.value) + ' · ' + price.source;
+    } catch { return price.value.toFixed(2) + ' ' + price.currency + ' · ' + price.source; }
+  }
+
   confirmAddToAlbum(): void {
     if (!this.selectedCard || !this.selectedSet) return;
     const raw = this.selectedCard as unknown as Record<string, unknown>;
+    const price = this.priceData(this.selectedCard);
     const added = this.collection.addFromCatalog({
       id: this.selectedCard.id,
       name: this.selectedCard.name,
@@ -117,6 +148,10 @@ export class DiscoverPage implements OnInit {
       image: this.selectedCard.image,
       category: this.selectedCard.category,
       rarity: String(raw['rarity'] ?? ''),
+      marketPrice: price?.value,
+      marketCurrency: price?.currency,
+      marketSource: price?.source,
+      marketUpdated: price?.updated,
     }, this.selectedSet, this.selectedLanguage);
     if (added) {
       this.message = `${this.selectedCard.name} añadida a Mi álbum en ${this.selectedLanguage}.`;
