@@ -35,6 +35,22 @@
         <label>Precio de mercado<input type="number" min="0" step="0.01" [value]="editDraft.marketPrice ?? ''" (input)="setMarketPrice($any($event.target).value)"></label>
         <label>Moneda<select [value]="editDraft.marketCurrency || 'EUR'" (change)="editDraft.marketCurrency = $any($event.target).value"><option value="EUR">EUR</option><option value="USD">USD</option></select></label>
       </div>
+      <div class="physical-edit-row">
+        <label>Precio de compra<input type="number" min="0" step="0.01" [value]="editDraft.purchasePrice ?? ''" (input)="editDraft.purchasePrice = $any($event.target).value"></label>
+        <label>Valor estimado<input type="number" min="0" step="0.01" [value]="editDraft.estimatedValue ?? ''" (input)="editDraft.estimatedValue = $any($event.target).value"></label>
+      </div>
+      <div class="physical-edit-row">
+        <label>Fecha de compra<input type="date" [value]="editDraft.purchaseDate || ''" (input)="editDraft.purchaseDate = $any($event.target).value"></label>
+        <label>Ubicación<input [value]="editDraft.location || ''" (input)="editDraft.location = $any($event.target).value" placeholder="Carpeta, caja…"></label>
+      </div>
+      <div class="physical-edit-row">
+        <label>Precio de referencia<input type="number" min="0" step="0.01" [value]="editDraft.referencePrice ?? ''" (input)="editDraft.referencePrice = $any($event.target).value"></label>
+        <label>Moneda de referencia<select [value]="editDraft.referenceCurrency || 'EUR'" (change)="editDraft.referenceCurrency = $any($event.target).value"><option value="EUR">EUR</option><option value="USD">USD</option></select></label>
+      </div>
+      <div class="physical-edit-row">
+        <label>Fuente de referencia<input [value]="editDraft.referenceSource || ''" (input)="editDraft.referenceSource = $any($event.target).value"></label>
+        <label>Idioma de referencia<input [value]="editDraft.referenceLanguage || ''" (input)="editDraft.referenceLanguage = $any($event.target).value"></label>
+      </div>
       <label>Notas<textarea rows="3" [value]="editDraft.notes || ''" (input)="editDraft.notes = $any($event.target).value"></textarea></label>
       <div class="physical-edit-actions"><button type="button" (click)="cancelEdit()">Cancelar</button><button type="button" (click)="saveEdit()">Guardar cambios</button></div>
     </section>
