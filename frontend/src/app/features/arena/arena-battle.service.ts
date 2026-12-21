@@ -1,0 +1,174 @@
+import { Injectable, inject } from '@angular/core';
+import { CardwiseStorageService } from '../../core/services/cardwise-storage.service';
+import { DigitalEconomyService } from '../../core/services/digital-economy.service';
+import { ArenaCard, ArenaMove } from './arena.model';
+import { ArenaRulesService } from './arena-rules.service';
+
+export interface ArenaLeague {
+  name: string;
+  wins: number;
+  foe: string;
+  reward: number;
+}
+
+export interface ArenaMatch {
+  phase: 'battle' | 'result';
+  team: ArenaCard[];
+  opponents: ArenaCard[];
+  playerActiveIndex: number;
+  round: number;
+  playerWins: number;
+  enemyWins: number;
+  playerHp: number;
+  enemyHp: number;
+  log: string;
+}
+
+export interface ArenaSettlement {
+  won: boolean;
+  reward: number;
+  league: ArenaLeague;
+  promoted: boolean;
+  newLeague: ArenaLeague;
+}
+
+const LEAGUES: readonly ArenaLeague[] = [
+  { name: 'Novato', wins: 0, foe: 'Aprendiz', reward: 45 },
+  { name: 'Poké', wins: 3, foe: 'Entrenador', reward: 55 },
+  { name: 'Super', wins: 8, foe: 'Veterano', reward: 65 },
+  { name: 'Ultra', wins: 15, foe: 'Experto', reward: 75 },
+  { name: 'Élite', wins: 25, foe: 'Maestro', reward: 90 },
+  { name: 'Campeón', wins: 40, foe: 'Campeón', reward: 110 },
+  { name: 'Leyenda', wins: 60, foe: 'Leyenda', reward: 125 },
+];
+
+@Injectable({ providedIn: 'root' })
+export class ArenaBattleService {
+  private readonly storage = inject(CardwiseStorageService);
+  private readonly economy = inject(DigitalEconomyService);
+  private readonly rules = inject(ArenaRulesService);
+  private match: ArenaMatch | null = null;
+
+  getTotalWins(): number {
+    return Math.max(0, Number(this.storage.get<unknown>('cw_arena_total_wins', 0)) || 0);
+  }
+
+  getTotalLosses(): number {
+    return Math.max(0, Number(this.storage.get<unknown>('cw_arena_total_losses', 0)) || 0);
+  }
+
+  getLeague(): ArenaLeague {
+    const wins = this.getTotalWins();
+    return [...LEAGUES].reverse().find(league => wins >= league.wins) ?? LEAGUES[0];
+  }
+
+  getLeagueProgress(): { current: ArenaLeague; next: ArenaLeague | null; remaining: number } {
+    const wins = this.getTotalWins();
+    const index = LEAGUES.findIndex(league => league.name === this.getLeague().name);
+    const next = LEAGUES[index + 1] ?? null;
+    return { current: LEAGUES[index], next, remaining: next ? Math.max(0, next.wins - wins) : 0 };
+  }
+
+  getDailyRewardsRemaining(now = new Date()): number {
+    const day = this.localDay(now);
+    const savedDay = this.storage.get<unknown>('cw_arena_reward_day', '');
+    const count = savedDay === day ? Number(this.storage.get<unknown>('cw_arena_reward_count', 0)) || 0 : 0;
+    return Math.max(0, 3 - count);
+  }
+
+  start(team: ArenaCard[], opponents: ArenaCard[]): ArenaMatch {
+    if (team.length !== 3 || opponents.length !== 3) throw new Error('El combate necesita tres Pokémon por equipo.');
+    this.match = {
+      phase: 'battle', team: [...team], opponents: [...opponents],
+      playerActiveIndex: 0, round: 0, playerWins: 0, enemyWins: 0,
+      playerHp: this.rules.getHp(team[0]), enemyHp: this.rules.getHp(opponents[0]),
+      log: '¡Comienza el combate! Elige uno de los movimientos de tu Pokémon.',
+    };
+    return this.getMatch();
+  }
+
+  getMatch(): ArenaMatch {
+    if (!this.match) throw new Error('No hay ningún combate activo.');
+    return this.match;
+  }
+
+  getPlayerMoves(): ArenaMove[] {
+    const match = this.getMatch();
+    return this.rules.getMoves(match.team[match.playerActiveIndex]);
+  }
+
+  attack(moveIndex: number): ArenaMatch {
+    const match = this.getMatch();
+    if (match.phase !== 'battle') return match;
+    const player = match.team[match.playerActiveIndex];
+    const enemy = match.opponents[match.round];
+    const move = this.rules.getMoves(player)[moveIndex];
+    if (!move) throw new Error('Ese movimiento no está disponible.');
+
+    const playerHit = this.rules.calculateDamage(player, enemy, move);
+    match.enemyHp = Math.max(0, match.enemyHp - playerHit.damage);
+    match.log = `${player.name} usa ${move.name} y causa ${playerHit.damage} de daño.`;
+    if (match.enemyHp <= 0) {
+      match.playerWins += 1;
+      match.round += 1;
+      if (match.playerWins >= 2 || match.round >= 3) {
+        match.phase = 'result';
+        return match;
+      }
+      match.enemyHp = this.rules.getHp(match.opponents[match.round]);
+      match.log += ` ${match.opponents[match.round].name} entra en combate.`;
+      return match;
+    }
+
+    const enemyMoves = this.rules.getMoves(enemy);
+    const enemyMove = [...enemyMoves].sort((a, b) => b.damage - a.damage)[0];
+    const enemyHit = this.rules.calculateDamage(enemy, player, enemyMove);
+    match.playerHp = Math.max(0, match.playerHp - enemyHit.damage);
+    match.log += ` ${enemy.name} responde con ${enemyMove.name}: ${enemyHit.damage} de daño.`;
+    if (match.playerHp <= 0) {
+      match.playerActiveIndex += 1;
+      if (match.playerActiveIndex >= match.team.length) {
+        match.enemyWins = 1;
+        match.phase = 'result';
+      } else {
+        const incoming = match.team[match.playerActiveIndex];
+        match.playerHp = this.rules.getHp(incoming);
+        match.log += ` ${incoming.name} entra en combate contra el mismo rival.`;
+      }
+    }
+    return match;
+  }
+
+  settle(now = new Date()): ArenaSettlement {
+    const match = this.getMatch();
+    if (match.phase !== 'result') throw new Error('El combate todavía no ha terminado.');
+    const won = match.playerWins >= 2;
+    const oldLeague = this.getLeague();
+    let reward = 0;
+    if (won) {
+      this.storage.set('cw_arena_total_wins', this.getTotalWins() + 1);
+      const day = this.localDay(now);
+      const count = this.storage.get<unknown>('cw_arena_reward_day', '') === day
+        ? Number(this.storage.get<unknown>('cw_arena_reward_count', 0)) || 0
+        : 0;
+      if (count < 3) {
+        reward = oldLeague.reward;
+        this.storage.set('cw_arena_reward_day', day);
+        this.storage.set('cw_arena_reward_count', count + 1);
+        this.economy.addTickets(reward);
+      }
+    } else {
+      this.storage.set('cw_arena_total_losses', this.getTotalLosses() + 1);
+    }
+    const newLeague = this.getLeague();
+    return { won, reward, league: oldLeague, promoted: newLeague.wins > oldLeague.wins, newLeague };
+  }
+
+  clear(): void {
+    this.match = null;
+  }
+
+  private localDay(date: Date): string {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  }
+}
