@@ -76,6 +76,7 @@
                 <span class="duplicate-badge">Copia repetida</span>
                 <button type="button" class="sell-duplicate" (click)="sellDuplicate(card)">Vender copia · {{ duplicatePrice(card) }} tickets</button>
               }
+              <button type="button" class="digital-card-details" (click)="openCardDetail(card)">Ver ficha</button>
             </div>
           </article>
         }
@@ -90,5 +91,37 @@
     } @else {
       <p class="empty-state">{{ mode === 'repeats' ? 'No tienes copias repetidas.' : mode === 'graded' ? 'Todavía no tienes cartas gradeadas. Ve a Grading para empezar.' : 'No hay cartas que coincidan con la búsqueda.' }}</p>
     }
+  }
+  @if (selectedCard) {
+    <div class="digital-detail-overlay" role="dialog" aria-modal="true" aria-label="Ficha de carta digital">
+      <section class="digital-detail-panel">
+        <button type="button" class="digital-detail-close" (click)="closeCardDetail()" aria-label="Cerrar ficha">×</button>
+        <span class="eyebrow">FICHA DE ÁLBUM DIGITAL</span>
+        <h2>{{ selectedCard.name }}</h2>
+        <p>{{ selectedCard.setName || 'Pokémon TCG' }} · #{{ selectedCard.number || '—' }}</p>
+        <div class="digital-detail-layout">
+          @if (selectedCard.image) { <img [src]="imageUrl(selectedCard.image)" [alt]="selectedCard.name"> }
+          <div class="digital-detail-data">
+            <div><span>TIPO</span><strong>{{ selectedTypeLabel }}</strong></div>
+            <div><span>RAREZA</span><strong>{{ selectedCard.rarity || 'No indicada' }}</strong></div>
+            <div><span>IDIOMA</span><strong>Español</strong></div>
+            <div><span>COPIAS</span><strong>{{ selectedCopies }}</strong></div>
+            <div><span>CALIFICACIÓN</span><strong>{{ selectedCard.grade ? 'CARDWISE ' + selectedCard.grade : 'Sin gradear' }}</strong></div>
+            <div><span>VALOR ESTIMADO</span><strong>{{ selectedCard.grade ? gradedValueLabel(selectedCard) + ' tickets' : '—' }}</strong></div>
+            @if (selectedCard.grade) {
+              <div><span>CERTIFICADO</span><strong>{{ selectedCard.gradeCert || 'No disponible' }}</strong></div>
+              <div><span>FECHA DE GRADING</span><strong>{{ selectedGradeDate }}</strong></div>
+              <div class="digital-detail-slab"><b>CARDWISE {{ selectedCard.grade }}</b><small>CERTIFIED COLLECTIBLES · {{ selectedCard.gradeCert || 'CW-000000' }}</small></div>
+            }
+          </div>
+        </div>
+        @if (mode === 'repeats' && selectedCopies > 1) {
+          <button type="button" class="sell-duplicate" (click)="sellSelectedDuplicate()">Vender esta copia · {{ duplicatePrice(selectedCard) }} tickets</button>
+        }
+        @if (selectedCard.grade) {
+          <button type="button" class="sell-graded" (click)="sellSelectedGraded()">Vender carta certificada · {{ gradedValueLabel(selectedCard) }} tickets</button>
+        }
+      </section>
+    </div>
   }
 </section>
