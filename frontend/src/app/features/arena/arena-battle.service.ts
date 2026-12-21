@@ -23,6 +23,7 @@ export interface ArenaMatch {
   enemyHp: number;
   log: string;
   focused: boolean;
+  turn: number;
 }
 
 export interface ArenaSettlement {
@@ -96,7 +97,6 @@ export class ArenaBattleService {
       log: '¡Comienza el combate! Elige uno de los movimientos de tu Pokémon.',
       focused: false,
       turn: 0,
-      focused: false,
     };
     return this.getMatch();
   }
@@ -117,6 +117,10 @@ export class ArenaBattleService {
 
   guard(): ArenaMatch {
     return this.act('guard');
+  }
+
+  performTactic(action: 'guard' | 'focus'): ArenaMatch {
+    return action === 'guard' ? this.guard() : this.focus();
   }
 
   focus(): ArenaMatch {
