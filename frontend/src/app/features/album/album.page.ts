@@ -64,6 +64,10 @@ export class AlbumPage {
     this.editDraft = {};
   }
 
+  setMarketPrice(value: string): void {
+    this.editDraft.marketPrice = value.trim() === '' ? '' : Number(value);
+  }
+
   saveEdit(): void {
     if (!this.editingId) return;
     const name = String(this.editDraft.name ?? '').trim();
