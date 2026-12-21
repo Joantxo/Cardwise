@@ -5,6 +5,7 @@ import { PackCatalogService } from './pack-catalog.service';
 import { PackEconomyService } from './pack-economy.service';
 import { PackOpeningService } from './pack-opening.service';
 import { DailyWheelService, WheelPrize } from './daily-wheel.service';
+import { ArenaRewardService } from '../arena/arena-reward.service';
 import { TcgSetSummary } from './pack.model';
 
 @Component({
@@ -20,6 +21,7 @@ export class PacksPage implements OnInit {
   private readonly economy = inject(DigitalEconomyService);
   private readonly album = inject(DigitalAlbumService);
   private readonly wheel = inject(DailyWheelService);
+  private readonly arenaReward = inject(ArenaRewardService);
 
   sets: TcgSetSummary[] = [];
   loading = true;
@@ -119,7 +121,22 @@ export class PacksPage implements OnInit {
   private async openAndSaveRandomPack(kind: 'free' | 'special'): Promise<void> {
     const current = this.album.getCards();
     try {
-      const pulls = await this.opening.openRandom(this.sets);
+      let pulls;
+      if (kind === 'special') {
+        const pending = this.arenaReward.getPendingSet();
+        const selected = pending ? this.sets.find(set => set.id === pending.id) : undefined;
+        if (selected) {
+          try {
+            pulls = await this.opening.openSet(selected);
+          } catch {
+            pulls = await this.opening.openRandom(this.sets);
+          }
+        } else {
+          pulls = await this.opening.openRandom(this.sets);
+        }
+      } else {
+        pulls = await this.opening.openRandom(this.sets);
+      }
       if (!this.album.saveCards([...current, ...pulls])) throw new Error('No se pudo guardar el contenido en el álbum.');
       if (kind === 'free' && !this.economy.registerFreePackOpening()) {
         this.album.saveCards(current);
@@ -129,6 +146,7 @@ export class PacksPage implements OnInit {
         this.album.saveCards(current);
         throw new Error('No se pudo consumir el crédito del sobre especial.');
       }
+      if (kind === 'special') this.arenaReward.clearPendingSet();
       this.startReveal(pulls);
       this.statusMessage = kind === 'special'
         ? '¡Sobre especial abierto! Las cinco cartas se han añadido a tu álbum.'
