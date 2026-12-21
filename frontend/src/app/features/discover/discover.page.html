@@ -110,7 +110,7 @@
           <div class="discover-detail-data">
             <div><span>CATEGORÍA</span><strong>{{ detailCard.category || 'No indicada' }}</strong></div>
             <div><span>TIPOS</span><strong>{{ (detailCard.types || []).join(' · ') || 'No indicados' }}</strong></div>
-            <div><span>RAREZA</span><strong>{{ detailCard['rarity'] || 'No indicada' }}</strong></div>
+            <div><span>RAREZA</span><strong>{{ rarityLabel(detailCard) }}</strong></div>
             <div><span>PRECIO DE REFERENCIA</span><strong>{{ cardPrice(detailCard) }}</strong></div>
           </div>
         </div>
