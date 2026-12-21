@@ -24,6 +24,7 @@ export interface ArenaMatch {
   log: string;
   focused: boolean;
   turn: number;
+  defeatedPlayerIndices: number[];
   playerHpByIndex: number[];
   defeatedPlayerIndices: number[];
 }
@@ -99,6 +100,7 @@ export class ArenaBattleService {
       log: '¡Comienza el combate! Elige uno de los movimientos de tu Pokémon.',
       focused: false,
       turn: 0,
+      defeatedPlayerIndices: [],
       playerHpByIndex: team.map(card => this.rules.getHp(card)),
       defeatedPlayerIndices: [],
     };
@@ -240,17 +242,7 @@ export class ArenaBattleService {
     match.playerHpByIndex[index] = match.playerHp;
     match.focused = false;
     match.log = `Cambias a ${player.name}. ${enemy.name} aprovecha el cambio con ${enemyMove.name} y causa ${hit.damage} de daño.`;
-    if (match.playerHp <= 0) {
-      const next = match.playerHpByIndex.findIndex((hp, candidate) => candidate !== index && hp > 0);
-      if (next < 0) {
-        match.enemyWins = 1;
-        match.phase = 'result';
-      } else {
-        match.playerActiveIndex = next;
-        match.playerHp = match.playerHpByIndex[next];
-        match.log += ` ${match.team[next].name} entra en combate.`;
-      }
-    }
+    if (match.playerHp <= 0) this.advancePlayer(match);
     return match;
   }
 
