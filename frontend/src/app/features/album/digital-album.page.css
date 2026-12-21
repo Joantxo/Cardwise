@@ -22,3 +22,5 @@
 .digital-detail-panel>.sell-duplicate,.digital-detail-panel>.sell-graded{width:100%;margin-top:12px;padding:11px}
 @media(max-width:520px){.digital-detail-layout{grid-template-columns:1fr}.digital-detail-layout>img{max-height:220px}.digital-detail-data{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+.digital-detail-slab{cursor:grab;transform-style:preserve-3d;perspective:900px;transition:transform .28s ease,box-shadow .28s ease;touch-action:none}.digital-detail-slab.dragging{cursor:grabbing;transition:none;box-shadow:0 18px 34px #19142f38}.digital-detail-slab img{pointer-events:none;user-select:none}
