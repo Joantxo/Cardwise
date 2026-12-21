@@ -50,6 +50,21 @@ export class PhysicalCollectionService {
     return this.saveCards(cards);
   }
 
+  updateQuantity(id: string, quantity: number): boolean {
+    if (!Number.isInteger(quantity) || quantity < 1) return false;
+    const cards = this.getCards();
+    const card = cards.find(item => item.id === id);
+    if (!card) return false;
+    card.quantity = quantity;
+    return this.saveCards(cards);
+  }
+
+  removeCard(id: string): boolean {
+    const cards = this.getCards();
+    const next = cards.filter(card => card.id !== id);
+    return next.length !== cards.length && this.saveCards(next);
+  }
+
   getPriceEur(card: PhysicalCollectionCard): number | null {
     const amount = Number(card.marketPrice);
     if (!Number.isFinite(amount) || amount <= 0) return null;
