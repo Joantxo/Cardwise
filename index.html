@@ -7754,7 +7754,7 @@ body.arena-battle-active #arenaGame .arena-move-heading{margin:12px 0 6px!import
 .arena-abandon-top{position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;transform:none!important;inset:auto!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:32px!important;padding:7px 12px!important;margin:0!important;border-radius:10px!important;font-size:10px!important;line-height:1.15!important;white-space:nowrap!important}
 </style></head><body><div class="app-loader" id="appLoader"><div class="loader-mark"><img src="logo.png" alt="CARDWISE"></div><div class="loader-spinner" role="status" aria-label="Cargando"></div><small>Preparando tu colección…</small></div>
 <div class="app"><aside><div class="brand"><div class="brandmark"><img src="logo.png" alt="CARDWISE"></div><div><b>CARDWISE</b><small>POKÉMON TCG</small></div></div><div class="navlabel">TU ESPACIO</div><nav class="nav"><button class="active" data-view="packs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4.5 7.2 7.5 4 7.5-4M12 11.2v9.5"/></svg></span><span>Sobres</span></button><button data-view="digitalAlbum"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Álbum</span></button><button data-view="grader"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6c0 5-3 8-7 10.5C8 19 5 16 5 11V5z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg></span><span>Grading</span></button><button data-view="arena"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.2 7l4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.3 2.2.8-4.7-3.4-3.3L9.8 7z"/><path d="M4 17.5c2.1 2.1 4.8 3.2 8 3.2s5.9-1.1 8-3.2M6.5 18.5l-2.8 2M17.5 18.5l2.8 2"/></svg></span><span>Arena</span></button><button data-view="store"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 12h-15zM5 9l2-6h10l2 6M9 13v4M15 13v4"/></svg></span><span>Tienda</span></button></nav><div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div></aside>
-<main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><div class="packs-wallet-stack" aria-label="Saldo disponible"><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div></div><span id="packTicketsLarge" hidden></span></header>
+<main class="main"><header class="top"><div class="top-brand"><img src="logo.png" alt="CARDWISE" class="top-brand-logo"><div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1 id="pageTitle">Sobres</h1></div></div><div class="packs-wallet-stack" aria-label="Saldo disponible"><div class="wallet-chip coin-chip"><span>◈</span><strong id="walletDisplay">0</strong><small> monedas</small></div><div class="wallet-chip ticket-chip"><span>🎟</span><strong id="ticketDisplay">500</strong><small> tickets</small></div></div><button class="btn danger" id="resetLocalDataBtn" type="button" title="Borrar todo el progreso guardado en este navegador" style="padding:8px 10px;font-size:10px;white-space:nowrap">Reiniciar app</button><span id="packTicketsLarge" hidden></span></header>
 <section class="view active" id="packs">
  <section class="daily-rewards">
   <div class="daily-rewards-title"><div><span class="eyebrow">CARDWISE · CADA DÍA</span><h2>Recompensas diarias</h2><p>Un pequeño regalo para seguir completando tu álbum.</p></div><span class="daily-rewards-mark">✦ REWARDS</span></div>
@@ -9149,4 +9149,19 @@ document.addEventListener('touchmove',event=>{const t=event.touches?.[0];if(!t||
 window.addEventListener('pageshow',event=>{if(event.persisted){document.body.classList.remove('grade-flow-active');document.querySelector('.app')?.classList.remove('pack-opening');setPackNavigationLocked(false);$('appLoader')?.classList.add('done')}});
 
 const hideStartup=()=>{$('appLoader')?.classList.add('done')};setTimeout(hideStartup,4500);try{renderPacks();updateWallet();renderAlbum()}catch(error){console.error('CARDWISE startup render failed',error);hideStartup();toast('La aplicación ha tenido un problema al iniciar. Recarga la página.')}initCatalog().catch(error=>{console.error('CARDWISE catalogue startup failed',error)}).finally(hideStartup);loadFxRate().catch(e=>console.warn('FX init',e));
+
+// Reinicio manual completo del progreso local en el navegador que está usando Cardwise.
+document.getElementById('resetLocalDataBtn')?.addEventListener('click',()=>{
+ const first=window.confirm('¿Quieres borrar TODO el progreso de Cardwise en este navegador? Se eliminarán álbumes, cartas desbloqueadas, tickets, monedas, grading, arena y preferencias. Esta acción no se puede deshacer.');
+ if(!first)return;
+ const second=window.confirm('Última confirmación: ¿dejar Cardwise como una instalación nueva?');
+ if(!second)return;
+ try{
+  const storage=window.localStorage;
+  const keys=[];
+  for(let i=0;i<storage.length;i++){const key=storage.key(i);if(key&&key.startsWith('cw_'))keys.push(key)}
+  keys.forEach(key=>storage.removeItem(key));
+  window.location.replace(window.location.pathname+'?cardwise-fresh-install=1');
+ }catch(error){alert('No se pudo borrar el progreso local. Comprueba los permisos de almacenamiento del navegador.');console.error('CARDWISE reset',error)}
+});
 </script></body></html>
