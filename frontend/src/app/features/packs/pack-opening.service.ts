@@ -14,7 +14,10 @@ export class PackOpeningService {
   private readonly validationPromises = new Map<string, Promise<boolean>>();
 
   async validateCatalog(sets: TcgSetSummary[], onProgress?: (completed: number, total: number) => void): Promise<TcgSetSummary[]> {
-    const queue = sets.filter(set => Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5 && packArtworkCandidates(set).length > 0);
+    const queue = sets.filter(set =>
+      Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5 &&
+      packArtworkCandidates(set).length > 0,
+    );
     const valid: TcgSetSummary[] = [];
     let cursor = 0;
     let completed = 0;
@@ -27,7 +30,7 @@ export class PackOpeningService {
         onProgress?.(completed, total);
       }
     };
-    await Promise.all(Array.from({ length: 3 }, () => worker()));
+    await Promise.all(Array.from({ length: 8 }, () => worker()));
     return valid.sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
   }
 
@@ -45,20 +48,21 @@ export class PackOpeningService {
       if (!artwork) { this.validationCache.set(set.id, false); return false; }
       try {
         const detail = await firstValueFrom(this.catalog.getSet(set.id));
-        const refs = (detail.cards ?? []).slice(0, 20);
-        if (refs.length < 2) {
-          this.validationCache.set(set.id, false);
-          return false;
+        const refs = (detail.cards ?? []).filter(ref => Boolean(ref.id || ref.image)).slice(0, 20);
+        let validImages = 0;
+        for (let cursor = 0; cursor < refs.length && validImages < 5; cursor += 8) {
+          const batch = refs.slice(cursor, cursor + 8);
+          const checks = await Promise.all(batch.map(async ref => {
+            let image = ref.image;
+            if (!image && ref.id) {
+              try { image = (await firstValueFrom(this.catalog.getCard(ref.id))).image; }
+              catch { return false; }
+            }
+            return Boolean(image && await this.findWorkingImage(image, 1500));
+          }));
+          validImages += checks.filter(Boolean).length;
         }
-        const checks = await Promise.all(refs.map(async ref => {
-          let image = ref.image;
-          if (!image && ref.id) {
-            try { image = (await firstValueFrom(this.catalog.getCard(ref.id))).image; }
-            catch { return false; }
-          }
-          return Boolean(image && await this.findWorkingImage(image));
-        }));
-        const valid = checks.filter(Boolean).length >= 5;
+        const valid = validImages >= 5;
         this.validationCache.set(set.id, valid);
         if (valid) this.artworkCache.set(set.id, artwork);
         return valid;
