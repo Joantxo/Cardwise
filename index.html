@@ -8303,8 +8303,10 @@ function advanceArenaRound(defeatedSide){
  arenaState.focused=false;
  if(defeatedSide==='player'){
   arenaState.enemyWins++;
-  const nextPlayer=Number(arenaState.playerActiveIndex||0)+1;
-  if(arenaState.enemyWins>=2||nextPlayer>=arenaState.team.length){arenaState.busy=false;arenaState.phase='result';renderDailyTicketChallenge();return;}
+  const defeatedIndex=Number(arenaState.playerActiveIndex||0);
+  arenaState.playerDefeated=[...new Set([...(arenaState.playerDefeated||[]),defeatedIndex])];
+  const nextPlayer=arenaState.team.findIndex((card,index)=>index>defeatedIndex&&!arenaState.playerDefeated.includes(index));
+  if(arenaState.enemyWins>=2||nextPlayer<0){arenaState.busy=false;arenaState.phase='result';renderDailyTicketChallenge();return;}
   const incoming=arenaState.team[nextPlayer];
   arenaState.playerActiveIndex=nextPlayer;
   arenaState.playerActiveCard=incoming;
