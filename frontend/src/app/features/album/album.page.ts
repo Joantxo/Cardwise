@@ -79,7 +79,10 @@ export class AlbumPage {
     const numericPrice = priceValue === '' || priceValue === null || priceValue === undefined
       ? ''
       : Number(priceValue);
-    if (numericPrice !== '' && (!Number.isFinite(numericPrice) || numericPrice < 0)) return;
+    const purchasePrice = this.editDraft.purchasePrice === '' || this.editDraft.purchasePrice === null || this.editDraft.purchasePrice === undefined ? '' : Number(this.editDraft.purchasePrice);
+    const estimatedValue = this.editDraft.estimatedValue === '' || this.editDraft.estimatedValue === null || this.editDraft.estimatedValue === undefined ? '' : Number(this.editDraft.estimatedValue);
+    const referencePrice = this.editDraft.referencePrice === '' || this.editDraft.referencePrice === null || this.editDraft.referencePrice === undefined ? '' : Number(this.editDraft.referencePrice);
+    if ([numericPrice, purchasePrice, estimatedValue, referencePrice].some(value => value !== '' && (!Number.isFinite(value) || value < 0))) return;
     cards[index] = {
       ...cards[index],
       name,
@@ -89,10 +92,19 @@ export class AlbumPage {
       variant: String(this.editDraft.variant ?? '').trim(),
       condition: String(this.editDraft.condition ?? '').trim(),
       notes: String(this.editDraft.notes ?? '').trim(),
+      purchasePrice,
+      estimatedValue,
+      purchaseDate: String(this.editDraft.purchaseDate ?? '').trim(),
+      location: String(this.editDraft.location ?? '').trim(),
+      referencePrice,
+      referenceCurrency: String(this.editDraft.referenceCurrency ?? 'EUR').toUpperCase(),
+      referenceSource: String(this.editDraft.referenceSource ?? '').trim(),
+      referenceLanguage: String(this.editDraft.referenceLanguage ?? '').trim(),
       marketPrice: numericPrice,
       marketCurrency: String(this.editDraft.marketCurrency ?? 'EUR').toUpperCase(),
-      marketSource: 'Edición manual',
-      marketUpdated: new Date().toISOString(),
+      marketLanguage: String(this.editDraft.marketLanguage ?? cards[index].language ?? '').trim(),
+      marketSource: numericPrice === '' ? (cards[index].marketSource || 'Sin cotización') : 'Edición manual',
+      marketUpdated: numericPrice === '' ? cards[index].marketUpdated : new Date().toISOString(),
     };
     if (this.collection.saveCards(cards)) {
       this.cancelEdit();
