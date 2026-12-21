@@ -62,8 +62,9 @@ export class ArenaOpponentService {
     return this.shuffle(selected).slice(0, 3);
   }
 
-  private getRarityTier(card: ArenaCard): string {
-    const rarity = String((card as unknown as Record<string, unknown>)['rarity'] ?? '').toLowerCase();
+  private getRarityTier(card: unknown): string {
+    const raw = card as Record<string, unknown>;
+    const rarity = String(raw['rarity'] ?? '').toLowerCase();
     if (/secret|hyper|special illustration|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|trainer gallery|character rare/.test(rarity)) return 'legendary';
     if (/ultra rare|double rare|triple rare|vmax|vstar|full art|alternate art|alt art/.test(rarity)) return 'ultra';
     if (/rare|holo/.test(rarity)) return 'rare';
