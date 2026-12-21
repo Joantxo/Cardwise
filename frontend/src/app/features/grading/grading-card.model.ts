@@ -13,6 +13,7 @@ export interface GradingCard {
   localId?: string;
   image?: string;
   rarity?: string;
+  rarityTier?: string;
   nameEn?: string;
   grade?: string | number | null;
   gradeLabel?: string;
