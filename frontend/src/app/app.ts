@@ -18,5 +18,6 @@ export class AppComponent {
     { label: 'Escáner', path: '/scanner', icon: '◉' },
     { label: 'Arena', path: '/arena', icon: '⚔' },
     { label: 'Tienda', path: '/store', icon: '◈' },
+    { label: 'Wishboard', path: '/wishlist', icon: '✧' },
   ];
 }
