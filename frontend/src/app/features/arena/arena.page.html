@@ -43,6 +43,21 @@
         </div>
       </div>
       <p class="arena-log">{{ match.log }}</p>
+      <div class="arena-switch-area">
+        <button type="button" class="arena-switch-button" [disabled]="!availableSwitchCards.length" (click)="toggleSwitchPicker()">↔ Cambiar Pokémon</button>
+        @if (switchPickerOpen) {
+          <div class="arena-switch-picker">
+            <p>El rival aprovechará el cambio para atacar una vez.</p>
+            @for (choice of availableSwitchCards; track choice.index) {
+              <button type="button" class="arena-switch-choice" (click)="switchTo(choice.index)">
+                @if (choice.card.image) { <img [src]="choice.card.image" [alt]="choice.card.name"> }
+                <span><strong>{{ choice.card.name }}</strong><small>{{ choice.hp }} PS disponibles</small></span>
+                <b>Elegir</b>
+              </button>
+            }
+          </div>
+        }
+      </div>
       <h3>Elige tu movimiento</h3>
       <div class="arena-moves">
         @for (move of moves; track move.name; let i = $index) {
