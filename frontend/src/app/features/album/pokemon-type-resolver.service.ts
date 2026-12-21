@@ -18,7 +18,7 @@ const TYPE_NAMES: Readonly<Record<string, string>> = {
   dark: 'Siniestro', steel: 'Acero', fairy: 'Hada',
 };
 
-const OWNER_PREFIXES = /^(?:(?:team\\s+rocket|rocket|blaines|blaine|mistys|misty|brocks|brock|lt\\.?\\s*surges|surges|surge|sab rinas|sabrinas|sabrina|giovannis|giovanni|kogas|koga|erikas|erika|falkners|falkner|clair|roxannes|roxanne|stevens|steven|wallaces|wallace|cynthias|cynthia|lances|lance|lysandres|lysandre|marnies|marnie|leons|leon)(?:'s)?\\s+)/i;
+const OWNER_PREFIXES = /^(?:(?:team\s+rocket|rocket|blaines|blaine|mistys|misty|brocks|brock|lt\.?\s*surges|surges|surge|sab rinas|sabrinas|sabrina|giovannis|giovanni|kogas|koga|erikas|erika|falkners|falkner|clair|roxannes|roxanne|stevens|steven|wallaces|wallace|cynthias|cynthia|lances|lance|lysandres|lysandre|marnies|marnie|leons|leon)(?:'s)?\s+)/i;
 
 const POKEMON_ALIASES: Readonly<Record<string, readonly string[]>> = {
   'mr-mime': ['mr-mime'], 'mime-jr': ['mime-jr'], farfetchd: ['farfetchd', 'farfetchd-galar'],
@@ -57,7 +57,7 @@ export class PokemonTypeResolverService {
     }
 
     const category = String(detail['category'] ?? card['category'] ?? '')
-      .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
     const nameEn = String(detail['nameEn'] ?? detail['name'] ?? card['nameEn'] ?? card['name'] ?? '').trim();
     if (!['pokemon', 'pokmon'].includes(category)) {
       const result: ResolvedPokemonType = { types: [], typeSource: 'category', nameEn, category: String(detail['category'] ?? card['category'] ?? '') };
@@ -66,11 +66,11 @@ export class PokemonTypeResolverService {
     }
 
     const cleanName = nameEn
-      .replace(/\\s*[-–—]?\\s*(?:GX|EX|ex|VSTAR|VMAX|V-UNION|V|BREAK|LEGEND|PRIME|LV\\.X)\\s*$/i, '')
-      .replace(/\\s+(?:GX|EX|ex|VSTAR|VMAX|V-UNION|V|BREAK|LEGEND|PRIME|LV\\.X)$/i, '')
-      .replace(/\\s*☆$/, '').trim();
-    const parts = cleanName.replace(/\\s+(?:and|&|\\+)\\s+/gi, ' & ')
-      .split(/\\s*(?:&|\\+|\\/|\\band\\b)\\s*/i).filter(Boolean);
+      .replace(/\s*[-–—]?\s*(?:GX|EX|ex|VSTAR|VMAX|V-UNION|V|BREAK|LEGEND|PRIME|LV\.X)\s*$/i, '')
+      .replace(/\s+(?:GX|EX|ex|VSTAR|VMAX|V-UNION|V|BREAK|LEGEND|PRIME|LV\.X)$/i, '')
+      .replace(/\s*☆$/, '').trim();
+    const parts = cleanName.replace(/\s+(?:and|&|\+)\s+/gi, ' & ')
+      .split(/\s*(?:&|\+|\/|\band\b)\s*/i).filter(Boolean);
     const resolved: string[] = [];
     for (const part of parts) {
       let found: string[] = [];
@@ -117,7 +117,7 @@ export class PokemonTypeResolverService {
   private async runAlbumHydration(): Promise<void> {
     const cards = this.album.getCards();
     const missing = cards.filter(card => {
-      const category = String(card['category'] ?? '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+      const category = String(card['category'] ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
       return !!card.cardId && card['typeSource'] !== 'pokedex' && ['pokemon', 'pokmon'].includes(category);
     });
     const unique = [...new Map(missing.map(card => [card.cardId, card])).values()];
@@ -144,21 +144,21 @@ export class PokemonTypeResolverService {
 
   private candidatesFor(name: string): string[] {
     let value = String(name ?? '').replace(OWNER_PREFIXES, '')
-      .replace(/^(?:dark|light|shining|radiant|ancient|neo|rocket's)\\s+/i, '').trim();
-    const tokens = value.split(/\\s+/);
+      .replace(/^(?:dark|light|shining|radiant|ancient|neo|rocket's)\s+/i, '').trim();
+    const tokens = value.split(/\s+/);
     const candidates = [value];
-    const regional = value.match(/^(Alolan|Galarian|Hisuian|Paldean)\\s+(.+)$/i);
+    const regional = value.match(/^(Alolan|Galarian|Hisuian|Paldean)\s+(.+)$/i);
     if (regional) {
       const region = { alolan: 'alola', galarian: 'galar', hisuian: 'hisui', paldean: 'paldea' }[regional[1].toLowerCase()];
       candidates.unshift(regional[2] + ' ' + region);
     }
-    const mega = value.match(/^Mega\\s+(.+)$/i);
+    const mega = value.match(/^Mega\s+(.+)$/i);
     if (mega) {
       candidates.unshift(mega[1] + ' mega');
-      const megaX = mega[1].match(/^(.+?)\\s+([XY])$/i);
+      const megaX = mega[1].match(/^(.+?)\s+([XY])$/i);
       if (megaX) candidates.unshift(megaX[1] + ' mega ' + megaX[2]);
     }
-    const slug = (input: string) => String(input || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
+    const slug = (input: string) => String(input || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .toLowerCase().replace(/♀/g, '-f').replace(/♂/g, '-m').replace(/[.’']/g, '')
       .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const normalized = candidates.map(slug).filter(Boolean);
