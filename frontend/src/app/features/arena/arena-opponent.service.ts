@@ -13,38 +13,46 @@ export class ArenaOpponentService {
     const sets = this.shuffle(await firstValueFrom(this.catalog.getSets()))
       .filter(set => set.id && Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) > 0)
       .slice(0, 18);
+    const setDetails = await Promise.all(sets.map(async set => {
+      try {
+        const detail = await firstValueFrom(this.catalog.getSet(set.id));
+        return this.shuffle([...(detail.cards ?? [])]).slice(0, 14).map(ref => ({ ref, set }));
+      } catch {
+        return [];
+      }
+    }));
+    const candidates = this.shuffle(setDetails.flat()).filter(item => Boolean(item.ref.id));
     const selected: ArenaCard[] = [];
     const seen = new Set<string>();
 
-    for (const set of sets) {
-      if (selected.length >= 3) break;
-      try {
-        const detail = await firstValueFrom(this.catalog.getSet(set.id));
-        const refs = this.shuffle([...(detail.cards ?? [])]).slice(0, 14);
-        for (const ref of refs) {
-          if (!ref.id || seen.has(ref.id)) continue;
-          seen.add(ref.id);
-          try {
-            const card = await firstValueFrom(this.catalog.getCard(ref.id));
-            const candidate: ArenaCard = {
-              ...card,
-              id: card.id || ref.id,
-              cardId: card.id || ref.id,
-              copyId: `arena-bot-${card.id || ref.id}`,
-              name: card.name || ref.name || 'Pokémon rival',
-              category: card.category || 'Pokémon',
-              setName: set.name,
-              rarityTier: this.getRarityTier(card),
-            };
-            if (!this.rules.isPokemon(candidate) || !this.rules.getMoves(candidate).length) continue;
-            selected.push(this.rules.createLeagueOpponent(candidate, leagueIndex));
-            if (selected.length >= 3) break;
-          } catch {
-            // Skip individual cards unavailable from the card endpoint.
-          }
+    for (let cursor = 0; cursor < candidates.length && selected.length < 3; cursor += 8) {
+      const batch = candidates.slice(cursor, cursor + 8).filter(item => {
+        if (seen.has(item.ref.id)) return false;
+        seen.add(item.ref.id);
+        return true;
+      });
+      const results = await Promise.all(batch.map(async ({ ref, set }) => {
+        try {
+          const card = await firstValueFrom(this.catalog.getCard(ref.id));
+          const candidate: ArenaCard = {
+            ...card,
+            id: card.id || ref.id,
+            cardId: card.id || ref.id,
+            copyId: `arena-bot-${card.id || ref.id}`,
+            name: card.name || ref.name || 'Pokémon rival',
+            category: card.category || 'Pokémon',
+            setName: set.name,
+            rarityTier: this.getRarityTier(card),
+          };
+          return this.rules.isPokemon(candidate) && this.rules.getMoves(candidate).length
+            ? this.rules.createLeagueOpponent(candidate, leagueIndex)
+            : null;
+        } catch {
+          return null;
         }
-      } catch {
-        // Continue through the set pool when a set cannot be loaded.
+      }));
+      for (const candidate of results) {
+        if (candidate && selected.length < 3) selected.push(candidate);
       }
     }
 
