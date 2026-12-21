@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   { path: 'packs', loadComponent: () => import('./features/packs/packs.page').then(module => module.PacksPage) },
+  { path: 'wheel', loadComponent: () => import('./features/packs/wheel.page').then(module => module.WheelPage) },
   { path: 'album', loadComponent: () => import('./features/album/album.page').then(module => module.AlbumPage) },
   { path: 'digital-album', loadComponent: () => import('./features/album/digital-album.page').then(module => module.DigitalAlbumPage) },
   { path: 'grading', loadComponent: () => import('./features/grading/grading.page').then(module => module.GradingPage) },
