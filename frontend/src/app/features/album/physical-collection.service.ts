@@ -38,6 +38,36 @@ export class PhysicalCollectionService {
     return this.saveCards(cards);
   }
 
+  addToppsCard(card: { id?: string; name: string; number?: string; team?: string; subset?: string; image?: string; variant?: string; serialNumber?: string }, collection: { id: string; name: string }, category: string): boolean {
+    const sourceId = card.id || card.number || card.name;
+    const id = `topps_${collection.id}_${sourceId}`;
+    const cards = this.getCards();
+    const existing = cards.find(item => item.id === id);
+    if (existing) {
+      existing.quantity = Math.max(1, Number(existing.quantity) || 1) + 1;
+      return this.saveCards(cards);
+    }
+    cards.unshift({
+      id,
+      name: card.name,
+      number: card.number ?? '',
+      set: collection.name,
+      rarity: card.subset ?? '',
+      image: card.image ?? '',
+      game: category === 'football' ? 'Topps Fútbol' : category === 'nba' ? 'Topps NBA' : 'Topps Disney',
+      added: new Date().toISOString(),
+      quantity: 1,
+      language: 'Por confirmar',
+      variant: card.variant ?? 'Normal',
+      condition: 'Sin revisar',
+      marketPrice: '',
+      marketCurrency: 'EUR',
+      marketSource: 'Sin cotización',
+      notes: card.serialNumber ? `Numeración: ${card.serialNumber}` : '',
+    });
+    return this.saveCards(cards);
+  }
+
   saveIdentifiedCard(best: Record<string, unknown>): boolean {
     const id = 'pi_' + String(best['id'] ?? '');
     if (id === 'pi_') return false;
