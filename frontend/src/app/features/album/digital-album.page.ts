@@ -19,7 +19,6 @@ export class DigitalAlbumPage {
   selectedSetId = 'all';
   searchTerm = '';
   sortMode: 'default' | 'type' | 'rarity' | 'price-desc' | 'price-asc' | 'name' = 'default';
-  selectedCard: DigitalAlbumCard | null = null;
   page = 1;
   readonly pageSize = 12;
   message = '';
@@ -48,9 +47,7 @@ export class DigitalAlbumPage {
   }
 
   get selectedTypeLabel(): string {
-    const raw = this.selectedCard?.['types'];
-    if (Array.isArray(raw)) return raw.map(value => String(value)).join(', ');
-    return String(this.selectedCard?.['type'] ?? 'No disponible');
+    return this.selectedCard ? this.typeNames(this.selectedCard).join(', ') : 'No disponible';
   }
 
   openCardDetail(card: DigitalAlbumCard): void {
@@ -187,16 +184,6 @@ export class DigitalAlbumPage {
     if (/rare|rara|holo|hologr[aá]fica/.test(rarity)) return 3;
     return 2;
   }
-
-  openDetails(card: DigitalAlbumCard): void {
-    if (card.isNew) {
-      const updated = this.cards.map(item => item.copyId === card.copyId ? { ...item, isNew: false } : item);
-      if (this.album.saveCards(updated)) this.refresh();
-    }
-    this.selectedCard = this.cards.find(item => item.copyId === card.copyId) ?? card;
-  }
-
-  closeDetails(): void { this.selectedCard = null; }
 
   setMode(mode: AlbumMode): void {
     this.mode = mode;
