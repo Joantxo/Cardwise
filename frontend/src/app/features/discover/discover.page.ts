@@ -23,6 +23,9 @@ export class DiscoverPage implements OnInit {
   loadingCards = false;
   message = '';
   addedIds = new Set<string>();
+  private cardRefs: Array<{ id: string }> = [];
+  loadingMoreCards = false;
+  hasMoreCards = false;
 
   get visibleSets(): TcgSetSummary[] {
     const query = this.searchTerm.trim().toLocaleLowerCase('es');
@@ -57,12 +60,9 @@ export class DiscoverPage implements OnInit {
     this.message = '';
     try {
       const detail = await firstValueFrom(this.catalog.getSet(set.id));
-      const refs = (detail.cards ?? []).slice(0, 30);
-      const loaded = await Promise.all(refs.map(async ref => {
-        try { return await firstValueFrom(this.catalog.getCard(ref.id)); }
-        catch { return null; }
-      }));
-      this.cards = loaded.filter((card): card is TcgCardDetail => Boolean(card?.id && card.name));
+      this.cardRefs = (detail.cards ?? []).map(ref => ({ id: ref.id }));
+      this.cards = [];
+      await this.loadNextCards();
     } catch {
       this.message = 'No se han podido cargar las cartas de esta expansión.';
     } finally {
@@ -70,9 +70,27 @@ export class DiscoverPage implements OnInit {
     }
   }
 
+  async loadNextCards(): Promise<void> {
+    if (this.loadingMoreCards || !this.cardRefs.length) return;
+    this.loadingMoreCards = true;
+    const batch = this.cardRefs.slice(this.cards.length, this.cards.length + 30);
+    try {
+      const loaded = await Promise.all(batch.map(async ref => {
+        try { return await firstValueFrom(this.catalog.getCard(ref.id)); }
+        catch { return null; }
+      }));
+      this.cards = [...this.cards, ...loaded.filter((card): card is TcgCardDetail => Boolean(card?.id && card.name))];
+      this.hasMoreCards = this.cards.length < this.cardRefs.length;
+    } finally {
+      this.loadingMoreCards = false;
+    }
+  }
+
   backToSets(): void {
     this.selectedSet = null;
     this.cards = [];
+    this.cardRefs = [];
+    this.hasMoreCards = false;
     this.message = '';
   }
 
