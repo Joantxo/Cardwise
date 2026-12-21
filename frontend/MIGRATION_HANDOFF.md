@@ -26,7 +26,7 @@
 
 ## Funcionalidades migradas
 
-- **Sobres:** catálogo TCGdex, búsqueda, filtro, orden y paginación; validación previa de arte del sobre y cinco cartas con imágenes comprobadas; apertura gratuita, de pago con selector monedas/tickets y especial; reembolso si falla la apertura; arte real de la expansión en la animación de apertura, revelado carta a carta y resumen; bloqueo de navegación durante la revelación; ruleta diaria con probabilidades legacy y ajuste circular responsive para tablet.
+- **Sobres:** catálogo TCGdex, búsqueda, filtro, orden y paginación; validación progresiva de expansiones con arte del sobre y cinco cartas con imágenes comprobadas, mostrando cada expansión en cuanto pasa la validación y permitiendo reintentar tras fallos de red; apertura gratuita, de pago con selector monedas/tickets y especial; reembolso si falla la apertura; arte real de la expansión en la animación de apertura, revelado carta a carta y resumen; bloqueo de navegación durante la revelación; ruleta diaria con probabilidades legacy y ajuste circular responsive para tablet.
 - **Álbum digital:** progreso por expansión, progreso global, hitos de recompensa al 25/50/75/100 %, filtros de colecciones/repetidas/gradeadas, paginación, ficha detallada de carta y certificado, venta individual y masiva de duplicados y venta confirmada de cartas gradeadas.
 - **Grading:** confirmación previa, aviso de exclusión de Arena, elección de pago con monedas o tickets, límite diario, animación de inspección, valoración simulada, probabilidades, reintentos, historial, certificado anverso/reverso y venta confirmada de cartas gradeadas.
 - **Mi colección física:** búsqueda, cantidades, ficha detallada, edición de datos, idioma, variante, estado, notas, cotización manual, registro de compras/ventas con cantidades, importes, fechas e historial por carta, y eliminación.
@@ -44,7 +44,6 @@ Entre otras, se mantienen estas claves legacy:
 
 - `cw_digital_album`: álbum digital.
 - `cw_album`: colección física.
-- `cw_transactions`: historial de compras y ventas de la colección física.
 - `cw_transactions`: historial de compras y ventas de la colección física.
 - `cw_wishlist`: Wishboard.
 - `cw_digital_tickets`, `cw_digital_wallet`, `cw_digital_coins`: economía.
@@ -66,7 +65,7 @@ No renombrar, limpiar ni reinterpretar estas claves sin comparar el formato lega
 - **Cardboard Checklist:** `https://www.cardboardchecklist.com/api/mcp`. El catálogo Topps depende del endpoint MCP externo y de su contrato.
 - **Tienda:** solo demostración; los botones no realizan cobros.
 - **Precios y grading:** las valoraciones son referencias o simulaciones, no precios garantizados ni certificaciones PSA.
-- **Validación actual:** CI ejecuta chequeo estricto de TypeScript y build de producción. La lista de sobres valida la portada y comprueba que la expansión tenga al menos cinco cartas con imágenes válidas; la apertura vuelve a verificar cinco cartas y el pago se devuelve si no se completa. No sustituye pruebas funcionales reales, pruebas de API ni revisión visual en dispositivos.
+- **Validación actual:** CI ejecuta chequeo estricto de TypeScript y build de producción. La lista de sobres valida progresivamente la portada y al menos cinco cartas con imágenes válidas; la apertura vuelve a verificar cinco cartas y el pago se devuelve si no se completa. Los precios de colección y grading solo se aplican si la fuente identifica explícitamente el mismo idioma de la carta. No sustituye pruebas funcionales reales, pruebas de API ni revisión visual en dispositivos.
 - No se ha realizado todavía un smoke test completo de todos los flujos en iPhone/tablet ni un despliegue de preview de la nueva aplicación. Los ajustes responsive de ruleta y Arena están implementados en CSS, pero necesitan revisión visual real en dispositivos.
 
 ## Antes de cambiar producción
