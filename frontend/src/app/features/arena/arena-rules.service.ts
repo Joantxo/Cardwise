@@ -29,17 +29,17 @@ const TYPE_ADVANTAGES: Readonly<Partial<Record<ArenaElement, readonly ArenaEleme
 };
 
 const TYPE_MOVES: Readonly<Record<ArenaElement, readonly ArenaMove[]>> = {
-  fire: [{ name: 'Llama rápida', damage: 22 }, { name: 'Impacto ígneo', damage: 30 }, { name: 'Explosión solar', damage: 38 }],
-  water: [{ name: 'Chorro', damage: 22 }, { name: 'Pulso azul', damage: 30 }, { name: 'Marea', damage: 38 }],
-  grass: [{ name: 'Látigo', damage: 22 }, { name: 'Hoja afilada', damage: 30 }, { name: 'Tormenta verde', damage: 38 }],
-  electric: [{ name: 'Chispa', damage: 22 }, { name: 'Rayo', damage: 30 }, { name: 'Trueno', damage: 38 }],
-  psychic: [{ name: 'Confusión', damage: 22 }, { name: 'Pulso mental', damage: 30 }, { name: 'Psicorrayo', damage: 38 }],
-  fighting: [{ name: 'Golpe', damage: 22 }, { name: 'Puño fuerte', damage: 30 }, { name: 'Impacto', damage: 38 }],
-  dark: [{ name: 'Sombra', damage: 22 }, { name: 'Pulso oscuro', damage: 30 }, { name: 'Golpe nocturno', damage: 38 }],
-  metal: [{ name: 'Garra metal', damage: 22 }, { name: 'Corte férreo', damage: 30 }, { name: 'Impacto acero', damage: 38 }],
-  dragon: [{ name: 'Garra dragón', damage: 22 }, { name: 'Aliento', damage: 30 }, { name: 'Furia dragón', damage: 38 }],
-  normal: [{ name: 'Ataque rápido', damage: 22 }, { name: 'Golpe cuerpo', damage: 30 }, { name: 'Impacto', damage: 38 }],
-  ice: [{ name: 'Vaho frío', damage: 22 }, { name: 'Rayo hielo', damage: 30 }, { name: 'Ventisca', damage: 38 }],
+  fire: [{ name: 'Llama rápida', damage: 13 }, { name: 'Rueda fuego', damage: 17 }, { name: 'Llamarada', damage: 22 }],
+  water: [{ name: 'Chorro', damage: 13 }, { name: 'Acua cola', damage: 17 }, { name: 'Hidrobomba', damage: 22 }],
+  grass: [{ name: 'Látigo', damage: 13 }, { name: 'Hoja afilada', damage: 17 }, { name: 'Rayo solar', damage: 22 }],
+  electric: [{ name: 'Chispa', damage: 13 }, { name: 'Chispa', damage: 17 }, { name: 'Rayo', damage: 22 }],
+  psychic: [{ name: 'Confusión', damage: 13 }, { name: 'Psicorrayo', damage: 17 }, { name: 'Premonición', damage: 22 }],
+  fighting: [{ name: 'Golpe', damage: 13 }, { name: 'Puño dinámico', damage: 17 }, { name: 'A bocajarro', damage: 22 }],
+  dark: [{ name: 'Sombra', damage: 13 }, { name: 'Pulso umbrío', damage: 17 }, { name: 'Tajo umbrío', damage: 22 }],
+  metal: [{ name: 'Garra metal', damage: 13 }, { name: 'Cabeza hierro', damage: 17 }, { name: 'Foco resplandor', damage: 22 }],
+  dragon: [{ name: 'Garra dragón', damage: 13 }, { name: 'Garra dragón', damage: 17 }, { name: 'Cometa draco', damage: 22 }],
+  normal: [{ name: 'Ataque rápido', damage: 13 }, { name: 'Golpe cuerpo', damage: 17 }, { name: 'Doble filo', damage: 22 }],
+  ice: [{ name: 'Vaho frío', damage: 13 }, { name: 'Rayo hielo', damage: 17 }, { name: 'Ventisca', damage: 22 }],
 };
 
 @Injectable({ providedIn: 'root' })
