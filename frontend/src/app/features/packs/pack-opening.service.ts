@@ -10,45 +10,53 @@ import { packArtworkCandidates } from './pack-artwork';
 export class PackOpeningService {
   private readonly catalog = inject(PackCatalogService);
   private readonly artworkCache = new Map<string, string>();
+  private readonly validationCache = new Map<string, boolean>();
+  private readonly validationPromises = new Map<string, Promise<boolean>>();
 
   async validateCatalog(sets: TcgSetSummary[], onProgress?: (completed: number, total: number) => void): Promise<TcgSetSummary[]> {
-    // The catalogue must not open five full card records for every expansion.
-    // Validate only the booster artwork here; the five card images are verified
-    // when a pack is actually opened, with payment rollback on failure.
-    const queue = sets.filter(set =>
-      Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5 &&
-      packArtworkCandidates(set).length > 0,
-    );
+    const queue = sets.filter(set => Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5 && packArtworkCandidates(set).length > 0);
     const valid: TcgSetSummary[] = [];
     let cursor = 0;
     let completed = 0;
     const total = queue.length;
-    const reportProgress = () => { completed += 1; onProgress?.(completed, total); };
     const worker = async (): Promise<void> => {
       while (cursor < queue.length) {
         const set = queue[cursor++];
-        const cachedArtwork = this.artworkCache.get(set.id);
-        if (cachedArtwork) {
-          valid.push(set);
-          reportProgress();
-          continue;
-        }
-        let artwork = '';
-        for (const candidate of packArtworkCandidates(set)) {
-          const loaded = await this.findWorkingImage(candidate, 1800);
-          if (loaded) { artwork = loaded; break; }
-        }
-        if (artwork) {
-          this.artworkCache.set(set.id, artwork);
-          valid.push(set);
-        }
-        reportProgress();
+        if (await this.validateSet(set)) valid.push(set);
+        completed += 1;
+        onProgress?.(completed, total);
       }
     };
-    await Promise.all(Array.from({ length: 8 }, () => worker()));
+    await Promise.all(Array.from({ length: 3 }, () => worker()));
     return valid.sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
   }
 
+  private async validateSet(set: TcgSetSummary): Promise<boolean> {
+    const cached = this.validationCache.get(set.id);
+    if (cached !== undefined) return cached;
+    const existing = this.validationPromises.get(set.id);
+    if (existing) return existing;
+    const pending = (async (): Promise<boolean> => {
+      let artwork = '';
+      for (const candidate of packArtworkCandidates(set)) {
+        const loaded = await this.findWorkingImage(candidate, 1800);
+        if (loaded) { artwork = loaded; break; }
+      }
+      if (!artwork) { this.validationCache.set(set.id, false); return false; }
+      try {
+        await this.openSet(set);
+        this.artworkCache.set(set.id, artwork);
+        this.validationCache.set(set.id, true);
+        return true;
+      } catch {
+        this.validationCache.set(set.id, false);
+        return false;
+      }
+    })();
+    this.validationPromises.set(set.id, pending);
+    try { return await pending; }
+    finally { this.validationPromises.delete(set.id); }
+  }
   getPackArtwork(set: TcgSetSummary): string {
     return this.artworkCache.get(set.id) ?? packArtworkCandidates(set)[0] ?? '';
   }
