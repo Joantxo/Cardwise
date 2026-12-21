@@ -138,7 +138,7 @@ export class PhysicalCollectionService {
     const references: Array<[unknown, unknown, unknown]> = [
       [card.referencePrice, card.referenceCurrency, card.referenceLanguage || language],
       [card.marketPrice, card.marketCurrency, card.marketLanguage || language],
-      [card.priceCharting, card.priceCurrency, card.language || language],
+      [card.priceCharting, card.priceCurrency, card['priceLanguage'] || language],
     ];
     for (const [rawAmount, rawCurrency, rawLanguage] of references) {
       if (String(rawLanguage ?? language) !== language) continue;
