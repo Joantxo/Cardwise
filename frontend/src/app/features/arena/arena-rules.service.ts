@@ -88,7 +88,7 @@ export class ArenaRulesService {
     for (const attack of source) {
       const name = String(attack.name ?? attack.attackName ?? attack.title ?? '').trim();
       const damageText = String(attack.damage ?? attack.power ?? '').trim();
-      const damage = Number(damageText.match(/\\d+/)?.[0] ?? 0);
+      const damage = Number(damageText.match(/\d+/)?.[0] ?? 0);
       if (name) {
         parsed.push({
           name,
