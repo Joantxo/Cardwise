@@ -71,7 +71,7 @@
   </div>
 
   @if (loading) {
-    <div class="catalog-state pack-validation-state"><strong>Validando expansiones e imágenes…</strong><span>{{ validationProgress }} / {{ validationTotal || '—' }}</span><div class="pack-validation-track"><i [style.width.%]="validationTotal ? validationProgress / validationTotal * 100 : 0"></i></div><small>Las expansiones verificadas aparecen aquí sin esperar al resto del catálogo.</small></div>
+    <div class="catalog-state pack-validation-state"><strong>Cargando expansiones…</strong><span>{{ validationProgress }} / {{ validationTotal || '—' }}</span><div class="pack-validation-track"><i [style.width.%]="validationTotal ? validationProgress / validationTotal * 100 : 0"></i></div><small>El catálogo no depende de que los servidores de imágenes estén disponibles.</small></div>
   }
   @if (errorMessage) {
     <div class="catalog-state error">{{ errorMessage }}<button type="button" class="pack-catalog-retry" (click)="retryCatalog()">Reintentar carga</button></div>
