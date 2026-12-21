@@ -48,7 +48,14 @@ export class DigitalAlbumPage {
       copies.push(card);
       groups.set(key, copies);
     }
-    return [...groups.values()].flatMap(copies => copies.slice(1));
+    return [...groups.values()].flatMap(copies => {
+      if (copies.length < 2) return [];
+      const keep = [...copies].sort((a, b) =>
+        Number(b['gradedValue'] ?? 0) - Number(a['gradedValue'] ?? 0) ||
+        Number(b.grade ?? 0) - Number(a.grade ?? 0),
+      )[0];
+      return copies.filter(card => card.copyId !== keep.copyId);
+    });
   }
 
   get gradedCards(): DigitalAlbumCard[] {
