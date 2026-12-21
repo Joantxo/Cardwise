@@ -43,14 +43,18 @@
     </section>
   }
 
-  <label class="catalog-search"><span>BUSCAR EXPANSIÓN</span><input type="search" placeholder="Nombre de colección o serie…" [value]="searchTerm" (input)="updateSearch($event)"></label>
+  <div class="pack-catalog-controls">
+    <label class="catalog-search"><span>BUSCAR EXPANSIÓN</span><input type="search" placeholder="Nombre de colección o serie…" [value]="searchTerm" (input)="updateSearch($event)"></label>
+    <label class="pack-filter"><span>EXPANSIÓN</span><select [value]="selectedSetId" (change)="updateSetFilter($event)"><option value="all">Todas las expansiones</option>@for (set of sets; track set.id) { <option [value]="set.id">{{ set.name }}</option> }</select></label>
+    <label class="pack-filter"><span>ORDENAR</span><select [value]="sortMode" (change)="updateSort($event)"><option value="popular">Más recientes</option><option value="newest">Más recientes</option><option value="oldest">Más antiguas</option><option value="name">Nombre A–Z</option></select></label>
+  </div>
 
   @if (loading) {
     <div class="catalog-state">Cargando expansiones…</div>
   } @else if (errorMessage) {
     <div class="catalog-state error">{{ errorMessage }}</div>
   } @else {
-    <div class="catalog-heading"><strong>{{ visibleSets.length }} expansiones</strong><span>Fuente: TCGdex · Español</span></div>
+    <div class="catalog-heading"><strong>{{ filteredSets.length }} expansiones</strong><span>Página {{ page }} de {{ pageCount }} · TCGdex</span></div>
     <div class="pack-set-grid">
       @for (set of visibleSets; track set.id) {
         <article class="pack-set-card">
@@ -65,5 +69,12 @@
         </article>
       } @empty { <p class="catalog-state">No hay expansiones que coincidan con la búsqueda.</p> }
     </div>
+    @if (pageCount > 1) {
+      <nav class="pack-pagination" aria-label="Paginación del catálogo">
+        <button type="button" [disabled]="page <= 1" (click)="previousPage()">‹ Anterior</button>
+        <span>Página {{ page }} / {{ pageCount }}</span>
+        <button type="button" [disabled]="page >= pageCount" (click)="nextPage()">Siguiente ›</button>
+      </nav>
+    }
   }
 </section>
