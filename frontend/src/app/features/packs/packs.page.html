@@ -18,7 +18,7 @@
     }
   </div>
 
-  @if (statusMessage) { <p class="pack-status" role="status">{{ statusMessage }}</p> }
+  @if (statusMessage) { <div class="pack-status" role="status"><span>{{ statusMessage }}</span>@if (failedPurchase) { <button type="button" class="pack-status-retry" (click)="retryFailedPack()">Reintentar apertura</button> }<button type="button" class="pack-status-close" (click)="clearStatusMessage()" aria-label="Cerrar aviso">×</button></div> }
   @if (wheelOpen) {
     <div class="wheel-overlay-angular" role="dialog" aria-modal="true" aria-label="Ruleta CARDWISE">
       <section class="wheel-panel-angular">
