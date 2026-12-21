@@ -37,6 +37,8 @@ export class ArenaPage {
   rankRewardMessage = '';
   rankRewardResult: ArenaRankPackResult | null = null;
   rewardSetName = '';
+  rewardDisplayName = '';
+  rewardRolling = false;
   private rewardAssignmentStarted = false;
 
   constructor() {
@@ -103,6 +105,8 @@ export class ArenaPage {
     this.message = '';
     this.settlement = null;
     this.rewardSetName = '';
+    this.rewardDisplayName = '';
+    this.rewardRolling = false;
     this.rewardAssignmentStarted = false;
     try {
       const leagueIndex = this.battle.getLeagueIndex();
@@ -153,7 +157,22 @@ export class ArenaPage {
     try {
       const sets = await firstValueFrom(this.catalog.getSets());
       const chosen = this.reward.chooseSet(sets);
-      if (chosen && this.reward.savePendingSet(chosen)) this.rewardSetName = chosen.name;
+      if (!chosen || !this.reward.savePendingSet(chosen)) return;
+      const candidates = sets.filter(set => Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) >= 5);
+      if (!candidates.length) { this.rewardSetName = chosen.name; return; }
+      this.rewardRolling = true;
+      let index = 0;
+      this.rewardDisplayName = candidates[0].name;
+      const timer = window.setInterval(() => {
+        this.rewardDisplayName = candidates[index % candidates.length].name;
+        index += 1;
+      }, 180);
+      window.setTimeout(() => {
+        window.clearInterval(timer);
+        this.rewardRolling = false;
+        this.rewardSetName = chosen.name;
+        this.rewardDisplayName = chosen.name;
+      }, 3200);
     } catch {
       this.rewardSetName = '';
     }
@@ -164,6 +183,8 @@ export class ArenaPage {
     this.match = null;
     this.settlement = null;
     this.rewardSetName = '';
+    this.rewardDisplayName = '';
+    this.rewardRolling = false;
     this.rewardAssignmentStarted = false;
     this.refresh();
   }
