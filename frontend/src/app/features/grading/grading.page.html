@@ -1,24 +1,16 @@
 <section class="feature-page">
-  <span class="eyebrow">CARDWISE · COLECCIONISMO</span>
-  <h1>Grading</h1>
-  <p class="lead">Primera parte migrada: reglas de graduación y límite diario centralizados en un servicio Angular.</p>
-
-  <article class="quota-card">
-    <div>
-      <span class="card-label">LÍMITE DIARIO</span>
-      <h2>{{ quota.remaining }} de {{ quota.limit }} disponibles</h2>
-      <p>Has utilizado {{ quota.used }} {{ quota.used === 1 ? 'graduación' : 'graduaciones' }} hoy.</p>
-    </div>
-    <div class="quota-meter" role="img" [attr.aria-label]="quota.remaining + ' graduaciones disponibles de ' + quota.limit">
-      @for (slot of [1, 2, 3]; track slot) {
-        <span class="quota-slot" [class.used]="slot <= quota.used"></span>
-      }
-    </div>
-  </article>
-
-  <article class="migration-card">
-    <span class="status">MIGRACIÓN EN CURSO</span>
-    <h2>Graduación independiente</h2>
-    <p>Las reglas de coste, multiplicadores de valor, probabilidades de nota y cuota diaria ya están separadas de la interfaz. El siguiente paso será migrar el flujo de selección, confirmación y certificado, manteniendo las claves de guardado actuales.</p>
-  </article>
+  <span class="eyebrow">CARDWISE · COLECCIONISMO</span><h1>Grading</h1>
+  <p class="lead">Inspecciona, gradúa y certifica las cartas de tu álbum. Las cartas gradeadas dejan de estar disponibles para Arena.</p>
+  <article class="quota-card"><div><span class="card-label">LÍMITE DIARIO</span><h2>{{ quota.remaining }} de {{ quota.limit }} disponibles</h2><p>Has utilizado {{ quota.used }} graduaciones hoy.</p></div><div class="quota-meter" role="img" [attr.aria-label]="quota.remaining + ' graduaciones disponibles de ' + quota.limit">@for (slot of [1, 2, 3]; track slot) { <span class="quota-slot" [class.used]="slot <= quota.used"></span> }</div></article>
+  @if (message) { <p class="grading-message" role="status">{{ message }}</p> }
+  @if (result) {
+    <article class="grading-result"><span class="status">CERTIFICACIÓN COMPLETADA</span><h2>{{ result.card.name }}</h2><div class="grade-result-number">{{ result.grade }}</div><strong>CARDWISE {{ result.grade }}</strong><p>Certificado {{ result.card.gradeCert }}</p><p>Valor estimado: {{ result.gradedValue.toLocaleString('es-ES') }} tickets</p>@if (result.previousGrade !== null) { <p>Nota anterior: {{ result.previousGrade }} · {{ result.improved ? 'Ha mejorado' : result.unchanged ? 'Se mantiene' : 'Ha bajado' }}</p> }<button type="button" class="primary-action" (click)="closeResult()">Continuar</button></article>
+  } @else if (selected) {
+    <article class="grading-confirm"><button type="button" class="text-action" (click)="selected = null">← Volver a cartas</button><div class="grading-selected">@if (selected.image) { <img [src]="selected.image" [alt]="selected.name"> }<div><h2>{{ selected.name }}</h2><p>{{ selected.setName || 'Colección' }} · {{ selected.rarity || 'Rareza desconocida' }}</p>@if (selected.grade) { <span class="current-grade">Nota actual: CARDWISE {{ selected.grade }}</span> }</div></div><div class="grading-cost-row"><span>Servicio de grading</span><strong>{{ cost.toLocaleString('es-ES') }} monedas</strong></div><div class="grading-cost-row"><span>Pago alternativo</span><strong>{{ tickets.toLocaleString('es-ES') }} tickets</strong></div><p class="grading-disclaimer">La nota es aleatoria y puede mejorar, mantenerse o bajar. CARDWISE grading es una simulación de juego, no una certificación oficial.</p><div class="grading-payment-actions"><button type="button" class="primary-action" (click)="grade('coins')">Pagar con monedas</button><button type="button" class="secondary-action" (click)="grade('tickets')">Pagar con tickets</button></div></article>
+  } @else {
+    <section class="grading-section"><div class="section-title"><h2>Cartas pendientes</h2><span>{{ pendingCards.length }}</span></div>
+      @if (pendingCards.length) { <div class="grading-grid">@for (card of pendingCards; track card.copyId) { <button type="button" class="grading-card" (click)="choose(card)">@if (card.image) { <img [src]="card.image" [alt]="card.name" loading="lazy"> }<strong>{{ card.name }}</strong><small>{{ card.setName || 'Colección' }}</small><span>Gradear · {{ gradingRules.getGradingCost(valuation.getBaseValue(card)).toLocaleString('es-ES') }} monedas</span></button> }</div> } @else { <p class="empty-state">No tienes cartas pendientes. Abre sobres para conseguir más.</p> }
+    </section>
+    @if (gradedCards.length) { <section class="grading-section"><div class="section-title"><h2>Cartas certificadas</h2><span>{{ gradedCards.length }}</span></div><div class="grading-grid">@for (card of gradedCards; track card.copyId) { <button type="button" class="grading-card graded" (click)="choose(card)">@if (card.image) { <img [src]="card.image" [alt]="card.name" loading="lazy"> }<strong>{{ card.name }}</strong><small>CARDWISE {{ card.grade }}</small><span>Reintentar grading</span></button> }</div></section> }
+  }
 </section>
