@@ -1,0 +1,23 @@
+<section class="feature-page digital-album-page">
+  <span class="eyebrow">CARDWISE · COLECCIÓN DIGITAL</span><h1>Álbum digital</h1>
+  <p class="lead">Las cartas obtenidas en sobres, sus repeticiones y las certificaciones CARDWISE.</p>
+  <div class="digital-summary">
+    <article><span>PROGRESO GLOBAL</span><strong>{{ summary.completionPercentage }}%</strong><small>{{ summary.uniqueCards }} únicas · {{ summary.setCount }} expansiones</small></article>
+    <article><span>COPIAS</span><strong>{{ summary.totalCopies }}</strong><small>{{ summary.duplicates }} repetidas</small></article>
+    <article><span>GRADEADAS</span><strong>{{ summary.graded }}</strong><small>Cartas certificadas</small></article>
+  </div>
+  @if (summary.sets.length) {
+    <section class="digital-set-list"><h2>Progreso por expansión</h2>
+      @for (set of summary.sets; track set.id) {
+        <article><div><strong>{{ set.name }}</strong><small>{{ set.uniqueCards }}{{ set.total ? ' / ' + set.total : '' }} cartas</small></div><div class="progress-track"><i [style.width.%]="set.percentage"></i></div><b>{{ set.percentage }}%</b></article>
+      }
+    </section>
+  } @else { <p class="empty-state">Todavía no tienes cartas digitales. Abre tu primer sobre.</p> }
+  @if (duplicates.length) {
+    <section class="digital-duplicates"><h2>Copias repetidas</h2><p>Siempre conservarás una copia de cada carta.</p>
+      @for (card of duplicates; track card.copyId) {
+        <article>@if (card.image) { <img [src]="imageUrl(card.image)" [alt]="card.name"> }<div><strong>{{ card.name }}</strong><small>{{ card.setName || 'Expansión' }}</small></div><button type="button" (click)="sellDuplicate(card.copyId)">Vender · {{ sellPrice(card) }} tickets</button></article>
+      }
+    </section>
+  }
+</section>
