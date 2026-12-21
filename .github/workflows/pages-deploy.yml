@@ -36,8 +36,6 @@ jobs:
         run: npm run build
       - name: Prepare GitHub Pages SPA fallback
         run: cp frontend/dist/cardwise/browser/index.html frontend/dist/cardwise/browser/404.html
-      - name: Add GitHub Pages fallback
-        run: cp dist/cardwise/browser/index.html dist/cardwise/browser/404.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Angular site artifact
