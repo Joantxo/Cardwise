@@ -96,6 +96,19 @@ export class PacksPage implements OnInit, OnDestroy {
   get wheelAvailable(): boolean { return this.wheel.canSpin(); }
 
   ngOnInit(): void {
+    this.loadCatalog();
+  }
+
+  retryCatalog(): void {
+    this.errorMessage = '';
+    this.sets = [];
+    this.loading = true;
+    this.validationProgress = 0;
+    this.validationTotal = 0;
+    this.loadCatalog();
+  }
+
+  private loadCatalog(): void {
     this.catalog.getSets().subscribe({
       next: sets => { void this.loadValidatedSets(sets); },
       error: () => {
