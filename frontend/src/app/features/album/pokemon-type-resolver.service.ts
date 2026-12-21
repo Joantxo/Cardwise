@@ -9,6 +9,10 @@ interface ResolvedPokemonType {
   typeSource: 'pokedex' | 'tcg-fallback' | 'category' | 'unresolved';
   nameEn: string;
   category: string;
+  hp?: string | number;
+  attacks?: unknown[];
+  image?: string;
+  name?: string;
 }
 
 const TYPE_NAMES: Readonly<Record<string, string>> = {
@@ -56,13 +60,18 @@ export class PokemonTypeResolverService {
         typeSource: 'pokedex',
         nameEn: String(card['nameEn'] ?? card['name'] ?? ''),
         category: String(card['category'] ?? ''),
+        hp: card['hp'] as string | number | undefined,
+        attacks: Array.isArray(card['attacks']) ? card['attacks'] as unknown[] : [],
+        image: String(card['image'] ?? ''),
+        name: String(card['name'] ?? ''),
       };
       if (cacheKey) this.cache.set(cacheKey, resolved);
       return resolved;
     }
 
     let detail = card;
-    if (cardId && (!card['nameEn'] || !card['category'])) {
+    const storedAttacks = Array.isArray(card['attacks']) ? card['attacks'] as unknown[] : [];
+    if (cardId && (!card['nameEn'] || !card['category'] || !card['hp'] || !storedAttacks.length)) {
       try { detail = { ...card, ...await firstValueFrom(this.catalog.getCard(cardId)) }; }
       catch { /* Continue with the data already stored on the card. */ }
     }
@@ -113,6 +122,10 @@ export class PokemonTypeResolverService {
       typeSource: unique.length ? 'pokedex' : fallback.length ? 'tcg-fallback' : 'unresolved',
       nameEn,
       category: String(detail['category'] ?? card['category'] ?? ''),
+      hp: (detail['hp'] ?? card['hp']) as string | number | undefined,
+      attacks: Array.isArray(detail['attacks']) && detail['attacks'].length ? detail['attacks'] as unknown[] : storedAttacks,
+      image: String(detail['image'] ?? card['image'] ?? ''),
+      name: String(detail['name'] ?? card['name'] ?? ''),
     };
     if (cacheKey) this.cache.set(cacheKey, result);
     return result;
