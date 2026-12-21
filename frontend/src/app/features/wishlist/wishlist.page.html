@@ -1,0 +1,23 @@
+<section class="feature-page">
+  <span class="eyebrow">CARDWISE · OBJETIVOS</span>
+  <h1>Wishboard</h1>
+  <p class="lead">Guarda las cartas y colecciones que quieres conseguir. Tus objetivos se conservan en este dispositivo.</p>
+  <form class="wish-form" (ngSubmit)="add()">
+    <label>¿Qué quieres conseguir?<input name="name" [(ngModel)]="name" required maxlength="120" placeholder="Ej. Charizard ex 199/165"></label>
+    <div class="wish-form-row">
+      <label>Juego<input name="game" [(ngModel)]="game" maxlength="60"></label>
+      <label>Colección<input name="set" [(ngModel)]="set" maxlength="80" placeholder="Opcional"></label>
+    </div>
+    <label>Notas<input name="note" [(ngModel)]="note" maxlength="200" placeholder="Idioma, estado, prioridad…"></label>
+    <button type="submit" class="primary-action">Añadir objetivo</button>
+  </form>
+  @if (message) { <p class="wish-message" role="status">{{ message }}</p> }
+  <div class="wish-heading"><h2>Mis objetivos</h2><span>{{ items.length }}</span></div>
+  @if (items.length) {
+    <div class="wish-list">
+      @for (item of items; track item.id) {
+        <article class="wish-item"><div class="wish-symbol">✧</div><div class="wish-info"><strong>{{ item.name }}</strong><small>{{ [item.game, item.set].filter(Boolean).join(' · ') || 'Objetivo personal' }}</small>@if (item.note) { <p>{{ item.note }}</p> }</div><button type="button" class="remove-action" (click)="remove(item)" [attr.aria-label]="'Eliminar ' + item.name">×</button></article>
+      }
+    </div>
+  } @else { <div class="wish-empty"><span>✧</span><strong>Tu próxima gran carta empieza aquí.</strong><p>Añade tu primera carta o colección para crear tu lista de objetivos.</p></div> }
+</section>
