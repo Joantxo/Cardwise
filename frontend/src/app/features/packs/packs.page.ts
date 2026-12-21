@@ -158,6 +158,7 @@ export class PacksPage implements OnInit {
       } else {
         pulls = await this.opening.openRandom(this.sets);
       }
+      this.markNewCards(pulls, current);
       if (!this.album.saveCards([...current, ...pulls])) throw new Error('No se pudo guardar el contenido en el álbum.');
       if (kind === 'free' && !this.economy.registerFreePackOpening()) {
         this.album.saveCards(current);
@@ -209,6 +210,7 @@ export class PacksPage implements OnInit {
     try {
       const pulls = await this.opening.openSet(set);
       const current = this.album.getCards();
+      this.markNewCards(pulls, current);
       if (!this.album.saveCards([...current, ...pulls])) throw new Error('No se pudo guardar el contenido en el álbum.');
       this.startReveal(pulls);
       this.statusMessage = `¡Sobre de ${set.name} abierto! Las cinco cartas se han añadido a tu álbum.`;
