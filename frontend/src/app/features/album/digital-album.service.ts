@@ -56,12 +56,21 @@ export class DigitalAlbumService {
 
   sellAllDuplicates(): AlbumSaleResult {
     const cards = this.getCards();
-    const seen = new Set<string>();
-    const duplicates: DigitalAlbumCard[] = [];
+    const groups = new Map<string, DigitalAlbumCard[]>();
     for (const card of cards) {
       const key = card.cardId || card.copyId;
-      if (seen.has(key)) duplicates.push(card);
-      else seen.add(key);
+      const copies = groups.get(key) ?? [];
+      copies.push(card);
+      groups.set(key, copies);
+    }
+    const duplicates: DigitalAlbumCard[] = [];
+    for (const copies of groups.values()) {
+      if (copies.length < 2) continue;
+      const keep = [...copies].sort((a, b) =>
+        Number(b['gradedValue'] ?? 0) - Number(a['gradedValue'] ?? 0) ||
+        Number(b.grade ?? 0) - Number(a.grade ?? 0),
+      )[0];
+      duplicates.push(...copies.filter(card => card.copyId !== keep.copyId));
     }
     if (!duplicates.length) return { success: false, earned: 0, reason: 'not-found' };
     const earned = duplicates.reduce((sum, card) => sum + this.getDuplicateSalePrice(card), 0);
