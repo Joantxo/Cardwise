@@ -77,6 +77,14 @@ export class ArenaPage {
     return this.match ? this.battle.getPlayerMoves() : [];
   }
 
+  get enemyMoves() {
+    return this.enemyCard ? this.rules.getMoves(this.enemyCard) : [];
+  }
+
+  get enemyStrongestMove() {
+    return [...this.enemyMoves].sort((a, b) => b.damage - a.damage)[0] ?? null;
+  }
+
   get availableSwitchCards(): Array<{ card: ArenaCard; index: number; hp: number }> {
     if (!this.match) return [];
     return this.match.team.map((card, index) => ({
