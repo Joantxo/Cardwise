@@ -150,6 +150,8 @@ export class ArenaPage implements OnDestroy {
     this.searchTerm = '';
     this.rewardAssignmentStarted = false;
     try {
+      await this.typeResolver.hydrateAlbum();
+      this.refresh();
       const leagueIndex = this.battle.getLeagueIndex();
       const [team, generatedRivals] = await Promise.all([
         Promise.all(this.selectedCards.map(async card => {
