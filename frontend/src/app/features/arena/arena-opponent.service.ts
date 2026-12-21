@@ -34,7 +34,7 @@ export class ArenaOpponentService {
               name: card.name || ref.name || 'Pokémon rival',
               category: card.category || 'Pokémon',
               setName: set.name,
-              rarityTier: 'rare',
+              rarityTier: this.getRarityTier(card),
             };
             if (!this.rules.isPokemon(candidate) || !this.rules.getMoves(candidate).length) continue;
             selected.push(this.rules.createLeagueOpponent(candidate, leagueIndex));
@@ -52,6 +52,14 @@ export class ArenaOpponentService {
       throw new Error('No se han podido preparar tres Pokémon rivales. Inténtalo de nuevo.');
     }
     return this.shuffle(selected).slice(0, 3);
+  }
+
+  private getRarityTier(card: ArenaCard): string {
+    const rarity = String((card as unknown as Record<string, unknown>)['rarity'] ?? '').toLowerCase();
+    if (/secret|hyper|special illustration|illustration rare|gold|shiny|amazing rare|radiant|ace spec|rainbow|trainer gallery|character rare/.test(rarity)) return 'legendary';
+    if (/ultra rare|double rare|triple rare|vmax|vstar|full art|alternate art|alt art/.test(rarity)) return 'ultra';
+    if (/rare|holo/.test(rarity)) return 'rare';
+    return 'common';
   }
 
   private shuffle<T>(values: T[]): T[] {
