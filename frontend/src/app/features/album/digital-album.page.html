@@ -13,6 +13,19 @@
       }
     </section>
   } @else { <p class="empty-state">Todavía no tienes cartas digitales. Abre tu primer sobre.</p> }
+  @if (cards.length) {
+    <section class="digital-card-section"><h2>Tus cartas</h2>
+      <div class="digital-owned-grid">
+        @for (card of cards; track card.copyId) {
+          <article class="digital-owned-card">
+            @if (card.image) { <img [src]="imageUrl(card.image)" [alt]="card.name" loading="lazy"> }
+            <strong>{{ card.name }}</strong><small>{{ card.setName || 'Expansión' }} · #{{ card.number || '—' }}</small>
+            @if (card.grade) { <span class="digital-grade-label">CARDWISE {{ card.grade }}</span> }
+          </article>
+        }
+      </div>
+    </section>
+  }
   @if (duplicates.length) {
     <section class="digital-duplicates"><h2>Copias repetidas</h2><p>Siempre conservarás una copia de cada carta.</p>
       @for (card of duplicates; track card.copyId) {
