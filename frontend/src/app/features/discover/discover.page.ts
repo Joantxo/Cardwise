@@ -49,7 +49,7 @@ export class DiscoverPage implements OnInit {
 
   get visibleSeries(): DiscoverSeries[] {
     const query = this.searchTerm.trim().toLocaleLowerCase('es');
-    return query ? this.seriesGroups.filter(group => group.name.toLocaleLowerCase('es').includes(query)) : this.seriesGroups;
+    return query ? this.seriesGroups.filter(group => group.name.toLocaleLowerCase('es').includes(query) || group.sets.some(set => set.name.toLocaleLowerCase('es').includes(query))) : this.seriesGroups;
   }
 
   get seriesSets(): TcgSetSummary[] {
