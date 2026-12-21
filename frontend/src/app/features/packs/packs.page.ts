@@ -34,7 +34,8 @@ export class PacksPage implements OnInit {
   page = 1;
   readonly pageSize = 18;
   statusMessage = '';
-  openedCards: Array<{ name: string; image?: string; rarity?: string }> = [];
+  openedCards: Array<{ name: string; image?: string; rarity?: string; rarityTier?: string }> = [];
+  packTearPending = false;
   revealIndex = 0;
   revealFlipped = false;
   revealComplete = false;
@@ -186,8 +187,9 @@ export class PacksPage implements OnInit {
     }
   }
 
-  private startReveal(cards: Array<{ name: string; image?: string; rarity?: string }>): void {
+  private startReveal(cards: Array<{ name: string; image?: string; rarity?: string; rarityTier?: string }>): void {
     this.openedCards = cards;
+    this.packTearPending = true;
     this.revealIndex = 0;
     this.revealFlipped = false;
     this.revealComplete = false;
@@ -210,12 +212,18 @@ export class PacksPage implements OnInit {
     this.revealFlipped = false;
   }
 
+  tearPack(): void {
+    this.packTearPending = false;
+  }
+
   revealAll(): void {
+    this.packTearPending = false;
     this.revealComplete = true;
   }
 
   closeReveal(): void {
     this.openedCards = [];
+    this.packTearPending = false;
     this.revealComplete = false;
     this.revealFlipped = false;
     this.revealIndex = 0;
