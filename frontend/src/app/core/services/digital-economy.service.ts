@@ -15,8 +15,14 @@ export class DigitalEconomyService {
   private readonly quotaKey = 'cw_daily_quota_v2';
 
   getTickets(): number {
-    const value = Number(this.storage.get<unknown>(this.ticketsKey, 500));
-    return Number.isFinite(value) && value >= 0 ? value : 500;
+    const stored = this.storage.get<unknown>(this.ticketsKey, null);
+    const value = Number(stored);
+    if (stored !== null && Number.isFinite(value) && value >= 0) return value;
+    const legacy = Number(this.storage.get<unknown>('cw_digital_wallet', 500)) || 0;
+    const migrated = legacy || 500;
+    this.storage.set(this.ticketsKey, migrated);
+    this.storage.set('cw_digital_wallet', '0');
+    return migrated;
   }
 
   getCoins(): number {
