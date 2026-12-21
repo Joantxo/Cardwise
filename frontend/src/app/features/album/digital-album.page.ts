@@ -36,6 +36,10 @@ export class DigitalAlbumPage {
     });
   }
 
+  get selectedSet() {
+    return this.summary.sets.find(set => set.id === this.selectedSetId) ?? null;
+  }
+
   get duplicateCards(): DigitalAlbumCard[] {
     const groups = new Map<string, DigitalAlbumCard[]>();
     for (const card of this.cards.filter(item => Boolean(item.image))) {
@@ -127,6 +131,10 @@ export class DigitalAlbumPage {
     if (!set) return [];
     return ([25, 50, 75, 100] as AlbumMilestone[])
       .filter(milestone => set.percentage >= milestone && !this.album.isMilestoneClaimed(setId, milestone));
+  }
+
+  milestoneReward(milestone: AlbumMilestone): number {
+    return ({ 25: 250, 50: 500, 75: 1_000, 100: 2_500 } as const)[milestone];
   }
 
   claimMilestone(setId: string, milestone: AlbumMilestone): void {
