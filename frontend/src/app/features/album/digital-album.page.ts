@@ -36,6 +36,55 @@ export class DigitalAlbumPage {
     });
   }
 
+  selectedCopyId: string | null = null;
+
+  get selectedCard(): DigitalAlbumCard | null {
+    return this.cards.find(card => card.copyId === this.selectedCopyId) ?? null;
+  }
+
+  get selectedCopies(): number {
+    return this.selectedCard ? this.getCopies(this.selectedCard).length : 0;
+  }
+
+  get selectedTypeLabel(): string {
+    const raw = this.selectedCard?.['types'];
+    if (Array.isArray(raw)) return raw.map(value => String(value)).join(', ');
+    return String(this.selectedCard?.['type'] ?? 'No disponible');
+  }
+
+  openCardDetail(card: DigitalAlbumCard): void {
+    this.selectedCopyId = card.copyId;
+    if (card['isNew']) {
+      card['isNew'] = false;
+      this.album.saveCards(this.cards);
+    }
+  }
+
+  closeCardDetail(): void {
+    this.selectedCopyId = null;
+  }
+
+  sellSelectedDuplicate(): void {
+    if (!this.selectedCard) return;
+    const copyId = this.selectedCard.copyId;
+    this.sellDuplicate(this.selectedCard);
+    if (!this.cards.some(card => card.copyId === copyId)) this.closeCardDetail();
+  }
+
+  sellSelectedGraded(): void {
+    if (!this.selectedCard) return;
+    const copyId = this.selectedCard.copyId;
+    this.sellGraded(this.selectedCard);
+    if (!this.cards.some(card => card.copyId === copyId)) this.closeCardDetail();
+  }
+
+  get selectedGradeDate(): string {
+    const value = this.selectedCard?.gradeDate;
+    if (!value) return 'No disponible';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? 'No disponible' : new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' }).format(date);
+  }
+
   get selectedSet() {
     return this.summary.sets.find(set => set.id === this.selectedSetId) ?? null;
   }
