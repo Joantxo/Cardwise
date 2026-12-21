@@ -18,6 +18,11 @@
           </article>
         } @empty { <p class="empty-state">No hay cartas que coincidan con la búsqueda.</p> }
       </div>
+      @if (hasMoreCards) {
+        <button type="button" class="discover-load-more" [disabled]="loadingMoreCards" (click)="loadNextCards()">
+          {{ loadingMoreCards ? 'Cargando cartas…' : 'Cargar más cartas' }}
+        </button>
+      }
     }
   } @else if (loading) {
     <div class="catalog-state">Conectando con el catálogo Pokémon…</div>
