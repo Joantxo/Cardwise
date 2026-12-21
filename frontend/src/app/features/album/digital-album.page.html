@@ -125,4 +125,14 @@
       </section>
     </div>
   }
+  @if (rewardOpen) {
+    <div class="digital-reward-overlay" role="dialog" aria-modal="true" aria-labelledby="digitalRewardTitle" (click)="closeReward()">
+      <section class="digital-reward-panel" (click)="$event.stopPropagation()">
+        <span class="digital-reward-icon">✦</span>
+        <h2 id="digitalRewardTitle">{{ rewardTitle }}</h2>
+        <p>{{ rewardMessage }}</p>
+        <button type="button" (click)="closeReward()">Continuar</button>
+      </section>
+    </div>
+  }
 </section>
