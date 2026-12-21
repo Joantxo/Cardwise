@@ -1,0 +1,88 @@
+import { Injectable, inject } from '@angular/core';
+import { CardwiseStorageService } from '../../core/services/cardwise-storage.service';
+import { PhysicalCollectionCard, PhysicalCollectionSummary } from './physical-collection.model';
+
+@Injectable({ providedIn: 'root' })
+export class PhysicalCollectionService {
+  private readonly storage = inject(CardwiseStorageService);
+  private readonly key = 'cw_album';
+
+  getCards(): PhysicalCollectionCard[] {
+    const value = this.storage.get<unknown>(this.key, []);
+    return Array.isArray(value) ? value as PhysicalCollectionCard[] : [];
+  }
+
+  saveCards(cards: PhysicalCollectionCard[]): boolean {
+    return this.storage.set(this.key, cards);
+  }
+
+  saveIdentifiedCard(best: Record<string, unknown>): boolean {
+    const id = 'pi_' + String(best['id'] ?? '');
+    if (id === 'pi_') return false;
+    const usdRate = this.getUsdEurRate();
+    const rawUsd = Number(best['ungraded_usd']);
+    const psaUsd = Number(best['psa_10_usd']);
+    const record: PhysicalCollectionCard = {
+      id,
+      name: String(best['name'] ?? 'Carta identificada'),
+      number: '',
+      set: String(best['set'] ?? 'Pokémon TCG'),
+      rarity: '',
+      image: String(best['image'] ?? ''),
+      game: 'Pokémon TCG',
+      added: new Date().toISOString(),
+      quantity: 1,
+      language: 'Por confirmar',
+      variant: 'Por confirmar',
+      condition: 'Pendiente de revisión',
+      marketPrice: Number.isFinite(rawUsd) && rawUsd > 0 ? (usdRate ? rawUsd * usdRate : rawUsd) : '',
+      marketCurrency: usdRate ? 'EUR' : 'USD',
+      marketSource: 'PokeInvest',
+      marketUpdated: new Date().toISOString(),
+      psa10Price: Number.isFinite(psaUsd) && psaUsd > 0 ? (usdRate ? psaUsd * usdRate : psaUsd) : '',
+      psa10Currency: usdRate ? 'EUR' : 'USD',
+      notes: 'Carta identificada mediante el escáner CARDWISE.',
+    };
+    const cards = this.getCards();
+    const existing = cards.find(card => card.id === id);
+    if (existing) Object.assign(existing, record);
+    else cards.unshift(record);
+    return this.saveCards(cards);
+  }
+
+  getPriceEur(card: PhysicalCollectionCard): number | null {
+    const amount = Number(card.marketPrice);
+    if (!Number.isFinite(amount) || amount <= 0) return null;
+    const currency = String(card.marketCurrency ?? 'EUR').toUpperCase();
+    if (currency === 'EUR') return amount;
+    if (currency === 'USD') {
+      const rate = this.getUsdEurRate();
+      return rate ? amount * rate : null;
+    }
+    return null;
+  }
+
+  getSummary(cards = this.getCards()): PhysicalCollectionSummary {
+    let totalCopies = 0;
+    let pricedCopies = 0;
+    let missingPriceCopies = 0;
+    let estimatedValueEur = 0;
+    for (const card of cards) {
+      const quantity = Math.max(1, Number(card.quantity) || 1);
+      totalCopies += quantity;
+      const price = this.getPriceEur(card);
+      if (price === null) missingPriceCopies += quantity;
+      else {
+        pricedCopies += quantity;
+        estimatedValueEur += price * quantity;
+      }
+    }
+    return { uniqueCards: cards.length, totalCopies, pricedCopies, missingPriceCopies, estimatedValueEur };
+  }
+
+  private getUsdEurRate(): number {
+    const saved = this.storage.get<{ rate?: number } | null>('cw_fx_usd_eur', null);
+    const rate = Number(saved?.rate);
+    return Number.isFinite(rate) && rate > 0 ? rate : 0;
+  }
+}
