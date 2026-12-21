@@ -6,3 +6,45 @@
 .arena-tactics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.arena-tactics button{display:grid;gap:5px;padding:12px;border:1px solid #e1dbee;border-radius:11px;background:#f8f6fc;color:#61578e;text-align:left;cursor:pointer}.arena-tactics button strong{font-size:12px}.arena-tactics button span{font-size:10px;color:#8b86a0}@media(max-width:480px){.arena-tactics{grid-template-columns:1fr}}
 
 .arena-tactics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.arena-tactics button{display:grid;gap:5px;padding:12px;border:1px solid #e3dced;border-radius:11px;background:#faf8fd;color:#5e5684;text-align:left;cursor:pointer}.arena-tactics button strong{font-size:12px}.arena-tactics button small{color:#8b86a0;font-size:10px;line-height:1.35}@media(max-width:440px){.arena-tactics{grid-template-columns:1fr}}
+
+
+/* Responsive Arena polish for tablet widths and landscape orientation. */
+.arena-page{width:100%;max-width:980px;min-width:0}
+.arena-overview article{min-width:0}
+.arena-overview strong{overflow-wrap:anywhere}
+.arena-team-section,.arena-battle,.arena-result{min-width:0}
+.arena-team-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));align-items:stretch}
+.arena-team-card{min-width:0;min-height:205px}
+.arena-team-card img{height:clamp(112px,16vw,158px);max-width:100%;object-fit:contain}
+.arena-team-card strong,.arena-team-card small{max-width:100%;overflow-wrap:anywhere}
+.arena-battle{padding:clamp(16px,2.4vw,24px)}
+.arena-fighters{grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:clamp(8px,2vw,18px)}
+.arena-fighter{min-width:0;padding:12px;border:1px solid #eeeaf5;border-radius:14px;background:linear-gradient(160deg,#fff,#faf8fe)}
+.arena-fighter img{height:clamp(125px,19vw,185px);max-width:100%}
+.arena-fighter strong{max-width:100%;overflow-wrap:anywhere}
+.arena-moves,.arena-tactics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.arena-moves button,.arena-tactics button{min-width:0;min-height:58px}
+.arena-moves button strong,.arena-tactics button strong{overflow-wrap:anywhere}
+.arena-log{overflow-wrap:anywhere}
+@media(min-width:601px) and (max-width:900px){
+  .arena-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arena-overview article:last-child{grid-column:1/-1}
+  .arena-team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .arena-team-card{min-height:195px}
+  .arena-fighters{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .arena-overview{grid-template-columns:1fr}
+  .arena-overview article:last-child{grid-column:auto}
+  .arena-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arena-team-card{min-height:180px}
+  .arena-fighters{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+  .arena-fighter{padding:8px 5px}
+  .arena-fighter img{height:clamp(105px,32vw,140px)}
+  .arena-moves,.arena-tactics{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+  .arena-team-grid{grid-template-columns:1fr 1fr}
+  .arena-team-card{padding:8px}
+  .arena-team-card img{height:105px}
+}
