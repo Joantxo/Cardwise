@@ -60,6 +60,7 @@ export class GradingRulesService {
     });
   }
 
+  getGradingCost(baseValue: number): number {
     if (baseValue >= 20_000) return 6_000;
     if (baseValue >= 10_000) return 4_500;
     if (baseValue >= 5_000) return 3_000;
