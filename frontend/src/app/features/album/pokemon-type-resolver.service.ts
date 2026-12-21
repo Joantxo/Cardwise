@@ -49,6 +49,17 @@ export class PokemonTypeResolverService {
     const cacheKey = cardId || String(card['nameEn'] ?? card['name'] ?? '');
     const cached = this.cache.get(cacheKey);
     if (cached) return cached;
+    const existingTypes = Array.isArray(card['types']) ? (card['types'] as unknown[]).map(value => String(value)) : [];
+    if (card['typeSource'] === 'pokedex' && existingTypes.length) {
+      const resolved: ResolvedPokemonType = {
+        types: existingTypes,
+        typeSource: 'pokedex',
+        nameEn: String(card['nameEn'] ?? card['name'] ?? ''),
+        category: String(card['category'] ?? ''),
+      };
+      if (cacheKey) this.cache.set(cacheKey, resolved);
+      return resolved;
+    }
 
     let detail = card;
     if (cardId && (!card['nameEn'] || !card['category'])) {
