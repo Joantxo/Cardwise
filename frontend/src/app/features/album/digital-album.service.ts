@@ -1,10 +1,18 @@
 import { Injectable, inject } from '@angular/core';
 import { CardwiseStorageService } from '../../core/services/cardwise-storage.service';
+import { DigitalEconomyService } from '../../core/services/digital-economy.service';
 import { DigitalAlbumCard, DigitalAlbumSummary } from './digital-album.model';
+
+export interface AlbumSaleResult {
+  success: boolean;
+  earned: number;
+  reason?: 'not-found' | 'last-copy' | 'storage-failed';
+}
 
 @Injectable({ providedIn: 'root' })
 export class DigitalAlbumService {
   private readonly storage = inject(CardwiseStorageService);
+  private readonly economy = inject(DigitalEconomyService);
   private readonly storageKey = 'cw_digital_album';
 
   getCards(): DigitalAlbumCard[] {
@@ -14,6 +22,61 @@ export class DigitalAlbumService {
 
   saveCards(cards: DigitalAlbumCard[]): boolean {
     return this.storage.set(this.storageKey, cards);
+  }
+
+  addCard(card: DigitalAlbumCard): boolean {
+    if (!card.copyId || !card.cardId || this.getCards().some(existing => existing.copyId === card.copyId)) return false;
+    return this.saveCards([...this.getCards(), card]);
+  }
+
+  removeCard(copyId: string): boolean {
+    const cards = this.getCards();
+    const index = cards.findIndex(card => card.copyId === copyId);
+    if (index < 0) return false;
+    cards.splice(index, 1);
+    return this.saveCards(cards);
+  }
+
+  sellDuplicate(copyId: string): AlbumSaleResult {
+    const cards = this.getCards();
+    const card = cards.find(item => item.copyId === copyId);
+    if (!card) return { success: false, earned: 0, reason: 'not-found' };
+    if (cards.filter(item => item.cardId === card.cardId).length < 2) {
+      return { success: false, earned: 0, reason: 'last-copy' };
+    }
+    const earned = this.getDuplicateSalePrice(card);
+    const updated = cards.filter(item => item.copyId !== copyId);
+    if (!this.saveCards(updated)) return { success: false, earned: 0, reason: 'storage-failed' };
+    if (!this.economy.addTickets(earned)) {
+      this.saveCards(cards);
+      return { success: false, earned: 0, reason: 'storage-failed' };
+    }
+    return { success: true, earned };
+  }
+
+  sellGradedCard(copyId: string): AlbumSaleResult {
+    const cards = this.getCards();
+    const card = cards.find(item => item.copyId === copyId);
+    if (!card) return { success: false, earned: 0, reason: 'not-found' };
+    if (!card.grade) return { success: false, earned: 0, reason: 'not-found' };
+    const earned = Number(card.gradedValue) || 0;
+    if (earned <= 0) return { success: false, earned: 0, reason: 'storage-failed' };
+    const updated = cards.filter(item => item.copyId !== copyId);
+    if (!this.saveCards(updated)) return { success: false, earned: 0, reason: 'storage-failed' };
+    if (!this.economy.addTickets(earned)) {
+      this.saveCards(cards);
+      return { success: false, earned: 0, reason: 'storage-failed' };
+    }
+    return { success: true, earned };
+  }
+
+  getDuplicateSalePrice(card: DigitalAlbumCard): number {
+    const rarity = String(card.rarity ?? '').toLowerCase();
+    let value = /illustration|hyper|special|secret|ultra|double rare/.test(rarity)
+      ? 45
+      : /rare|holo/.test(rarity) ? 25 : 12;
+    if (card.grade) value *= 3;
+    return value;
   }
 
   getSummary(cards = this.getCards()): DigitalAlbumSummary {
