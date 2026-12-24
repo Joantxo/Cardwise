@@ -35,7 +35,7 @@ Cambios recientes ya aplicados en esta rama:
 - Se ha recuperado la hoja de estilos global del `index.html` original y adaptado el shell Angular a la distribución oscura original: barra lateral, cabecera y saldo.
 - Se han añadido contenedores `view active` a las cinco páginas y ajustes de paleta oscura.
 - Se han corregido una secuencia de salto de línea y una referencia local al logo que impedían compilar el CSS.
-- El chequeo TypeScript del commit anterior pasó, pero su build falló por esos dos problemas CSS. Las correcciones posteriores **todavía necesitan una compilación de producción verificada**. El presupuesto inicial se ha elevado temporalmente para permitir la hoja de estilos original; revisarlo cuando el build esté disponible.
+- **CI verificado correctamente** en el commit `47b57c837de5003fbc731e4fc93928935a1fbe83` (run `51673330207`): instalación, TypeScript estricto, build de producción, artefacto publicable, smoke test TCGdex ES/EN y subida del artefacto completados con éxito. Se corrigieron los dos errores CSS que había detectado el intento anterior. El presupuesto inicial se elevó temporalmente para permitir la hoja de estilos original; revisarlo cuando se optimicen los estilos.
 
 ## Trabajo pendiente obligatorio
 
