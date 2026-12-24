@@ -1,39 +1,48 @@
 # Cardwise Angular application
 
-Nueva aplicación modular de CARDWISE. La versión legacy de producción continúa en `/index.html` de la rama `main` hasta que se apruebe y complete el cambio reversible.
+Nueva aplicación modular de CARDWISE. La versión original de producción continúa en `/index.html` de la rama `main` y no debe modificarse hasta completar y aprobar la migración.
+
+## Objetivo
+
+Trasladar la aplicación original a Angular + TypeScript sin rediseñarla ni añadir funciones. La referencia es el `index.html` de `main`, commit `da02bf73e867b3b046ed407ba2b7c81c26abc15f`.
+
+La navegación principal debe contener exactamente: **Sobres, Álbum, Grading, Arena y Tienda**. Álbum corresponde al álbum digital original.
 
 ## Stack
-- Angular 22 standalone components y lazy routes.
+
+- Angular standalone components y lazy routes.
 - TypeScript strict mode.
 - Angular HttpClient y RxJS para APIs.
-- Hash routing compatible con GitHub Pages.
+- Servicios y modelos separados de las plantillas.
 
-## Desarrollo
+## Desarrollo y validación
+
 ```bash
 cd frontend
 npm install
 npm start
 ```
 
-## Validación
 ```bash
 npm run typecheck
 npm run build
 ```
 
-El workflow de GitHub Actions ejecuta ambos pasos. Un build correcto no demuestra por sí solo que APIs externas, persistencia legacy o comportamiento visual estén validados.
+Un build correcto no demuestra por sí solo la paridad visual, las APIs externas, la persistencia legacy ni los flujos funcionales.
 
 ## Estructura
-- `src/app/core`: almacenamiento, economía, modelos y componentes compartidos.
-- `src/app/features`: sobres, álbumes, grading, explorar, escáner, Topps, Arena, tienda y Wishboard.
-- `src/app/app.routes.ts`: rutas lazy.
-- `MIGRATION_HANDOFF.md`: cobertura, claves de persistencia, límites y procedimiento de cambio a producción.
-- `MIGRATION_PARITY_AUDIT.md`: correspondencia entre secciones legacy y rutas Angular.
 
-## Reglas de migración
-1. Mantener `main` y el `index.html` actual intactos hasta aprobación explícita.
+- `src/app/core`: almacenamiento, economía, modelos y componentes compartidos.
+- `src/app/features`: componentes y servicios de las cinco secciones originales.
+- `src/app/app.routes.ts`: rutas lazy de las cinco secciones.
+- `MIGRATION_HANDOFF.md`: instrucciones completas para continuar la migración con Claude.
+- `MIGRATION_PARITY_AUDIT.md`: estado real de paridad y pruebas pendientes.
+
+## Reglas
+
+1. Mantener `main` y el `index.html` original intactos hasta aprobación explícita.
 2. Conservar las claves y formatos `cw_*` existentes.
 3. No reiniciar almacenamiento ni sustituir datos del usuario.
-4. Mantener reglas de dominio y persistencia en servicios; las páginas gestionan presentación e interacción.
-5. Validar funcionalidad, APIs y responsive antes de cambiar GitHub Pages.
-6. Crear el backup exacto del `index.html` solo después de recibir aprobación.
+4. No añadir opciones, pantallas ni funcionalidades nuevas.
+5. Comparar cada pantalla con el original y validar funcionalidad, APIs y responsive antes de cambiar producción.
+6. No afirmar que la migración está completa hasta que las pruebas se hayan ejecutado y aprobado.
