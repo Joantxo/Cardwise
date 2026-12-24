@@ -28,7 +28,9 @@ La pestaña Álbum es el álbum digital. La colección física no debe sustituir
 
 ## Estado de paridad
 
-**Pendiente de validación.** La hoja de estilos original se ha recuperado, pero las plantillas Angular siguen siendo implementaciones separadas y no se ha verificado que todas las pantallas reproduzcan el original. La presencia de servicios y páginas no demuestra por sí sola que todos los comportamientos estén migrados.
+**Pendiente de validación visual y funcional.** La hoja de estilos original se ha recuperado y el shell Angular se ha aproximado al original. Las plantillas Angular siguen siendo implementaciones separadas y no se ha verificado que todas las pantallas reproduzcan el original.
+
+**Build verificado:** CI `51673330207`, commit `47b57c837de5003fbc731e4fc93928935a1fbe83`, completado correctamente: TypeScript estricto, build de producción, artefacto publicable y smoke test TCGdex ES/EN. Esto demuestra que compila, no que la paridad visual y funcional esté terminada.
 
 ## Pruebas necesarias
 
