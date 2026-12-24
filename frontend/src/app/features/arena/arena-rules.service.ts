@@ -97,8 +97,8 @@ export class ArenaRulesService {
         });
       }
     }
-    if (parsed.length) return parsed.slice(0, 4);
-    return TYPE_MOVES[this.getType(card)].map(move => ({ ...move }));
+    // Arena must use attacks printed on the real card; never invent type-based moves.
+    return parsed.slice(0, 4);
   }
 
   calculateDamage(
