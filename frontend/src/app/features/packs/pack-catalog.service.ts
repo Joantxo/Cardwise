@@ -23,17 +23,24 @@ export class PackCatalogService {
     );
     return forkJoin({ spanish: spanish$, english: english$ }).pipe(map(({ spanish, english }) => {
       const merged = new Map<string, TcgSetSummary>();
-      for (const set of english) if (set?.id) merged.set(set.id, set);
+      for (const set of english) {
+        if (!set?.id) continue;
+        merged.set(set.id, { ...set, name: this.localizedName(set.name), nameEn: this.localizedName(set.name) });
+      }
       for (const set of spanish) {
         if (!set?.id) continue;
         const previous = merged.get(set.id) ?? {} as TcgSetSummary;
+        const spanishName = this.localizedName(set.name);
         merged.set(set.id, {
           ...previous,
           ...set,
+          name: spanishName || previous.name,
+          nameEn: previous.nameEn || this.localizedName(previous.name) || spanishName,
           serie: set.serie ?? previous.serie,
           cardCount: { ...(previous.cardCount ?? {}), ...(set.cardCount ?? {}) },
         });
       }
+      if (!merged.size) throw new Error('TCGdex no ha devuelto ninguna expansión en español ni en inglés.');
       return [...merged.values()];
     }));
   }
@@ -92,6 +99,8 @@ export class PackCatalogService {
     return forkJoin({ spanish: spanish$, english: english$ }).pipe(map(({ spanish, english }) => {
       if (!spanish && !english) throw new Error('No se ha podido cargar la expansión ' + setId + ' en TCGdex.');
       const merged = { ...(english ?? {}), ...(spanish ?? {}) } as TcgSetDetail;
+      merged.nameEn = this.localizedName(english?.name) || this.localizedName(merged.name);
+      merged.name = this.localizedName(spanish?.name) || this.localizedName(english?.name);
       const cards = new Map<string, NonNullable<TcgSetDetail['cards']>[number]>();
       for (const card of english?.cards ?? []) if (card?.id) cards.set(card.id, card);
       for (const card of spanish?.cards ?? []) {
@@ -107,6 +116,16 @@ export class PackCatalogService {
   searchCards(name: string, limit = 100): Observable<TcgCardSummary[]> {
     const query = `/cards?name=${encodeURIComponent(name)}&pagination:itemsPerPage=${Math.max(1, Math.min(100, limit))}`;
     return this.request<TcgCardSummary[]>(query);
+  }
+
+  private localizedName(value: unknown): string {
+    if (typeof value === 'string') return value;
+    if (value && typeof value === 'object') {
+      const names = value as Record<string, unknown>;
+      const candidate = names['es'] ?? names['en'] ?? Object.values(names).find(item => typeof item === 'string');
+      return typeof candidate === 'string' ? candidate : '';
+    }
+    return '';
   }
 
   private request<T>(path: string): Observable<T> {
