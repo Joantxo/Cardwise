@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { WalletBalanceComponent } from './core/components/wallet-balance/wallet-balance.component';
 import { CurrencyRateService } from './core/services/currency-rate.service';
 import { PackRevealStateService } from './core/services/pack-reveal-state.service';
@@ -14,6 +14,18 @@ import { Subscription } from 'rxjs';
   styleUrl: './app.css',
 })
 export class AppComponent implements OnInit, OnDestroy {
+  private readonly router = inject(Router);
+  get activePageTitle(): string {
+    const path = this.router.url.split('?')[0];
+    const titles: Record<string, string> = {
+      '/packs': 'Sobres',
+      '/album': 'Álbum',
+      '/grading': 'Grading',
+      '/arena': 'Arena',
+      '/store': 'Tienda',
+    };
+    return titles[path] ?? 'Sobres';
+  }
   private readonly currency = inject(CurrencyRateService);
   private readonly revealState = inject(PackRevealStateService);
   private revealSubscription: Subscription | null = null;
