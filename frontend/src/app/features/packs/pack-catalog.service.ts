@@ -36,7 +36,10 @@ export class PackCatalogService {
           ...set,
           name: spanishName || previous.name,
           nameEn: previous.nameEn || this.localizedName(previous.name) || spanishName,
-          serie: set.serie ?? previous.serie,
+          serie: (() => {
+            const serie = set.serie ?? previous.serie;
+            return serie ? { ...serie, name: this.localizedName(serie.name) } : undefined;
+          })(),
           cardCount: { ...(previous.cardCount ?? {}), ...(set.cardCount ?? {}) },
         });
       }
