@@ -108,14 +108,11 @@ export class ArenaRulesService {
 
   createLeagueOpponent(card: ArenaCard, leagueIndex: number): ArenaCard {
     const scale = 1 + Math.min(0.72, Math.max(0, leagueIndex) * 0.12);
-    const moveScale = 1 + Math.min(0.6, Math.max(0, leagueIndex) * 0.09);
+    // Opponent scaling may adjust durability, but printed attack names and damage stay intact.
     return {
       ...card,
       hp: Math.round(this.getHp(card) * scale),
-      attacks: this.getMoves(card).map(move => ({
-        name: move.name,
-        damage: String(Math.max(1, Math.round(move.damage * moveScale))),
-      })),
+      attacks: card.attacks,
     };
   }
 }
