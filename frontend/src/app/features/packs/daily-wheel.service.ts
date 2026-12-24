@@ -41,14 +41,14 @@ export class DailyWheelService {
 
   claim(prize: WheelPrize): boolean {
     if (!this.canSpin()) return false;
-    if (prize.tickets && !this.economy.addTickets(prize.tickets)) return false;
-    if (prize.packs && !this.economy.addWheelPackCredits(prize.packs)) {
-      if (prize.tickets) this.economy.spendTickets(prize.tickets);
-      return false;
-    }
-    if (this.economy.registerDailyWheelUse()) return true;
-    if (prize.tickets) this.economy.spendTickets(prize.tickets);
-    if (prize.packs) for (let index = 0; index < prize.packs; index++) this.economy.consumeWheelPackCredit();
+    // Reserve today's spin first. If the reward cannot be persisted, release it
+    // so the user never loses a spin without receiving the corresponding prize.
+    if (!this.economy.registerDailyWheelUse()) return false;
+    const awarded = prize.tickets
+      ? this.economy.addTickets(prize.tickets)
+      : Boolean(prize.packs && this.economy.addWheelPackCredits(prize.packs));
+    if (awarded) return true;
+    this.economy.rollbackDailyWheelUse();
     return false;
   }
 
