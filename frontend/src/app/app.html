@@ -7,7 +7,7 @@
     <div class="navlabel">TU ESPACIO</div>
     <nav class="nav" aria-label="Navegación principal">
       @for (item of navigation; track item.path) {
-        <a class="nav-link" [class.active]="!isNavigationLocked" [routerLink]="isNavigationLocked ? null : item.path" [attr.aria-disabled]="isNavigationLocked">
+        <a class="nav-link" [routerLink]="isNavigationLocked ? null : item.path" [attr.aria-disabled]="isNavigationLocked" routerLinkActive="active">
           <span class="ico" aria-hidden="true">{{ item.icon }}</span><span>{{ item.label }}</span>
         </a>
       }
