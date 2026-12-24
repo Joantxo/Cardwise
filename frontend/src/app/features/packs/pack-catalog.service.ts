@@ -11,15 +11,31 @@ export class PackCatalogService {
   private readonly fallbackUrl = 'https://api.tcgdex.net/v2/en';
 
   getSets(): Observable<TcgSetSummary[]> {
-    return this.request<TcgSetSummary[]>('/sets').pipe(
-      // A successful but empty Spanish response must not hide the English catalogue.
-      switchMap(sets => sets?.length
-        ? of(sets)
-        : this.http.get<TcgSetSummary[]>(this.fallbackUrl + '/sets').pipe(
-            timeout(12_000),
-            catchError(() => of([])),
-          )),
+    // Match the original index.html: load both language catalogues and merge them.
+    // TCGdex can return different/incomplete set summaries per language.
+    const spanish$ = this.http.get<TcgSetSummary[]>(this.baseUrl + '/sets').pipe(
+      timeout(9_000),
+      catchError(() => of([] as TcgSetSummary[])),
     );
+    const english$ = this.http.get<TcgSetSummary[]>(this.fallbackUrl + '/sets').pipe(
+      timeout(9_000),
+      catchError(() => of([] as TcgSetSummary[])),
+    );
+    return forkJoin({ spanish: spanish$, english: english$ }).pipe(map(({ spanish, english }) => {
+      const merged = new Map<string, TcgSetSummary>();
+      for (const set of english) if (set?.id) merged.set(set.id, set);
+      for (const set of spanish) {
+        if (!set?.id) continue;
+        const previous = merged.get(set.id) ?? {} as TcgSetSummary;
+        merged.set(set.id, {
+          ...previous,
+          ...set,
+          serie: set.serie ?? previous.serie,
+          cardCount: { ...(previous.cardCount ?? {}), ...(set.cardCount ?? {}) },
+        });
+      }
+      return [...merged.values()];
+    }));
   }
 
   getCard(cardId: string): Observable<TcgCardDetail> {
