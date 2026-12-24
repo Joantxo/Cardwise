@@ -7797,3 +7797,20 @@ body.arena-battle-active #arenaGame .arena-move-heading{margin:12px 0 6px!import
  body.arena-battle-active #arenaGame .arena-battle-log{max-height:82px!important;min-height:34px!important}
  body.arena-battle-active #arenaGame .arena-switch-inline{position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;z-index:5!important;margin:4px 0!important}
 }
+
+/* Angular component palette aligned with the original CARDWISE dark interface. */
+.feature-page{color:var(--text)!important}
+.feature-page h1,.feature-page h2,.feature-page h3,.feature-page strong{color:var(--text)!important}
+.feature-page .eyebrow,.feature-page .card-label,.feature-page .card-label span{color:var(--gold)!important}
+.feature-page .lead,.feature-page p,.feature-page small,.feature-page .catalog-heading span,.feature-page .set-card-meta{color:var(--muted)!important}
+.feature-page article,.feature-page [class*="card"],.feature-page [class*="panel"],.feature-page [class*="overview"],.feature-page [class*="summary"]{background:var(--panel)!important;border-color:var(--line)!important;color:var(--text)!important;box-shadow:none!important}
+.feature-page input,.feature-page select,.feature-page textarea{background:var(--panel2)!important;border-color:var(--line)!important;color:var(--text)!important}
+.feature-page input::placeholder,.feature-page textarea::placeholder{color:#77879d!important}
+.feature-page button{background:#1b2737!important;border:1px solid #34455c!important;color:var(--text)!important;box-shadow:none!important}
+.feature-page button:hover:not(:disabled){border-color:#8b744b!important;color:var(--gold2)!important}
+.feature-page button:disabled{opacity:.45}
+.feature-page .primary-action,.feature-page .reveal-next,.feature-page .sell-all-duplicates{background:#493b25!important;border-color:#927446!important;color:var(--gold2)!important}
+.feature-page .pack-wallet span,.feature-page .copy-count,.feature-page .grade-badge,.feature-page .duplicate-badge{background:#202c3d!important;border-color:var(--line)!important;color:var(--gold2)!important}
+.feature-page .pack-status,.feature-page .album-message,.feature-page .store-message,.feature-page .arena-message{background:#202c3d!important;border:1px solid var(--line)!important;color:var(--gold2)!important}
+.feature-page .digital-progress-track,.feature-page .quota-slot{background:#27364a!important}
+.feature-page .digital-progress-track i{background:var(--gold)!important}
