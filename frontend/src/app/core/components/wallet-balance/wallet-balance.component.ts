@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { DigitalEconomyService } from '../../services/digital-economy.service';
 
 @Component({
@@ -7,8 +8,23 @@ import { DigitalEconomyService } from '../../services/digital-economy.service';
   templateUrl: './wallet-balance.component.html',
   styleUrl: './wallet-balance.component.css',
 })
-export class WalletBalanceComponent {
+export class WalletBalanceComponent implements OnInit, OnDestroy {
   private readonly economy = inject(DigitalEconomyService);
-  get coins(): number { return this.economy.getCoins(); }
-  get tickets(): number { return this.economy.getTickets(); }
+  private balanceSubscription: Subscription | null = null;
+  coins = 0;
+  tickets = 0;
+
+  ngOnInit(): void {
+    this.refreshBalances();
+    this.balanceSubscription = this.economy.changes$.subscribe(() => this.refreshBalances());
+  }
+
+  ngOnDestroy(): void {
+    this.balanceSubscription?.unsubscribe();
+  }
+
+  private refreshBalances(): void {
+    this.coins = this.economy.getCoins();
+    this.tickets = this.economy.getTickets();
+  }
 }
