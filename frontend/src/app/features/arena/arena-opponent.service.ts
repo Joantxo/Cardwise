@@ -10,9 +10,10 @@ export class ArenaOpponentService {
   private readonly rules = inject(ArenaRulesService);
 
   async generate(leagueIndex: number): Promise<ArenaCard[]> {
+    // TCGdex may omit cardCount from summaries; set detail is the authoritative source.
     const sets = this.shuffle(await firstValueFrom(this.catalog.getSets()))
-      .filter(set => set.id && Number(set.cardCount?.official ?? set.cardCount?.total ?? 0) > 0)
-      .slice(0, 18);
+      .filter(set => Boolean(set.id && set.name))
+      .slice(0, 24);
     const setDetails = await Promise.all(sets.map(async set => {
       try {
         const detail = await firstValueFrom(this.catalog.getSet(set.id));
