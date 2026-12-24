@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, catchError, forkJoin, map, of, switchMap, timeout } from 'rxjs';
+import { Observable, catchError, forkJoin, map, of, timeout } from 'rxjs';
 import { TcgSetDetail, TcgSetSummary } from './pack.model';
 import { TcgCardDetail, TcgCardSummary } from '../../core/models/card.model';
 
@@ -81,17 +81,27 @@ export class PackCatalogService {
 
   getSet(setId: string): Observable<TcgSetDetail> {
     const path = `/sets/${encodeURIComponent(setId)}`;
-    return this.request<TcgSetDetail>(path).pipe(
-      // Spanish set metadata can exist while its card references are incomplete.
-      // Retry the same set in English before treating the expansion as empty.
-      switchMap(detail => detail?.cards?.length
-        ? of(detail)
-        : this.http.get<TcgSetDetail>(this.fallbackUrl + path).pipe(
-            timeout(12_000),
-            map(fallback => fallback?.cards?.length ? fallback : detail),
-            catchError(() => of(detail)),
-          )),
+    const spanish$ = this.http.get<TcgSetDetail>(this.baseUrl + path).pipe(
+      timeout(12_000),
+      catchError(() => of(null)),
     );
+    const english$ = this.http.get<TcgSetDetail>(this.fallbackUrl + path).pipe(
+      timeout(12_000),
+      catchError(() => of(null)),
+    );
+    return forkJoin({ spanish: spanish$, english: english$ }).pipe(map(({ spanish, english }) => {
+      if (!spanish && !english) throw new Error('No se ha podido cargar la expansión ' + setId + ' en TCGdex.');
+      const merged = { ...(english ?? {}), ...(spanish ?? {}) } as TcgSetDetail;
+      const cards = new Map<string, NonNullable<TcgSetDetail['cards']>[number]>();
+      for (const card of english?.cards ?? []) if (card?.id) cards.set(card.id, card);
+      for (const card of spanish?.cards ?? []) {
+        if (!card?.id) continue;
+        cards.set(card.id, { ...(cards.get(card.id) ?? {}), ...card });
+      }
+      merged.cards = [...cards.values()];
+      merged.cardCount = { ...(english?.cardCount ?? {}), ...(spanish?.cardCount ?? {}) };
+      return merged;
+    }));
   }
 
   searchCards(name: string, limit = 100): Observable<TcgCardSummary[]> {
