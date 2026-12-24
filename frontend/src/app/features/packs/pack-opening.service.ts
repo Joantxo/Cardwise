@@ -17,8 +17,10 @@ export class PackOpeningService {
     // The catalogue must not depend on third-party artwork or card-image hosts.
     // Those resources can be temporarily unavailable even when TCGdex has valid sets.
     // Actual card availability is checked when a pack is opened; failed openings are refunded.
+    // Do not discard valid expansions just because the summary endpoint omits cardCount.
+    // The real five-card/image validation happens when opening a pack.
     const available = sets
-      .filter(set => Math.max(Number(set.cardCount?.official ?? 0), Number(set.cardCount?.total ?? 0)) >= 5)
+      .filter(set => Boolean(set.id && set.name))
       .sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
 
     for (let index = 0; index < available.length; index += 1) {
@@ -136,9 +138,8 @@ export class PackOpeningService {
   }
 
   async openRandom(sets: TcgSetSummary[]): Promise<DigitalAlbumCard[]> {
-    const candidates = this.shuffle(sets.filter(set =>
-      Math.max(Number(set.cardCount?.official ?? 0), Number(set.cardCount?.total ?? 0)) >= 5,
-    )).slice(0, 12);
+    // cardCount is optional in TCGdex summaries; let openSet verify the actual card data.
+    const candidates = this.shuffle(sets.filter(set => Boolean(set.id && set.name))).slice(0, 18);
     for (const set of candidates) {
       try {
         return await this.openSet(set);
