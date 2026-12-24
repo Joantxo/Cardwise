@@ -125,7 +125,7 @@ export class ArenaPage implements OnDestroy {
     this.availableCards = this.album.getCards()
       .filter(card => !card.grade)
       .map(card => card as DigitalAlbumCard & ArenaCard)
-      .filter(card => this.rules.isPokemon(card));
+      .filter(card => this.rules.isPokemon(card) && this.rules.getMoves(card).length > 0);
     this.selectedIds = this.selectedIds.filter(id => this.availableCards.some(card => card.copyId === id));
     this.storage.set('cw_arena_team', this.selectedIds);
   }
