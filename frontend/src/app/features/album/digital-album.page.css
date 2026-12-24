@@ -31,3 +31,44 @@
 .digital-reward-panel h2{margin:4px 0;color:#514d82}
 .digital-reward-panel p{margin:0;color:#85819d;font-size:13px}
 .digital-reward-panel button{margin-top:12px;padding:11px 22px;border:0;border-radius:9px;background:#7767b8;color:#fff;font-size:12px;font-weight:850}
+
+
+/* CARDWISE original visual language: midnight blue panels, slate borders and warm gold accents. */
+.feature-page{color:var(--text,#f4f6fb)}
+.feature-page h1,.feature-page h2,.feature-page h3,.feature-page strong{color:var(--text,#f4f6fb)}
+.feature-page .eyebrow,.feature-page .card-label{color:var(--gold,#e8bd70)}
+.feature-page .lead,.feature-page p,.feature-page small{color:var(--muted,#91a0b5)}
+.feature-page article,.feature-page .migration-card,.feature-page .quota-card,.feature-page .grading-confirm,.feature-page .grading-result,.feature-page .arena-team-section,.feature-page .arena-battle,.feature-page .arena-result,.feature-page .store-balance,.feature-page .coin-pack-card,.feature-page .digital-summary article,.feature-page .digital-card,.feature-page .digital-overall-progress,.feature-page .digital-set-card,.feature-page .pack-set-card,.feature-page .free-pack-panel,.feature-page .special-pack-panel{
+  color:var(--text,#f4f6fb)!important;background:linear-gradient(145deg,#192536,#111925)!important;border-color:var(--line,#27364a)!important;box-shadow:none!important
+}
+.feature-page button,.feature-page select,.feature-page input{
+  color:#e8edf5;border-color:var(--line,#27364a)
+}
+.feature-page button:not(:disabled){cursor:pointer}
+.feature-page button:not(.text-action):not(.album-back-button):not(.pack-status-close):not(.wheel-close-angular){
+  background-color:#1a2636;color:#e8edf5;border-color:#35455a
+}
+.feature-page button:hover:not(:disabled){border-color:#927448}
+.feature-page .primary-action,.feature-page .arena-primary,.feature-page .reveal-next:not(.secondary),.feature-page .coin-pack-card button{
+  background:linear-gradient(135deg,var(--gold2,#f6dca5),var(--gold,#e8bd70))!important;color:#1b1a17!important;border:0!important
+}
+.feature-page .secondary-action,.feature-page .sell-duplicate,.feature-page .sell-graded,.feature-page .album-mode-tabs button,.feature-page .sell-all-duplicates{
+  background:#1a2636!important;color:var(--gold2,#f6dca5)!important;border:1px solid #66522f!important
+}
+.feature-page .album-mode-tabs button.active,.feature-page .arena-team-card.selected{background:#29251f!important;border-color:#927448!important;color:var(--gold2,#f6dca5)!important}
+.feature-page .pack-wallet span,.feature-page .catalog-search input,.feature-page .pack-filter select,.feature-page .pack-search-control input{
+  background:#0e1520!important;color:var(--text,#f4f6fb)!important;border-color:#35455a!important
+}
+.feature-page .catalog-state,.feature-page .empty-state,.feature-page .empty-state p{
+  background:#111925!important;border-color:#35465c!important;color:var(--muted,#91a0b5)!important
+}
+.feature-page .digital-progress-track,.feature-page .hp-track,.feature-page .quota-slot{background:#27364a!important}
+.feature-page .digital-progress-track i,.feature-page .hp-track i,.feature-page .quota-slot.used{background:var(--gold,#e8bd70)!important}
+.feature-page .digital-card-info strong,.feature-page .digital-set-card strong,.feature-page .arena-overview strong,.feature-page .store-balance strong,.feature-page .coin-pack-card strong,.feature-page .coin-pack-card b{color:var(--text,#f4f6fb)!important}
+.feature-page .digital-card,.feature-page .grading-card,.feature-page .arena-team-card,.feature-page .pack-set-card,.feature-page .coin-pack-card{background:linear-gradient(155deg,#182333,#111925)!important;color:var(--text,#f4f6fb)!important;border-color:var(--line,#27364a)!important}
+.feature-page .grade-badge,.feature-page .duplicate-badge,.feature-page .copy-count,.feature-page .status,.feature-page .section-title span{background:#29251f!important;color:var(--gold2,#f6dca5)!important}
+.feature-page .store-demo-note,.feature-page .arena-pack-reward,.feature-page .grading-history,.feature-page .pack-status,.feature-page .album-message,.feature-page .grading-message,.feature-page .arena-message{background:#1b2737!important;color:#e8edf5!important;border-color:#66522f!important}
+.feature-page .wheel-panel-angular,.feature-page .pack-reveal,.feature-page .reveal-summary,.feature-page .pack-tear-stage,.feature-page .reveal-card-stage{background:#121a26!important;color:var(--text,#f4f6fb)!important;border-color:var(--line,#27364a)!important}
+.feature-page .wheel-panel-angular h2,.feature-page .reveal-summary h2{color:var(--text,#f4f6fb)!important}
+.feature-page .digital-album-heading h2,.feature-page .section-title h2,.feature-page .grading-selected h2,.feature-page .arena-battle h3{color:var(--text,#f4f6fb)!important}
+.feature-page .text-action,.feature-page .album-back-button{color:var(--gold2,#f6dca5)!important}
