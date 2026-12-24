@@ -1,6 +1,8 @@
 export interface TcgSetSummary {
   id: string;
   name: string;
+  /** English name retained for booster-art matching when the visible name is Spanish. */
+  nameEn?: string;
   logo?: string;
   symbol?: string;
   cardCount?: {
