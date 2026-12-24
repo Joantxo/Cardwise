@@ -1,0 +1,3 @@
+export interface TcgCardSummary{id:string;name:string;image?:string;localId?:string;category?:string;hp?:string;types?:string[];set?:{id:string;name?:string;releaseDate?:string}}
+export interface TcgCardAttack{name:string;cost?:string[];damage?:string|number;effect?:string}
+export interface TcgCardDetail extends TcgCardSummary{rarity?:string;hp?:string;illustrator?:string;regulationMark?:string;trainerType?:string;effect?:string;dexId?:number[];attacks?:TcgCardAttack[];weaknesses?:Array<{type:string;value?:string}>;resistances?:Array<{type:string;value?:string}>;retreat?:number}

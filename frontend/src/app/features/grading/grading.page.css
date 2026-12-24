@@ -1,0 +1,60 @@
+.feature-page{max-width:1200px;margin:0 auto}.eyebrow{color:#8879c9;font-size:10px;font-weight:900;letter-spacing:.18em}h1{margin:10px 0 8px;color:#484678;font-size:clamp(30px,5vw,42px)}.lead{color:#85819d;font-size:14px}.migration-card{margin-top:28px;padding:26px;border:1px solid #e4def3;border-radius:20px;background:linear-gradient(135deg,#fff,#f8f5ff)}.status{display:inline-block;padding:6px 9px;border-radius:8px;background:#eee9fb;color:#7669bc;font-size:9px;font-weight:900;letter-spacing:.1em}h2{margin:18px 0 8px;color:#514d82;font-size:20px}.migration-card p{max-width:650px;color:#77738e;font-size:13px;line-height:1.7}
+.quota-card{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:24px;padding:22px 24px;border:1px solid #ded9ee;border-radius:18px;background:#fff;box-shadow:0 10px 30px #393b680a}
+.card-label{color:#8278b5;font-size:10px;font-weight:900;letter-spacing:.13em}
+.quota-card h2{margin:8px 0 3px;color:#393b68;font-size:clamp(20px,4vw,27px)}
+.quota-card p{margin:0;color:#77738e;font-size:12px}
+.quota-meter{display:flex;gap:7px;flex-shrink:0}
+.quota-slot{width:12px;height:38px;border-radius:8px;background:#ded9ee}
+.quota-slot.used{background:#a9a0c9}
+@media(max-width:480px){.quota-card{align-items:flex-start;flex-direction:column}.quota-meter{width:100%}.quota-slot{height:8px;flex:1}}
+
+.grading-section{margin-top:30px}.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.section-title h2{margin:0;color:#514d82}.section-title span{padding:5px 10px;border-radius:20px;background:#eee9fb;color:#6557a6;font-weight:800;font-size:12px}.grading-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.grading-card{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:12px;border:1px solid #e6e1f0;border-radius:15px;background:#fff;color:#514d82;text-align:center;cursor:pointer}.grading-card img{width:100%;height:150px;object-fit:contain}.grading-card strong{font-size:12px}.grading-card small{font-size:10px;color:#89849d}.grading-card span{margin-top:4px;color:#7968bd;font-size:10px;font-weight:800}.grading-card.graded{border-color:#d6c98c;background:#fffdf5}.grading-message{margin:15px 0;padding:12px;border-radius:10px;background:#fff4e5;color:#8b5a16;font-size:13px}.grading-confirm,.grading-result{margin-top:22px;padding:22px;border:1px solid #e4def3;border-radius:18px;background:#fff}.text-action{border:0;background:transparent;color:#7669bc;font-weight:800;cursor:pointer}.grading-selected{display:flex;align-items:center;gap:16px;margin:18px 0}.grading-selected img{width:95px;height:130px;object-fit:contain}.grading-selected h2{margin:0 0 6px;color:#514d82}.grading-selected p,.grading-disclaimer{color:#85819d;font-size:12px;line-height:1.6}.current-grade{display:inline-block;margin-top:8px;color:#8b742c;font-size:12px;font-weight:900}.grading-cost-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #eeeaf4;color:#77738e;font-size:13px}.grading-cost-row strong{color:#514d82}.grading-payment-actions{display:flex;gap:10px;margin-top:18px}.primary-action,.secondary-action{flex:1;padding:12px;border:0;border-radius:10px;background:#7767b8;color:#fff;font-weight:800;cursor:pointer}.secondary-action{background:#eee9fb;color:#6557a6}.grade-result-number{display:grid;place-items:center;width:92px;height:92px;margin:18px 0;border:5px solid #d5c88c;border-radius:50%;background:#fffdf4;color:#8b742c;font-size:48px;font-weight:900}.grading-result>strong{color:#8b742c}@media(max-width:520px){.grading-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grading-payment-actions{flex-direction:column}.grading-selected{align-items:flex-start}}
+
+.grading-history{display:grid;gap:6px;margin-top:12px;padding:10px;border-radius:9px;background:#f8f6fc}.grading-history strong{color:#655b91;font-size:11px}.grading-history span{color:#89839f;font-size:10px;line-height:1.5}
+
+
+/* Certificate preview and graded-card management. */
+.grading-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.grading-card-actions button{flex:1;min-width:130px}
+.sell-grade-action{padding:11px 12px;border:1px solid #d8c98c;border-radius:10px;background:#fff9e8;color:#806b34;font-size:12px;font-weight:850;cursor:pointer}
+.grade-slab-preview{display:grid;justify-items:center;gap:9px;max-width:330px;margin:16px auto;padding:16px;border:8px solid #d9dce3;border-radius:20px;background:linear-gradient(145deg,#fff,#edf0f5);box-shadow:0 12px 28px #242b3a24,inset 0 0 0 2px #fff}
+.grade-slab-preview>img{width:100%;height:280px;object-fit:contain;padding:7px;border:1px solid #d9dce3;border-radius:10px;background:#fff}
+.grade-slab-preview>strong{color:#343b50;text-align:center}
+.grade-slab-preview>small{color:#72798b;text-align:center}
+.grade-slab-brand{display:flex;align-items:center;gap:9px;width:100%;padding-bottom:10px;border-bottom:1px solid #cbd0da;color:#30384c;font-size:13px;font-weight:950;letter-spacing:.08em}
+.grade-slab-brand>span:nth-child(2){display:grid;gap:2px;flex:1}
+.grade-slab-brand small{font-size:7px;letter-spacing:.12em;color:#81899b}
+.grade-slab-brand>b{display:grid;place-items:center;width:42px;height:42px;border:2px solid #b89a50;border-radius:50%;color:#91722d;font-size:23px}
+.grade-brand-mark{display:grid;place-items:center;width:29px;height:29px;border:2px solid #b89a50;border-radius:8px;color:#92732f;font-size:18px}
+.grade-slab-cert{width:100%;padding:8px;border-radius:7px;background:#e8ebf1;color:#414b61;font-size:9px;font-weight:900;letter-spacing:.08em;text-align:center}
+.grade-slab-qr{display:grid;grid-template-columns:repeat(9,12px);grid-template-rows:repeat(9,12px);gap:2px;padding:8px;margin:12px 0;border:1px solid #cdd2dc;background:#fff}
+.grade-slab-qr i{background:#283347}
+.grade-slab-qr i:nth-child(2n),.grade-slab-qr i:nth-child(5n){background:#fff}
+.grade-slab-preview.back{background:linear-gradient(145deg,#f6f7fa,#e3e7ef)}
+.slab-flip-action{margin-top:5px;padding:9px 13px;border:1px solid #c9cfda;border-radius:9px;background:#fff;color:#4f5870;font-size:11px;font-weight:850;cursor:pointer}
+@media(max-width:520px){.grade-slab-preview{max-width:min(330px,100%);padding:11px}.grade-slab-preview>img{height:235px}.grading-card-actions{flex-direction:column}}
+
+.grading-scan{display:grid;justify-items:center;gap:12px;margin:18px 0;padding:20px;border:1px solid #ded9ee;border-radius:15px;background:linear-gradient(145deg,#f8f6ff,#fff);text-align:center}.grading-scan-visual{position:relative;display:grid;place-items:center;width:120px;height:160px;overflow:hidden;border:1px solid #d8d1e9;border-radius:12px;background:#fff}.grading-scan-visual img{width:100%;height:100%;object-fit:contain}.grading-scan-line{position:absolute;left:0;right:0;height:3px;background:#9c85df;box-shadow:0 0 15px 5px #9c85df88;animation:grading-scan 1.3s ease-in-out infinite alternate}.grading-scan>strong{color:#665b9b;font-size:10px;letter-spacing:.1em}.grading-scan-progress{display:flex;gap:6px;width:min(220px,100%)}.grading-scan-progress i{height:5px;flex:1;border-radius:8px;background:#e4e0ed}.grading-scan-progress i.done{background:#8876c3}@keyframes grading-scan{from{top:8px}to{top:calc(100% - 8px)}}.grading-payment-actions button:disabled{opacity:.55;cursor:wait}.grading-sell-confirm{display:grid;gap:8px;margin:12px 0;padding:13px;border:1px solid #e6d9aa;border-radius:12px;background:#fffdf5}.grading-sell-confirm strong{color:#806b34;font-size:12px}.grading-sell-confirm span{color:#81795f;font-size:11px;line-height:1.5}.grading-sell-confirm>div{display:flex;gap:8px}.grading-sell-confirm button{flex:1}
+.grade-slab-qr{display:grid;grid-template-columns:repeat(19,5px);grid-template-rows:repeat(19,5px);gap:1px;padding:7px;margin:12px 0;border:1px solid #cdd2dc;background:#fff}.grade-slab-qr i{background:transparent}.grade-slab-qr i.dark{background:#283347}
+@media(max-width:520px){.grading-scan{padding:15px}.grade-slab-qr{grid-template-columns:repeat(19,4px);grid-template-rows:repeat(19,4px)}}
+
+.grading-pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0}.grading-pagination button{padding:9px 13px;border:1px solid #ded8eb;border-radius:9px;background:#fff;color:#665a9d;font-size:11px;font-weight:800;cursor:pointer}.grading-pagination button:disabled{opacity:.4;cursor:not-allowed}.grading-pagination span{color:#817b98;font-size:11px;font-weight:700}
+
+.grading-payment-overlay{position:fixed;inset:0;z-index:660;display:grid;place-items:center;padding:18px;background:#17142bbd;backdrop-filter:blur(7px)}
+.grading-payment-panel{position:relative;width:min(430px,100%);padding:24px;border:1px solid #ded8ef;border-radius:18px;background:#fff;box-shadow:0 20px 70px #08061755}
+.grading-payment-close{position:absolute;top:12px;right:13px;width:32px;height:32px;border:0;border-radius:50%;background:#f2eff8;color:#615b83;font-size:22px}
+.grading-payment-panel h2{margin:12px 35px 5px 0;color:#514d82}
+.grading-payment-panel>p{color:#85819d;font-size:12px;line-height:1.55}
+.grading-payment-cost{display:flex;justify-content:space-between;gap:12px;margin:18px 0;padding:13px;border:1px solid #e6e1f0;border-radius:10px;background:#faf9fd;color:#77718f;font-size:12px}
+.grading-payment-cost strong{color:#514d82}
+.grading-payment-note{font-size:10px!important}
+.grading-payment-actions{display:flex;gap:9px;margin-top:18px}
+.grading-payment-actions button{flex:1;padding:11px;border:1px solid #ded8eb;border-radius:9px;background:#fff;color:#665a9d;font-size:11px;font-weight:850}
+.grading-payment-actions .primary-action{border:0;background:#7767b8;color:#fff}
+@media(max-width:480px){.grading-payment-panel{padding:21px 17px}.grading-payment-actions{flex-direction:column}}
+
+.grading-payment-option{width:100%;padding:11px;border:0;border-radius:9px;background:#7767b8;color:#fff;font-size:11px;font-weight:850;cursor:pointer}
+.grading-arena-warning{display:grid;gap:5px;margin:14px 0;padding:12px;border:1px solid #e8d9aa;border-radius:11px;background:#fffdf5}
+.grading-arena-warning strong{color:#806b34;font-size:11px}.grading-arena-warning span{color:#81795f;font-size:10px;line-height:1.5}
+.grading-previous-warning{display:grid;gap:5px;margin:12px 0;padding:12px;border:1px solid #ded8ef;border-radius:10px;background:#faf9fd}
+.grading-previous-warning span{color:#89839d;font-size:8px;font-weight:900;letter-spacing:.1em}.grading-previous-warning strong{color:#6557a6;font-size:18px}.grading-previous-warning small{color:#85819d;font-size:10px}

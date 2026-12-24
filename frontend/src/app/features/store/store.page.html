@@ -1,0 +1,14 @@
+<section class="feature-page store-page view active">
+  <article class="store-balance"><span>SALDO ACTUAL</span><strong>◈ {{ balance.toLocaleString('es-ES') }}</strong><small>monedas CARDWISE</small></article>
+  <div class="store-demo-note"><strong>TIENDA DE DEMOSTRACIÓN</strong><span>Los precios son orientativos. La compra real todavía no está conectada y no se realizará ningún cobro.</span></div>
+  @if (message) { <p class="store-message" role="status">{{ message }}</p> }
+  <div class="coin-store-grid">
+    @for (pack of packs; track pack.coins) {
+      <article class="coin-pack-card" [class.featured]="pack.featured">
+        <div class="coin-pack-art">◈<span>✦</span></div><small>{{ pack.name }}</small>
+        <strong>{{ pack.coins.toLocaleString('es-ES') }} monedas</strong><b>{{ pack.price }}</b>
+        <button type="button" (click)="demoPurchase(pack)">Comprar</button>
+      </article>
+    }
+  </div>
+</section>

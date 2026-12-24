@@ -1,0 +1,35 @@
+<div class="app">
+  <aside>
+    <div class="brand">
+      <div class="brandmark"><img src="https://raw.githubusercontent.com/Joantxo/Cardwise/main/logo.png" alt="CARDWISE"></div>
+      <div><b>CARDWISE</b><small>POKÉMON TCG</small></div>
+    </div>
+    <div class="navlabel">TU ESPACIO</div>
+    <nav class="nav" aria-label="Navegación principal">
+      @for (item of navigation; track item.path) {
+        <a class="nav-link" [routerLink]="isNavigationLocked ? null : item.path" [attr.aria-disabled]="isNavigationLocked" routerLinkActive="active">
+          <span class="ico" aria-hidden="true">{{ item.icon }}</span><span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+    <div class="sidefoot">Colecciona con criterio.<br>Conoce cada carta.</div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div class="top-brand">
+        <div class="top-brand-logo"><img src="https://raw.githubusercontent.com/Joantxo/Cardwise/main/logo.png" alt=""></div>
+        <div><div class="eyebrow">CARDWISE / POKÉMON TCG</div><h1> {{ activePageTitle }} </h1></div>
+      </div>
+      <cw-wallet-balance />
+    </header>
+    <div class="angular-view"><router-outlet /></div>
+  </main>
+</div>
+@if (rewardPopup) {
+  <div class="reward-popup-overlay" role="presentation" (click)="closeRewardPopup()">
+    <section class="reward-popup-card" role="dialog" aria-modal="true" aria-labelledby="reward-popup-title" (click)="$event.stopPropagation()">
+      <div class="reward-popup-icon">✦</div><h2 id="reward-popup-title">{{ rewardPopup.title }}</h2><p>{{ rewardPopup.message }}</p>
+      <button type="button" (click)="closeRewardPopup()">Continuar</button>
+    </section>
+  </div>
+}

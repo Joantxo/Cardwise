@@ -1,0 +1,150 @@
+<section class="feature-page view active">
+  <article class="quota-card">
+    <div><span class="card-label">LÍMITE DIARIO</span><h2>{{ quota.remaining }} de {{ quota.limit }} disponibles</h2><p>Has utilizado {{ quota.used }} graduaciones hoy.</p></div>
+    <div class="quota-meter" role="img" [attr.aria-label]="quota.remaining + ' graduaciones disponibles de ' + quota.limit">
+      @for (slot of [1, 2, 3]; track slot) { <span class="quota-slot" [class.used]="slot <= quota.used"></span> }
+    </div>
+  </article>
+
+  @if (message) { <p class="grading-message" role="status">{{ message }}</p> }
+
+  @if (result) {
+    <article class="grading-result">
+      <span class="status">CERTIFICACIÓN COMPLETADA</span><h2>{{ result.card.name }}</h2>
+      <div class="grade-result-number">{{ result.grade }}</div><strong>CARDWISE {{ result.grade }}</strong>
+      <p>Certificado {{ result.card.gradeCert }}</p>
+      <p>Valor estimado: {{ result.gradedValue.toLocaleString('es-ES') }} tickets</p>
+      @if (result.previousGrade !== null) { <p>Nota anterior: {{ result.previousGrade }} · {{ result.improved ? 'Ha mejorado' : result.unchanged ? 'Se mantiene' : 'Ha bajado' }}</p> }
+      <button type="button" class="primary-action" (click)="closeResult()">Continuar</button>
+    </article>
+  } @else if (selected) {
+    <article class="grading-confirm">
+      <button type="button" class="text-action" (click)="selected = null">← Volver a cartas</button>
+      <div class="grading-selected">
+        @if (selected.image) { <img [src]="selected.image" [alt]="selected.name"> }
+        <div><h2>{{ selected.name }}</h2><p>{{ selected.setName || 'Colección' }} · {{ selected.rarity || 'Rareza desconocida' }}</p>
+          @if (selected.grade) {
+            <span class="current-grade">Nota actual: CARDWISE {{ selected.grade }}</span>
+            <small>Certificado: {{ selected.gradeCert || 'No disponible' }}</small>
+            <small>Última evaluación: {{ formatDate(selected.gradeDate) }}</small>
+            <small>Intentos de grading: {{ selected.gradeAttempts || 1 }}</small>
+            <div class="grading-card-actions">
+              <button type="button" class="secondary-action" (click)="toggleSlab()">{{ slabVisible ? 'Ocultar certificado' : 'Ver certificado' }}</button>
+              <button type="button" class="sell-grade-action" (click)="sellConfirmation = true" [disabled]="sellConfirmation || scanning">Vender por {{ (selected.gradedValue || 0).toLocaleString('es-ES') }} tickets</button>
+            </div>
+            @if (sellConfirmation) {
+              <div class="grading-sell-confirm" role="group" aria-label="Confirmar venta de carta">
+                <strong>¿Vender esta carta certificada?</strong>
+                <span>Se eliminarán la carta y su certificado del álbum. Recibirás {{ (selected.gradedValue || 0).toLocaleString('es-ES') }} tickets.</span>
+                <div><button type="button" class="secondary-action" (click)="cancelSell()">Cancelar</button><button type="button" class="sell-grade-action" (click)="sellSelected()">Confirmar venta</button></div>
+              </div>
+            }
+            @if (slabVisible) {
+              <div class="grade-slab-preview" [class.back]="slabBack">
+                @if (!slabBack) {
+                  <div class="grade-slab-brand"><span class="grade-brand-mark">C</span><span>CARDWISE<small>CERTIFIED COLLECTIBLES</small></span><b>{{ selected.grade }}</b></div>
+                  @if (selected.image) { <img [src]="selected.image" [alt]="selected.name"> }
+                  <strong>{{ selected.name }}</strong>
+                  <small>{{ selected.setName || 'Pokémon TCG' }} · #{{ selected.number || '—' }}</small>
+                  <div class="grade-slab-cert">CERTIFICADO {{ selected.gradeCert || 'CW-000000' }}</div>
+                } @else {
+                  <div class="grade-slab-brand"><span class="grade-brand-mark">C</span><span>CARDWISE<small>CERTIFIED COLLECTIBLES</small></span></div>
+                  <div class="grade-slab-qr" role="img" aria-label="Código gráfico de certificación CARDWISE">
+                    @for (qrRow of qrRows; track $index) {
+                      @for (cell of qrRow.split(''); track $index) { <i [class.dark]="cell === '1'"></i> }
+                    }
+                  </div>
+                  <strong>CERTIFICADO CARDWISE</strong>
+                  <small>{{ selected.gradeCert || 'CW-000000' }}</small>
+                  <small>Evaluación del {{ formatDate(selected.gradeDate) }}</small>
+                }
+                <button type="button" class="slab-flip-action" (click)="flipSlab()">Girar certificado</button>
+              </div>
+            }
+            @if (selected.gradeHistory?.length) {
+              <div class="grading-history"><strong>Evaluaciones anteriores</strong>
+                @for (entry of selected.gradeHistory; track $index) {
+                  <span>CARDWISE {{ entry.grade }} · {{ formatDate(entry.date) }} · {{ entry.cert || 'Sin certificado' }}</span>
+                }
+              </div>
+            }
+          }
+        </div>
+      </div>
+      <div class="grading-arena-warning" role="note">
+        <strong>⚠️ Esta carta dejará de estar disponible en Arena</strong>
+        <span>Al graduarla, se moverá al álbum de cartas certificadas y no podrás utilizarla para formar equipos de combate.</span>
+      </div>
+      @if (selected.grade) {
+        <div class="grading-previous-warning"><span>NOTA ACTUAL</span><strong>CARDWISE {{ selected.grade }}</strong><small>La nueva evaluación puede mejorar, mantenerse o bajar.</small></div>
+      }
+      @if (scanning) {
+        <div class="grading-scan" role="status" aria-live="polite">
+          <div class="grading-scan-visual">
+            @if (selected.image) { <img [src]="selected.image" [alt]="selected.name"> }
+            <span class="grading-scan-line"></span>
+          </div>
+          <strong>{{ ['ANALIZANDO CARTA · 01/04', 'COMPROBANDO SUPERFICIE · 02/04', 'VERIFICANDO CENTRADO · 03/04', 'SELLANDO EN SLAB · 04/04'][scanStage] }}</strong>
+          <div class="grading-scan-progress">@for (step of [1,2,3,4]; track step) { <i [class.done]="step <= scanStage + 1"></i> }</div>
+        </div>
+      }
+      <div class="grading-cost-row"><span>Servicio de grading</span><strong>{{ cost.toLocaleString('es-ES') }} monedas</strong></div>
+      <div class="grading-cost-row"><span>Pago alternativo</span><strong>{{ tickets.toLocaleString('es-ES') }} tickets</strong></div>
+      <p class="grading-disclaimer">La nota es aleatoria y puede mejorar, mantenerse o bajar. CARDWISE grading es una simulación de juego, no una certificación oficial.</p>
+      <div class="grading-payment-actions">
+        <button type="button" class="primary-action" (click)="openPaymentChoice()" [disabled]="scanning">{{ selected.grade ? 'Reintentar grading' : 'Iniciar grading' }}</button>
+      </div>
+    </article>
+  } @else {
+    <section class="grading-section">
+      <div class="section-title"><h2>Cartas pendientes</h2><span>{{ pendingCards.length }}</span></div>
+      @if (pendingCards.length) {
+        <div class="grading-grid">
+          @for (card of visiblePendingCards; track card.copyId) {
+            <button type="button" class="grading-card" (click)="choose(card)">
+              @if (card.image) { <img [src]="card.image" [alt]="card.name" loading="lazy"> }
+              <strong>{{ card.name }}</strong><small>{{ card.setName || 'Colección' }}</small>
+              <span>Gradear · {{ gradingRules.getGradingCost(valuation.getBaseValue(card)).toLocaleString('es-ES') }} monedas</span>
+            </button>
+          }
+        </div>
+      } @else { <p class="empty-state">No tienes cartas pendientes. Abre sobres para conseguir más.</p> }
+      @if (pendingPageCount > 1) {
+        <div class="grading-pagination" aria-label="Paginación de cartas pendientes">
+          <button type="button" [disabled]="page <= 1" (click)="page = page - 1">Anterior</button>
+          <span>Página {{ page }} de {{ pendingPageCount }}</span>
+          <button type="button" [disabled]="page >= pendingPageCount" (click)="page = page + 1">Siguiente</button>
+        </div>
+      }
+    
+</section>
+    @if (gradedCards.length) {
+      <section class="grading-section">
+        <div class="section-title"><h2>Cartas certificadas</h2><span>{{ gradedCards.length }}</span></div>
+        <div class="grading-grid">
+          @for (card of gradedCards; track card.copyId) {
+            <button type="button" class="grading-card graded" (click)="choose(card)">
+              @if (card.image) { <img [src]="card.image" [alt]="card.name" loading="lazy"> }
+              <strong>{{ card.name }}</strong><small>CARDWISE {{ card.grade }}</small><span>Reintentar grading</span>
+            </button>
+          }
+        </div>
+      </section>
+    }
+  }
+  @if (paymentChoiceOpen && selected) {
+    <div class="grading-payment-overlay" role="dialog" aria-modal="true" aria-label="Elegir pago de grading">
+      <section class="grading-payment-panel">
+        <button type="button" class="grading-payment-close" (click)="cancelPaymentChoice()" aria-label="Cancelar">×</button>
+        <span class="eyebrow">CARDWISE · GRADING</span>
+        <h2>Elegir método de pago</h2>
+        <p>{{ selected.name }}</p>
+        <div class="grading-payment-cost"><span>Monedas</span><strong>◈ {{ cost.toLocaleString('es-ES') }}</strong></div>
+        <button type="button" class="grading-payment-option" (click)="choosePayment('coins')">Pagar con monedas</button>
+        <div class="grading-payment-cost"><span>Tickets</span><strong>🎟 {{ tickets.toLocaleString('es-ES') }}</strong></div>
+        <button type="button" class="grading-payment-option" (click)="choosePayment('tickets')">Pagar con tickets</button>
+        <p class="grading-payment-note">El coste se descontará al comenzar la inspección. La nota puede mejorar, mantenerse o bajar.</p>
+      </section>
+    </div>
+  }
+</section>

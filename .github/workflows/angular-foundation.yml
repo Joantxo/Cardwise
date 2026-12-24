@@ -1,5 +1,11 @@
 name: Cardwise Angular foundation
 on:
+  push:
+    branches: [refactor/angular-foundation]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/angular-foundation.yml"
+      - ".github/workflows/pages-deploy.yml"
   pull_request:
     paths:
       - "frontend/**"
@@ -25,3 +31,41 @@ jobs:
         run: npm run typecheck
       - name: Production build
         run: npm run build
+      - name: Verify GitHub Pages artifact
+        run: test -s dist/cardwise/browser/index.html
+      - name: Smoke-test live TCGdex catalogues
+        run: |
+          node --input-type=module <<'JS'
+          const base = 'https://api.tcgdex.net/v2';
+          async function get(url) {
+            const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+            if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}`);
+            return response.json();
+          }
+          const [es, en] = await Promise.all([
+            get(`${base}/es/sets`).catch(() => []),
+            get(`${base}/en/sets`),
+          ]);
+          const catalogue = Array.isArray(es) && es.length ? es : en;
+          if (!Array.isArray(catalogue) || catalogue.length < 50) {
+            throw new Error(`No usable TCGdex catalogue: es=${es.length ?? 'error'}, en=${en.length ?? 'error'}`);
+          }
+          const knownSet = await get(`${base}/en/sets/base1`);
+          if (!Array.isArray(knownSet.cards) || knownSet.cards.length < 5) {
+            throw new Error('Known TCGdex set does not contain at least five cards');
+          }
+          console.log(`TCGdex catalogue OK: ${catalogue.length} sets; Base Set: ${knownSet.cards.length} cards`);
+          JS
+      - name: Verify deployable output
+        run: |
+          test -f dist/cardwise/browser/index.html
+          cp dist/cardwise/browser/index.html dist/cardwise/browser/404.html
+          test -f dist/cardwise/browser/404.html
+          find dist/cardwise/browser -maxdepth 1 -type f | sort | head -40
+      - name: Upload isolated Angular preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cardwise-angular-preview
+          path: frontend/dist/cardwise/browser/
+          if-no-files-found: error
+          retention-days: 7
