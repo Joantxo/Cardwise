@@ -1,60 +1,44 @@
-# Cardwise — auditoría de paridad de migración
+# CARDWISE — auditoría de paridad Angular
 
-Esta auditoría acompaña a la migración Angular. No autoriza despliegue ni cambios en `main`.
+## Referencia
 
-## Correspondencia de secciones legacy
+La referencia visual y funcional es el `index.html` original de `main`, commit `da02bf73e867b3b046ed407ba2b7c81c26abc15f`.
 
-| Sección legacy / flujo | Implementación Angular |
-|---|---|
-| Catálogo y apertura de sobres | `features/packs` — catálogo, búsqueda, filtro, orden, paginación, apertura gratuita/de pago/especial con límite diario también para premios de ruleta, devoluciones, reintento, resumen y abrir otro sobre |
-| Ruleta diaria | `features/packs/daily-wheel.service.ts` + UI de `PacksPage` |
-| Álbum digital | `features/album/digital-album.page` + `digital-album.service` — progreso, hitos, filtros, orden, ficha, slab y ventas |
-| Grading | `features/grading` — cuota, pago, inspección, nota, regrading, historial, certificado visual y venta |
-| Explorador TCGdex | `features/discover` — series, expansiones, búsqueda global y sugerencias, ficha y alta por idioma |
-| Colección física | `features/album/album.page` + `physical-collection.service` — búsqueda, ficha, edición, cantidades y transacciones |
-| Escáner PokéInvest | `features/scanner` — cámara/galería, compresión, identificación y guardado |
-| Arena | `features/arena` — equipo, búsqueda, tipos Pokédex, HP/movimientos impresos, rivales, combate, tácticas, ligas, recompensas diarias y ruleta de ascenso |
-| Tienda | `features/store` — catálogo de demostración, sin cobros reales |
-| Wishboard | `features/wishlist` — alta, persistencia y eliminación |
-| Topps | `features/topps` — colecciones fútbol/NBA/Disney, checklist externo y alta en colección física |
-| Studio | `features/studio` — resumen de colección y accesos a acciones |
-| Saldo y economía | `core/components/wallet-balance` + `core/services/digital-economy.service` |
-| Avisos de recompensa | `core/services/reward-popup.service` + overlay global de `AppComponent` |
-| Bloqueo durante revelado/apertura | `core/services/pack-reveal-state.service` + navegación global |
-| Efectos de sonido | `core/services/cardwise-sound.service` |
+La migración debe mantener exactamente la experiencia original y dividir el código en Angular + TypeScript. No se autoriza rediseño ni funcionalidades nuevas.
 
-## Rutas Angular
+## Navegación principal obligatoria
 
-- `/packs`
-- `/digital-album`
-- `/album`
-- `/grading`
-- `/discover`
-- `/scanner`
-- `/arena`
-- `/store`
-- `/wishlist`
-- `/topps`
-- `/studio`
+| Nombre visible | Ruta Angular | Sección original |
+|---|---|---|
+| Sobres | `/packs` | `#packs` |
+| Álbum | `/album` | `#digitalAlbum` |
+| Grading | `/grading` | `#grader` |
+| Arena | `/arena` | `#arena` |
+| Tienda | `/store` | `#store` |
 
-Todas las rutas cargan componentes standalone mediante lazy loading. El shell y el saldo son compartidos.
+La pestaña Álbum es el álbum digital. La colección física no debe sustituirla ni aparecer como una sexta opción principal.
 
-## Comprobaciones automáticas
+## Cambios realizados en la rama Angular
 
-- TypeScript estricto.
-- Build Angular de producción.
-- Existencia del artefacto `dist/cardwise/browser/index.html`.
-- Verificación de que el directorio de salida contiene archivos publicables.
-- Smoke test de TCGdex en CI: catálogo ES/EN, fallback de catálogo vacío y detalle de una expansión conocida.
-- El workflow de migración corre en `refactor/angular-foundation`; el workflow de Pages se activa únicamente en `main`.
+- Menú y rutas limitados a las cinco secciones anteriores.
+- Ruta `/album` conectada a `DigitalAlbumPage`.
+- Shell con distribución oscura, barra lateral y cabecera basadas en el original.
+- Hoja de estilos global original trasladada a `frontend/src/styles.css`.
+- Ajustes iniciales de paleta y contenedores de vista en las páginas Angular.
 
-## Límites que no deben confundirse con paridad de código
+## Estado de paridad
 
-- PokéInvest, TCGdex, Cardboard Checklist y los proveedores de cambio son dependencias externas; sus respuestas y CORS no se pueden garantizar desde el build.
-- La tienda permanece en demostración porque no hay pasarela de pago.
-- El grading CARDWISE es una simulación y el certificado es una representación visual local; no es una certificación PSA ni una verificación pública externa.
-- El build no sustituye una prueba funcional real ni una revisión visual en iPhone/tablet.
+**Pendiente de validación.** La hoja de estilos original se ha recuperado, pero las plantillas Angular siguen siendo implementaciones separadas y no se ha verificado que todas las pantallas reproduzcan el original. La presencia de servicios y páginas no demuestra por sí sola que todos los comportamientos estén migrados.
 
-## Regla de producción
+## Pruebas necesarias
 
-No modificar `main`, no reemplazar `index.html`, no crear el backup final ni desplegar Angular hasta que el propietario revise el árbol completo y dé aprobación explícita.
+- TypeScript estricto y build de producción sobre el último commit.
+- Sobres: catálogo, filtros, apertura, revelado, pagos internos, devoluciones, ruleta y límites diarios.
+- Álbum digital: progreso, hitos, repetidas, gradeadas, detalles, slab y ventas.
+- Grading: confirmación, cuota, pagos, inspección, notas, regrading, historial y venta.
+- Arena: equipo, rivales, reglas de combate, turnos, cambios, persistencia, ligas y recompensas.
+- Tienda: paquetes y saldo en modo demostración, sin cobros reales.
+- Persistencia legacy `cw_*` sin reinicios ni cambios de formato.
+- Responsive real en móvil y tablet.
+
+No marcar una prueba como completada sin ejecutarla. No desplegar en producción hasta tener paridad aprobada por el propietario.
