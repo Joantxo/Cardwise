@@ -21,7 +21,9 @@
             "styles": [
               "src/styles.css"
             ],
-            "assets": [],
+            "assets": [
+              { "glob": "logo.png", "input": "../", "output": "/" }
+            ],
             "baseHref": "/Cardwise/"
           },
           "configurations": {
