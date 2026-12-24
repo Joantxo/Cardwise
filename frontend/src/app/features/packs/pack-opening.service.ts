@@ -13,21 +13,34 @@ export class PackOpeningService {
   private readonly validationCache = new Map<string, boolean>();
   private readonly validationPromises = new Map<string, Promise<boolean>>();
 
-  async validateCatalog(sets: TcgSetSummary[], onProgress?: (completed: number, total: number) => void, onValidSet?: (set: TcgSetSummary) => void): Promise<TcgSetSummary[]> {
-    // The catalogue must not depend on third-party artwork or card-image hosts.
-    // Those resources can be temporarily unavailable even when TCGdex has valid sets.
-    // Actual card availability is checked when a pack is opened; failed openings are refunded.
-    // Do not discard valid expansions just because the summary endpoint omits cardCount.
-    // The real five-card/image validation happens when opening a pack.
-    const available = sets
+  async validateCatalog(
+    sets: TcgSetSummary[],
+    onProgress?: (completed: number, total: number) => void,
+    onValidSet?: (set: TcgSetSummary) => void,
+  ): Promise<TcgSetSummary[]> {
+    // Keep the original CARDWISE rule: show only expansions with real pack art
+    // and at least five verifiable card images. cardCount is optional metadata,
+    // so the actual set detail is the source of truth.
+    const candidates = sets
       .filter(set => Boolean(set.id && set.name))
       .sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
-
-    for (let index = 0; index < available.length; index += 1) {
-      onValidSet?.(available[index]);
-      onProgress?.(index + 1, available.length);
-    }
-    return available;
+    const valid: TcgSetSummary[] = [];
+    let cursor = 0;
+    let completed = 0;
+    const worker = async (): Promise<void> => {
+      while (cursor < candidates.length) {
+        const set = candidates[cursor++];
+        const isValid = await this.validateSet(set);
+        if (isValid) {
+          valid.push(set);
+          onValidSet?.(set);
+        }
+        completed += 1;
+        onProgress?.(completed, candidates.length);
+      }
+    };
+    await Promise.all(Array.from({ length: 3 }, () => worker()));
+    return valid.sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
   }
 
   private async validateSet(set: TcgSetSummary): Promise<boolean> {
