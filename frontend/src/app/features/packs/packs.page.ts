@@ -401,6 +401,14 @@ export class PacksPage implements OnInit, OnDestroy {
     if (this.wheelSpinning || !this.wheelAvailable) return;
     const draw = this.wheel.draw();
     if (!draw) return;
+
+    // Persist the reward when the spin is accepted, not after the animation.
+    // Leaving the page or interrupting the animation must never eat the prize.
+    if (!this.wheel.claim(draw.prize)) {
+      this.wheelMessage = 'No se ha podido guardar el premio. Puedes volver a intentarlo.';
+      return;
+    }
+
     this.wheelSpinning = true;
     this.wheelPrize = null;
     if (this.wheelTickTimer !== null) window.clearInterval(this.wheelTickTimer);
@@ -411,15 +419,11 @@ export class PacksPage implements OnInit, OnDestroy {
       this.wheelTimer = null;
       if (this.wheelTickTimer !== null) window.clearInterval(this.wheelTickTimer);
       this.wheelTickTimer = null;
-      if (this.wheel.claim(draw.prize)) {
-        this.wheelPrize = draw.prize;
-        this.sound.play('wheel-win');
-        this.wheelMessage = draw.prize.packs
-          ? 'Has ganado un sobre especial.'
-          : `Has conseguido ${draw.prize.tickets?.toLocaleString('es-ES')} tickets.`;
-      } else {
-        this.wheelMessage = 'No se ha podido guardar el premio.';
-      }
+      this.wheelPrize = draw.prize;
+      this.sound.play('wheel-win');
+      this.wheelMessage = draw.prize.packs
+        ? 'Has ganado un sobre especial.'
+        : `Has conseguido ${draw.prize.tickets?.toLocaleString('es-ES')} tickets.`;
       this.wheelSpinning = false;
     }, 5300);
   }
