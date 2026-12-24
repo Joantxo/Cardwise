@@ -49,15 +49,22 @@ export class PackOpeningService {
     const existing = this.validationPromises.get(set.id);
     if (existing) return existing;
     const pending = (async (): Promise<boolean> => {
-      const artwork = await Promise.any(packArtworkCandidates(set).map(candidate =>
+      // Load expansion metadata and known booster art in parallel. Some TCGdex
+      // sets have no HoloBrook booster mapping but do expose their own set logo.
+      const detailPromise = firstValueFrom(this.catalog.getSet(set.id));
+      const boosterPromise = Promise.any(packArtworkCandidates(set).map(candidate =>
         this.findWorkingImage(candidate, 6500, false).then(loaded => {
           if (!loaded) throw new Error('Pack artwork unavailable');
           return loaded;
         }),
       )).catch(() => null);
-      if (!artwork) { this.validationCache.set(set.id, false); return false; }
       try {
-        const detail = await firstValueFrom(this.catalog.getSet(set.id));
+        const [detail, boosterArtwork] = await Promise.all([detailPromise, boosterPromise]);
+        const artwork = boosterArtwork || await this.findWorkingSetLogo(detail.logo || set.logo);
+        if (!artwork) {
+          this.validationCache.set(set.id, false);
+          return false;
+        }
         const refs = (detail.cards ?? []).filter(ref => Boolean(ref.id || ref.image)).slice(0, 20);
         const checks = await Promise.all(refs.map(async ref => {
           let image = ref.image;
@@ -79,6 +86,31 @@ export class PackOpeningService {
     this.validationPromises.set(set.id, pending);
     try { return await pending; }
     finally { this.validationPromises.delete(set.id); }
+  }
+
+  private async findWorkingSetLogo(value?: string): Promise<string | null> {
+    if (!value) return null;
+    const raw = String(value).trim();
+    const candidates = /\\.(png|jpe?g|webp)(?:[?#]|$)/i.test(raw)
+      ? [raw]
+      : [raw, raw + '.png', raw + '.webp', raw + '/logo.png'];
+    for (const url of [...new Set(candidates)]) {
+      const loaded = await new Promise<boolean>(resolve => {
+        const image = new Image();
+        const timer = window.setTimeout(() => finish(false), 5000);
+        const finish = (ok: boolean) => {
+          window.clearTimeout(timer);
+          image.onload = null;
+          image.onerror = null;
+          resolve(ok && image.naturalWidth > 0 && image.naturalHeight > 0);
+        };
+        image.onload = () => finish(true);
+        image.onerror = () => finish(false);
+        image.src = url;
+      });
+      if (loaded) return url;
+    }
+    return null;
   }
   clearValidationCache(): void {
     this.validationCache.clear();
