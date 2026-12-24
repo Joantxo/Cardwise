@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { Subject } from 'rxjs';
 import { CardwiseStorageService } from './cardwise-storage.service';
 
 export interface DailyPackQuota {
@@ -9,6 +10,7 @@ export interface DailyPackQuota {
 
 @Injectable({ providedIn: 'root' })
 export class DigitalEconomyService {
+  readonly changes$ = new Subject<void>();
   private readonly storage = inject(CardwiseStorageService);
   private readonly ticketsKey = 'cw_digital_tickets';
   private readonly coinsKey = 'cw_digital_coins';
@@ -37,22 +39,30 @@ export class DigitalEconomyService {
 
   spendTickets(amount: number): boolean {
     if (!Number.isFinite(amount) || amount < 0 || !this.canAffordTickets(amount)) return false;
-    return this.storage.set(this.ticketsKey, this.getTickets() - amount);
+    const saved = this.storage.set(this.ticketsKey, this.getTickets() - amount);
+    if (saved) this.changes$.next();
+    return saved;
   }
 
   addTickets(amount: number): boolean {
     if (!Number.isFinite(amount) || amount < 0) return false;
-    return this.storage.set(this.ticketsKey, this.getTickets() + Math.floor(amount));
+    const saved = this.storage.set(this.ticketsKey, this.getTickets() + Math.floor(amount));
+    if (saved) this.changes$.next();
+    return saved;
   }
 
   spendCoins(amount: number): boolean {
     if (!Number.isFinite(amount) || amount < 0 || this.getCoins() < amount) return false;
-    return this.storage.set(this.coinsKey, this.getCoins() - amount);
+    const saved = this.storage.set(this.coinsKey, this.getCoins() - amount);
+    if (saved) this.changes$.next();
+    return saved;
   }
 
   addCoins(amount: number): boolean {
     if (!Number.isFinite(amount) || amount < 0) return false;
-    return this.storage.set(this.coinsKey, this.getCoins() + Math.floor(amount));
+    const saved = this.storage.set(this.coinsKey, this.getCoins() + Math.floor(amount));
+    if (saved) this.changes$.next();
+    return saved;
   }
 
   getWheelPackCredits(): number {
@@ -109,6 +119,12 @@ export class DigitalEconomyService {
     const quota = this.getDailyPackQuota(now);
     if (quota.wheelUsed) return false;
     return this.writeDailyQuota({ ...quota, wheelUsed: true }, now);
+  }
+
+  rollbackDailyWheelUse(now = new Date()): boolean {
+    const quota = this.getDailyPackQuota(now);
+    if (!quota.wheelUsed) return false;
+    return this.writeDailyQuota({ ...quota, wheelUsed: false }, now);
   }
 
   private writeDailyQuota(quota: DailyPackQuota, now: Date): boolean {
